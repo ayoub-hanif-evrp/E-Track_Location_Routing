@@ -1,107 +1,374 @@
 {
   "baseline_commit": "8b0cbf716cc342550299895d4da58889b8239d37",
-  "n_artifacts": 178,
-  "campaign_status": "COMPLETE",
+  "n_artifacts": 382,
   "artifacts": [
     {
       "path": "results/final_evidence/dataset/data_dictionary.csv",
-      "bytes": 1802
+      "bytes": 1775
     },
     {
       "path": "results/final_evidence/dataset/dataset_quality_and_construction_report.md",
-      "bytes": 4554
+      "bytes": 4484
     },
     {
       "path": "results/final_evidence/dataset/dem_arc_meta_summary.csv",
-      "bytes": 21892
+      "bytes": 21714
+    },
+    {
+      "path": "results/final_evidence/dataset/dem_decision_arc_coverage_audit.csv",
+      "bytes": 28893
+    },
+    {
+      "path": "results/final_evidence/dataset/dem_invalid_profile_investigation.csv",
+      "bytes": 137
+    },
+    {
+      "path": "results/final_evidence/dataset/dem_invalid_profile_notes.md",
+      "bytes": 901
+    },
+    {
+      "path": "results/final_evidence/dataset/elevation_by_od_method.csv",
+      "bytes": 17917
+    },
+    {
+      "path": "results/final_evidence/dataset/elevation_continuity_grade_investigation.csv",
+      "bytes": 5136
+    },
+    {
+      "path": "results/final_evidence/dataset/elevation_continuity_grade_notes.md",
+      "bytes": 10731
     },
     {
       "path": "results/final_evidence/dataset/highway_class_directed_km.csv",
-      "bytes": 492
+      "bytes": 483
     },
     {
       "path": "results/final_evidence/dataset/independent_recount_summary.json",
-      "bytes": 1955
+      "bytes": 2197
     },
     {
       "path": "results/final_evidence/dataset/infeasible_mission_topology_focus.csv",
-      "bytes": 2140
+      "bytes": 2124
     },
     {
       "path": "results/final_evidence/dataset/infeasible_topology_notes.md",
-      "bytes": 1426
+      "bytes": 1400
     },
     {
       "path": "results/final_evidence/dataset/od_candidate_accessibility_direction_blind_counterfactual.csv",
-      "bytes": 1053
+      "bytes": 1038
     },
     {
       "path": "results/final_evidence/dataset/od_candidate_accessibility_long.csv",
-      "bytes": 14759
+      "bytes": 14632
     },
     {
       "path": "results/final_evidence/dataset/od_candidate_accessibility_meta.json",
-      "bytes": 6301
+      "bytes": 6128
     },
     {
       "path": "results/final_evidence/dataset/od_station_keys_on_union.csv",
-      "bytes": 1167
+      "bytes": 1152
     },
     {
       "path": "results/final_evidence/dataset/path_diversity_audit_copy.csv",
-      "bytes": 2994
+      "bytes": 2957
+    },
+    {
+      "path": "results/final_evidence/experiments/charging_taper_comparison/constant_vs_taper_missions.csv",
+      "bytes": 41230
+    },
+    {
+      "path": "results/final_evidence/experiments/charging_taper_comparison/identical_soc_interval_continuous.csv",
+      "bytes": 1329
+    },
+    {
+      "path": "results/final_evidence/experiments/charging_taper_comparison/P2_charging_comparison_notes.md",
+      "bytes": 1007
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/affected_case_inventory_corrected_break.csv",
+      "bytes": 28359
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/campaign_run_meta.json",
+      "bytes": 148
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/CAMPAIGN_STATUS.md",
+      "bytes": 742
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/casa_tangier_hos_witness/casa_tangier_hos_witness.csv",
+      "bytes": 3117
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/casa_tangier_hos_witness/P0_2_casa_tangier_waiting_notes.md",
+      "bytes": 1715
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/CLOSURE_REPORT_2026_11_28.md",
+      "bytes": 3228
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/direction_blind_missions.csv",
+      "bytes": 27506
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/direction_blind_od_site_matrix.csv",
+      "bytes": 4692
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/heavier_payload_authoritative_ts2.csv",
+      "bytes": 24670
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P0_3_rescreen_notes.md",
+      "bytes": 578
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P0_hos_rounding_notes.md",
+      "bytes": 356
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P1_protocol_compatibility_notes.md",
+      "bytes": 387
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P2_direction_blind_selection.md",
+      "bytes": 958
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P4_mechanism_consolidation_notes.md",
+      "bytes": 1807
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P5_geometry_qa_new_witnesses.md",
+      "bytes": 1357
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/payload_envelope_missions.csv",
+      "bytes": 26550
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/refrigeration_controlled_ts2.csv",
+      "bytes": 3035
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/scenario_inventory_and_budgets.md",
+      "bytes": 1475
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/soc_bracket_missions.csv",
+      "bytes": 12482
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/volvo_battery_counterfactual_ts2.csv",
+      "bytes": 5853
+    },
+    {
+      "path": "results/final_evidence/experiments/dem_vs_flat/dem_vs_flat_interpretation.md",
+      "bytes": 2343
     },
     {
       "path": "results/final_evidence/experiments/dem_vs_flat/dem_vs_flat_missions.csv",
-      "bytes": 42702
+      "bytes": 90715
+    },
+    {
+      "path": "results/final_evidence/experiments/dem_vs_flat/dem_vs_flat_missions_reoptimized_legacy.csv",
+      "bytes": 42693
+    },
+    {
+      "path": "results/final_evidence/experiments/executed_route_geometry/executed_arc_geometry_audit.csv",
+      "bytes": 3169819
+    },
+    {
+      "path": "results/final_evidence/experiments/executed_route_geometry/executed_route_length_check.csv",
+      "bytes": 4930
+    },
+    {
+      "path": "results/final_evidence/experiments/executed_route_geometry/executed_route_summary.csv",
+      "bytes": 4092
+    },
+    {
+      "path": "results/final_evidence/experiments/executed_route_geometry/P1_executed_route_geometry_notes.md",
+      "bytes": 12475
+    },
+    {
+      "path": "results/final_evidence/experiments/executed_route_geometry/P1_steep_gradient_343a5225681579e5.md",
+      "bytes": 583
+    },
+    {
+      "path": "results/final_evidence/experiments/executed_route_geometry/P3_executed_route_geometry_notes.md",
+      "bytes": 2360
+    },
+    {
+      "path": "results/final_evidence/experiments/experiment_protocol_compatibility.csv",
+      "bytes": 2475
     },
     {
       "path": "results/final_evidence/experiments/fixed_vs_flex/fixed_vs_flex_missions.csv",
-      "bytes": 4866
+      "bytes": 4841
+    },
+    {
+      "path": "results/final_evidence/experiments/i3_three_site/i3_missions.csv",
+      "bytes": 280162
+    },
+    {
+      "path": "results/final_evidence/experiments/i3_three_site/i3_notes.md",
+      "bytes": 602
+    },
+    {
+      "path": "results/final_evidence/experiments/i3_three_site/i3_summary.csv",
+      "bytes": 394
+    },
+    {
+      "path": "results/final_evidence/experiments/i3_three_site/run_fingerprint.json",
+      "bytes": 194
     },
     {
       "path": "results/final_evidence/experiments/infeasible_diagnosis/infeasible_remedy_missions.csv",
-      "bytes": 32122
+      "bytes": 32101
     },
     {
       "path": "results/final_evidence/experiments/infeasible_diagnosis/run_fingerprint.json",
-      "bytes": 352
+      "bytes": 339
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/effective_initial_soc.csv",
+      "bytes": 1490
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/heavier_payload_infra_missions.csv",
+      "bytes": 37432
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/P2_P4_findings.md",
+      "bytes": 2170
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/P4_payload_justification.md",
+      "bytes": 486
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/P4_weather_notes.md",
+      "bytes": 259
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/P5_3_effective_initial_soc.md",
+      "bytes": 511
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/P5_4_battery_capacity_counterfactual.md",
+      "bytes": 852
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/P5_reconciliation_notes.md",
+      "bytes": 2480
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/refrigeration_controlled_missions.csv",
+      "bytes": 48138
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/volvo_battery_only_counterfactual.csv",
+      "bytes": 26085
+    },
+    {
+      "path": "results/final_evidence/experiments/journal_p2_p4/weather_fixture_inventory.csv",
+      "bytes": 736
+    },
+    {
+      "path": "results/final_evidence/experiments/payload_conflict_p0/casa_agadir_10t_conflict_comparison.csv",
+      "bytes": 8080
+    },
+    {
+      "path": "results/final_evidence/experiments/payload_conflict_p0/heavier_payload_speed_patched.csv",
+      "bytes": 40779
+    },
+    {
+      "path": "results/final_evidence/experiments/payload_conflict_p0/P0_invalid_journal_payload_note.md",
+      "bytes": 196
+    },
+    {
+      "path": "results/final_evidence/experiments/payload_conflict_p0/P0_payload10t_conflict_notes.md",
+      "bytes": 1441
     },
     {
       "path": "results/final_evidence/experiments/payload_soc/fine_soc_missions.csv",
-      "bytes": 45891
+      "bytes": 45875
+    },
+    {
+      "path": "results/final_evidence/experiments/physical_model/engineering_boundary_checks.csv",
+      "bytes": 4099
+    },
+    {
+      "path": "results/final_evidence/experiments/physical_model/external_consumption_benchmarks.csv",
+      "bytes": 464
+    },
+    {
+      "path": "results/final_evidence/experiments/physical_model/P2_3_engineering_boundary_checks.md",
+      "bytes": 746
+    },
+    {
+      "path": "results/final_evidence/experiments/physical_model/P2_physical_model_credibility.md",
+      "bytes": 721
+    },
+    {
+      "path": "results/final_evidence/experiments/physical_model/parameter_provenance_matrix.csv",
+      "bytes": 11826
     },
     {
       "path": "results/final_evidence/experiments/primary_comparison/primary_missions.csv",
-      "bytes": 728070
+      "bytes": 727356
     },
     {
       "path": "results/final_evidence/experiments/primary_comparison/primary_summary.csv",
-      "bytes": 1230
+      "bytes": 1217
     },
     {
       "path": "results/final_evidence/experiments/primary_comparison/run_fingerprint.json",
-      "bytes": 607
+      "bytes": 586
+    },
+    {
+      "path": "results/final_evidence/experiments/primary_i0_i3_panel/coverage_ladder_check.csv",
+      "bytes": 965
+    },
+    {
+      "path": "results/final_evidence/experiments/primary_i0_i3_panel/panel_fingerprint.json",
+      "bytes": 501
+    },
+    {
+      "path": "results/final_evidence/experiments/primary_i0_i3_panel/primary_i0_i3_missions.csv",
+      "bytes": 974649
+    },
+    {
+      "path": "results/final_evidence/experiments/primary_i0_i3_panel/primary_i0_i3_summary.csv",
+      "bytes": 2238
     },
     {
       "path": "results/final_evidence/experiments/q_grid/q_grid_agadir_casa_benguerir_ac.csv",
-      "bytes": 11250
+      "bytes": 11246
+    },
+    {
+      "path": "results/final_evidence/experiments/q_grid/q_grid_historical_15t.csv",
+      "bytes": 22953
     },
     {
       "path": "results/final_evidence/experiments/q_grid/q_grid_missions.csv",
-      "bytes": 50055
+      "bytes": 50042
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_notes.md",
-      "bytes": 376
+      "bytes": 371
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_on_vs_off_diff.csv",
-      "bytes": 287
+      "bytes": 284
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_parameter_sources.csv",
-      "bytes": 1069
+      "bytes": 1063
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_variants.csv",
@@ -109,63 +376,159 @@
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_run_fingerprint.json",
-      "bytes": 220
+      "bytes": 213
     },
     {
       "path": "results/final_evidence/experiments/robustness/headline_robustness_missions.csv",
-      "bytes": 308136
+      "bytes": 308090
     },
     {
       "path": "results/final_evidence/experiments/robustness/run_fingerprint.json",
-      "bytes": 206
+      "bytes": 200
     },
     {
       "path": "results/final_evidence/experiments/scenario_inventory_primary.csv",
-      "bytes": 29463
+      "bytes": 29294
     },
     {
       "path": "results/final_evidence/experiments/settat_vs_benguerir/casa_agadir_settat_vs_benguerir.csv",
-      "bytes": 540
+      "bytes": 536
     },
     {
       "path": "results/final_evidence/experiments/settat_vs_benguerir/run_fingerprint.json",
-      "bytes": 294
+      "bytes": 284
     },
     {
       "path": "results/final_evidence/experiments/settat_vs_benguerir/settat_benguerir_notes.md",
-      "bytes": 1386
+      "bytes": 1361
     },
     {
       "path": "results/final_evidence/experiments/settat_vs_benguerir/settat_casa_agadir_escalate.csv",
-      "bytes": 7604
+      "bytes": 7602
     },
     {
       "path": "results/final_evidence/experiments/settat_vs_benguerir/settat_casa_agadir_escalate_path_a_reference.csv",
-      "bytes": 14599
+      "bytes": 14596
     },
     {
       "path": "results/final_evidence/experiments/settat_vs_benguerir/singleton_ledger.csv",
-      "bytes": 285
+      "bytes": 281
     },
     {
       "path": "results/final_evidence/experiments/settat_vs_benguerir/singleton_missions.csv",
-      "bytes": 197373
+      "bytes": 197330
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/affected_case_inventory.csv",
+      "bytes": 1026
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/affected_case_inventory_224plus.csv",
+      "bytes": 47448
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/affected_cases_near_270.csv",
+      "bytes": 3128
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/casa_tangier_wait_schedule_excerpt.csv",
+      "bytes": 28993
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/ceil_inflation_summary.json",
+      "bytes": 756
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/hos_policy_notes.md",
+      "bytes": 1452
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/hos_timestep_sweep.csv",
+      "bytes": 1206
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/P0_time_discretization_notes.md",
+      "bytes": 2806
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/P1_closure_time_discretization_notes.md",
+      "bytes": 1017
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/per_arc_physical_vs_discrete.csv",
+      "bytes": 3691
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/primary_ceil_inflation_screen.csv",
+      "bytes": 21280
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/refined_coverage_labeled.csv",
+      "bytes": 1445
+    },
+    {
+      "path": "results/final_evidence/experiments/time_discretization/refined_time_matched_reevals.csv",
+      "bytes": 69985
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_ops_diagnosis/energy_only_trace_audit.csv",
+      "bytes": 647
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_ops_diagnosis/mechanism_notes.md",
+      "bytes": 1619
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_ops_diagnosis/primary_focus_rows.csv",
+      "bytes": 2039
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_ops_diagnosis/volvo_marrakech_agadir_diagnostics.csv",
+      "bytes": 24289
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_settat_vs_benguerir/P4_paired_efficiency_notes.md",
+      "bytes": 7933
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_settat_vs_benguerir/volvo_settat_vs_benguerir_missions.csv",
+      "bytes": 213263
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_settat_vs_benguerir/volvo_settat_vs_benguerir_ops_matrix.csv",
+      "bytes": 1130
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_settat_vs_benguerir/volvo_settat_vs_benguerir_summary.csv",
+      "bytes": 475
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_targeted_infra/volvo_targeted_infra_missions.csv",
+      "bytes": 53762
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_targeted_infra/volvo_targeted_infra_ops_matrix.csv",
+      "bytes": 550
+    },
+    {
+      "path": "results/final_evidence/experiments/volvo_targeted_infra/volvo_targeted_infra_summary.csv",
+      "bytes": 209
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure1_description.md",
-      "bytes": 269
+      "bytes": 179
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure1_study_area.pdf",
-      "bytes": 520695
+      "bytes": 4798098
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure1_study_area.png",
-      "bytes": 575763
+      "bytes": 644518
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure1_study_area.svg",
-      "bytes": 4449709
+      "bytes": 70485132
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure2_description.md",
@@ -201,7 +564,7 @@
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure4_description.md",
-      "bytes": 105
+      "bytes": 175
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure4_directional_candidates.pdf",
@@ -216,24 +579,28 @@
       "bytes": 81347
     },
     {
+      "path": "results/final_evidence/figures/dataset/D-Figure5_description.md",
+      "bytes": 206
+    },
+    {
       "path": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.pdf",
-      "bytes": 48736
+      "bytes": 70258
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.png",
-      "bytes": 725833
+      "bytes": 940788
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.svg",
-      "bytes": 162590
+      "bytes": 239317
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5b_gradient_distribution.pdf",
-      "bytes": 14481
+      "bytes": 13983
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5b_gradient_distribution.png",
-      "bytes": 75611
+      "bytes": 92193
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.pdf",
@@ -253,11 +620,11 @@
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig1_candidates.csv",
-      "bytes": 1308
+      "bytes": 10225
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig1_cities.csv",
-      "bytes": 227
+      "bytes": 317
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig2_panel_counts.csv",
@@ -276,24 +643,60 @@
       "bytes": 12239
     },
     {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_agadir_casa_edge_penalty_profile.csv",
+      "bytes": 174953
+    },
+    {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_agadir_casa_profile.csv",
-      "bytes": 58243
+      "bytes": 211812
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_agadir_casa_shortest_profile.csv",
+      "bytes": 160247
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_agadir_edge_penalty_profile.csv",
+      "bytes": 182371
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_agadir_profile.csv",
-      "bytes": 216464
+      "bytes": 220090
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_agadir_shortest_profile.csv",
+      "bytes": 166509
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_marrakech_edge_penalty_profile.csv",
+      "bytes": 97344
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_marrakech_profile.csv",
-      "bytes": 122575
+      "bytes": 117463
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_marrakech_shortest_profile.csv",
+      "bytes": 88956
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_grade_distribution.csv",
-      "bytes": 180
+      "bytes": 202
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_panel_summary.csv",
+      "bytes": 1052
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_rabat_fes_edge_penalty_profile.csv",
+      "bytes": 87604
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_rabat_fes_profile.csv",
-      "bytes": 21967
+      "bytes": 102252
+    },
+    {
+      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_rabat_fes_shortest_profile.csv",
+      "bytes": 77363
     },
     {
       "path": "results/final_evidence/figures/dataset/source_data/D-Fig6a_highway_km.csv",
@@ -320,24 +723,52 @@
       "bytes": 75
     },
     {
+      "path": "results/final_evidence/figures/FIGURE_CATALOG.md",
+      "bytes": 3159
+    },
+    {
+      "path": "results/final_evidence/figures/figure_catalog_complete.csv",
+      "bytes": 4878
+    },
+    {
+      "path": "results/final_evidence/figures/FIGURE_CATALOG_JOURNAL_ADDENDUM.md",
+      "bytes": 831
+    },
+    {
       "path": "results/final_evidence/figures/results/R-Figure10_description.md",
-      "bytes": 75
+      "bytes": 193
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure10_q_grid_reliability.pdf",
-      "bytes": 24764
+      "bytes": 25861
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure10_q_grid_reliability.png",
-      "bytes": 302077
+      "bytes": 393996
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure10_q_grid_reliability.svg",
-      "bytes": 85529
+      "bytes": 92286
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure10b_corrected_hos_segment_screen.pdf",
+      "bytes": 21167
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure10b_corrected_hos_segment_screen.png",
+      "bytes": 122183
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure10b_time_discretization_hos_accumulation.pdf",
+      "bytes": 21167
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure10b_time_discretization_hos_accumulation.png",
+      "bytes": 122183
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure11_description.md",
-      "bytes": 88
+      "bytes": 325
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure11_infeasible_remedies.pdf",
@@ -352,20 +783,72 @@
       "bytes": 63985
     },
     {
+      "path": "results/final_evidence/figures/results/R-Figure11_refrigeration_contribution.pdf",
+      "bytes": 22690
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure11_refrigeration_contribution.png",
+      "bytes": 302152
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure12_charging_constant_vs_taper.pdf",
+      "bytes": 21532
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure12_charging_constant_vs_taper.png",
+      "bytes": 321780
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure12_description.md",
+      "bytes": 200
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure13_direction_blind_coverage.pdf",
+      "bytes": 14534
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure13_direction_blind_coverage.png",
+      "bytes": 49270
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure13b_direction_blind_access_map.pdf",
+      "bytes": 746053
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure13b_direction_blind_access_map.png",
+      "bytes": 91814
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure13b_direction_blind_access_map.svg",
+      "bytes": 8991450
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.pdf",
+      "bytes": 16896
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.png",
+      "bytes": 46643
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure1_description.md",
+      "bytes": 271
+    },
+    {
       "path": "results/final_evidence/figures/results/R-Figure1_infrastructure_coverage.pdf",
-      "bytes": 21022
+      "bytes": 20189
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure1_infrastructure_coverage.png",
-      "bytes": 211840
+      "bytes": 228480
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure1_infrastructure_coverage.svg",
-      "bytes": 66744
+      "bytes": 70625
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure2_description.md",
-      "bytes": 69
+      "bytes": 312
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure2_geographic_feasibility.pdf",
@@ -381,19 +864,19 @@
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure3_feasibility_matrix.pdf",
-      "bytes": 19317
+      "bytes": 19495
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure3_feasibility_matrix.png",
-      "bytes": 328613
+      "bytes": 436654
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure3_feasibility_matrix.svg",
-      "bytes": 83307
+      "bytes": 101453
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure4_description.md",
-      "bytes": 83
+      "bytes": 82
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure4_payload_soc_frontiers.pdf",
@@ -408,8 +891,32 @@
       "bytes": 54913
     },
     {
+      "path": "results/final_evidence/figures/results/R-Figure5_casa_agadir_operational_profile.pdf",
+      "bytes": 34731
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure5_casa_agadir_operational_profile.png",
+      "bytes": 633834
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure5_casa_agadir_operational_profile.svg",
+      "bytes": 129969
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure5_casa_marrakech_operational_profile.pdf",
+      "bytes": 33154
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure5_casa_marrakech_operational_profile.png",
+      "bytes": 643543
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure5_casa_marrakech_operational_profile.svg",
+      "bytes": 130987
+    },
+    {
       "path": "results/final_evidence/figures/results/R-Figure5_description.md",
-      "bytes": 90
+      "bytes": 550
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure5_operational_route_profiles.pdf",
@@ -425,7 +932,7 @@
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure6_description.md",
-      "bytes": 87
+      "bytes": 86
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure6_energy_decomposition.pdf",
@@ -441,7 +948,7 @@
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure7_description.md",
-      "bytes": 86
+      "bytes": 85
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure7_settat_vs_benguerir.pdf",
@@ -457,7 +964,7 @@
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure8_description.md",
-      "bytes": 67
+      "bytes": 66
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure8_sensitivity_adverse.pdf",
@@ -473,31 +980,67 @@
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure9_description.md",
-      "bytes": 60
+      "bytes": 59
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure9_refrigeration_terrain.pdf",
-      "bytes": 19543
+      "bytes": 20854
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure9_refrigeration_terrain.png",
-      "bytes": 223809
+      "bytes": 241498
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure9_refrigeration_terrain.svg",
-      "bytes": 61996
+      "bytes": 67324
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure9b_casa_marrakech_terrain_triptych.pdf",
+      "bytes": 26037
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure9b_casa_marrakech_terrain_triptych.png",
+      "bytes": 247401
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure9b_casa_marrakech_terrain_triptych.svg",
+      "bytes": 70927
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure9b_description.md",
+      "bytes": 259
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig10_q_grid.csv",
-      "bytes": 1629
+      "bytes": 4509
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig10b_corrected_screen.csv",
+      "bytes": 28342
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig10b_hos_accumulation.csv",
+      "bytes": 1389
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig11_refrigeration_controlled.csv",
+      "bytes": 46869
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig11_remedies.csv",
       "bytes": 2208
     },
     {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig12_charging_comparison.csv",
+      "bytes": 1323
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig12_taper_envelope.csv",
+      "bytes": 6160
+    },
+    {
       "path": "results/final_evidence/figures/results/source_data/R-Fig1_primary_summary.csv",
-      "bytes": 1230
+      "bytes": 2255
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig2_feasibility_by_infra.csv",
@@ -505,15 +1048,39 @@
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig3_feasibility_matrix.csv",
-      "bytes": 1358
+      "bytes": 1832
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig4_payload_soc.csv",
       "bytes": 3884
     },
     {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_elevation.csv",
+      "bytes": 264647
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_elevation_executed.csv",
+      "bytes": 345741
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_executed_arcs.csv",
+      "bytes": 599
+    },
+    {
       "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_soc.csv",
       "bytes": 453
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_elevation.csv",
+      "bytes": 155224
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_elevation_executed.csv",
+      "bytes": 207062
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_executed_arcs.csv",
+      "bytes": 412
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_soc.csv",
@@ -533,7 +1100,11 @@
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig9_dem_flat.csv",
-      "bytes": 828
+      "bytes": 4324
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig9b_casa_marrakech_triptych.csv",
+      "bytes": 438
     },
     {
       "path": "results/final_evidence/figures/supplementary/S-Figure_direction_blind_access.pdf",
@@ -545,111 +1116,187 @@
     },
     {
       "path": "results/final_evidence/figures/supplementary/S-Figure_direction_blind_access.svg",
-      "bytes": 92261
+      "bytes": 89719
+    },
+    {
+      "path": "results/final_evidence/figures/supplementary/S-Figure_direction_blind_access_ab.pdf",
+      "bytes": 746053
+    },
+    {
+      "path": "results/final_evidence/figures/supplementary/S-Figure_direction_blind_access_ab.png",
+      "bytes": 91814
+    },
+    {
+      "path": "results/final_evidence/figures/supplementary/S-Figure_direction_blind_access_ab.svg",
+      "bytes": 8991450
+    },
+    {
+      "path": "results/final_evidence/literature/P9_literature_comparison_matrix.csv",
+      "bytes": 2696
+    },
+    {
+      "path": "results/final_evidence/literature/P9_literature_comparison_matrix.md",
+      "bytes": 1382
     },
     {
       "path": "results/final_evidence/manifests/CAMPAIGN_PROGRESS.md",
-      "bytes": 1771
+      "bytes": 1106
+    },
+    {
+      "path": "results/final_evidence/manifests/clean_checkout_verification.json",
+      "bytes": 159
+    },
+    {
+      "path": "results/final_evidence/manifests/clean_checkout_verification.md",
+      "bytes": 681
     },
     {
       "path": "results/final_evidence/manifests/experimental_design_freeze.md",
-      "bytes": 4039
+      "bytes": 3996
     },
     {
       "path": "results/final_evidence/manifests/figure_table_catalog.csv",
-      "bytes": 4730
+      "bytes": 4692
+    },
+    {
+      "path": "results/final_evidence/manifests/JOURNAL_VALIDATION_EXPERIMENT_INVENTORY.md",
+      "bytes": 2659
     },
     {
       "path": "results/final_evidence/manifests/primary_comparison_fingerprint.json",
-      "bytes": 607
+      "bytes": 586
     },
     {
       "path": "results/final_evidence/manifests/release_manifest.json",
-      "bytes": 22795
+      "bytes": 22110
+    },
+    {
+      "path": "results/final_evidence/manifests/release_manifest_sha256.json",
+      "bytes": 77132
     },
     {
       "path": "results/final_evidence/manifests/REPRODUCIBILITY.md",
-      "bytes": 1813
+      "bytes": 1762
     },
     {
       "path": "results/final_evidence/manifests/scenario_inventory_meta.json",
-      "bytes": 352
+      "bytes": 333
     },
     {
       "path": "results/final_evidence/manifests/scenario_inventory_primary.csv",
-      "bytes": 29463
+      "bytes": 29294
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T01_data_sources_provenance.csv",
-      "bytes": 6374
+      "bytes": 6359
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T02_network_counts_verification.csv",
-      "bytes": 335
+      "bytes": 324
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T02_road_network_and_decision_graph_stats.csv",
-      "bytes": 863
+      "bytes": 859
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T03_od_inventory.csv",
-      "bytes": 3708
+      "bytes": 8036
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T03_od_inventory_headline14.csv",
-      "bytes": 2936
+      "bytes": 5951
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T04_candidate_inventory.csv",
-      "bytes": 12239
+      "bytes": 12219
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T05_elevation_by_mission.csv",
-      "bytes": 1185
+      "bytes": 5434
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T06_quality_checks.csv",
-      "bytes": 1285
+      "bytes": 1268
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T07_vehicle_battery_refrig_charging_params.csv",
-      "bytes": 25383
+      "bytes": 25204
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T07_vehicle_config_paths.csv",
-      "bytes": 467
+      "bytes": 463
     },
     {
       "path": "results/final_evidence/tables/dataset/D-T07_vehicle_params_compact.csv",
-      "bytes": 512
+      "bytes": 508
     },
     {
       "path": "results/final_evidence/tables/dataset/R-T10_od_candidate_accessibility_matrix.csv",
-      "bytes": 1065
+      "bytes": 1050
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T00_figure_table_catalog.csv",
+      "bytes": 2905
     },
     {
       "path": "results/final_evidence/tables/results/R-T01_experimental_design.csv",
-      "bytes": 29463
+      "bytes": 29294
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T02_i3_coverage_addendum.csv",
+      "bytes": 394
     },
     {
       "path": "results/final_evidence/tables/results/R-T02_infrastructure_coverage.csv",
-      "bytes": 1230
+      "bytes": 2238
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T02_vehicle_parameter_files.csv",
+      "bytes": 336
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T02_volvo_settat_vs_benguerir_missions.csv",
+      "bytes": 213263
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T02_volvo_settat_vs_benguerir_ops_matrix.csv",
+      "bytes": 1130
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T02_volvo_settat_vs_benguerir_summary.csv",
+      "bytes": 475
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T02_volvo_targeted_infra_matrix.csv",
+      "bytes": 550
     },
     {
       "path": "results/final_evidence/tables/results/R-T03_mission_level_operational_results.csv",
-      "bytes": 35996
+      "bytes": 974649
     },
     {
       "path": "results/final_evidence/tables/results/R-T04_casa_agadir_operational_tradeoff.csv",
-      "bytes": 432
+      "bytes": 428
     },
     {
       "path": "results/final_evidence/tables/results/R-T04_casa_agadir_settat_vs_benguerir.csv",
-      "bytes": 534
+      "bytes": 530
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T04_INDEX.md",
+      "bytes": 470
     },
     {
       "path": "results/final_evidence/tables/results/R-T04_settat_benguerir_singleton_ledger.csv",
-      "bytes": 285
+      "bytes": 281
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T04_settat_budget_outcomes.csv",
+      "bytes": 290
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T04_settat_coverage_after_escalate.csv",
+      "bytes": 100
     },
     {
       "path": "results/final_evidence/tables/results/R-T05_payload_soc_brackets.csv",
@@ -658,6 +1305,10 @@
     {
       "path": "results/final_evidence/tables/results/R-T05_payload_soc_feasibility.csv",
       "bytes": 5667
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T05_preserved_soc_transitions.csv",
+      "bytes": 269
     },
     {
       "path": "results/final_evidence/tables/results/R-T06_charging_power_duration.csv",
@@ -669,7 +1320,7 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T08_refrigeration_from_primary_traces.csv",
-      "bytes": 381
+      "bytes": 377
     },
     {
       "path": "results/final_evidence/tables/results/R-T08_refrigeration_headline.csv",
@@ -677,11 +1328,19 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T08_refrigeration_notes.md",
-      "bytes": 922
+      "bytes": 910
     },
     {
       "path": "results/final_evidence/tables/results/R-T09_dem_vs_flat.csv",
-      "bytes": 841
+      "bytes": 4334
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T09_dem_vs_flat_fixed_route.csv",
+      "bytes": 2523
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T09_dem_vs_flat_reoptimized.csv",
+      "bytes": 2263
     },
     {
       "path": "results/final_evidence/tables/results/R-T10_fixed_vs_flexible_routing.csv",
@@ -689,31 +1348,187 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T11_energy_grid_resolution.csv",
-      "bytes": 1633
+      "bytes": 4498
     },
     {
       "path": "results/final_evidence/tables/results/R-T12_infeasible_diagnosis.csv",
-      "bytes": 2222
+      "bytes": 2201
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T12_volvo_marrakech_agadir_ops_mechanism.csv",
+      "bytes": 2318
     },
     {
       "path": "results/final_evidence/tables/results/R-T13_validation_reproducibility_checks.csv",
-      "bytes": 701
+      "bytes": 385
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T14_time_discretization_per_arc.csv",
+      "bytes": 3691
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T14_time_discretization_sweep.csv",
+      "bytes": 1206
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T14b_hos_segment_screen_224plus.csv",
+      "bytes": 47448
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T14b_hos_segment_screen_corrected.csv",
+      "bytes": 28359
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T14c_refined_time_matched_reevals.csv",
+      "bytes": 69985
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T14d_refined_coverage_labeled.csv",
+      "bytes": 1445
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T15_executed_route_geometry_audit.csv",
+      "bytes": 4092
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T15_parameter_provenance.csv",
+      "bytes": 11826
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T16_external_benchmarks.csv",
+      "bytes": 464
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T17_refrigeration_controlled.csv",
+      "bytes": 3035
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T18_heavier_payload_infra.csv",
+      "bytes": 24670
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T19_engineering_boundary_checks.csv",
+      "bytes": 4099
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T20_effective_initial_soc.csv",
+      "bytes": 1490
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T21_volvo_battery_capacity_counterfactual.csv",
+      "bytes": 5853
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T22_payload10t_conflict_reconciliation.csv",
+      "bytes": 8080
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T23_constant_vs_taper_charging.csv",
+      "bytes": 41230
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T23b_charging_identical_soc_interval.csv",
+      "bytes": 1329
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T24_volvo_settat_benguerir_paired.csv",
+      "bytes": 8537
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T25_casa_tangier_hos_witness.csv",
+      "bytes": 3117
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T26_experiment_protocol_compatibility.csv",
+      "bytes": 2475
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27_direction_blind_missions.csv",
+      "bytes": 27502
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27b_direction_blind_coverage.csv",
+      "bytes": 312
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27c_direction_blind_paired.csv",
+      "bytes": 1126
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27d_direction_blind_od_site_matrix.csv",
+      "bytes": 4692
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27e_direction_blind_unlocked_missions.csv",
+      "bytes": 78
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T28_payload_envelope.csv",
+      "bytes": 26544
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T28b_payload_envelope_intervention.csv",
+      "bytes": 4331
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T28c_soc_brackets.csv",
+      "bytes": 12478
+    },
+    {
+      "path": "results/final_evidence/validation/AUDIT_CORRECTIONS_STATUS.md",
+      "bytes": 1445
+    },
+    {
+      "path": "results/final_evidence/validation/claim_to_evidence_ledger.csv",
+      "bytes": 3415
+    },
+    {
+      "path": "results/final_evidence/validation/clean_checkout_verification.json",
+      "bytes": 180
+    },
+    {
+      "path": "results/final_evidence/validation/clean_checkout_verification.md",
+      "bytes": 724
     },
     {
       "path": "results/final_evidence/validation/consistency_report.json",
-      "bytes": 309
+      "bytes": 296
     },
     {
       "path": "results/final_evidence/validation/dataset_audit_ok.json",
-      "bytes": 325
+      "bytes": 313
+    },
+    {
+      "path": "results/final_evidence/validation/executable_validation_report.json",
+      "bytes": 20058
+    },
+    {
+      "path": "results/final_evidence/validation/FIGURE_TABLE_CATALOG.md",
+      "bytes": 2132
+    },
+    {
+      "path": "results/final_evidence/validation/FINAL_NUMERICAL_VALIDATION_REPORT.md",
+      "bytes": 2982
     },
     {
       "path": "results/final_evidence/validation/FINAL_SCIENTIFIC_RESULTS_REPORT.md",
-      "bytes": 3790
+      "bytes": 3965
     },
     {
       "path": "results/final_evidence/validation/INTERIM_SCIENTIFIC_FINDINGS.md",
-      "bytes": 4128
+      "bytes": 4071
+    },
+    {
+      "path": "results/final_evidence/validation/JOURNAL_VALIDATION_STATUS.md",
+      "bytes": 1813
+    },
+    {
+      "path": "results/final_evidence/validation/P10_findings_classification.md",
+      "bytes": 3365
+    },
+    {
+      "path": "results/final_evidence/validation/SCIENTIFIC_CLOSURE_STATUS.md",
+      "bytes": 2222
     }
   ]
 }

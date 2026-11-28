@@ -1,6 +1,6 @@
 # Figure / table catalog (2026-11-28 closure)
 
-Present: 15 / 23
+Present: 16 / 23
 
 | ID | Role | Path | Status |
 |---|---|---|---|
@@ -26,4 +26,4 @@ Present: 15 / 23
 | R-T23 | main | `tables/results/R-T23_charging_taper_comparison.csv` | missing |
 | R-T27 | supplementary | `tables/results/R-T27_direction_blind_missions.csv` | present |
 | R-T28 | supplementary | `tables/results/R-T28_payload_envelope.csv` | present |
-| R-T00 | meta | `tables/results/R-T00_figure_table_catalog.csv` | missing |
+| R-T00 | meta | `tables/results/R-T00_figure_table_catalog.csv` | present |

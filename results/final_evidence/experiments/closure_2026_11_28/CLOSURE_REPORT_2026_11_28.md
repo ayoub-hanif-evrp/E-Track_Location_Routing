@@ -51,6 +51,16 @@ python scripts/final_evidence/verify_release_manifest.py
 # or: scripts/final_evidence/canonical_regenerate_workflow.ps1
 ```
 
+## Gap-closure addendum (same day)
+
+| Gap | Resolution |
+|---|---|
+| R-Fig10b | Regenerated from corrected `R-T14b` (+ alias `R-Figure10b_corrected_hos_segment_screen`) |
+| P2 A/B map + OD×site | `R-T27d_*`, `R-Figure13b_*`, `S-Figure_direction_blind_access_ab.*` |
+| Volvo 600 mass-fixed CF | Casa–Marrakech 50%: **475 INF → 600 OPT** under corrected ts=2; YAML `configs/vehicles/_counterfactual_volvo_usable600.yaml` |
+| Geometry QA notes | `P5_geometry_qa_new_witnesses.md` (coverage plots ≠ route polylines; audit reused) |
+| D/R figure package | Regenerated D1–D6 and R1–R12 family scripts + P2/P3 panels |
+
 ## Artifact roots
 
 - `results/final_evidence/experiments/closure_2026_11_28/`

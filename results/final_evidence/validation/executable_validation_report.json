@@ -404,9 +404,18 @@
       "detail": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\E-Track_Location_Routing\\results\\final_evidence\\validation\\claim_to_evidence_ledger.csv"
     },
     {
-      "check_id": "closure_campaign_in_progress_recorded",
+      "check_id": "direction_blind_missions_complete",
       "passed": true,
-      "detail": "CAMPAIGN_STATUS not COMPLETE yet \u2014 P2/P3 soft-gated"
+      "detail": {
+        "n": 48
+      }
+    },
+    {
+      "check_id": "payload_envelope_missions_complete",
+      "passed": true,
+      "detail": {
+        "n": 64
+      }
     },
     {
       "check_id": "preserved_soc_transitions_present",

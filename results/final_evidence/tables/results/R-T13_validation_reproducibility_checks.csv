@@ -32,7 +32,8 @@ hos_floor_ceil_ts2,True,"{'drive': 135, 'break': 23, 'daily': 270}"
 protocol_compatibility_ledger_present,True,C:\Users\AYOUB\OneDrive - EMSI\Bureau\PHD_WORK\E-Track_Location_Routing\results\final_evidence\experiments\experiment_protocol_compatibility.csv
 casa_tangier_waiting_interpretation_updated,True,C:\Users\AYOUB\OneDrive - EMSI\Bureau\PHD_WORK\E-Track_Location_Routing\results\final_evidence\experiments\closure_2026_11_28\casa_tangier_hos_witness\P0_2_casa_tangier_waiting_notes.md
 claim_to_evidence_ledger_present,True,C:\Users\AYOUB\OneDrive - EMSI\Bureau\PHD_WORK\E-Track_Location_Routing\results\final_evidence\validation\claim_to_evidence_ledger.csv
-closure_campaign_in_progress_recorded,True,CAMPAIGN_STATUS not COMPLETE yet — P2/P3 soft-gated
+direction_blind_missions_complete,True,{'n': 48}
+payload_envelope_missions_complete,True,{'n': 64}
 preserved_soc_transitions_present,True,{'n': 3}
 volvo_primary_usable_475,True,"[{'vehicle_key': 'volvo_475', 'config_path': 'configs/vehicles/volvo_fh_electric_4x2_540kwh.yaml', 'usable_kwh': 475.0, 'nominal_kwh': nan, 'role': 'primary_comparison'}]"
 rfig5_executed_elevation_alignment_artifacts,True,"{'elevation': True, 'arcs': True}"

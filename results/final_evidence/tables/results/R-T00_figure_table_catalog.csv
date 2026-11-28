@@ -21,4 +21,4 @@ R-T21,supplementary,tables/results/R-T21_volvo_battery_capacity_counterfactual.c
 R-T23,main,tables/results/R-T23_charging_taper_comparison.csv,charging taper,net vs grid labels,False,missing
 R-T27,supplementary,tables/results/R-T27_direction_blind_missions.csv,run_closure_2026_11_28_campaign.py,≤56 direction-blind,True,present
 R-T28,supplementary,tables/results/R-T28_payload_envelope.csv,run_closure_2026_11_28_campaign.py,≤64 envelope,True,present
-R-T00,meta,tables/results/R-T00_figure_table_catalog.csv,build_closure_figure_catalog.py,this catalog,False,missing
+R-T00,meta,tables/results/R-T00_figure_table_catalog.csv,build_closure_figure_catalog.py,this catalog,True,present
