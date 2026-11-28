@@ -11,8 +11,9 @@ from morocco_etruck.optimization.resource_transitions import Label, apply_drive,
 def _long_corridor(*, hos: bool, wait_max: int = 3) -> RoutingInstance:
     """O -8steps-> S -8steps-> D with time_step=30 min => 4h arcs.
 
-    Max continuous = round(270/30)=9 steps. Two drives without break = 16 > 9.
-    A 2-step WAIT (60 min) at S resets the clock under hos_in_search.
+    Max continuous = floor(270/30)=9 steps. Two drives without break = 16 > 9.
+    A 2-step WAIT (60 min) at S resets the clock under hos_in_search
+    (ceil(45/30)=2 qualifying-break steps).
     """
     stations = {"S": StationData("S", power_kw=60.0, eta=1.0, price_cents_per_grid_kwh=0)}
     return RoutingInstance(

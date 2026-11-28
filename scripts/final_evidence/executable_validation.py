@@ -432,6 +432,70 @@ def main() -> int:
     fig12 = FE / "figures/results/R-Figure12_charging_constant_vs_taper.png"
     checks.append(check("rfigure12_charging_comparison_present", fig12.exists(), str(fig12)))
 
+    # --- 2026-11-28 closure gates ---
+    try:
+        from morocco_etruck.optimization.resource_transitions import (
+            hos_step_limits_from_minutes,
+        )
+
+        d2, b2, day2 = hos_step_limits_from_minutes(2)
+        checks.append(
+            check(
+                "hos_floor_ceil_ts2",
+                (d2, b2, day2) == (135, 23, 270),
+                {"drive": d2, "break": b2, "daily": day2},
+            )
+        )
+    except Exception as exc:  # noqa: BLE001
+        checks.append(check("hos_floor_ceil_ts2", False, str(exc)))
+
+    ledger = FE / "experiments/experiment_protocol_compatibility.csv"
+    checks.append(
+        check("protocol_compatibility_ledger_present", ledger.exists(), str(ledger))
+    )
+    wit = FE / "experiments/closure_2026_11_28/casa_tangier_hos_witness/P0_2_casa_tangier_waiting_notes.md"
+    checks.append(
+        check(
+            "casa_tangier_waiting_interpretation_updated",
+            wit.exists() and "withdrawn" in wit.read_text(encoding="utf-8").lower(),
+            str(wit),
+        )
+    )
+    claims = FE / "validation/claim_to_evidence_ledger.csv"
+    checks.append(check("claim_to_evidence_ledger_present", claims.exists(), str(claims)))
+
+    # Soft gates: present when campaign finished; fail if marked COMPLETE without them
+    progress = FE / "experiments/closure_2026_11_28/CAMPAIGN_STATUS.md"
+    closure_complete = False
+    if progress.exists():
+        pt = progress.read_text(encoding="utf-8").upper()
+        closure_complete = "COMPLETE" in pt and "IN PROGRESS" not in pt
+    p2p = FE / "experiments/closure_2026_11_28/direction_blind_missions.csv"
+    p3p = FE / "experiments/closure_2026_11_28/payload_envelope_missions.csv"
+    if closure_complete:
+        checks.append(
+            check(
+                "direction_blind_missions_complete",
+                p2p.exists() and len(pd.read_csv(p2p)) >= 24,
+                {"n": len(pd.read_csv(p2p)) if p2p.exists() else 0},
+            )
+        )
+        checks.append(
+            check(
+                "payload_envelope_missions_complete",
+                p3p.exists() and len(pd.read_csv(p3p)) >= 32,
+                {"n": len(pd.read_csv(p3p)) if p3p.exists() else 0},
+            )
+        )
+    else:
+        checks.append(
+            check(
+                "closure_campaign_in_progress_recorded",
+                progress.exists(),
+                "CAMPAIGN_STATUS not COMPLETE yet — P2/P3 soft-gated",
+            )
+        )
+
     # Fine-SOC transitions
     trans = pd.read_csv(FE / "tables/results/R-T05_preserved_soc_transitions.csv")
     checks.append(check("preserved_soc_transitions_present", len(trans) >= 3, {"n": len(trans)}))

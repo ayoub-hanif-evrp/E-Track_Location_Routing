@@ -1,43 +1,26 @@
-# Moroccan HOS policy screen (Path A) — source documentation
+# HOS discrete policy (updated 2026-11-28)
 
-## Legal source
+## Corrected step conversion (authoritative for new experiments)
 
-- Bulletin officiel No. 5878 bis (30 septembre 2010), Décret n° 2-10-314.
-- https://www.sgg.gov.ma/BO/bo_fr/2010/bo_5878-bis_fr.pdf
-- Section: « Dispositions relatives aux durées de conduite et de repos ».
-- Check subsequent amendments before regulatory citation in a paper.
+| Resource | Physical minutes | Discrete steps |
+|---|---:|---|
+| Max continuous driving (Art. 18) | 270 | **`floor(270 / ts)`** |
+| Max daily driving (Art. 17) | 540 | **`floor(540 / ts)`** |
+| Min uninterrupted qualifying break | 45 | **`ceil(45 / ts)`** |
 
-## Key articles (extracted wording, OCR-normalized)
+Example: **ts=2** → continuous 135 steps (270 min), break **23** steps (**46** min), daily 270 steps.
 
-**Art. 17** — Daily driving duration is the total cumulative effective driving between two mandatory rests over a 24-hour period counted from start of duty. (Campaign model uses a **9 h** daily-driving screen as the commonly applied Art. 17 limit.)
+Historical runs through commit `70e7bfe` used `round(...)` (ts=2 break was 22 steps = 44 min). Those results remain labeled **historical**; they must not reset the continuous-driving resource under the corrected policy.
 
-**Art. 18** — After **four and a half hours** of driving, the driver must take an **uninterrupted pause of at least forty-five minutes**, unless taking a rest. During the pause the driver may not drive or perform other tasks.
+## Regulatory framing
 
-**Art. 19** — The Art. 18 pause may be replaced by pauses of **at least fifteen minutes each**, interleaved in or immediately after the driving period so that Art. 18 is respected.
+Uninterrupted 45-minute breaks are a **deliberately conservative** modeling restriction relative to Moroccan Decree 2-10-314 Art. 19 (qualifying split breaks of at least 15 minutes). This study does not claim full regulatory certification or legal HGV access at unverified sites.
 
-**Art. 16 (daily rest)** — Daily rest of **at least 12 hours** (crew rules also reference 12 h within 30 h). Path A does **not** implement overnight daily-rest reset.
+## Duty window
 
-## Modeled policy vs law
+Single-duty constructed missions assume departure immediately after daily rest. A 12 h daily-rest framing does **not** equate the 20 h search horizon (or a 24 h classifier) with a legal duty window. Full multi-day HOS routing is out of scope.
 
-| Rule | Law | Path A model |
-|---|---|---|
-| Continuous driving | 4.5 h then ≥45 min pause | Same limit; search uses discrete steps |
-| Qualifying break | 45 min uninterrupted **or** split ≥15 min parts | **Conservative uninterrupted 45 min only** |
-| Daily driving | Art. 17 cumulative daily | ≤ 9 h screen |
-| Daily rest | ≥ 12 h | Out of scope / coarse gate — not a compliance proof |
-| Charging as break | Pause requires relief from other work | Stationary CHARGE/WAIT at eligible nodes |
+## Implementation
 
-## Numerical interaction (P0 finding)
-
-Drive arcs enter HOS via `ceil(dt_phys / time_step)` (`arc_preprocessing._ceil_time_steps`).
-Limit defaults to `round(270 / time_step_min)` steps.
-
-**Volvo Marrakech→Agadir @80% I2 (energy-optimal itinerary):**
-
-| time_step_min | Physical drive (min) | Discrete ceil sum (min) | Ops served |
-|---:|---:|---:|:---:|
-| 5 | 265.62 | **285** | No |
-| 2 | 265.62 | 270 | Yes |
-| 1 | 265.62 | 268 | Yes |
-
-Mechanism: **temporal ceil inflation**, not physical continuous-driving exceedance and not Art. 17 daily driving.
+- `morocco_etruck.optimization.resource_transitions.hos_step_limits_from_minutes`
+- `scripts/run_final_operational_correction.py` wait allowance uses the same `ceil(45/ts)`

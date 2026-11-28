@@ -9,7 +9,7 @@
     "p4_volvo_settat_benguerir_paired",
     "p5_manifest_lf_verify"
   ],
-  "n_artifacts": 328,
+  "n_artifacts": 363,
   "validation_all_passed": true,
   "manifest_excludes_self": true,
   "artifacts": [
@@ -119,6 +119,96 @@
       "sha256": "f217cb3967e7caa65c4871a7349762b1a1839485fb334711ab41e95e9fc3cf27"
     },
     {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/affected_case_inventory_corrected_break.csv",
+      "bytes": 28359,
+      "sha256": "ead3efe75385947c93a6dcf14f15414ef5d5237173672db9f36066d0d3066e7c"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/campaign_run_meta.json",
+      "bytes": 148,
+      "sha256": "4974f582b1c3c7d6062ec31fb65e91691f28b39ae94032ae1025df30158d311b"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/CAMPAIGN_STATUS.md",
+      "bytes": 1151,
+      "sha256": "25e1b81c295d9f5157e67bc66c1221874a0f0c49887c6c02617051e68b19a8b4"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/casa_tangier_hos_witness/casa_tangier_hos_witness.csv",
+      "bytes": 3117,
+      "sha256": "9116e0b8e9d138c9409eb8499135dfaec8952e24a5561f88ba3ce129a561d48e"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/casa_tangier_hos_witness/P0_2_casa_tangier_waiting_notes.md",
+      "bytes": 1715,
+      "sha256": "ea7410b488f7df29e9f627204fbdf9c7c870f4a0f379148ee45bf9afca2d2ae5"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/CLOSURE_REPORT_2026_11_28.md",
+      "bytes": 3228,
+      "sha256": "4c4a3b3a0739b8acee4fc5875320109d3c1804b4034b79b870201237ad18be0c"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/direction_blind_missions.csv",
+      "bytes": 27506,
+      "sha256": "89de535a3abc3616f0edb457c915d298d8cff683ea6b2266fa028c352fb2f04e"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/heavier_payload_authoritative_ts2.csv",
+      "bytes": 24670,
+      "sha256": "22065b10dd1d66e67e62b2157995c70ec7fceaa42d57b7e27036af335b896b4e"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P0_3_rescreen_notes.md",
+      "bytes": 578,
+      "sha256": "914d7c606e57d228a4d221be6354ead71034adcd863d5da2cb1c5cf0ab4af375"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P0_hos_rounding_notes.md",
+      "bytes": 356,
+      "sha256": "e491ca1f2406e81d19dd7a34e20bdd7e3f5c3272ee55402872cf768ced7761d7"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P1_protocol_compatibility_notes.md",
+      "bytes": 387,
+      "sha256": "6d6276ef1189975e1e6da14ad6ba658d2b788903aad19cedc22e9318a5c8882e"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P2_direction_blind_selection.md",
+      "bytes": 958,
+      "sha256": "78497971dc352dec6624712a8aa65de6de852f6f95abddbc75d39086ed34d3cd"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/P4_mechanism_consolidation_notes.md",
+      "bytes": 1807,
+      "sha256": "9c972e2aa7ff070ad0413b320b2accee5b95ff090edee3e781bd216ff72d4b57"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/payload_envelope_missions.csv",
+      "bytes": 26550,
+      "sha256": "f2940a02883faa4c2b71c5a3acb0748b3c832ab5bee0eaf71fa6e3a727c6c509"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/refrigeration_controlled_ts2.csv",
+      "bytes": 3035,
+      "sha256": "839d81f7db1ccf026a106dd400b8ee929771c10975e2493e7ced2e316310f067"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/scenario_inventory_and_budgets.md",
+      "bytes": 1475,
+      "sha256": "00a3d1b09f1bf85bf5d8e930b7ca05c34d1bccbd7534009230689a442147793e"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/soc_bracket_missions.csv",
+      "bytes": 12482,
+      "sha256": "82905ef7884a9e9f6efa7bd102f9c9579f0741623ac2dbfb5505f267356c7a4c"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/volvo_battery_counterfactual_ts2.csv",
+      "bytes": 4703,
+      "sha256": "d2cc1b39e1ece1ead2e42e0b9aaeb59435cf9e7d7c48e7f251f1c301a6a7381f"
+    },
+    {
       "path": "results/final_evidence/experiments/dem_vs_flat/dem_vs_flat_interpretation.md",
       "bytes": 2343,
       "sha256": "3b68430f9ef58457f5deffee60fccce1a302f97a1f43d1f036ba5322ea67a0c1"
@@ -162,6 +252,11 @@
       "path": "results/final_evidence/experiments/executed_route_geometry/P3_executed_route_geometry_notes.md",
       "bytes": 2360,
       "sha256": "57f7498a824df34f95dca213284ce650c4b4598c383cba655397b4848a1a584c"
+    },
+    {
+      "path": "results/final_evidence/experiments/experiment_protocol_compatibility.csv",
+      "bytes": 2475,
+      "sha256": "f32294960ad1dd41f97397971bbda8c8487c2ba8aa3cf0984d003aef3e41ef2f"
     },
     {
       "path": "results/final_evidence/experiments/fixed_vs_flex/fixed_vs_flex_missions.csv",
@@ -455,8 +550,8 @@
     },
     {
       "path": "results/final_evidence/experiments/time_discretization/hos_policy_notes.md",
-      "bytes": 2336,
-      "sha256": "424f990d535e2bce0ac5ab8f8e7f0ce4ca910a490bfc4dab28abc933cd884b26"
+      "bytes": 1452,
+      "sha256": "6c616aeb14790c78d41d10f4ab41d32792a426dd327b7a65dd78845881962a0a"
     },
     {
       "path": "results/final_evidence/experiments/time_discretization/hos_timestep_sweep.csv",
@@ -470,8 +565,8 @@
     },
     {
       "path": "results/final_evidence/experiments/time_discretization/P1_closure_time_discretization_notes.md",
-      "bytes": 2369,
-      "sha256": "84f37d8843f2e3818a823a61d15407260e309cb80a46ae0ce702e6f413c69a61"
+      "bytes": 1017,
+      "sha256": "04ce2324246e86ebd5e089a7fd5b8f2a4981edb29b565199130638d8740fc344"
     },
     {
       "path": "results/final_evidence/experiments/time_discretization/per_arc_physical_vs_discrete.csv",
@@ -899,6 +994,26 @@
       "sha256": "30470337b22271b5f14ed3bbe7a245be53be15b2adf162bd5b108d2dd187ed8b"
     },
     {
+      "path": "results/final_evidence/figures/results/R-Figure13_direction_blind_coverage.pdf",
+      "bytes": 14534,
+      "sha256": "ac5c424e19a1bbed247aa40b12620f73d7b2f04c031058532f6779b3e4d6d0a6"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure13_direction_blind_coverage.png",
+      "bytes": 49270,
+      "sha256": "ef3e0db954e8e3cd4f8dc26ec311a6d37625ef0d63a0937020cd2cacaa618ffb"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.pdf",
+      "bytes": 16896,
+      "sha256": "1cd95af84425cb21f14ac9482d92b73b1af2bd6fe27ab56f1db6abdab87351d4"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.png",
+      "bytes": 46643,
+      "sha256": "101e643fa0aad2f3897caca08bd8a4d8d6161d64cb9c048784a61f13763ce511"
+    },
+    {
       "path": "results/final_evidence/figures/results/R-Figure1_description.md",
       "bytes": 270,
       "sha256": "064e041a777911be998925b6796538e7ea46ed13c6ca8082aeacca4aafac5c9c"
@@ -1250,13 +1365,13 @@
     },
     {
       "path": "results/final_evidence/literature/P9_literature_comparison_matrix.csv",
-      "bytes": 1930,
-      "sha256": "62334f584b65f1906d1bc3fa2523ba4bfeab8c4f65bf1d4936c118191e9da5c8"
+      "bytes": 2696,
+      "sha256": "333dc350b201f3b2f903ca2ce1aade75fd39ac718f7e34c4b8b9c7fe6369242d"
     },
     {
       "path": "results/final_evidence/literature/P9_literature_comparison_matrix.md",
-      "bytes": 3206,
-      "sha256": "a0d3737f15c58c234f45f8dbe4b8466443dc2d95d88f1b01715dda4eb2b47e25"
+      "bytes": 1382,
+      "sha256": "c258757410fcad1b68e5b224974d8cb605f1262f455ca6cb01a5af8b79cb5076"
     },
     {
       "path": "results/final_evidence/manifests/CAMPAIGN_PROGRESS.md",
@@ -1362,6 +1477,11 @@
       "path": "results/final_evidence/tables/dataset/R-T10_od_candidate_accessibility_matrix.csv",
       "bytes": 1050,
       "sha256": "58e9813732549a465c5b1ee3e4fb09c3df6c28ac7603412e6fdb44ca3f4c9007"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T00_figure_table_catalog.csv",
+      "bytes": 2906,
+      "sha256": "d07e5798ee55ec289d7f4f612f20f21ac5d503a2b0f60ab461f19166f754e3ec"
     },
     {
       "path": "results/final_evidence/tables/results/R-T01_experimental_design.csv",
@@ -1515,8 +1635,8 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T13_validation_reproducibility_checks.csv",
-      "bytes": 13948,
-      "sha256": "4415d1c57ed13ed439c64134e92f24ff88825e58e3595ea63383241183b43205"
+      "bytes": 14709,
+      "sha256": "5522db37df5c26bc9ca27226aa313d5d045c656fc3e6cee0ae5eaf0d947caba7"
     },
     {
       "path": "results/final_evidence/tables/results/R-T14_time_discretization_per_arc.csv",
@@ -1532,6 +1652,11 @@
       "path": "results/final_evidence/tables/results/R-T14b_hos_segment_screen_224plus.csv",
       "bytes": 47448,
       "sha256": "edfbd67bd193d937a06a9317dbcb0a4dd43f7248d762e988cfd99b90d3417738"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T14b_hos_segment_screen_corrected.csv",
+      "bytes": 28359,
+      "sha256": "ead3efe75385947c93a6dcf14f15414ef5d5237173672db9f36066d0d3066e7c"
     },
     {
       "path": "results/final_evidence/tables/results/R-T14c_refined_time_matched_reevals.csv",
@@ -1560,13 +1685,13 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T17_refrigeration_controlled.csv",
-      "bytes": 48138,
-      "sha256": "e86380c6e364aa9506dd97adcbc0a3613e67869dd7614b9b9db4e91a24a83b36"
+      "bytes": 3035,
+      "sha256": "839d81f7db1ccf026a106dd400b8ee929771c10975e2493e7ced2e316310f067"
     },
     {
       "path": "results/final_evidence/tables/results/R-T18_heavier_payload_infra.csv",
-      "bytes": 40779,
-      "sha256": "a884a4da5669842a40d28356cc08df4937dd54542444d78c2f45155012fa1ba3"
+      "bytes": 24670,
+      "sha256": "22065b10dd1d66e67e62b2157995c70ec7fceaa42d57b7e27036af335b896b4e"
     },
     {
       "path": "results/final_evidence/tables/results/R-T19_engineering_boundary_checks.csv",
@@ -1580,8 +1705,8 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T21_volvo_battery_capacity_counterfactual.csv",
-      "bytes": 4083,
-      "sha256": "3968fd7878648fd989425213d6f36c74e297099c467e0767192a9f542d90c9fa"
+      "bytes": 4697,
+      "sha256": "e34f5d06383117985172d3f6382d41bb8c0eca53239da8e73fcbff1fac805a01"
     },
     {
       "path": "results/final_evidence/tables/results/R-T22_payload10t_conflict_reconciliation.csv",
@@ -1604,9 +1729,54 @@
       "sha256": "a13525d83c18dd8c95ed3269d7737bedd77255a731689e81c37080220af899e4"
     },
     {
+      "path": "results/final_evidence/tables/results/R-T25_casa_tangier_hos_witness.csv",
+      "bytes": 3117,
+      "sha256": "9116e0b8e9d138c9409eb8499135dfaec8952e24a5561f88ba3ce129a561d48e"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T26_experiment_protocol_compatibility.csv",
+      "bytes": 2475,
+      "sha256": "f32294960ad1dd41f97397971bbda8c8487c2ba8aa3cf0984d003aef3e41ef2f"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27_direction_blind_missions.csv",
+      "bytes": 27502,
+      "sha256": "7a40075b1f28adb0584ac5b2e00321b8785b5b202d31a5154a0a77c96917c3fc"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27b_direction_blind_coverage.csv",
+      "bytes": 312,
+      "sha256": "32d3ac14aa9eff379751d8bfa82fd6b8de9fad559dc3bf0715186ae6fc32f8ca"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T27c_direction_blind_paired.csv",
+      "bytes": 1126,
+      "sha256": "29728ae8349aa44f449f47ef843abadf6856e9eb0934b3024702095cecd40373"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T28_payload_envelope.csv",
+      "bytes": 26544,
+      "sha256": "85124778987b4d0f8f5a179c616bcba5b2ca44bba8adb59367e5744b12387096"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T28b_payload_envelope_intervention.csv",
+      "bytes": 4331,
+      "sha256": "d9d6f8cfa3d28e025ee295f8e7f92c39a57ead65bf6abde2bba24877fa98da9e"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T28c_soc_brackets.csv",
+      "bytes": 12478,
+      "sha256": "8d996ddbb4d5b5d9a9d9cc94ef5bd3488317fda01434a57f4842a1dcba59df1a"
+    },
+    {
       "path": "results/final_evidence/validation/AUDIT_CORRECTIONS_STATUS.md",
       "bytes": 1445,
       "sha256": "1e770eb9829051cad15548ceb3b30b248c33356d574bdc1d4d5bb9224c541a41"
+    },
+    {
+      "path": "results/final_evidence/validation/claim_to_evidence_ledger.csv",
+      "bytes": 3415,
+      "sha256": "af86728debe6f011f662ba885de2da742563710a7ae38641627fdc0fdeb29b63"
     },
     {
       "path": "results/final_evidence/validation/consistency_report.json",
@@ -1620,8 +1790,13 @@
     },
     {
       "path": "results/final_evidence/validation/executable_validation_report.json",
-      "bytes": 18889,
-      "sha256": "a085a8c73a2d8a66dcaff82b04862923d7e0d8364f787e8c6d6ee97c5dc7831e"
+      "bytes": 20058,
+      "sha256": "bac7725d256621b1a2fd16796bb0841d42c34ff108746a7b3983cf87fda935b2"
+    },
+    {
+      "path": "results/final_evidence/validation/FIGURE_TABLE_CATALOG.md",
+      "bytes": 2132,
+      "sha256": "57d0e021700ccef26cbbbc125dc12055571d8422e8a27f4c214de56449922c65"
     },
     {
       "path": "results/final_evidence/validation/FINAL_NUMERICAL_VALIDATION_REPORT.md",
@@ -1650,8 +1825,8 @@
     },
     {
       "path": "results/final_evidence/validation/SCIENTIFIC_CLOSURE_STATUS.md",
-      "bytes": 1342,
-      "sha256": "257618cbd60cd2cab6b1b70f4329170d2a81b8988a736ff989616e4e874afd2a"
+      "bytes": 2186,
+      "sha256": "250834f53d1c9b5c7133048b921106323e25d34e6d0ecb78d91ae99615030a22"
     }
   ]
 }

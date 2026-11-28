@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import math
 import subprocess
 import sys
 import time
@@ -210,7 +211,8 @@ def evaluate_mission_operational(
     )
     inst.hos_in_search = True
     ts = max(1, int(getattr(inst, "time_step_min", 5) or 5))
-    need = int(round(45.0 / ts))
+    # Align with resource_transitions.hos_step_limits_from_minutes: ceil(45/ts).
+    need = int(math.ceil(45.0 / ts))
     if int(getattr(inst, "wait_max_steps", 0) or 0) < need:
         inst.wait_max_steps = need
     if getattr(inst, "hos_rest_nodes", None) is None:

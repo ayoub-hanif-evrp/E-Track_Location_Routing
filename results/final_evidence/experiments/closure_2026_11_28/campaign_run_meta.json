@@ -1,0 +1,7 @@
+{
+  "max_seconds": 120.0,
+  "include_energy_only": false,
+  "time_step_min": 2,
+  "hos_rounding": "floor_drive_ceil_break",
+  "speed_patch": true
+}

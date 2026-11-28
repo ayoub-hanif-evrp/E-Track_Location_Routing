@@ -40,18 +40,37 @@ class TransitionResult:
     reason: str | None = None
 
 
+def hos_step_limits_from_minutes(time_step_min: int) -> tuple[int, int, int]:
+    """Conservative discrete HOS limits for a time quantum.
+
+    - Continuous (270 min) and daily (540 min) driving: **floor** steps so the
+      discrete cap never exceeds the physical minute limit.
+    - Qualifying unbroken break (45 min): **ceil** steps so a shorter block
+      cannot reset the continuous-driving resource (e.g. ts=2 → 23 steps = 46 min).
+
+    Uninterrupted 45 min is a deliberately conservative restriction relative to
+    Decree 2-10-314 Art. 19 (which permits qualifying split breaks ≥15 min).
+    """
+    ts = max(1, int(time_step_min))
+    max_drive = int(math.floor(270.0 / ts))
+    min_break = int(math.ceil(45.0 / ts))
+    max_daily = int(math.floor(540.0 / ts))
+    return max_drive, min_break, max_daily
+
+
 def _hos_limits(inst: RoutingInstance) -> tuple[int, int, int]:
     """Return (max_continuous_drive_steps, min_break_steps, max_daily_drive_steps)."""
     ts = max(1, int(inst.time_step_min))
+    def_drive, def_break, def_daily = hos_step_limits_from_minutes(ts)
     max_drive = inst.hos_max_continuous_driving_steps
     if max_drive is None:
-        max_drive = int(round(270.0 / ts))  # 4.5 h
+        max_drive = def_drive
     min_break = inst.hos_min_break_steps
     if min_break is None:
-        min_break = int(round(45.0 / ts))  # 45 min
+        min_break = def_break
     max_daily = inst.hos_max_daily_driving_steps
     if max_daily is None:
-        max_daily = int(round(540.0 / ts))  # 9 h art. 17
+        max_daily = def_daily
     return int(max_drive), int(min_break), int(max_daily)
 
 

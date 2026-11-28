@@ -1,0 +1,24 @@
+id,role,path,script,source_csv_or_note,file_exists,status
+D-Fig1,main,figures/dataset/D-Figure1_study_area.png,plot_d_figure1_study_area.py,study area,True,present
+D-Fig3,main,figures/dataset/D-Figure3_od_routes.png,plot_d_figure3_od_routes.py,OD routes,False,missing
+D-Fig5,supplementary,figures/dataset/D-Figure5_elevation.png,plot_d_figure5_elevation.py,elevation,False,missing
+D-Fig6,supplementary,figures/dataset/D-Figure6_dataset_stats.png,plot_d_figure6_dataset_stats.py,dataset stats,False,missing
+R-Fig1,main,figures/results/R-Figure1_infrastructure_coverage.png,plot_r_figure1_coverage.py,R-T02,True,present
+R-Fig2,main,figures/results/R-Figure2_geographic_feasibility.png,plot_r_figure2_executed_routes.py,executed routes,True,present
+R-Fig5,main,figures/results/R-Figure5_casa_marrakech_operational_profile.png,plot_r_figure5_multipanel.py,CM ops profile,True,present
+R-Fig9b,main,figures/results/R-Figure9b_casa_marrakech_terrain_triptych.png,generate_remaining_figures_tables.py,terrain,True,present
+R-Fig10b,supplementary,figures/results/R-Figure10b_time_discretization_coverage.png,rescreen / time_discretization,R-T14,False,missing
+R-Fig11,supplementary,figures/results/R-Figure11_refrigeration.png,plot_r_figure11_refrigeration.py,R-T17,False,missing
+R-Fig12,main,figures/results/R-Figure12_charging_constant_vs_taper.png,plot_r_figure12_charging_taper.py,R-T23,True,present
+R-Fig13,supplementary,figures/results/R-Figure13_direction_blind_coverage.png,plot_closure_p2_p3_panels.py,R-T27*,True,present
+R-Fig14,supplementary,figures/results/R-Figure14_payload_envelope_heatmap.png,plot_closure_p2_p3_panels.py,R-T28*,True,present
+R-T02,main,tables/results/R-T02_infrastructure_coverage.csv,primary panel,historical ts=5 labeled,True,present
+R-T05,main,tables/results/R-T05_preserved_soc_transitions.csv,SOC transitions,compatible rows only,True,present
+R-T14,supplementary,tables/results/R-T14_time_discretization_summary.csv,time_discretization,historical + corrected notes,False,missing
+R-T17,supplementary,tables/results/R-T17_refrigeration_controlled.csv,run_closure_2026_11_28_campaign.py,ts=2 corrected,True,present
+R-T18,supplementary,tables/results/R-T18_heavier_payload_infra.csv,run_closure_2026_11_28_campaign.py,ts=2 corrected,True,present
+R-T21,supplementary,tables/results/R-T21_volvo_battery_capacity_counterfactual.csv,run_closure_2026_11_28_campaign.py,ts=2 corrected,True,present
+R-T23,main,tables/results/R-T23_charging_taper_comparison.csv,charging taper,net vs grid labels,False,missing
+R-T27,supplementary,tables/results/R-T27_direction_blind_missions.csv,run_closure_2026_11_28_campaign.py,≤56 direction-blind,True,present
+R-T28,supplementary,tables/results/R-T28_payload_envelope.csv,run_closure_2026_11_28_campaign.py,≤64 envelope,True,present
+R-T00,meta,tables/results/R-T00_figure_table_catalog.csv,build_closure_figure_catalog.py,this catalog,False,missing
