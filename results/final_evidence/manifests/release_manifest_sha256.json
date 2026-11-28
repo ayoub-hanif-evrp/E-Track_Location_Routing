@@ -9,7 +9,7 @@
     "p4_volvo_settat_benguerir_paired",
     "p5_manifest_lf_verify"
   ],
-  "n_artifacts": 377,
+  "n_artifacts": 432,
   "validation_all_passed": true,
   "manifest_excludes_self": true,
   "artifacts": [
@@ -154,6 +154,11 @@
       "sha256": "89de535a3abc3616f0edb457c915d298d8cff683ea6b2266fa028c352fb2f04e"
     },
     {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/direction_blind_missions_WITHDRAWN_invalid_treatment.csv",
+      "bytes": 29453,
+      "sha256": "381048d50e6798679002f1b405ce9aa174cea213d54e4fbcfc940ac64dd7e214"
+    },
+    {
       "path": "results/final_evidence/experiments/closure_2026_11_28/direction_blind_od_site_matrix.csv",
       "bytes": 4692,
       "sha256": "5994c8b2f7852d3c8e9582464ab719a9c82a51362fda72a5f06fe8b43f3c10ee"
@@ -202,6 +207,11 @@
       "path": "results/final_evidence/experiments/closure_2026_11_28/refrigeration_controlled_ts2.csv",
       "bytes": 3035,
       "sha256": "839d81f7db1ccf026a106dd400b8ee929771c10975e2493e7ced2e316310f067"
+    },
+    {
+      "path": "results/final_evidence/experiments/closure_2026_11_28/refrigeration_controlled_ts2_WITHDRAWN_invalid_treatment.csv",
+      "bytes": 3238,
+      "sha256": "e40b6c05a9161bbeecea58b2b6a64559f403fe8ab7657e7e455df09dcaf5d217"
     },
     {
       "path": "results/final_evidence/experiments/closure_2026_11_28/scenario_inventory_and_budgets.md",
@@ -457,6 +467,256 @@
       "path": "results/final_evidence/experiments/q_grid/q_grid_missions.csv",
       "bytes": 50042,
       "sha256": "f3abc8037f6fb6577b3ec2d6316775e818b6ed09d50f820f9e1332ca5b0c4094"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/direction_blind_missions_repaired.csv",
+      "bytes": 34190,
+      "sha256": "2428bd8b23da6e9505dce293f3bd2fc215f3ab4eaae2989fb459bbf04a00a60b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/EXPERIMENT_INVENTORY.md",
+      "bytes": 1616,
+      "sha256": "98a1c8c6e53c4669b4d4973bc1c24b57f8a686965c2d22a153dc5657fdb920b7"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/hgv_access_edge_audit.csv",
+      "bytes": 22370018,
+      "sha256": "d8739a5c652c5ebe4537f0c316152a668d476813fe240bbafacd576246f15ea6"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_1_direction_blind_summary.json",
+      "bytes": 132,
+      "sha256": "44b43aa1aa28d36228e6ba0e1e11c434c3d1c70b9717f8d5a87a4011c687f317"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_1_direction_blind_withdrawal.md",
+      "bytes": 986,
+      "sha256": "3d39945ab07aefb419ce0402c7d6c517a59a523521df97b18eb38cf766298d28"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_1_positive_control.json",
+      "bytes": 557,
+      "sha256": "434d095653b1bef18f43e30da40dbec834f9db5f09a207dd7855290ece6a53e5"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_2_refrigeration_positive_control.json",
+      "bytes": 262,
+      "sha256": "8856e0fd7024a7bfda6fc0551376e8961a9a2ae9432ae07e0e5b6d87e74eb214"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_2_refrigeration_withdrawal.md",
+      "bytes": 621,
+      "sha256": "552ac57d4cd8a4eb067872ded06cddb6d2d9cd3ce0a8ee14a81240fa55f82cd8"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_3_limit_inventory.csv",
+      "bytes": 3836,
+      "sha256": "0efccabc34f753cb9652aeaad78bfdc91223807dc1ecd7711827925f0e5601d4"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_4_hos_clock_disposition.md",
+      "bytes": 1680,
+      "sha256": "30b55a5d87789dd12026ed2266d270069a467b9d32bd5b54551dd7d10b3b1eab"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P1_1_hgv_access_notes.md",
+      "bytes": 451,
+      "sha256": "3a4b9b7f303e61b0842749011ab935c00f180831520301f1c3de01eb0af2f3a8"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P1_1_hgv_access_summary.json",
+      "bytes": 439,
+      "sha256": "5d6f1bd2ca41d03bd49653aedb7b8637e4e51b8cf53db624ca23222ec5fa4a9b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/REFEREE_ISSUE_RESOLUTION_MATRIX.md",
+      "bytes": 1151,
+      "sha256": "318d3ef0b0149115980185ca7526300e76097f4f5f83558be7643f2c49c15cf2"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/refrigeration_controlled_rebuilt.csv",
+      "bytes": 4087,
+      "sha256": "b83c2a9b196e6bf8d73d062b7d860b596ab8932619dc8796b944972453c999bf"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/agadir_casa_eactros_600_I1_direction_blind.json",
+      "bytes": 4348,
+      "sha256": "99c1dd34a464fd4c433e9abad06084b06804b7f326d96a5d52135d7c83f3b771"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/agadir_casa_eactros_600_I2_direction_blind.json",
+      "bytes": 4348,
+      "sha256": "99c1dd34a464fd4c433e9abad06084b06804b7f326d96a5d52135d7c83f3b771"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_eactros_600_I1_direction_aware.json",
+      "bytes": 5874,
+      "sha256": "c05816bfaf11416f7a81187e712c1b4f30f855697c2518226ec1465d8b5aa160"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_eactros_600_I1_direction_blind.json",
+      "bytes": 5874,
+      "sha256": "c05816bfaf11416f7a81187e712c1b4f30f855697c2518226ec1465d8b5aa160"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_eactros_600_I2_direction_aware.json",
+      "bytes": 5874,
+      "sha256": "c05816bfaf11416f7a81187e712c1b4f30f855697c2518226ec1465d8b5aa160"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_eactros_600_I2_direction_blind.json",
+      "bytes": 5874,
+      "sha256": "c05816bfaf11416f7a81187e712c1b4f30f855697c2518226ec1465d8b5aa160"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_volvo_475_I1_direction_aware.json",
+      "bytes": 5535,
+      "sha256": "630a5495804df16b1cb0bc471113ec7463269b280be4ed2a7b096c4ac3615b70"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_volvo_475_I1_direction_blind.json",
+      "bytes": 5535,
+      "sha256": "630a5495804df16b1cb0bc471113ec7463269b280be4ed2a7b096c4ac3615b70"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_volvo_475_I2_direction_aware.json",
+      "bytes": 5535,
+      "sha256": "630a5495804df16b1cb0bc471113ec7463269b280be4ed2a7b096c4ac3615b70"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_agadir_volvo_475_I2_direction_blind.json",
+      "bytes": 5535,
+      "sha256": "630a5495804df16b1cb0bc471113ec7463269b280be4ed2a7b096c4ac3615b70"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_eactros_600_I1_direction_aware.json",
+      "bytes": 2565,
+      "sha256": "a3dfd3f8809d6310139f9c0f3bb55d35bb741d3a8bb70f32d57f88a19ea2bf3b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_eactros_600_I1_direction_blind.json",
+      "bytes": 2565,
+      "sha256": "a3dfd3f8809d6310139f9c0f3bb55d35bb741d3a8bb70f32d57f88a19ea2bf3b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_eactros_600_I2_direction_aware.json",
+      "bytes": 2565,
+      "sha256": "a3dfd3f8809d6310139f9c0f3bb55d35bb741d3a8bb70f32d57f88a19ea2bf3b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_eactros_600_I2_direction_blind.json",
+      "bytes": 2565,
+      "sha256": "a3dfd3f8809d6310139f9c0f3bb55d35bb741d3a8bb70f32d57f88a19ea2bf3b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_volvo_475_I1_direction_aware.json",
+      "bytes": 2552,
+      "sha256": "c680ece3bb83290bfff14b89da313792fc1c2991db14f6dd47f8d2b4b9ef174f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_volvo_475_I1_direction_blind.json",
+      "bytes": 2552,
+      "sha256": "c680ece3bb83290bfff14b89da313792fc1c2991db14f6dd47f8d2b4b9ef174f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_volvo_475_I2_direction_aware.json",
+      "bytes": 2552,
+      "sha256": "c680ece3bb83290bfff14b89da313792fc1c2991db14f6dd47f8d2b4b9ef174f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_marrakech_volvo_475_I2_direction_blind.json",
+      "bytes": 2552,
+      "sha256": "c680ece3bb83290bfff14b89da313792fc1c2991db14f6dd47f8d2b4b9ef174f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_eactros_600_I1_direction_aware.json",
+      "bytes": 4094,
+      "sha256": "70dcf64b188451a85d5b7df3205679f49086e5a58a1a7d820f72bc883b40ab78"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_eactros_600_I1_direction_blind.json",
+      "bytes": 4094,
+      "sha256": "70dcf64b188451a85d5b7df3205679f49086e5a58a1a7d820f72bc883b40ab78"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_eactros_600_I2_direction_aware.json",
+      "bytes": 4094,
+      "sha256": "70dcf64b188451a85d5b7df3205679f49086e5a58a1a7d820f72bc883b40ab78"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_eactros_600_I2_direction_blind.json",
+      "bytes": 4094,
+      "sha256": "70dcf64b188451a85d5b7df3205679f49086e5a58a1a7d820f72bc883b40ab78"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_volvo_475_I1_direction_aware.json",
+      "bytes": 4102,
+      "sha256": "596dfcc161cbe6cff082036a39d5765eef928a381948caee833515bd51baf458"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_volvo_475_I1_direction_blind.json",
+      "bytes": 4102,
+      "sha256": "596dfcc161cbe6cff082036a39d5765eef928a381948caee833515bd51baf458"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_volvo_475_I2_direction_aware.json",
+      "bytes": 4102,
+      "sha256": "596dfcc161cbe6cff082036a39d5765eef928a381948caee833515bd51baf458"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_rabat_volvo_475_I2_direction_blind.json",
+      "bytes": 4102,
+      "sha256": "596dfcc161cbe6cff082036a39d5765eef928a381948caee833515bd51baf458"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_tangier_eactros_600_I2_direction_aware.json",
+      "bytes": 8479,
+      "sha256": "6df360815d85b68fcdb3c90ba2287b0147f57dda3ca9063b926d9e1b62ff2b8d"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/casa_tangier_eactros_600_I2_direction_blind.json",
+      "bytes": 8479,
+      "sha256": "6df360815d85b68fcdb3c90ba2287b0147f57dda3ca9063b926d9e1b62ff2b8d"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_eactros_600_I1_direction_aware.json",
+      "bytes": 3614,
+      "sha256": "fca2bb991add9e865730fb77673319868aea57b1bc5f53875fa6822d5cb49ccd"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_eactros_600_I1_direction_blind.json",
+      "bytes": 3614,
+      "sha256": "fca2bb991add9e865730fb77673319868aea57b1bc5f53875fa6822d5cb49ccd"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_eactros_600_I2_direction_aware.json",
+      "bytes": 3614,
+      "sha256": "fca2bb991add9e865730fb77673319868aea57b1bc5f53875fa6822d5cb49ccd"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_eactros_600_I2_direction_blind.json",
+      "bytes": 3614,
+      "sha256": "fca2bb991add9e865730fb77673319868aea57b1bc5f53875fa6822d5cb49ccd"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_volvo_475_I1_direction_aware.json",
+      "bytes": 3621,
+      "sha256": "0891dc1ff87cba2c18adbee3f45f8df0174a76ffbfca63bb3df7acb9b72d12b0"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_volvo_475_I1_direction_blind.json",
+      "bytes": 3621,
+      "sha256": "0891dc1ff87cba2c18adbee3f45f8df0174a76ffbfca63bb3df7acb9b72d12b0"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_volvo_475_I2_direction_aware.json",
+      "bytes": 3621,
+      "sha256": "0891dc1ff87cba2c18adbee3f45f8df0174a76ffbfca63bb3df7acb9b72d12b0"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_volvo_475_I2_direction_blind.json",
+      "bytes": 3621,
+      "sha256": "0891dc1ff87cba2c18adbee3f45f8df0174a76ffbfca63bb3df7acb9b72d12b0"
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_notes.md",
@@ -1015,13 +1275,13 @@
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure13_direction_blind_coverage.pdf",
-      "bytes": 14534,
-      "sha256": "d5b80d3b11e66436d84a8577f8edd628c976ca41c73869663aec349c73a172fa"
+      "bytes": 14542,
+      "sha256": "06a5c0e12b82bc07fb03dbfe04a6ec5e444a94ef0264b4cc683395aab4933303"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure13_direction_blind_coverage.png",
-      "bytes": 49270,
-      "sha256": "ef3e0db954e8e3cd4f8dc26ec311a6d37625ef0d63a0937020cd2cacaa618ffb"
+      "bytes": 49260,
+      "sha256": "dddc21a27c82f4419225daa3050e1aa263bfea71e863ddf448951ee2d2e6a8c1"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure13b_direction_blind_access_map.pdf",
@@ -1040,13 +1300,13 @@
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.pdf",
-      "bytes": 16896,
-      "sha256": "13dd0af2ea3ff5bf32242b87194fbc68f6cd69c6bb9823b8ec10ba612776811e"
+      "bytes": 18639,
+      "sha256": "82bbccbb662efe1bd6a2a0667ec71e745a3a131c865b84b96d18e07968a12dc4"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.png",
-      "bytes": 46643,
-      "sha256": "101e643fa0aad2f3897caca08bd8a4d8d6161d64cb9c048784a61f13763ce511"
+      "bytes": 48320,
+      "sha256": "5f12ba62465aeb4ecf9e9be2577c5766e977eef5c8e3ab0d5efde0027d36c165"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure1_description.md",
@@ -1534,6 +1794,11 @@
       "sha256": "bcb4222717505dfa295be1f87afb57e8eb1cc1930942a518633afc62a1ef8851"
     },
     {
+      "path": "results/final_evidence/tables/dataset/D-T_hgv_access_edge_audit.csv",
+      "bytes": 22370018,
+      "sha256": "d8739a5c652c5ebe4537f0c316152a668d476813fe240bbafacd576246f15ea6"
+    },
+    {
       "path": "results/final_evidence/tables/dataset/R-T10_od_candidate_accessibility_matrix.csv",
       "bytes": 1050,
       "sha256": "58e9813732549a465c5b1ee3e4fb09c3df6c28ac7603412e6fdb44ca3f4c9007"
@@ -1745,8 +2010,8 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T17_refrigeration_controlled.csv",
-      "bytes": 3035,
-      "sha256": "839d81f7db1ccf026a106dd400b8ee929771c10975e2493e7ced2e316310f067"
+      "bytes": 4087,
+      "sha256": "b83c2a9b196e6bf8d73d062b7d860b596ab8932619dc8796b944972453c999bf"
     },
     {
       "path": "results/final_evidence/tables/results/R-T18_heavier_payload_infra.csv",
@@ -1800,18 +2065,18 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T27_direction_blind_missions.csv",
-      "bytes": 27502,
-      "sha256": "7a40075b1f28adb0584ac5b2e00321b8785b5b202d31a5154a0a77c96917c3fc"
+      "bytes": 34184,
+      "sha256": "b8efd8ee1ecf5a24f928fa4266109139ff2b7b8a48ec16aef87f88a460f11376"
     },
     {
       "path": "results/final_evidence/tables/results/R-T27b_direction_blind_coverage.csv",
       "bytes": 312,
-      "sha256": "32d3ac14aa9eff379751d8bfa82fd6b8de9fad559dc3bf0715186ae6fc32f8ca"
+      "sha256": "68aea7e9d7dadbdd036682e112b7dcd13809c023901015b2bb3dcc0527897be9"
     },
     {
       "path": "results/final_evidence/tables/results/R-T27c_direction_blind_paired.csv",
-      "bytes": 1126,
-      "sha256": "29728ae8349aa44f449f47ef843abadf6856e9eb0934b3024702095cecd40373"
+      "bytes": 1274,
+      "sha256": "5759fbb1a5dfbe791f866dc920693691b8bd142b97151be7dd061b91a8464f9e"
     },
     {
       "path": "results/final_evidence/tables/results/R-T27d_direction_blind_od_site_matrix.csv",
@@ -1839,6 +2104,11 @@
       "sha256": "8d996ddbb4d5b5d9a9d9cc94ef5bd3488317fda01434a57f4842a1dcba59df1a"
     },
     {
+      "path": "results/final_evidence/tables/results/R-T30_parameter_provenance.csv",
+      "bytes": 2528,
+      "sha256": "5b392b56b94de1ef3f0452183f7f9fbfba4bd44ccc50a12f7b382027c141e39e"
+    },
+    {
       "path": "results/final_evidence/validation/AUDIT_CORRECTIONS_STATUS.md",
       "bytes": 1445,
       "sha256": "1e770eb9829051cad15548ceb3b30b248c33356d574bdc1d4d5bb9224c541a41"
@@ -1847,6 +2117,11 @@
       "path": "results/final_evidence/validation/claim_to_evidence_ledger.csv",
       "bytes": 3739,
       "sha256": "2959cac520628409fea2e8d6ca98b2a6b5230df9055545cb564018bbc92db0d6"
+    },
+    {
+      "path": "results/final_evidence/validation/claim_to_evidence_ledger_referee.csv",
+      "bytes": 1499,
+      "sha256": "43b2e4f07d27b8c992d028f3189639435935b4cf6abe687964eace0540683dd4"
     },
     {
       "path": "results/final_evidence/validation/consistency_report.json",
