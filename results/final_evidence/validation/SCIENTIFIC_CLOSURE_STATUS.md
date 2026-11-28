@@ -16,8 +16,8 @@ No manuscript writing; no geo/algorithm expansion.
 | P2 constant vs taper charging | **CLOSED** | 3 missions; Volvo discrete 45 vs 55 min; continuous offline table; R-Fig12; net≠grid labels |
 | P3 geometry / DEM | **CLOSED** | 45/45 itineraries; 0 missing geom; steep 23%/2.61 m documented |
 | P4 Settat–Benguerir paired | **CLOSED** | Coverage ≠ efficiency; paired ties; SOC preference reverse @ ts5 |
-| P5 release integrity | **PASSED** | LF writers; remanifest; read-only verify; CI `release-manifest-verify` |
-| P6 figures/tables package | **CLOSED** | Catalog `R-T00`; P2/P3 panels R-Fig13/14 |
+| P5 release integrity | **PASSED** | LF remanifest; local verify n=377; Linux CI `release-manifest-verify` **success** on `fd1832c` |
+| P6 figures/tables package | **CLOSED** | D1–D6 + R1–R14 regenerated; R-Fig10b corrected; R-Fig13b A/B access map; catalog `R-T00` |
 | P7 literature / claims | **UPDATED** | `P9_literature_comparison_matrix.*`; `claim_to_evidence_ledger.csv` |
 
 Executable validation (2026-11-28): **ALL_PASSED**. Manifest verify: **PASSED** (n=363).
