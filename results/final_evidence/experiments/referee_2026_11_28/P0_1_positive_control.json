@@ -1,0 +1,29 @@
+{
+  "od_id": "agadir_casa",
+  "invest": [
+    "y_benguerir_ca"
+  ],
+  "template_stations": [
+    "benguerir_ac",
+    "settat_ac"
+  ],
+  "aware_installed": [],
+  "blind_installed": [
+    "y_benguerir_ac"
+  ],
+  "surrogates": [
+    "y_benguerir_ac"
+  ],
+  "aware_active_keys": [],
+  "blind_active_keys": [
+    "benguerir_ac"
+  ],
+  "notes_aware": {
+    "y_benguerir_ca": "invested_not_on_template"
+  },
+  "notes_blind": {
+    "y_benguerir_ca": "mapped_to_surrogate_y_benguerir_ac",
+    "y_benguerir_ac": "surrogate_for_y_benguerir_ca"
+  },
+  "passed": true
+}

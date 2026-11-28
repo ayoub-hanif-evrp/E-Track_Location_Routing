@@ -66,19 +66,30 @@ def _plot_payload_envelope() -> None:
         + "t|s"
         + (sub["soc_frac"] * 100).astype(int).astype(str)
     )
+    # Status codes: 1=served, 0=infeasible, 0.5=LIMIT/unresolved (never equate LIMIT with INF)
+    def _code(r):
+        if bool(r.get("operationally_served")):
+            return 1.0
+        st = str(r.get("status") or "")
+        if st == "LIMIT_REACHED":
+            return 0.5
+        return 0.0
+
+    sub = sub.copy()
+    sub["status_code"] = sub.apply(_code, axis=1)
     pivot = sub.pivot_table(
         index="od_id",
         columns="col",
-        values="operationally_served",
+        values="status_code",
         aggfunc="max",
-    ).fillna(0.0)
+    ).fillna(-0.1)
     fig, ax = plt.subplots(figsize=(max(8, 0.45 * pivot.shape[1] + 3), 3.8))
-    im = ax.imshow(pivot.to_numpy(dtype=float), aspect="auto", cmap="Greens", vmin=0, vmax=1)
+    im = ax.imshow(pivot.to_numpy(dtype=float), aspect="auto", cmap="RdYlGn", vmin=0, vmax=1)
     ax.set_yticks(range(len(pivot.index)))
     ax.set_yticklabels(list(pivot.index), fontsize=8)
     ax.set_xticks(range(len(pivot.columns)))
     ax.set_xticklabels(list(pivot.columns), rotation=90, fontsize=7)
-    ax.set_title("Payload envelope — corridor install (1=served)")
+    ax.set_title("Payload envelope — corridor install (1=served, 0.5=LIMIT, 0=infeasible)")
     fig.colorbar(im, ax=ax, fraction=0.03)
     fig.tight_layout()
     FIG.mkdir(parents=True, exist_ok=True)

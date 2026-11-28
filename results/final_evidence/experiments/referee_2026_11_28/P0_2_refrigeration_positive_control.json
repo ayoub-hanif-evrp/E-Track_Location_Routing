@@ -1,0 +1,11 @@
+{
+  "od_id": "casa_marrakech",
+  "status_off": "OPTIMAL",
+  "status_on": "OPTIMAL",
+  "E_refrig_off": 0.0,
+  "E_refrig_on": 0.2970204428917675,
+  "fp_off": "32239a4b11ed79fd",
+  "fp_on": "07c7e54956a4b998",
+  "passed_flag_split": true,
+  "passed_energy": true
+}

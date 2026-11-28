@@ -1,0 +1,7 @@
+{
+  "n_cells": 48,
+  "n_blind_treatments": 24,
+  "n_blind_with_changed_access": 8,
+  "n_surrogate_nonempty": 8,
+  "n_unlocked": 2
+}

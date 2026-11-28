@@ -1,0 +1,11 @@
+{
+  "n_edges_audited": 58157,
+  "n_site_rows": 10,
+  "class_counts": {
+    "unknown_missing": 58140,
+    "other_or_conflicting": 17
+  },
+  "zero_service_road_edges_in_original_facility_graph": true,
+  "facility_disclaimer": "hypothetical chargers; OSM topology \u2260 legal truck certification",
+  "length_metric_note": "Directed motorway/link km \u2260 ADM route-km; do not call direction-deduplicated carriageway length 'centerline'."
+}

@@ -1,8 +1,8 @@
 vehicle_key,infra_tag,access_model,operationally_served
 eactros_600,I1,direction_aware,4
-eactros_600,I1,direction_blind,4
-eactros_600,I2,direction_aware,4
-eactros_600,I2,direction_blind,4
+eactros_600,I1,direction_blind,5
+eactros_600,I2,direction_aware,5
+eactros_600,I2,direction_blind,6
 volvo_475,I1,direction_aware,4
 volvo_475,I1,direction_blind,4
 volvo_475,I2,direction_aware,4

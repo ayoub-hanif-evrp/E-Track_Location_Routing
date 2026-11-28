@@ -795,9 +795,19 @@ def run_q2_headline() -> None:
     _write_csv(OUT / "q2_critical_missions.csv", all_m)
 
 
-def _temp_demand_cfg(od_id: str, payload: float, soc: float) -> Path:
+def _temp_demand_cfg(
+    od_id: str,
+    payload: float,
+    soc: float,
+    *,
+    refrigeration_on: bool = True,
+    weather_id: str = "cool",
+) -> Path:
     raw = yaml.safe_load(CFG_PAPER.read_text(encoding="utf-8"))
-    mid = f"F_{od_id}_p{int(payload)}_s{int(soc*100)}"
+    mid = (
+        f"F_{od_id}_p{int(payload)}_s{int(soc*100)}"
+        f"_r{int(bool(refrigeration_on))}_{weather_id}"
+    )
     raw["demand_scenarios"] = {
         "frontier_cell": {
             "note": "frontier cell",
@@ -808,9 +818,9 @@ def _temp_demand_cfg(od_id: str, payload: float, soc: float) -> Path:
                     "weight": 1.0,
                     "E_truck_init": 0,
                     "E_init_soc_frac": float(soc),
-                    "refrigeration_on": True,
+                    "refrigeration_on": bool(refrigeration_on),
                     "terrain_mode": "dem",
-                    "weather_id": "cool",
+                    "weather_id": str(weather_id),
                     "gcm": "light",
                     "cargo_payload_kg": float(payload),
                     "commodity": "firm_ripe_fresh_tomatoes",

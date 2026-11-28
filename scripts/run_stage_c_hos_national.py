@@ -125,12 +125,28 @@ def _prepare_one(
     payload: float,
     soc: float,
     q: int = 2,
+    refrigeration_on: bool = True,
+    weather_id: str = "cool",
 ):
     """Single-OD prep (fast path used by smoke / frontier). Cached in-process."""
-    key = (vehicle_key, od_id, float(payload), float(soc), int(q))
+    key = (
+        vehicle_key,
+        od_id,
+        float(payload),
+        float(soc),
+        int(q),
+        bool(refrigeration_on),
+        str(weather_id),
+    )
     if key in _PREP_CACHE:
         return _PREP_CACHE[key]
-    cfg_path = _temp_demand_cfg(od_id, float(payload), float(soc))
+    cfg_path = _temp_demand_cfg(
+        od_id,
+        float(payload),
+        float(soc),
+        refrigeration_on=bool(refrigeration_on),
+        weather_id=str(weather_id),
+    )
     cfg = load_multiroute_placement_config(cfg_path, root=ROOT)
     vpath = VEHICLES[vehicle_key]
     vehicle = load_vehicle(vpath)
@@ -151,8 +167,22 @@ def _prepare_one(
     pilot = load_multiroute_pilot_config(cfg.multiroute_pilot_path, root=ROOT)
     path_rows = pd.read_csv(pilot.path_alternatives_csv).to_dict(orient="records")
     masks = _mission_masks(context, path_rows)
+    # Assert treatment reached prepared physics (P0.2).
+    mid = context["missions"][0].id
+    tmpl = context["prepared"][mid].template
+    assert bool(tmpl.refrigeration_on) == bool(refrigeration_on), (
+        tmpl.refrigeration_on,
+        refrigeration_on,
+    )
+    ctx = context["prepared"][mid].ctx
+    if hasattr(ctx, "refrigeration_on"):
+        assert bool(ctx.refrigeration_on) == bool(refrigeration_on), (
+            ctx.refrigeration_on,
+            refrigeration_on,
+        )
     print(
         f"  prep {vehicle_key} {od_id} p={payload} soc={soc} q={q} "
+        f"refrig={refrigeration_on} weather={weather_id} "
         f"sec={time.perf_counter()-t0:.1f}",
         flush=True,
     )

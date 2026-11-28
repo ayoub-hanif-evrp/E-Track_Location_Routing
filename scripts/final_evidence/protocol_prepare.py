@@ -39,6 +39,7 @@ def protocol_fingerprint(
     speed_patch: bool,
     apply_taper: bool,
     refrigeration_on: bool,
+    weather_id: str = "cool",
 ) -> str:
     blob = json.dumps(
         {
@@ -51,6 +52,7 @@ def protocol_fingerprint(
             "speed_patch": bool(speed_patch),
             "apply_taper": bool(apply_taper),
             "refrigeration_on": bool(refrigeration_on),
+            "weather_id": str(weather_id),
             "hos_rounding": "floor_drive_ceil_break",
         },
         sort_keys=True,
@@ -68,9 +70,12 @@ def prepare_mission(
     time_step_min: int = DEFAULT_TIME_STEP_MIN,
     apply_taper: bool = True,
     speed_patch: bool = True,
+    refrigeration_on: bool = True,
+    weather_id: str = "cool",
 ) -> dict[str, Any]:
     """Prepare one OD mission under the authoritative closure protocol.
 
+    Refrigeration/weather are applied BEFORE physics construction (P0.2).
     Returns cfg, vehicle, context, masks, and effective protocol metadata.
     Restores the config loader afterward.
     """
@@ -96,23 +101,7 @@ def prepare_mission(
 
         # Cache key includes scientific factors (not only payload/SOC/q).
         max_d, min_b, max_day = hos_step_limits_from_minutes(int(time_step_min))
-        cache_key = (
-            "proto_v1",
-            vehicle_key,
-            od_id,
-            float(payload),
-            float(soc),
-            int(q),
-            int(time_step_min),
-            bool(speed_patch),
-            bool(apply_taper),
-            "floor_drive_ceil_break",
-        )
-        # Bypass legacy stage_c key by clearing and using prepare_one once.
-        stage_c._PREP_CACHE.pop(cache_key, None)
-        # stage_c._prepare_one uses a 5-tuple key; clear conflicting entries.
-        legacy = (vehicle_key, od_id, float(payload), float(soc), int(q))
-        stage_c._PREP_CACHE.pop(legacy, None)
+        stage_c._PREP_CACHE.clear()
 
         cfg, vehicle, context, masks = stage_c._prepare_one(
             vehicle_key=vehicle_key,
@@ -120,6 +109,8 @@ def prepare_mission(
             payload=payload,
             soc=soc,
             q=q,
+            refrigeration_on=bool(refrigeration_on),
+            weather_id=str(weather_id),
         )
         mid = context["missions"][0].id
         tmpl = context["prepared"][mid].template
@@ -127,6 +118,11 @@ def prepare_mission(
         # Ensure wait budget matches ceil break.
         if int(getattr(tmpl, "wait_max_steps", 0) or 0) < min_b:
             tmpl.wait_max_steps = int(min_b)
+
+        assert bool(tmpl.refrigeration_on) == bool(refrigeration_on), (
+            tmpl.refrigeration_on,
+            refrigeration_on,
+        )
 
         meta = {
             "vehicle_key": vehicle_key,
@@ -139,6 +135,8 @@ def prepare_mission(
             "deadline_wall_h": float(deadline * time_step_min) / 60.0,
             "speed_patch": bool(speed_patch),
             "apply_taper": bool(apply_taper),
+            "refrigeration_on": bool(refrigeration_on),
+            "weather_id": str(weather_id),
             "hos_max_continuous_steps": max_d,
             "hos_min_break_steps": min_b,
             "hos_max_daily_steps": max_day,
@@ -152,7 +150,8 @@ def prepare_mission(
                 time_step_min=time_step_min,
                 speed_patch=speed_patch,
                 apply_taper=apply_taper,
-                refrigeration_on=bool(getattr(tmpl, "refrigeration_on", True)),
+                refrigeration_on=bool(refrigeration_on),
+                weather_id=str(weather_id),
             ),
             "E_truck_init_kwh": int(tmpl.E_truck_init),
             "E_truck_cap_kwh": int(tmpl.E_truck_cap),
