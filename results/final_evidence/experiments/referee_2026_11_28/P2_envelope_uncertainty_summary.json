@@ -1,0 +1,6 @@
+{
+  "envelope_rows": 13,
+  "uncertainty_rows": 8,
+  "feasible_nominal": 4,
+  "feasible_adverse": 4
+}

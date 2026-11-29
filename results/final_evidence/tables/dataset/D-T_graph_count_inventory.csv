@@ -1,0 +1,12 @@
+metric,value,definition
+expanded_nodes,391653,original expanded network nodes (reference)
+expanded_directed_edges,397255,original expanded directed edges
+reduced_nodes,198,optimization decision graph nodes
+reduced_arcs,293,optimization decision graph arcs
+paths_in_union,36,path alternatives in multiroute union
+ods,18,OD pairs in inventory (headline subset used)
+headline_ods,14,primary experimental ODs
+initial_service_areas,19,initial service-area listing
+matched_service_areas,11,OSM-matched service areas
+directional_candidates,9,directional charger candidates
+directed_motorway_link_km,3964,directed carriageway+link km — NOT ADM route-km (~1800) and NOT centerline

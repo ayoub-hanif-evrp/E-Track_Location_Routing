@@ -1,6 +1,6 @@
 {
   "manifest": "results/final_evidence/manifests/release_manifest_sha256.json",
-  "n_artifacts": 432,
+  "n_artifacts": 463,
   "n_failures": 0,
   "passed": true,
   "failures": [],

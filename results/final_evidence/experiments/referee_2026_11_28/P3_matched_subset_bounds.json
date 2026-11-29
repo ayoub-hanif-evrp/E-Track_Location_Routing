@@ -1,0 +1,8 @@
+{
+  "n": 64,
+  "verified_feasible_lower": 37,
+  "possible_upper_feasible_plus_limit": 37,
+  "n_limit": 0,
+  "n_infeasible": 27,
+  "note": "Corrected matched subset; historical 224 remains separate"
+}

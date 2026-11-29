@@ -9,7 +9,7 @@
     "p4_volvo_settat_benguerir_paired",
     "p5_manifest_lf_verify"
   ],
-  "n_artifacts": 432,
+  "n_artifacts": 463,
   "validation_all_passed": true,
   "manifest_excludes_self": true,
   "artifacts": [
@@ -469,6 +469,16 @@
       "sha256": "f3abc8037f6fb6577b3ec2d6316775e818b6ed09d50f820f9e1332ca5b0c4094"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/charging_envelope_families.csv",
+      "bytes": 1219,
+      "sha256": "5b79c71a4ce4790a2ffaa631523537cb200b3502d731ab204df5c5645114c253"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/DATASET_QUALITY_REPORT.md",
+      "bytes": 2314,
+      "sha256": "c795b020be7fc9c4cd74f2494a25917666e528bbcaec7e7a434255b7421e5bfa"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_11_28/direction_blind_missions_repaired.csv",
       "bytes": 34190,
       "sha256": "2428bd8b23da6e9505dce293f3bd2fc215f3ab4eaae2989fb459bbf04a00a60b"
@@ -479,9 +489,34 @@
       "sha256": "98a1c8c6e53c4669b4d4973bc1c24b57f8a686965c2d22a153dc5657fdb920b7"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/FINAL_TECHNICAL_REPORT.md",
+      "bytes": 3320,
+      "sha256": "d1569ed220d4a4d69783b9fdfeec292cff20f42fd7ea69d7d4a8323efdc78a9c"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/freight_context_od_payload.csv",
+      "bytes": 770,
+      "sha256": "4b31897c4fac601712b1668fa7f71504a0a7d498618343e7a3536365162bc8aa"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_11_28/hgv_access_edge_audit.csv",
       "bytes": 22370018,
       "sha256": "d8739a5c652c5ebe4537f0c316152a668d476813fe240bbafacd576246f15ea6"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/joint_adverse_uncertainty.csv",
+      "bytes": 5852,
+      "sha256": "53cc0e381a81ae29221af09a826c6688ab6755e5e71204f9239e08930dccf1e9"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/limit_witness_escalation.csv",
+      "bytes": 4357,
+      "sha256": "88ee63eab54ab3366a4019b05bf9916425c56ea590173b2a60a0d4f61c6f5514"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/matched_corrected_primary_subset.csv",
+      "bytes": 39152,
+      "sha256": "76601949248e734917550d963052947554565039358ac5843cde38d7c981659a"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_11_28/P0_1_direction_blind_summary.json",
@@ -514,6 +549,11 @@
       "sha256": "0efccabc34f753cb9652aeaad78bfdc91223807dc1ecd7711827925f0e5601d4"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P0_3_limit_witness_notes.md",
+      "bytes": 368,
+      "sha256": "624ca3f1e84a1b91ff5305b733e9ca2325616f7f18f0888442eb63d44fb2dae6"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_11_28/P0_4_hos_clock_disposition.md",
       "bytes": 1680,
       "sha256": "30b55a5d87789dd12026ed2266d270069a467b9d32bd5b54551dd7d10b3b1eab"
@@ -529,14 +569,69 @@
       "sha256": "5d6f1bd2ca41d03bd49653aedb7b8637e4e51b8cf53db624ca23222ec5fa4a9b"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P1_2_weather_disposition.md",
+      "bytes": 945,
+      "sha256": "8eb3daf23a6d6c5521a03e52e62d839a7117f353ed5ff81ae66f44bc4739bb49"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P1_3_dem_sensitivity_notes.md",
+      "bytes": 1686,
+      "sha256": "04fa2bcf12beaab13acc21c5a4f68af20660cdfbee68e551253edd88544708de"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P2_1_external_benchmark_notes.md",
+      "bytes": 1580,
+      "sha256": "94ab01e056966c69430ceaab9545873d685f3652c4870f52b95167f6b091b67a"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P2_2_charging_envelope_freeze.md",
+      "bytes": 1475,
+      "sha256": "9be1555681edbf2f4d76b8155b6d3fbd96a4b3fd76dc3e3de508d75423f1b307"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P2_3_refrigeration_thermal_derivation.md",
+      "bytes": 2705,
+      "sha256": "4a3af743a07028e782527588a53204b3cd484b575ecb11bc1354fab543f1d47f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P2_4_refrigeration_uncertainty_notes.md",
+      "bytes": 1882,
+      "sha256": "894eb63007916909431d1ef74d9baccf82108e82fdcd64c146c869f76e296c9b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P2_envelope_uncertainty_summary.json",
+      "bytes": 101,
+      "sha256": "099ed5357f1daf0eada03b9a7ce5852985259bb492971c00904078254acdd9df"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P3_matched_subset_bounds.json",
+      "bytes": 200,
+      "sha256": "15582662e77636d1be0fc7e78975fecccd14e9a1b9c8674c4037fdb1260171f3"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/P3_matched_subset_notes.md",
+      "bytes": 1352,
+      "sha256": "c5793676c18e1b5c23ffeb9b8c321330c90d5d969b0be6d3ea3abebe0b727373"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/PROTOCOL_FREEZE.md",
+      "bytes": 2498,
+      "sha256": "91a6d23cb03b95c862c36127d10cd809947e36a49756915916244d7a1d237317"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_11_28/REFEREE_ISSUE_RESOLUTION_MATRIX.md",
-      "bytes": 1151,
-      "sha256": "318d3ef0b0149115980185ca7526300e76097f4f5f83558be7643f2c49c15cf2"
+      "bytes": 2781,
+      "sha256": "409ad5bc9bf44aa48d47618ec40efc72f268f58efa37fdd104b6089733627357"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_11_28/refrigeration_controlled_rebuilt.csv",
       "bytes": 4087,
       "sha256": "b83c2a9b196e6bf8d73d062b7d860b596ab8932619dc8796b944972453c999bf"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/refrigeration_replacement_family.csv",
+      "bytes": 7173,
+      "sha256": "ae74f37e5c5a3db9fdaf5a083e2b52ebb613bf35aaa4d901156b4ee7ff427dc1"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_11_28/traces/agadir_casa_eactros_600_I1_direction_blind.json",
@@ -717,6 +812,31 @@
       "path": "results/final_evidence/experiments/referee_2026_11_28/traces/marrakech_casa_volvo_475_I2_direction_blind.json",
       "bytes": 3621,
       "sha256": "0891dc1ff87cba2c18adbee3f45f8df0174a76ffbfca63bb3df7acb9b72d12b0"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/p03_casa_agadir_eactros_600_p10000_s50.json",
+      "bytes": 5572,
+      "sha256": "5577507a0cc3150ef55c8d632ade9c1b1902348b05152198125a6a2f18301152"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/p03_casa_agadir_eactros_600_p10000_s60.json",
+      "bytes": 5567,
+      "sha256": "793168234ef7df4c146b0df887f846f796717c50b4fdc173650a3de4a6d8c6a5"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/p03_casa_agadir_eactros_600_p10000_s70.json",
+      "bytes": 5573,
+      "sha256": "786a0b3af09b9a6fba93b2ce98a41a90a1b1ef72ccc3aa4349ebce7e37fd052f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/p03_casa_agadir_eactros_600_p10000_s80.json",
+      "bytes": 5892,
+      "sha256": "d9d6f156daa334cad8c0662f6c16771077199aeaf05c9865bfe37914d3a2a86d"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_11_28/traces/p03_casa_tangier_eactros_600_p10000_s80.json",
+      "bytes": 8477,
+      "sha256": "0b9fc5203a42845498379b3b6198fcc7d9c9f688f06a4af07cccb9b14af97006"
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_notes.md",
@@ -1794,6 +1914,11 @@
       "sha256": "bcb4222717505dfa295be1f87afb57e8eb1cc1930942a518633afc62a1ef8851"
     },
     {
+      "path": "results/final_evidence/tables/dataset/D-T_graph_count_inventory.csv",
+      "bytes": 674,
+      "sha256": "73f8740d4fb6bce585373d40e659827864e114f40cb6e3c0957d963a80c9d250"
+    },
+    {
       "path": "results/final_evidence/tables/dataset/D-T_hgv_access_edge_audit.csv",
       "bytes": 22370018,
       "sha256": "d8739a5c652c5ebe4537f0c316152a668d476813fe240bbafacd576246f15ea6"
@@ -1805,8 +1930,8 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T00_figure_table_catalog.csv",
-      "bytes": 2905,
-      "sha256": "7bf9621a75c29d051d0419918e4bd2136130acad0b21e19a7aeb8a7b81cc8007"
+      "bytes": 3279,
+      "sha256": "1e71a42865a1a08e283f61f9d8b0df984e37e34351b01e7240c7ef3d9af9f1e4"
     },
     {
       "path": "results/final_evidence/tables/results/R-T01_experimental_design.csv",
@@ -2104,9 +2229,39 @@
       "sha256": "8d996ddbb4d5b5d9a9d9cc94ef5bd3488317fda01434a57f4842a1dcba59df1a"
     },
     {
+      "path": "results/final_evidence/tables/results/R-T29_limit_witness_escalation.csv",
+      "bytes": 4357,
+      "sha256": "88ee63eab54ab3366a4019b05bf9916425c56ea590173b2a60a0d4f61c6f5514"
+    },
+    {
       "path": "results/final_evidence/tables/results/R-T30_parameter_provenance.csv",
       "bytes": 2528,
       "sha256": "5b392b56b94de1ef3f0452183f7f9fbfba4bd44ccc50a12f7b382027c141e39e"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T31_matched_corrected_primary_subset.csv",
+      "bytes": 39152,
+      "sha256": "76601949248e734917550d963052947554565039358ac5843cde38d7c981659a"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T32_freight_context_od_payload.csv",
+      "bytes": 770,
+      "sha256": "4b31897c4fac601712b1668fa7f71504a0a7d498618343e7a3536365162bc8aa"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T33_charging_envelope_families.csv",
+      "bytes": 1219,
+      "sha256": "5b79c71a4ce4790a2ffaa631523537cb200b3502d731ab204df5c5645114c253"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T34_joint_adverse_uncertainty.csv",
+      "bytes": 5852,
+      "sha256": "53cc0e381a81ae29221af09a826c6688ab6755e5e71204f9239e08930dccf1e9"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T35_refrigeration_replacement_family.csv",
+      "bytes": 7173,
+      "sha256": "ae74f37e5c5a3db9fdaf5a083e2b52ebb613bf35aaa4d901156b4ee7ff427dc1"
     },
     {
       "path": "results/final_evidence/validation/AUDIT_CORRECTIONS_STATUS.md",
@@ -2120,8 +2275,8 @@
     },
     {
       "path": "results/final_evidence/validation/claim_to_evidence_ledger_referee.csv",
-      "bytes": 1499,
-      "sha256": "43b2e4f07d27b8c992d028f3189639435935b4cf6abe687964eace0540683dd4"
+      "bytes": 3954,
+      "sha256": "ef68bbab298a2c256bf2b8bebeb9c36bc4053b4450f5d5dc309812a2ca2c010c"
     },
     {
       "path": "results/final_evidence/validation/consistency_report.json",
@@ -2140,8 +2295,8 @@
     },
     {
       "path": "results/final_evidence/validation/FIGURE_TABLE_CATALOG.md",
-      "bytes": 2132,
-      "sha256": "926f98c91c2b9b00c470234806503cb2ea4cf50f6ac6e8aacb9a34c9e0210a16"
+      "bytes": 2842,
+      "sha256": "fe526b2ce398579cfb456ba9f814fee20a42f400adb85af169be9f02ffacd4cf"
     },
     {
       "path": "results/final_evidence/validation/FINAL_NUMERICAL_VALIDATION_REPORT.md",

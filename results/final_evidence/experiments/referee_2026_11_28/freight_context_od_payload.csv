@@ -1,0 +1,4 @@
+od_or_payload,evidence_type,source,date,scope,supports,does_not_support
+14 constructed ODs,case_study_design,project OD inventory / multiroute,2026-11-28,Selected Moroccan motorway corridors,Equal-weight constructed missions,National trip frequencies or demand weights
+5.3 / 10 / 15 t payloads,engineering_scenario,research GCM scenarios under vehicle GCW limits,2026-11-28,Modeled tractor–trailer combinations,Sensitivity of feasibility to cargo mass,Observed Moroccan HGV load distribution
+ADM / agricultural logistics,context_unavailable_or_aggregate,Sought ADM traffic/HGV and export logistics; not assigned as trip weights,2026-11-28,If found: publication dates/units recorded separately,Corridor relevance narrative only if sourced,Empirical OD sampling weights
