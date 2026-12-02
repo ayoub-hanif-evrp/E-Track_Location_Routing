@@ -50,6 +50,17 @@ def main() -> int:
         ("R-T29", "supplementary", "tables/results/R-T29_limit_witness_escalation.csv", "P0.3", "escalation"),
         ("R-T30", "supplementary", "tables/results/R-T30_parameter_provenance.csv", "referee provenance", "extended"),
         ("R-T31", "supplementary", "tables/results/R-T31_matched_corrected_primary_subset.csv", "P3 subset", "matched corrected"),
+        ("R-Fig15", "main", "figures/results/R-Figure15_reserve_sensitivity.png", "build_referee_2026_11_29_packaging.py", "P1.1 reserve"),
+        ("R-Fig16", "main", "figures/results/R-Figure16_hot_respiration.png", "build_referee_2026_11_29_packaging.py", "P1.2 hot thermal"),
+        ("R-Fig17", "supplementary", "figures/results/R-Figure17_charge_derate.png", "build_referee_2026_11_29_packaging.py", "P1.3 derate"),
+        ("R-Fig18", "supplementary", "figures/results/R-Figure18_combined_adverse.png", "build_referee_2026_11_29_packaging.py", "P1.4 combined"),
+        ("R-Fig19", "main", "figures/results/R-Figure19_corrected_224_coverage.png", "build_referee_2026_11_29_packaging.py", "P3 corrected 224"),
+        ("R-T34", "main", "tables/results/R-T34_reserve_sensitivity.csv", "run_referee_2026_11_29_p1_families.py", "reserve sensitivity (renamed)"),
+        ("R-T35", "main", "tables/results/R-T35_hot_thermal_family.csv", "run_referee_2026_11_29_p1_families.py", "hot thermal"),
+        ("R-T36", "supplementary", "tables/results/R-T36_charge_envelope_derate.csv", "run_referee_2026_11_29_p1_families.py", "charge derate"),
+        ("R-T37", "main", "tables/results/R-T37_matched_corrected_224_panel.csv", "run_referee_2026_11_29_p3_authoritative_registry.py", "corrected 224"),
+        ("R-T37b", "main", "tables/results/R-T37b_corrected_224_coverage.csv", "run_referee_2026_11_29_p3_authoritative_registry.py", "corrected 224 coverage"),
+        ("R-T38", "supplementary", "tables/results/R-T38_combined_adverse.csv", "run_referee_2026_11_29_p14_combined.py", "combined adverse"),
         ("R-T00", "meta", "tables/results/R-T00_figure_table_catalog.csv", "build_referee_catalog*", "this catalog"),
     ]
     out = []

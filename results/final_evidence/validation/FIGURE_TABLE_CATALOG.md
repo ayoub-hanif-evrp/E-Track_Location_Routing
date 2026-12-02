@@ -1,6 +1,6 @@
 # Figure / table catalog (referee campaign 2026-11-28)
 
-Present: **30 / 30** (paths corrected to actual filenames).
+Present: **41 / 41** (paths corrected to actual filenames).
 
 | ID | Role | Path | Status |
 |---|---|---|---|
@@ -33,4 +33,15 @@ Present: **30 / 30** (paths corrected to actual filenames).
 | R-T29 | supplementary | `tables/results/R-T29_limit_witness_escalation.csv` | present |
 | R-T30 | supplementary | `tables/results/R-T30_parameter_provenance.csv` | present |
 | R-T31 | supplementary | `tables/results/R-T31_matched_corrected_primary_subset.csv` | present |
+| R-Fig15 | main | `figures/results/R-Figure15_reserve_sensitivity.png` | present |
+| R-Fig16 | main | `figures/results/R-Figure16_hot_respiration.png` | present |
+| R-Fig17 | supplementary | `figures/results/R-Figure17_charge_derate.png` | present |
+| R-Fig18 | supplementary | `figures/results/R-Figure18_combined_adverse.png` | present |
+| R-Fig19 | main | `figures/results/R-Figure19_corrected_224_coverage.png` | present |
+| R-T34 | main | `tables/results/R-T34_reserve_sensitivity.csv` | present |
+| R-T35 | main | `tables/results/R-T35_hot_thermal_family.csv` | present |
+| R-T36 | supplementary | `tables/results/R-T36_charge_envelope_derate.csv` | present |
+| R-T37 | main | `tables/results/R-T37_matched_corrected_224_panel.csv` | present |
+| R-T37b | main | `tables/results/R-T37b_corrected_224_coverage.csv` | present |
+| R-T38 | supplementary | `tables/results/R-T38_combined_adverse.csv` | present |
 | R-T00 | meta | `tables/results/R-T00_figure_table_catalog.csv` | present |

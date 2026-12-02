@@ -28,4 +28,15 @@ R-T28,supplementary,tables/results/R-T28_payload_envelope.csv,payload envelope,â
 R-T29,supplementary,tables/results/R-T29_limit_witness_escalation.csv,P0.3,escalation,True,present
 R-T30,supplementary,tables/results/R-T30_parameter_provenance.csv,referee provenance,extended,True,present
 R-T31,supplementary,tables/results/R-T31_matched_corrected_primary_subset.csv,P3 subset,matched corrected,True,present
+R-Fig15,main,figures/results/R-Figure15_reserve_sensitivity.png,build_referee_2026_11_29_packaging.py,P1.1 reserve,True,present
+R-Fig16,main,figures/results/R-Figure16_hot_respiration.png,build_referee_2026_11_29_packaging.py,P1.2 hot thermal,True,present
+R-Fig17,supplementary,figures/results/R-Figure17_charge_derate.png,build_referee_2026_11_29_packaging.py,P1.3 derate,True,present
+R-Fig18,supplementary,figures/results/R-Figure18_combined_adverse.png,build_referee_2026_11_29_packaging.py,P1.4 combined,True,present
+R-Fig19,main,figures/results/R-Figure19_corrected_224_coverage.png,build_referee_2026_11_29_packaging.py,P3 corrected 224,True,present
+R-T34,main,tables/results/R-T34_reserve_sensitivity.csv,run_referee_2026_11_29_p1_families.py,reserve sensitivity (renamed),True,present
+R-T35,main,tables/results/R-T35_hot_thermal_family.csv,run_referee_2026_11_29_p1_families.py,hot thermal,True,present
+R-T36,supplementary,tables/results/R-T36_charge_envelope_derate.csv,run_referee_2026_11_29_p1_families.py,charge derate,True,present
+R-T37,main,tables/results/R-T37_matched_corrected_224_panel.csv,run_referee_2026_11_29_p3_authoritative_registry.py,corrected 224,True,present
+R-T37b,main,tables/results/R-T37b_corrected_224_coverage.csv,run_referee_2026_11_29_p3_authoritative_registry.py,corrected 224 coverage,True,present
+R-T38,supplementary,tables/results/R-T38_combined_adverse.csv,run_referee_2026_11_29_p14_combined.py,combined adverse,True,present
 R-T00,meta,tables/results/R-T00_figure_table_catalog.csv,build_referee_catalog*,this catalog,True,present

@@ -14,7 +14,7 @@ Never regenerate the manifest immediately before verification merely to clear mi
 
 ## This run
 
-- Artifacts listed: **463**
+- Artifacts listed: **771**
 - Failures: **0**
 - Passed: **True**
 
