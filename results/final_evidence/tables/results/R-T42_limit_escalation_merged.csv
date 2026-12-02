@@ -1,0 +1,7 @@
+key,vehicle_key,od_id,budget,solver_status,certification_status,operationally_served,charge_min,wait_min,source_table,precedence
+eactros_600|casa_agadir|p10000|s50,eactros_600,casa_agadir,escalation_120s,OPTIMAL,verified_feasible,True,74.0,0.0,R-T29_limit_witness_escalation,2
+eactros_600|casa_agadir|p10000|s70,eactros_600,casa_agadir,escalation_600s,OPTIMAL,verified_feasible,True,52.0,0.0,R-T29_limit_witness_escalation,2
+eactros_600|casa_agadir|p10000|s60,eactros_600,casa_agadir,escalation_600s,OPTIMAL,verified_feasible,True,64.0,0.0,R-T29_limit_witness_escalation,2
+eactros_600|casa_agadir|p10000|s80,eactros_600,casa_agadir,escalation_600s,OPTIMAL,verified_feasible,True,42.0,4.0,R-T29_limit_witness_escalation,2
+eactros_600|casa_tangier|p10000|s80,eactros_600,casa_tangier,escalation_600s,OPTIMAL,verified_feasible,True,16.0,30.0,R-T29_limit_witness_escalation,2
+eactros_600|casa_agadir|settat_singleton,eactros_600,casa_agadir,settat_casa_agadir_escalate,OPTIMAL,verified_feasible,True,,,R-T04_settat_budget_outcomes,2

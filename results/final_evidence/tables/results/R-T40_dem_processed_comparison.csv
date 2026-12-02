@@ -1,0 +1,4 @@
+od_id,cert_stored,min_soc_stored,charge_min_stored,cert_glo30_ma30,min_soc_glo30_ma30,charge_min_glo30_ma30,cert_glo30_ma90,min_soc_glo30_ma90,charge_min_glo30_ma90,delta_min_soc_pp_ma30,delta_min_soc_pp_ma90
+agadir_casa,verified_feasible,0.1131299305059438,16.0,restricted_discrete_infeasible,,,restricted_discrete_infeasible,,,,
+casa_agadir,verified_feasible,0.118226345997014,64.0,restricted_discrete_infeasible,,,restricted_discrete_infeasible,,,,
+casa_marrakech,verified_feasible,0.1146456991040628,16.0,verified_feasible,0.1143533604213288,18.0,verified_feasible,0.1173450082259434,18.0,-0.029233868273399743,0.26993091218806

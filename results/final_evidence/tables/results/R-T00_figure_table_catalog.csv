@@ -40,3 +40,13 @@ R-T37,main,tables/results/R-T37_matched_corrected_224_panel.csv,run_referee_2026
 R-T37b,main,tables/results/R-T37b_corrected_224_coverage.csv,run_referee_2026_11_29_p3_authoritative_registry.py,corrected 224 coverage,True,present
 R-T38,supplementary,tables/results/R-T38_combined_adverse.csv,run_referee_2026_11_29_p14_combined.py,combined adverse,True,present
 R-T00,meta,tables/results/R-T00_figure_table_catalog.csv,build_referee_catalog*,this catalog,True,present
+R-T39,main,tables/results/R-T39_weather_expanded_comparison.csv,build_mandatory_completion_packaging.py,M1 expanded weather,True,present
+R-T40,main,tables/results/R-T40_dem_processed_comparison.csv,build_mandatory_completion_packaging.py,M2 processed DEM,True,present
+R-T41,supplementary,tables/results/R-T41_vehicle_physics_sensitivity.csv,build_mandatory_completion_packaging.py,M4 vehicle sensitivity,True,present
+R-T42,supplementary,tables/results/R-T42_limit_escalation_merged.csv,build_mandatory_completion_packaging.py,M5 escalation merge,True,present
+R-T43,main,tables/results/R-T43_corrected_hot_respiration.csv,build_mandatory_completion_packaging.py,M3 corrected hot/respiration,True,present
+R-Fig20,main,figures/results/R-Figure20_weather_assignment_map.png,build_mandatory_completion_packaging.py,M1 weather map,True,present
+R-Fig21,supplementary,figures/results/R-Figure21_weather_expanded_deltas.png,build_mandatory_completion_packaging.py,M1 weather deltas,True,present
+R-Fig22,main,figures/results/R-Figure22_dem_processed_comparison.png,build_mandatory_completion_packaging.py,M2 DEM comparison,True,present
+R-Fig23,supplementary,figures/results/R-Figure23_vehicle_physics_sensitivity.png,build_mandatory_completion_packaging.py,M4 sensitivity,True,present
+R-Fig24,supplementary,figures/results/R-Figure24_escalation_soc_ladder.png,build_mandatory_completion_packaging.py,escalation SOC ladder,True,present

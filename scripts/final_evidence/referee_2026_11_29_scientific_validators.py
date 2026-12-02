@@ -150,6 +150,78 @@ def main() -> int:
     else:
         checks.append(check("p21_weather_acquired", False, "missing"))
 
+    # --- Mandatory completion M1–M5 (2026-12-02) ---
+    # Expanded weather must load through the solver loader with 8 points.
+    try:
+        cfgx = dict(cfg)
+        cfgx["energy_pilot_config"] = "configs/energy/pilot_scenarios_expanded.yaml"
+        wx = load_weather(cfgx, weather_id="hot", root=ROOT)
+        checks.append(check("m1_expanded_weather_8_points", len(wx.points) == 8, len(wx.points)))
+        checks.append(check("m1_expanded_nearest_tangier",
+                            wx.nearest(35.75, -5.83).point_id == "tangier_north",
+                            wx.nearest(35.75, -5.83).point_id))
+    except Exception as exc:  # noqa: BLE001
+        checks.append(check("m1_expanded_weather_8_points", False, f"{type(exc).__name__}: {exc}"))
+
+    m1f = OUT / "m1_weather_expanded.csv"
+    if m1f.exists():
+        df = pd.read_csv(m1f)
+        checks.append(check("m1_eight_cells_present", len(df) == 8, len(df)))
+        reasons = (df["physical_failure_reason"] if "physical_failure_reason" in df.columns
+                   else pd.Series([None] * len(df), index=df.index))
+        unexplained = df[(df["certification_status"] != "verified_feasible") & (reasons.isna())]
+        checks.append(check("m1_no_unexplained_failure", len(unexplained) == 0, len(unexplained)))
+    else:
+        checks.append(check("m1_eight_cells_present", False, "missing"))
+
+    dem30 = ROOT / "data/processed/multiroute/elevation_glo30_ma30"
+    dem90 = ROOT / "data/processed/multiroute/elevation_glo30_ma90"
+    stored = ROOT / "data/processed/multiroute/elevation"
+    n_stored = len(list(stored.glob("arc_*.json")))
+    checks.append(check("m2_processed_dem_dirs_complete",
+                        len(list(dem30.glob("arc_*.json"))) == n_stored
+                        and len(list(dem90.glob("arc_*.json"))) == n_stored,
+                        {"stored": n_stored, "ma30": len(list(dem30.glob("arc_*.json"))),
+                         "ma90": len(list(dem90.glob("arc_*.json")))}))
+    m2f = OUT / "m2_dem_processed.csv"
+    if m2f.exists():
+        df = pd.read_csv(m2f)
+        checks.append(check("m2_nine_cells_present", len(df) == 9, len(df)))
+    else:
+        checks.append(check("m2_nine_cells_present", False, "missing"))
+
+    # M3: the formerly unexplained Volvo failure must now be certified or explained.
+    m3f = OUT / "m3_hot_resp_rerun.csv"
+    if m3f.exists():
+        df = pd.read_csv(m3f)
+        v = df[(df["vehicle_key"] == "volvo_475") & (df["thermal_tag"] == "hot_tx_resp")]
+        ok = len(v) == 1 and (
+            v.iloc[0]["certification_status"] == "verified_feasible"
+            or ("physical_failure_reason" in v.columns and pd.notna(v.iloc[0]["physical_failure_reason"]))
+        )
+        checks.append(check("m3_volvo_hot_resp_explained", bool(ok),
+                            v.iloc[0]["certification_status"] if len(v) else "missing cell"))
+    else:
+        checks.append(check("m3_volvo_hot_resp_explained", False, "missing"))
+
+    # M4: treatments must carry distinct preparation fingerprints (no no-ops).
+    m4f = OUT / "m4_vehicle_sensitivity.csv"
+    if m4f.exists():
+        df = pd.read_csv(m4f)
+        fps = df["preparation_fingerprint_sha256"].astype(str)
+        checks.append(check("m4_treatments_fingerprint_distinct",
+                            len(set(fps)) == len(fps), len(fps)))
+    else:
+        checks.append(check("m4_treatments_fingerprint_distinct", False, "missing"))
+
+    # Negative tests must all pass.
+    nrep = OUT / "validator_negative_tests_report.json"
+    if nrep.exists():
+        nr = json.loads(nrep.read_text(encoding="utf-8"))
+        checks.append(check("m5_validator_negative_tests_pass", bool(nr.get("all_passed")), nr.get("all_passed")))
+    else:
+        checks.append(check("m5_validator_negative_tests_pass", False, "missing"))
+
     all_pass = all(c["passed"] for c in checks)
     report = {"all_passed": all_pass, "n_checks": len(checks), "checks": checks}
     path = OUT / "scientific_validation_report.json"
