@@ -1,0 +1,13 @@
+od_id,weather_points_mode,route_km,assigned_points,dominant_point,dominant_share,mean_distance_to_assigned_point_km,share_casablanca_end,share_rabat_north,share_tangier_north,share_fes_east,share_agadir_end,share_marrakech_mid,share_benguerir_mid,share_settat_mid
+casa_tangier,pilot,348.3627217981987,casablanca_end,casablanca_end,1.0,142.4929566046453,1.0,,,,,,,
+casa_tangier,expanded,348.3627217981987,"casablanca_end,rabat_north,tangier_north",rabat_north,0.48433982130440056,42.584550338835015,0.16762523200822035,0.48433982130440056,0.3480349466873802,,,,,
+tangier_casa,pilot,361.75957616330646,casablanca_end,casablanca_end,1.0,139.72903579500087,1.0,,,,,,,
+tangier_casa,expanded,361.75957616330646,"casablanca_end,rabat_north,tangier_north",rabat_north,0.4646339643099424,41.68880793037191,0.1942984116602916,0.4646339643099424,0.3410676240297712,,,,,
+fes_rabat,pilot,203.7932064086801,casablanca_end,casablanca_end,1.0,162.30021889441815,1.0,,,,,,,
+fes_rabat,expanded,203.7932064086801,"fes_east,rabat_north",fes_east,0.5224579820366203,43.47590604287386,,0.4775420179633786,,0.5224579820366203,,,,
+casa_agadir,pilot,446.1938992225945,"agadir_end,casablanca_end,marrakech_mid",marrakech_mid,0.46522579857418345,57.93393461533834,0.27330074792709186,,,,0.2614734534987261,0.46522579857418345,,
+casa_agadir,expanded,446.1938992225945,"agadir_end,benguerir_mid,casablanca_end,marrakech_mid,settat_mid",marrakech_mid,0.2851649941690878,38.879541737035474,0.08161800656938684,,,,0.2614734534987261,0.2851649941690878,0.18704594720392584,0.18469759855887555
+casa_marrakech,pilot,237.3313921432966,"casablanca_end,marrakech_mid",casablanca_end,0.5089685749112736,54.93012769650124,0.5089685749112736,,,,,0.49103142508872655,,
+casa_marrakech,expanded,237.3313921432966,"benguerir_mid,casablanca_end,marrakech_mid,settat_mid",benguerir_mid,0.34865092867522013,19.257396695647508,0.1534455946560235,,,,,0.1548097201331758,0.34865092867522013,0.3430937565355806
+casa_rabat,pilot,103.10944678048912,casablanca_end,casablanca_end,1.0,38.44618466140093,1.0,,,,,,,
+casa_rabat,expanded,103.10944678048912,"casablanca_end,rabat_north",casablanca_end,0.5663339673304101,19.9460164383022,0.5663339673304101,0.4336660326695888,,,,,,

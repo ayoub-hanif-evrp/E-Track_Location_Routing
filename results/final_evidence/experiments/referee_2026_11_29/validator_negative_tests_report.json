@@ -1,0 +1,31 @@
+{
+ "suite": "referee_2026_11_29_validator_negative_tests",
+ "all_passed": true,
+ "results": [
+  {
+   "negative_test": "wrong_reserve_detected",
+   "passed": true,
+   "detail": "E_min inconsistent with soc_min in corrupted copy"
+  },
+  {
+   "negative_test": "unknown_weather_detected",
+   "passed": true,
+   "detail": "'warm' raised KeyError"
+  },
+  {
+   "negative_test": "missing_trace_detected",
+   "passed": true,
+   "detail": "nonexistent trace_path rejected"
+  },
+  {
+   "negative_test": "treatment_fingerprints_distinct",
+   "passed": true,
+   "detail": "5 distinct fingerprints over 5 treatments"
+  },
+  {
+   "negative_test": "noop_treatment_detected",
+   "passed": true,
+   "detail": "duplicated fingerprint across treatments rejected"
+  }
+ ]
+}

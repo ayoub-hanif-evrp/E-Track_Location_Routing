@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "n_checks": 15,
+  "n_checks": 24,
   "checks": [
     {
       "check_id": "unknown_weather_rejected",
@@ -95,6 +95,55 @@
       "check_id": "p21_weather_acquired",
       "passed": true,
       "detail": "acquired"
+    },
+    {
+      "check_id": "m1_expanded_weather_8_points",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check_id": "m1_expanded_nearest_tangier",
+      "passed": true,
+      "detail": "tangier_north"
+    },
+    {
+      "check_id": "m1_eight_cells_present",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check_id": "m1_no_unexplained_failure",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check_id": "m2_processed_dem_dirs_complete",
+      "passed": true,
+      "detail": {
+        "stored": 247,
+        "ma30": 247,
+        "ma90": 247
+      }
+    },
+    {
+      "check_id": "m2_nine_cells_present",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "check_id": "m3_volvo_hot_resp_explained",
+      "passed": true,
+      "detail": "verified_feasible"
+    },
+    {
+      "check_id": "m4_treatments_fingerprint_distinct",
+      "passed": true,
+      "detail": 5
+    },
+    {
+      "check_id": "m5_validator_negative_tests_pass",
+      "passed": true,
+      "detail": true
     }
   ]
 }

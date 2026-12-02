@@ -33,3 +33,14 @@
 - [x] Treatment-aware executable validators (15/15)
 - [x] LF remanifest (771 artifacts verified locally) + executable validation 42/42 + scientific validators 15/15
 - [ ] GitHub Actions green on exact final commit (checked after push; URL in final delivery message)
+
+<!-- MANDATORY_COMPLETION_2026_12_02 -->
+## Mandatory completion checklist (2026-12-02)
+
+- [x] M1 expanded ERA5 points integrated + matched solver comparison + assignment map/stats
+- [x] M2 30/90 m processed DEM profiles generated + paired mission reoptimization (9 ≤ 12)
+- [x] M3 first-failure diagnosis: stale-table fingerprint defect; corrected reruns (R-T43)
+- [x] M4 CdA/Crr/eta/aux/cruise + terrain/weather typed inputs; toy reserve + negative replay tests
+- [x] M5 escalation merge, Settat/Benguerir reconciliation, canonical workflows, negative validators, verified refs
+- [ ] Optional cool tx+resp cells (deferred_with_scope_restriction)
+<!-- MANDATORY_COMPLETION_2026_12_02 -->

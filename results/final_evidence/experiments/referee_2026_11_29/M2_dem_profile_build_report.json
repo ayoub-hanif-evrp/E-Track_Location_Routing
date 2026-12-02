@@ -1,0 +1,2004 @@
+{
+ "protocol": "P2_2_dem_processing_protocol.md (30 m densify; MA30 nominal; MA90 sensitivity)",
+ "tiles": [
+  "Copernicus_DSM_COG_10_N30_00_W010_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N31_00_W008_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N31_00_W009_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N31_00_W010_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N32_00_W008_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N32_00_W009_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N33_00_W005_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N33_00_W006_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N33_00_W007_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N33_00_W008_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N34_00_W002_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N34_00_W003_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N34_00_W004_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N34_00_W005_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N34_00_W007_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N35_00_W006_00_DEM.tif",
+  "Copernicus_DSM_COG_10_N35_00_W007_00_DEM.tif"
+ ],
+ "n_arcs": 247,
+ "total_length_km": 7344.205820416135,
+ "arcs_with_nan_filled": 0,
+ "total_nan_filled": 0,
+ "rows": [
+  {
+   "arc_file": "arc_00b36256c8d17570.json",
+   "n_samples_30m": 24,
+   "length_m": 665.3195439655515,
+   "stored_length_m": 665.7372572932213,
+   "n_valid": 24,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_00b74ce4d750ec99.json",
+   "n_samples_30m": 638,
+   "length_m": 19088.15948183742,
+   "stored_length_m": 19088.170761536527,
+   "n_valid": 638,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0186d2a7da7f7598.json",
+   "n_samples_30m": 1472,
+   "length_m": 44127.323695549414,
+   "stored_length_m": 44128.01420724478,
+   "n_valid": 1472,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_01e273d95c0e4845.json",
+   "n_samples_30m": 1057,
+   "length_m": 31670.7338104601,
+   "stored_length_m": 31672.68164536414,
+   "n_valid": 1057,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0340686316ce0f9a.json",
+   "n_samples_30m": 2199,
+   "length_m": 65923.97692145646,
+   "stored_length_m": 65928.4628344694,
+   "n_valid": 2199,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0413dbadb7cd0297.json",
+   "n_samples_30m": 1408,
+   "length_m": 42163.92940403184,
+   "stored_length_m": 42206.399157279935,
+   "n_valid": 1408,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_046cb8ccd1b907c9.json",
+   "n_samples_30m": 8080,
+   "length_m": 242346.75147666337,
+   "stored_length_m": 242366.35396818392,
+   "n_valid": 8080,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_053ec887db0140a6.json",
+   "n_samples_30m": 495,
+   "length_m": 14763.929493646821,
+   "stored_length_m": 14804.287854780176,
+   "n_valid": 495,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0550e492c7613cab.json",
+   "n_samples_30m": 323,
+   "length_m": 9635.869136074958,
+   "stored_length_m": 9635.869166270124,
+   "n_valid": 323,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_055325342c79924d.json",
+   "n_samples_30m": 3487,
+   "length_m": 104549.30500421602,
+   "stored_length_m": 104553.43044778067,
+   "n_valid": 3487,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_055b2665ca0e9176.json",
+   "n_samples_30m": 137,
+   "length_m": 4072.551885634949,
+   "stored_length_m": 4073.3784635314014,
+   "n_valid": 137,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_05cf9aae7fb1ef7d.json",
+   "n_samples_30m": 1577,
+   "length_m": 47260.56030735445,
+   "stored_length_m": 47272.89845740599,
+   "n_valid": 1577,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_05e7fec36e81ae86.json",
+   "n_samples_30m": 92,
+   "length_m": 2665.4768582981515,
+   "stored_length_m": 2707.998512945641,
+   "n_valid": 92,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_06bbbd87ed8dcf94.json",
+   "n_samples_30m": 3494,
+   "length_m": 104754.62218139562,
+   "stored_length_m": 104770.78241223967,
+   "n_valid": 3494,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_06d718f750a23351.json",
+   "n_samples_30m": 1683,
+   "length_m": 50424.70010723032,
+   "stored_length_m": 50460.05790396148,
+   "n_valid": 1683,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0843e83737365446.json",
+   "n_samples_30m": 1344,
+   "length_m": 40279.942117978986,
+   "stored_length_m": 40280.202187996765,
+   "n_valid": 1344,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_089767763aba174b.json",
+   "n_samples_30m": 7,
+   "length_m": 173.5439562296165,
+   "stored_length_m": 173.65515523289085,
+   "n_valid": 7,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0b71618dd4f3b296.json",
+   "n_samples_30m": 11,
+   "length_m": 279.15040428766684,
+   "stored_length_m": 279.15040437688697,
+   "n_valid": 11,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0d534c60356a7ee2.json",
+   "n_samples_30m": 5,
+   "length_m": 112.69371552138705,
+   "stored_length_m": 112.69371552054527,
+   "n_valid": 5,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0d5c9d61059cc4a4.json",
+   "n_samples_30m": 838,
+   "length_m": 25062.464463165925,
+   "stored_length_m": 25100.047034047453,
+   "n_valid": 838,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0dc4a18c13cad5fa.json",
+   "n_samples_30m": 1509,
+   "length_m": 45227.49395637113,
+   "stored_length_m": 45228.36401418502,
+   "n_valid": 1509,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0e3a485ac26b106d.json",
+   "n_samples_30m": 4771,
+   "length_m": 143074.77562248523,
+   "stored_length_m": 143086.3660304705,
+   "n_valid": 4771,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_0ffb39154b793868.json",
+   "n_samples_30m": 73,
+   "length_m": 2135.341158708068,
+   "stored_length_m": 2147.697085085202,
+   "n_valid": 73,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_11af455c4cf87461.json",
+   "n_samples_30m": 84,
+   "length_m": 2448.4675224355474,
+   "stored_length_m": 2467.2107356985707,
+   "n_valid": 84,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_130edc6492ac6e65.json",
+   "n_samples_30m": 6455,
+   "length_m": 193567.6869864925,
+   "stored_length_m": 193597.79747020768,
+   "n_valid": 6455,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_13900b947bef0c47.json",
+   "n_samples_30m": 81,
+   "length_m": 2360.49735162608,
+   "stored_length_m": 2395.6186990131623,
+   "n_valid": 81,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_14ab575bb4d2ef63.json",
+   "n_samples_30m": 747,
+   "length_m": 22344.58424019835,
+   "stored_length_m": 22352.52349851331,
+   "n_valid": 747,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_16333ecf893c3c88.json",
+   "n_samples_30m": 2175,
+   "length_m": 65169.745630462254,
+   "stored_length_m": 65209.93802054473,
+   "n_valid": 2175,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_1862deac4f37c0b8.json",
+   "n_samples_30m": 42,
+   "length_m": 1224.5978840098414,
+   "stored_length_m": 1224.6012898920517,
+   "n_valid": 42,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_187dd698bdb07df5.json",
+   "n_samples_30m": 817,
+   "length_m": 24443.996433563556,
+   "stored_length_m": 24475.835147223665,
+   "n_valid": 817,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_18a961f600044024.json",
+   "n_samples_30m": 17,
+   "length_m": 475.4141061900492,
+   "stored_length_m": 475.4141367090886,
+   "n_valid": 17,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_1c091b897dbf71d9.json",
+   "n_samples_30m": 2485,
+   "length_m": 74435.65583388924,
+   "stored_length_m": 74502.05337999557,
+   "n_valid": 2485,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_1c5335b535918fef.json",
+   "n_samples_30m": 407,
+   "length_m": 12156.877557893446,
+   "stored_length_m": 12170.252995825364,
+   "n_valid": 407,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_1d11dcfef628a74e.json",
+   "n_samples_30m": 161,
+   "length_m": 4780.088729606105,
+   "stored_length_m": 4783.008509607332,
+   "n_valid": 161,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_1dd4d523ca84a195.json",
+   "n_samples_30m": 2727,
+   "length_m": 81719.8217777672,
+   "stored_length_m": 81761.72801040315,
+   "n_valid": 2727,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_1de2327b7b379701.json",
+   "n_samples_30m": 1157,
+   "length_m": 34643.464758955684,
+   "stored_length_m": 34652.22946244807,
+   "n_valid": 1157,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_1f088ba1d810df95.json",
+   "n_samples_30m": 59,
+   "length_m": 1716.3615404857505,
+   "stored_length_m": 1716.361542714929,
+   "n_valid": 59,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_2042f1d4ee1c16d0.json",
+   "n_samples_30m": 5640,
+   "length_m": 169138.0241796502,
+   "stored_length_m": 169141.74937762303,
+   "n_valid": 5640,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_20896f3f7d129604.json",
+   "n_samples_30m": 507,
+   "length_m": 15151.464755221446,
+   "stored_length_m": 15151.985410291945,
+   "n_valid": 507,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_223f62c7e05b2e88.json",
+   "n_samples_30m": 1970,
+   "length_m": 59048.351890839134,
+   "stored_length_m": 59054.857371009304,
+   "n_valid": 1970,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_22679b463c79d522.json",
+   "n_samples_30m": 1982,
+   "length_m": 59423.12403071091,
+   "stored_length_m": 59429.18538887702,
+   "n_valid": 1982,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_23105fc0e2614640.json",
+   "n_samples_30m": 23,
+   "length_m": 641.0911595015536,
+   "stored_length_m": 641.091891234902,
+   "n_valid": 23,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_252ddde7b1a9bd3b.json",
+   "n_samples_30m": 7,
+   "length_m": 167.83627987544048,
+   "stored_length_m": 168.19603647803888,
+   "n_valid": 7,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_25866c1e438ae3ab.json",
+   "n_samples_30m": 23,
+   "length_m": 639.8293391412608,
+   "stored_length_m": 639.8293484627654,
+   "n_valid": 23,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_269c6dce38729786.json",
+   "n_samples_30m": 41,
+   "length_m": 1181.4559935260065,
+   "stored_length_m": 1181.4688515986209,
+   "n_valid": 41,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_2707e93f48dbb6e6.json",
+   "n_samples_30m": 1057,
+   "length_m": 31640.96178651142,
+   "stored_length_m": 31675.757005459534,
+   "n_valid": 1057,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_27335a07cb2eb20f.json",
+   "n_samples_30m": 403,
+   "length_m": 12047.409391587875,
+   "stored_length_m": 12047.666554038673,
+   "n_valid": 403,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_27a8aaa6239dba90.json",
+   "n_samples_30m": 241,
+   "length_m": 7192.293118170232,
+   "stored_length_m": 7198.545080540646,
+   "n_valid": 241,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_2827b0986873a70f.json",
+   "n_samples_30m": 274,
+   "length_m": 8151.151046816216,
+   "stored_length_m": 8173.089673788309,
+   "n_valid": 274,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_28edb61ee5e121ca.json",
+   "n_samples_30m": 2,
+   "length_m": 18.302847704012784,
+   "stored_length_m": 18.302847704012784,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_29d7bc65d6fcb9bc.json",
+   "n_samples_30m": 2,
+   "length_m": 22.30476117413504,
+   "stored_length_m": 22.30476117413504,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_2a5a3a9310417960.json",
+   "n_samples_30m": 208,
+   "length_m": 6202.678150727366,
+   "stored_length_m": 6202.695531890774,
+   "n_valid": 208,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_2eb93792e23b6a34.json",
+   "n_samples_30m": 870,
+   "length_m": 26029.629065218465,
+   "stored_length_m": 26058.194941328144,
+   "n_valid": 870,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_2fe5f3435d7b9912.json",
+   "n_samples_30m": 422,
+   "length_m": 12593.64095040213,
+   "stored_length_m": 12617.860175059868,
+   "n_valid": 422,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_30419c7afaf15769.json",
+   "n_samples_30m": 1479,
+   "length_m": 44319.68845051684,
+   "stored_length_m": 44338.77692657503,
+   "n_valid": 1479,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_31919d990a9ba670.json",
+   "n_samples_30m": 46,
+   "length_m": 1345.2558626094815,
+   "stored_length_m": 1348.276309296453,
+   "n_valid": 46,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3216e9f77b307d30.json",
+   "n_samples_30m": 4,
+   "length_m": 62.164069404448554,
+   "stored_length_m": 62.16406940415555,
+   "n_valid": 4,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_343a5225681579e5.json",
+   "n_samples_30m": 187,
+   "length_m": 5552.082654143608,
+   "stored_length_m": 5552.090027781946,
+   "n_valid": 187,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_34563e9b1eb8f107.json",
+   "n_samples_30m": 8,
+   "length_m": 191.80589671620154,
+   "stored_length_m": 197.49165709222433,
+   "n_valid": 8,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_34a0c1eb7a51b29b.json",
+   "n_samples_30m": 192,
+   "length_m": 5708.345914055725,
+   "stored_length_m": 5717.58972755261,
+   "n_valid": 192,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_34b8f58ea6c2943e.json",
+   "n_samples_30m": 3855,
+   "length_m": 115602.83602054058,
+   "stored_length_m": 115611.97839367288,
+   "n_valid": 3855,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_36c879c18252a8e1.json",
+   "n_samples_30m": 636,
+   "length_m": 19027.670804804424,
+   "stored_length_m": 19036.938283938412,
+   "n_valid": 636,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_37635776ac7d5894.json",
+   "n_samples_30m": 893,
+   "length_m": 26730.814752244518,
+   "stored_length_m": 26744.853821161112,
+   "n_valid": 893,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_37bab0d07d8eea08.json",
+   "n_samples_30m": 2112,
+   "length_m": 63316.10129340054,
+   "stored_length_m": 63317.2542447995,
+   "n_valid": 2112,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_380d6ebcd7ae9bfa.json",
+   "n_samples_30m": 29,
+   "length_m": 826.18417245287,
+   "stored_length_m": 826.1841727628145,
+   "n_valid": 29,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3a9b4ca0832d3f40.json",
+   "n_samples_30m": 1455,
+   "length_m": 43598.42455889969,
+   "stored_length_m": 43599.90931908364,
+   "n_valid": 1455,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3b78e8ce5e0c6706.json",
+   "n_samples_30m": 77,
+   "length_m": 2239.789681551215,
+   "stored_length_m": 2256.0231083176095,
+   "n_valid": 77,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3d491b384a44b733.json",
+   "n_samples_30m": 1105,
+   "length_m": 33095.35935822484,
+   "stored_length_m": 33096.18484771682,
+   "n_valid": 1105,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3d61458cc1284f47.json",
+   "n_samples_30m": 3460,
+   "length_m": 103743.75649332204,
+   "stored_length_m": 103752.69226861754,
+   "n_valid": 3460,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3dc24f57445af2c0.json",
+   "n_samples_30m": 948,
+   "length_m": 28357.165922500328,
+   "stored_length_m": 28402.98409211518,
+   "n_valid": 948,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3ebc41b13dc6ecf2.json",
+   "n_samples_30m": 843,
+   "length_m": 25237.065214349244,
+   "stored_length_m": 25258.017111808877,
+   "n_valid": 843,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3f56b573321a722d.json",
+   "n_samples_30m": 12,
+   "length_m": 307.95258139385027,
+   "stored_length_m": 307.95258750051005,
+   "n_valid": 12,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3f61b3521bc7223b.json",
+   "n_samples_30m": 1056,
+   "length_m": 31626.635866611206,
+   "stored_length_m": 31637.518332606913,
+   "n_valid": 1056,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3f6dc510c3c62fcf.json",
+   "n_samples_30m": 2,
+   "length_m": 6.262401144449629,
+   "stored_length_m": 6.262401144449629,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_3fc5a88045e512ea.json",
+   "n_samples_30m": 73,
+   "length_m": 2150.3012083266044,
+   "stored_length_m": 2160.4818515284433,
+   "n_valid": 73,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_40d077532da4df80.json",
+   "n_samples_30m": 43,
+   "length_m": 1229.4941662922254,
+   "stored_length_m": 1235.3163402196024,
+   "n_valid": 43,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4590b53b7f5fa9a9.json",
+   "n_samples_30m": 170,
+   "length_m": 5063.75232357808,
+   "stored_length_m": 5067.842196684952,
+   "n_valid": 170,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_46881871a686f8c9.json",
+   "n_samples_30m": 58,
+   "length_m": 1660.7272300665775,
+   "stored_length_m": 1688.6357782404416,
+   "n_valid": 58,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_46c935503ad3a423.json",
+   "n_samples_30m": 987,
+   "length_m": 29561.007388642916,
+   "stored_length_m": 29572.224727089255,
+   "n_valid": 987,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_47d2df5d0b1ed918.json",
+   "n_samples_30m": 10289,
+   "length_m": 308593.88908492087,
+   "stored_length_m": 308619.0546951094,
+   "n_valid": 10289,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4a2676c64cd281fe.json",
+   "n_samples_30m": 2,
+   "length_m": 15.383401691863847,
+   "stored_length_m": 15.383401691863847,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4a4de54990ffef7b.json",
+   "n_samples_30m": 2482,
+   "length_m": 74406.61076941722,
+   "stored_length_m": 74407.94543393658,
+   "n_valid": 2482,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4a54229937231a6c.json",
+   "n_samples_30m": 198,
+   "length_m": 5879.284256372868,
+   "stored_length_m": 5887.271739207052,
+   "n_valid": 198,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4b7270c1cc8daeed.json",
+   "n_samples_30m": 3928,
+   "length_m": 117699.62543991028,
+   "stored_length_m": 117785.96834606973,
+   "n_valid": 3928,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4ba8823a905d8513.json",
+   "n_samples_30m": 741,
+   "length_m": 22194.415829186524,
+   "stored_length_m": 22194.56561913221,
+   "n_valid": 741,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4be698d7be7a09cf.json",
+   "n_samples_30m": 120,
+   "length_m": 3556.933291484568,
+   "stored_length_m": 3560.405878989169,
+   "n_valid": 120,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4d125fc3725b1ade.json",
+   "n_samples_30m": 82,
+   "length_m": 2392.0997377977046,
+   "stored_length_m": 2423.994618344025,
+   "n_valid": 82,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4d2ce6d92231e2c2.json",
+   "n_samples_30m": 1049,
+   "length_m": 31412.074349133152,
+   "stored_length_m": 31412.842840116216,
+   "n_valid": 1049,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4e840c5a2e4960ba.json",
+   "n_samples_30m": 871,
+   "length_m": 26067.82559836456,
+   "stored_length_m": 26098.716267589938,
+   "n_valid": 871,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_4ed88a34894b1e7f.json",
+   "n_samples_30m": 2403,
+   "length_m": 72018.83565127743,
+   "stored_length_m": 72059.48312136714,
+   "n_valid": 2403,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_516ab6a27a9f2e20.json",
+   "n_samples_30m": 2,
+   "length_m": 26.344216077979294,
+   "stored_length_m": 26.344216077979294,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_51abcc7f63064240.json",
+   "n_samples_30m": 556,
+   "length_m": 16603.879196169855,
+   "stored_length_m": 16635.310017755768,
+   "n_valid": 556,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_527903b4bdef3f10.json",
+   "n_samples_30m": 24,
+   "length_m": 662.4331125346182,
+   "stored_length_m": 662.569301699099,
+   "n_valid": 24,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_53dcb20299059f84.json",
+   "n_samples_30m": 1106,
+   "length_m": 33147.69100776712,
+   "stored_length_m": 33148.10248390559,
+   "n_valid": 1106,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_543316535ff200b8.json",
+   "n_samples_30m": 515,
+   "length_m": 15371.36862737313,
+   "stored_length_m": 15398.1713461986,
+   "n_valid": 515,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_554b1ce9645adc54.json",
+   "n_samples_30m": 32,
+   "length_m": 914.9835104236306,
+   "stored_length_m": 914.9856836846557,
+   "n_valid": 32,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_5713fe817f9376bc.json",
+   "n_samples_30m": 635,
+   "length_m": 19000.140370255674,
+   "stored_length_m": 19001.094017630337,
+   "n_valid": 635,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_5b4d8306799ca2cb.json",
+   "n_samples_30m": 7,
+   "length_m": 174.63134509731586,
+   "stored_length_m": 177.45460742685924,
+   "n_valid": 7,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_5f9638831a328e83.json",
+   "n_samples_30m": 2,
+   "length_m": 22.30476117413504,
+   "stored_length_m": 22.30476117413504,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_5fb71a3aea4fffae.json",
+   "n_samples_30m": 923,
+   "length_m": 27619.98116015573,
+   "stored_length_m": 27657.955682146807,
+   "n_valid": 923,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_602ed8773083129a.json",
+   "n_samples_30m": 6,
+   "length_m": 133.96726368922685,
+   "stored_length_m": 133.9672636873734,
+   "n_valid": 6,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_6055366a17ad781e.json",
+   "n_samples_30m": 2273,
+   "length_m": 68131.9237461678,
+   "stored_length_m": 68136.23836528638,
+   "n_valid": 2273,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_644a681c2f263d01.json",
+   "n_samples_30m": 600,
+   "length_m": 17922.690177288652,
+   "stored_length_m": 17947.360506181743,
+   "n_valid": 600,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_6491d99cc8c4953d.json",
+   "n_samples_30m": 42,
+   "length_m": 1204.514620452512,
+   "stored_length_m": 1212.9092214471996,
+   "n_valid": 42,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_64f20a26ef89ef9a.json",
+   "n_samples_30m": 6454,
+   "length_m": 193542.65452119728,
+   "stored_length_m": 193581.03331294548,
+   "n_valid": 6454,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_64f3faedd8750af7.json",
+   "n_samples_30m": 1622,
+   "length_m": 48606.72818774704,
+   "stored_length_m": 48608.286431418994,
+   "n_valid": 1622,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_660d39fdf2c547e2.json",
+   "n_samples_30m": 918,
+   "length_m": 27472.72723524861,
+   "stored_length_m": 27494.733413107777,
+   "n_valid": 918,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_67d06578454638eb.json",
+   "n_samples_30m": 497,
+   "length_m": 14872.614543130418,
+   "stored_length_m": 14876.967457796502,
+   "n_valid": 497,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_688fc99f299fa5e7.json",
+   "n_samples_30m": 1257,
+   "length_m": 37664.35549392854,
+   "stored_length_m": 37672.92588087618,
+   "n_valid": 1257,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_694b177d76d2af59.json",
+   "n_samples_30m": 1248,
+   "length_m": 37410.329908430394,
+   "stored_length_m": 37410.48737931075,
+   "n_valid": 1248,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_6b9cb1e6b24f7108.json",
+   "n_samples_30m": 16,
+   "length_m": 422.75724932650076,
+   "stored_length_m": 422.7577394628448,
+   "n_valid": 16,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_6c4f95681ab9f1ba.json",
+   "n_samples_30m": 1003,
+   "length_m": 30016.595574912935,
+   "stored_length_m": 30032.767730870662,
+   "n_valid": 1003,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_6fa8d0cb73898a3c.json",
+   "n_samples_30m": 53,
+   "length_m": 1543.1962621841,
+   "stored_length_m": 1543.207632913708,
+   "n_valid": 53,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_7047e3f4351eeb20.json",
+   "n_samples_30m": 46,
+   "length_m": 1304.6801903490395,
+   "stored_length_m": 1322.1615463064024,
+   "n_valid": 46,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_71b42140e9d9de2b.json",
+   "n_samples_30m": 23,
+   "length_m": 639.6496142096523,
+   "stored_length_m": 648.3120723785588,
+   "n_valid": 23,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_7268b3fb838880e0.json",
+   "n_samples_30m": 2,
+   "length_m": 3.8126136153267223,
+   "stored_length_m": 3.8126136153267223,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_73322c7a4c7279f1.json",
+   "n_samples_30m": 17,
+   "length_m": 476.3191935850745,
+   "stored_length_m": 476.31953555699016,
+   "n_valid": 17,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_737c0c835275db3d.json",
+   "n_samples_30m": 6,
+   "length_m": 133.96726368922685,
+   "stored_length_m": 133.9672636873734,
+   "n_valid": 6,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_748583aa8739f446.json",
+   "n_samples_30m": 17,
+   "length_m": 461.590311699751,
+   "stored_length_m": 461.59047078429285,
+   "n_valid": 17,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_762bdfd2f709b2db.json",
+   "n_samples_30m": 3127,
+   "length_m": 93751.49404353861,
+   "stored_length_m": 93753.05492123446,
+   "n_valid": 3127,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_763c93a6192dad1e.json",
+   "n_samples_30m": 6507,
+   "length_m": 195091.8326205684,
+   "stored_length_m": 195176.17652250326,
+   "n_valid": 6507,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_76e9f413a4a952db.json",
+   "n_samples_30m": 23,
+   "length_m": 657.757981929542,
+   "stored_length_m": 657.7580213496209,
+   "n_valid": 23,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_77bd228700b59599.json",
+   "n_samples_30m": 127,
+   "length_m": 3730.3293061586237,
+   "stored_length_m": 3760.8015181217083,
+   "n_valid": 127,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_78d120c7113f1e81.json",
+   "n_samples_30m": 63,
+   "length_m": 1836.3594320028162,
+   "stored_length_m": 1838.4819603958456,
+   "n_valid": 63,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_79402ea11dee8f61.json",
+   "n_samples_30m": 559,
+   "length_m": 16727.35823980544,
+   "stored_length_m": 16727.460735030752,
+   "n_valid": 559,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_795825daab59de7d.json",
+   "n_samples_30m": 475,
+   "length_m": 14217.02017120422,
+   "stored_length_m": 14217.36435210155,
+   "n_valid": 475,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_79886c444e12099e.json",
+   "n_samples_30m": 50,
+   "length_m": 1435.7855552855199,
+   "stored_length_m": 1467.077170114448,
+   "n_valid": 50,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_79e4ec12f21a7d34.json",
+   "n_samples_30m": 1473,
+   "length_m": 44151.019118805394,
+   "stored_length_m": 44152.53771194305,
+   "n_valid": 1473,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_7eeceffd6d3aee74.json",
+   "n_samples_30m": 1137,
+   "length_m": 34041.052681086854,
+   "stored_length_m": 34061.607045238154,
+   "n_valid": 1137,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_7f9e9a6f7caced5d.json",
+   "n_samples_30m": 102,
+   "length_m": 2992.6001660534944,
+   "stored_length_m": 3006.52949538276,
+   "n_valid": 102,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_80bb4a9d755b1fd6.json",
+   "n_samples_30m": 152,
+   "length_m": 4530.8393626093,
+   "stored_length_m": 4530.843874830604,
+   "n_valid": 152,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_80bc442cb8d0bb95.json",
+   "n_samples_30m": 267,
+   "length_m": 7980.681868051577,
+   "stored_length_m": 7980.693389675478,
+   "n_valid": 267,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_84da6af049acdc00.json",
+   "n_samples_30m": 56,
+   "length_m": 1647.3663080802376,
+   "stored_length_m": 1649.4316600536224,
+   "n_valid": 56,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_850e5a7aa660f246.json",
+   "n_samples_30m": 56,
+   "length_m": 1626.9544492651044,
+   "stored_length_m": 1629.1552471029395,
+   "n_valid": 56,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_851747b677eb26e3.json",
+   "n_samples_30m": 97,
+   "length_m": 2816.207310615819,
+   "stored_length_m": 2866.088078115698,
+   "n_valid": 97,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_875faa665e281216.json",
+   "n_samples_30m": 507,
+   "length_m": 15172.225138458049,
+   "stored_length_m": 15172.249658173332,
+   "n_valid": 507,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_87e596c17b8ad200.json",
+   "n_samples_30m": 937,
+   "length_m": 28073.732956431115,
+   "stored_length_m": 28073.974535497575,
+   "n_valid": 937,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8aeb641291e3942c.json",
+   "n_samples_30m": 2,
+   "length_m": 25.988481884330096,
+   "stored_length_m": 25.988481884330096,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8c80ebfbaa7500c2.json",
+   "n_samples_30m": 245,
+   "length_m": 7292.594900814361,
+   "stored_length_m": 7293.441040319802,
+   "n_valid": 245,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8cc00031330854f8.json",
+   "n_samples_30m": 25,
+   "length_m": 664.441954648949,
+   "stored_length_m": 697.275641450488,
+   "n_valid": 25,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8d60931bd7beb5de.json",
+   "n_samples_30m": 266,
+   "length_m": 7918.176530965474,
+   "stored_length_m": 7922.300372259504,
+   "n_valid": 266,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8dd3224cab58a40e.json",
+   "n_samples_30m": 2021,
+   "length_m": 60529.19979863174,
+   "stored_length_m": 60585.23187719337,
+   "n_valid": 2021,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8e43fc802dad0cd7.json",
+   "n_samples_30m": 247,
+   "length_m": 7369.458429911836,
+   "stored_length_m": 7370.021806572335,
+   "n_valid": 247,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8efcdbe4ecec325b.json",
+   "n_samples_30m": 17,
+   "length_m": 473.3214351731247,
+   "stored_length_m": 473.32143538607966,
+   "n_valid": 17,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8f519ba963e3a793.json",
+   "n_samples_30m": 1197,
+   "length_m": 35835.6421696753,
+   "stored_length_m": 35880.27733100005,
+   "n_valid": 1197,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_8ffe2b037f798984.json",
+   "n_samples_30m": 1253,
+   "length_m": 37535.48956399058,
+   "stored_length_m": 37535.81579767791,
+   "n_valid": 1253,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_90598a24fd364a1d.json",
+   "n_samples_30m": 123,
+   "length_m": 3633.0404128930154,
+   "stored_length_m": 3633.0502174760127,
+   "n_valid": 123,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_911ec7a3815edcb3.json",
+   "n_samples_30m": 1514,
+   "length_m": 45315.69994603717,
+   "stored_length_m": 45374.145409908626,
+   "n_valid": 1514,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_91bc6410e4242806.json",
+   "n_samples_30m": 555,
+   "length_m": 16614.537031077623,
+   "stored_length_m": 16614.66455259112,
+   "n_valid": 555,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_91dcac3a0fcb8723.json",
+   "n_samples_30m": 1369,
+   "length_m": 41006.33453655686,
+   "stored_length_m": 41037.037047182646,
+   "n_valid": 1369,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_930af31597c263a5.json",
+   "n_samples_30m": 2166,
+   "length_m": 64932.71308130131,
+   "stored_length_m": 64933.64158395184,
+   "n_valid": 2166,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9428deb86aac6770.json",
+   "n_samples_30m": 207,
+   "length_m": 6161.1239844744005,
+   "stored_length_m": 6175.111844779734,
+   "n_valid": 207,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_94c53d3fc5574405.json",
+   "n_samples_30m": 44,
+   "length_m": 1242.2794709138977,
+   "stored_length_m": 1264.2586993387563,
+   "n_valid": 44,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_97371efc14e8edae.json",
+   "n_samples_30m": 18,
+   "length_m": 488.22776796687367,
+   "stored_length_m": 488.2278179102234,
+   "n_valid": 18,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_976740603a6f7b56.json",
+   "n_samples_30m": 481,
+   "length_m": 14382.874342756159,
+   "stored_length_m": 14398.620535308122,
+   "n_valid": 481,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_980eb3d402519dfc.json",
+   "n_samples_30m": 555,
+   "length_m": 16612.483548404416,
+   "stored_length_m": 16619.595179587122,
+   "n_valid": 555,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_98b543f512d232ab.json",
+   "n_samples_30m": 75,
+   "length_m": 2155.781842099193,
+   "stored_length_m": 2191.121439862875,
+   "n_valid": 75,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_98fd34b2bb7c2da1.json",
+   "n_samples_30m": 509,
+   "length_m": 15240.254684805124,
+   "stored_length_m": 15240.592150283319,
+   "n_valid": 509,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_992378451ae600b9.json",
+   "n_samples_30m": 10,
+   "length_m": 257.25968625942835,
+   "stored_length_m": 257.2598965823196,
+   "n_valid": 10,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9a3495b22b1d39f2.json",
+   "n_samples_30m": 219,
+   "length_m": 6515.378286078306,
+   "stored_length_m": 6518.364098425147,
+   "n_valid": 219,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9aa5d923c445f826.json",
+   "n_samples_30m": 1101,
+   "length_m": 32993.06598885558,
+   "stored_length_m": 32993.709562860866,
+   "n_valid": 1101,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9c410ae78e7db250.json",
+   "n_samples_30m": 5668,
+   "length_m": 169982.98157611562,
+   "stored_length_m": 170008.79098581345,
+   "n_valid": 5668,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9c640fa36952693c.json",
+   "n_samples_30m": 1264,
+   "length_m": 37832.64862577589,
+   "stored_length_m": 37867.71116354448,
+   "n_valid": 1264,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9d0dfb523d927fae.json",
+   "n_samples_30m": 593,
+   "length_m": 17739.560900788798,
+   "stored_length_m": 17741.134455242813,
+   "n_valid": 593,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9d8e38cd06ffc1d4.json",
+   "n_samples_30m": 94,
+   "length_m": 2757.47353056701,
+   "stored_length_m": 2778.259488564583,
+   "n_valid": 94,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9e16bf9d87180c07.json",
+   "n_samples_30m": 55,
+   "length_m": 1582.930073740359,
+   "stored_length_m": 1618.5782391851228,
+   "n_valid": 55,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_9e2efcbfed2e3ea4.json",
+   "n_samples_30m": 239,
+   "length_m": 7117.855892542534,
+   "stored_length_m": 7118.701150754906,
+   "n_valid": 239,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a036069420cd37ae.json",
+   "n_samples_30m": 91,
+   "length_m": 2635.0947537504208,
+   "stored_length_m": 2675.0368078178544,
+   "n_valid": 91,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a190e0843a18ba2d.json",
+   "n_samples_30m": 16,
+   "length_m": 445.7679233302392,
+   "stored_length_m": 448.75263307492185,
+   "n_valid": 16,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a219d4a26cd3dd12.json",
+   "n_samples_30m": 2,
+   "length_m": 16.40949018515024,
+   "stored_length_m": 16.40949018515024,
+   "n_valid": 2,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a2468b51b8b8500c.json",
+   "n_samples_30m": 22,
+   "length_m": 625.9730269023538,
+   "stored_length_m": 625.9730276290354,
+   "n_valid": 22,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a36011266c1b9e24.json",
+   "n_samples_30m": 276,
+   "length_m": 8232.338486257591,
+   "stored_length_m": 8240.256460710372,
+   "n_valid": 276,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a44bc9fbce8e669d.json",
+   "n_samples_30m": 18,
+   "length_m": 496.2820835889565,
+   "stored_length_m": 496.3739749688007,
+   "n_valid": 18,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a47a5ff596b5b46f.json",
+   "n_samples_30m": 20,
+   "length_m": 570.5440156234486,
+   "stored_length_m": 570.6323392078466,
+   "n_valid": 20,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a4abefde6edacb55.json",
+   "n_samples_30m": 273,
+   "length_m": 8140.246534710803,
+   "stored_length_m": 8149.915499292792,
+   "n_valid": 273,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_a80d1f1db2f98c54.json",
+   "n_samples_30m": 684,
+   "length_m": 20449.687438306428,
+   "stored_length_m": 20462.708140307765,
+   "n_valid": 684,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_aacc669cf8bfa7c2.json",
+   "n_samples_30m": 30,
+   "length_m": 843.4334417772735,
+   "stored_length_m": 843.5903865678936,
+   "n_valid": 30,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_af2e07842ac648a2.json",
+   "n_samples_30m": 243,
+   "length_m": 7208.992835864504,
+   "stored_length_m": 7236.606372199347,
+   "n_valid": 243,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_afa73d5a569385ff.json",
+   "n_samples_30m": 26,
+   "length_m": 721.4828958235877,
+   "stored_length_m": 721.4831197067758,
+   "n_valid": 26,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_b0bf3b520205abce.json",
+   "n_samples_30m": 9,
+   "length_m": 205.83596531076665,
+   "stored_length_m": 214.19390125455314,
+   "n_valid": 9,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_b0fc630f4e2e31ba.json",
+   "n_samples_30m": 20,
+   "length_m": 545.2928151886704,
+   "stored_length_m": 545.2928903627527,
+   "n_valid": 20,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_b3069e7609599d69.json",
+   "n_samples_30m": 26,
+   "length_m": 733.1920211450122,
+   "stored_length_m": 733.1962096178635,
+   "n_valid": 26,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_b4517fa247b3fd4e.json",
+   "n_samples_30m": 67,
+   "length_m": 1944.229813502552,
+   "stored_length_m": 1962.727983136001,
+   "n_valid": 67,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_b67e725cc4786308.json",
+   "n_samples_30m": 241,
+   "length_m": 7170.785958943025,
+   "stored_length_m": 7171.354358211858,
+   "n_valid": 241,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_bae341208dcd5dea.json",
+   "n_samples_30m": 1720,
+   "length_m": 51550.09112765152,
+   "stored_length_m": 51552.50022953018,
+   "n_valid": 1720,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_bb6596627f835195.json",
+   "n_samples_30m": 667,
+   "length_m": 19945.36777464097,
+   "stored_length_m": 19963.08761885672,
+   "n_valid": 667,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_be766ecc65470786.json",
+   "n_samples_30m": 6228,
+   "length_m": 186789.95916029424,
+   "stored_length_m": 186793.54169461734,
+   "n_valid": 6228,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_becbec81e2a1610d.json",
+   "n_samples_30m": 231,
+   "length_m": 6860.661302010617,
+   "stored_length_m": 6886.204727490886,
+   "n_valid": 231,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_bf0c2a36b8fc5187.json",
+   "n_samples_30m": 22,
+   "length_m": 607.9096100675374,
+   "stored_length_m": 607.9105500009617,
+   "n_valid": 22,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_bf0e7d1dec4d4a79.json",
+   "n_samples_30m": 15,
+   "length_m": 399.56737044423335,
+   "stored_length_m": 399.56737198401856,
+   "n_valid": 15,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_bf9e5139ebe2dd26.json",
+   "n_samples_30m": 1063,
+   "length_m": 31838.687593932398,
+   "stored_length_m": 31839.037602144683,
+   "n_valid": 1063,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_c0e98571e3cd9c90.json",
+   "n_samples_30m": 100,
+   "length_m": 2903.1897187429618,
+   "stored_length_m": 2949.786155642272,
+   "n_valid": 100,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_c14b49feacf3393f.json",
+   "n_samples_30m": 859,
+   "length_m": 25694.491625390518,
+   "stored_length_m": 25724.994076023715,
+   "n_valid": 859,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_c3c09b1ad74b05d2.json",
+   "n_samples_30m": 6508,
+   "length_m": 195118.91980661172,
+   "stored_length_m": 195202.6755589015,
+   "n_valid": 6508,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_c4cff6e8ed6d4010.json",
+   "n_samples_30m": 74,
+   "length_m": 2169.773551505431,
+   "stored_length_m": 2169.7773302622068,
+   "n_valid": 74,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_c5d1f5b02c03deee.json",
+   "n_samples_30m": 595,
+   "length_m": 17816.048364577247,
+   "stored_length_m": 17816.283879771123,
+   "n_valid": 595,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_c772902da22fa0eb.json",
+   "n_samples_30m": 28,
+   "length_m": 795.726184613976,
+   "stored_length_m": 795.7292349800875,
+   "n_valid": 28,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_c9ae017b77f87ac8.json",
+   "n_samples_30m": 6,
+   "length_m": 114.90962340771361,
+   "stored_length_m": 123.83005982947039,
+   "n_valid": 6,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_ca4db6f8cc714891.json",
+   "n_samples_30m": 3,
+   "length_m": 31.61756448362547,
+   "stored_length_m": 31.6175644839985,
+   "n_valid": 3,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_ccbb153837b1cc83.json",
+   "n_samples_30m": 1084,
+   "length_m": 32435.84299532955,
+   "stored_length_m": 32471.92227391191,
+   "n_valid": 1084,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_cd235e3e3d675ffe.json",
+   "n_samples_30m": 840,
+   "length_m": 25163.48556716778,
+   "stored_length_m": 25170.775074226873,
+   "n_valid": 840,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_cd74363024cb877d.json",
+   "n_samples_30m": 7374,
+   "length_m": 221126.60287195185,
+   "stored_length_m": 221180.59069214776,
+   "n_valid": 7374,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_cde6ee2d995fa651.json",
+   "n_samples_30m": 392,
+   "length_m": 11710.562513236822,
+   "stored_length_m": 11711.226449775195,
+   "n_valid": 392,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d1411c6887a93854.json",
+   "n_samples_30m": 248,
+   "length_m": 7385.3131870391135,
+   "stored_length_m": 7385.493620833829,
+   "n_valid": 248,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d1cd13db98c173e0.json",
+   "n_samples_30m": 115,
+   "length_m": 3417.0767818782824,
+   "stored_length_m": 3417.27097740623,
+   "n_valid": 115,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d33f5bece6660ef7.json",
+   "n_samples_30m": 1060,
+   "length_m": 31770.670452558265,
+   "stored_length_m": 31770.773994544492,
+   "n_valid": 1060,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d3727ba87710da63.json",
+   "n_samples_30m": 170,
+   "length_m": 5050.164783010215,
+   "stored_length_m": 5056.51632526219,
+   "n_valid": 170,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d3e8ae2fc68ed5ab.json",
+   "n_samples_30m": 312,
+   "length_m": 9329.272927591586,
+   "stored_length_m": 9329.308704715384,
+   "n_valid": 312,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d4156b7efc3dc99b.json",
+   "n_samples_30m": 15,
+   "length_m": 409.9985669374747,
+   "stored_length_m": 410.00369760629,
+   "n_valid": 15,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d70bdd95bcf805a9.json",
+   "n_samples_30m": 111,
+   "length_m": 3229.947947865051,
+   "stored_length_m": 3271.1213775865876,
+   "n_valid": 111,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_d99bc31adadcea0f.json",
+   "n_samples_30m": 6,
+   "length_m": 121.87162584970952,
+   "stored_length_m": 129.0926879920722,
+   "n_valid": 6,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_dab0ffb6c53f299b.json",
+   "n_samples_30m": 25,
+   "length_m": 691.6866524210022,
+   "stored_length_m": 691.6881335745034,
+   "n_valid": 25,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_dc21d9e9c457a839.json",
+   "n_samples_30m": 2375,
+   "length_m": 71204.44016596348,
+   "stored_length_m": 71206.83043944433,
+   "n_valid": 2375,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_dcf55a17731b0f6b.json",
+   "n_samples_30m": 447,
+   "length_m": 13353.566894168123,
+   "stored_length_m": 13359.267587182381,
+   "n_valid": 447,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_dd096f4d8d60f4d1.json",
+   "n_samples_30m": 1274,
+   "length_m": 38153.49869445867,
+   "stored_length_m": 38175.14038332589,
+   "n_valid": 1274,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_de460fd517a844be.json",
+   "n_samples_30m": 7353,
+   "length_m": 220495.93735867733,
+   "stored_length_m": 220541.31636371827,
+   "n_valid": 7353,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_e068669dd9c28d25.json",
+   "n_samples_30m": 1537,
+   "length_m": 46050.17458822173,
+   "stored_length_m": 46058.27814841952,
+   "n_valid": 1537,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_e32a670aeaae4df9.json",
+   "n_samples_30m": 402,
+   "length_m": 12014.391653952967,
+   "stored_length_m": 12025.098818997412,
+   "n_valid": 402,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_e37c890058017d5b.json",
+   "n_samples_30m": 233,
+   "length_m": 6929.807177040707,
+   "stored_length_m": 6937.04023760287,
+   "n_valid": 233,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_e529714e176a9edd.json",
+   "n_samples_30m": 1108,
+   "length_m": 33210.18609662026,
+   "stored_length_m": 33210.71989795834,
+   "n_valid": 1108,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_e5324bd09eefeef0.json",
+   "n_samples_30m": 809,
+   "length_m": 24186.10916729987,
+   "stored_length_m": 24219.83670798227,
+   "n_valid": 809,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_e9c7f0f1c30f6f1a.json",
+   "n_samples_30m": 6,
+   "length_m": 138.72003605067385,
+   "stored_length_m": 138.7200360505939,
+   "n_valid": 6,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_eae1c9b2ae712112.json",
+   "n_samples_30m": 21,
+   "length_m": 599.1495651384181,
+   "stored_length_m": 599.1523887842752,
+   "n_valid": 21,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_eb05190560fe8c0b.json",
+   "n_samples_30m": 2998,
+   "length_m": 89881.12387624344,
+   "stored_length_m": 89883.94040560587,
+   "n_valid": 2998,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_eb447f25e0f41572.json",
+   "n_samples_30m": 102,
+   "length_m": 2996.8084396146915,
+   "stored_length_m": 3002.666822987956,
+   "n_valid": 102,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_eb83c9e1f62b7e76.json",
+   "n_samples_30m": 25,
+   "length_m": 715.6788802142843,
+   "stored_length_m": 715.6789302561818,
+   "n_valid": 25,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_ed786d061f76fa6a.json",
+   "n_samples_30m": 7022,
+   "length_m": 210599.1538440872,
+   "stored_length_m": 210621.54924990956,
+   "n_valid": 7022,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_edc66bda6073c8f0.json",
+   "n_samples_30m": 1504,
+   "length_m": 45079.33175760101,
+   "stored_length_m": 45080.285607196616,
+   "n_valid": 1504,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_eedea5a7186f1685.json",
+   "n_samples_30m": 6369,
+   "length_m": 190948.93705963716,
+   "stored_length_m": 191014.44812071542,
+   "n_valid": 6369,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_efb2d22dd8587522.json",
+   "n_samples_30m": 1300,
+   "length_m": 38953.05258736523,
+   "stored_length_m": 38954.41941576113,
+   "n_valid": 1300,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f09702cb78d4c336.json",
+   "n_samples_30m": 40,
+   "length_m": 1163.983117582652,
+   "stored_length_m": 1164.0288565809064,
+   "n_valid": 40,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f11bebda0dcbd8b3.json",
+   "n_samples_30m": 83,
+   "length_m": 2415.8988616341003,
+   "stored_length_m": 2456.0806820029825,
+   "n_valid": 83,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f18448ad584a89cb.json",
+   "n_samples_30m": 49,
+   "length_m": 1410.5479599948346,
+   "stored_length_m": 1421.8345814917868,
+   "n_valid": 49,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f2275539dd6a691c.json",
+   "n_samples_30m": 1240,
+   "length_m": 37140.84472507226,
+   "stored_length_m": 37149.94694178635,
+   "n_valid": 1240,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f2ff9f8f8fbc7713.json",
+   "n_samples_30m": 1194,
+   "length_m": 35763.26935823558,
+   "stored_length_m": 35766.753561768746,
+   "n_valid": 1194,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f3860037def5a311.json",
+   "n_samples_30m": 6016,
+   "length_m": 180429.41650656762,
+   "stored_length_m": 180444.35022832427,
+   "n_valid": 6016,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f43793aee1a02195.json",
+   "n_samples_30m": 488,
+   "length_m": 14583.886207514011,
+   "stored_length_m": 14599.69861109661,
+   "n_valid": 488,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f4c7f2d68fb272c3.json",
+   "n_samples_30m": 24,
+   "length_m": 676.0415087272046,
+   "stored_length_m": 676.0445354120953,
+   "n_valid": 24,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f5531bb892f3218b.json",
+   "n_samples_30m": 9,
+   "length_m": 239.90466297747574,
+   "stored_length_m": 239.90466297759158,
+   "n_valid": 9,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f731ad992833b095.json",
+   "n_samples_30m": 6,
+   "length_m": 142.49085256971483,
+   "stored_length_m": 142.49085256701355,
+   "n_valid": 6,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f85bafdf3654abba.json",
+   "n_samples_30m": 12,
+   "length_m": 307.07169018389226,
+   "stored_length_m": 307.0718189047612,
+   "n_valid": 12,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f86147fa5179d477.json",
+   "n_samples_30m": 1111,
+   "length_m": 33289.99260219593,
+   "stored_length_m": 33290.60802515857,
+   "n_valid": 1111,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f94a908a6b8beee5.json",
+   "n_samples_30m": 631,
+   "length_m": 18881.65288573016,
+   "stored_length_m": 18887.242778127187,
+   "n_valid": 631,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f9695a039a8338dc.json",
+   "n_samples_30m": 1165,
+   "length_m": 34915.74129118724,
+   "stored_length_m": 34915.89174527298,
+   "n_valid": 1165,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_f9ba89ee05ca167f.json",
+   "n_samples_30m": 823,
+   "length_m": 24646.409337048524,
+   "stored_length_m": 24659.268832446905,
+   "n_valid": 823,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_ffa8c4ed746b47e7.json",
+   "n_samples_30m": 21,
+   "length_m": 584.3045178594592,
+   "stored_length_m": 584.3045549006232,
+   "n_valid": 21,
+   "n_nan_filled": 0
+  },
+  {
+   "arc_file": "arc_ffee0a69fb63693c.json",
+   "n_samples_30m": 83,
+   "length_m": 2407.9777754736147,
+   "stored_length_m": 2437.35979048839,
+   "n_valid": 83,
+   "n_nan_filled": 0
+  }
+ ]
+}

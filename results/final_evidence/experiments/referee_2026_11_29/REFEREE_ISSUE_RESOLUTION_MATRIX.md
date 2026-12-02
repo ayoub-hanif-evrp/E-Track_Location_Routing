@@ -17,3 +17,16 @@ Dispositions: `executed_passed` / `executed_negative` / `unresolved` / `withdraw
 | R-T27e header only | Derive unlocks from repaired pairs | `R-T27e_*` = 2 unlocks | executed_passed |
 | Validators checked row counts only | Treatment-aware validators (weather/reserve/derate/trace/registry) | `scientific_validation_report.json` 15/15 | executed_passed |
 | Manifest CI failed on exact commit (bytes/LF) | `.gitattributes` LF already present; regenerate outputs, manifest last, verify read-only, require GH Actions green | remanifest + CI (see final report addendum) | pending CI at writing; gate enforced before COMPLETE |
+
+<!-- MANDATORY_COMPLETION_2026_12_02 -->
+## Mandatory completion (2026-12-02)
+
+| Point | Disposition |
+|---|---|
+| M1 expanded weather in solver | executed_passed (R-T39, R-Fig20/21) |
+| M2 processed DEM in solver | executed_passed (R-T40, R-Fig22) |
+| M3 Volvo hot+resp diagnosis | executed_passed — instrument defect corrected (R-T43) |
+| M4 typed physics inputs | executed_passed (R-T41, unit tests) |
+| M5 consolidation (escalation/workflows/validators/refs) | executed_passed (R-T42, R-Fig24) |
+| Optional cool tx+resp cells | deferred_with_scope_restriction |
+<!-- MANDATORY_COMPLETION_2026_12_02 -->

@@ -1,5 +1,5 @@
 {
-  "registry_version": "2026-11-29",
+  "registry_version": "2026-11-29+mandatory-2026-12-02",
   "baseline_commit": "cb860a37476801fcf2a7475b4dede9fe212919bd",
   "families": [
     {
@@ -53,7 +53,8 @@
       "id": "hot_thermal_p12",
       "role": "authoritative",
       "path": "results/final_evidence/tables/results/R-T35_hot_thermal_family.csv",
-      "disposition": "executed_passed"
+      "disposition": "executed_passed",
+      "note": "Volvo casa_agadir hot_tx_resp cell superseded by R-T43 (fingerprint defect, see M3 diagnosis)."
     },
     {
       "id": "charge_derate_p13",
@@ -71,7 +72,8 @@
       "id": "combined_adverse_p14",
       "role": "authoritative",
       "path": "results/final_evidence/tables/results/R-T38_combined_adverse.csv",
-      "disposition": "executed_passed"
+      "disposition": "executed_passed",
+      "note": "Adverse (respiration) cells superseded by R-T43 corrected reruns."
     },
     {
       "id": "weather_expanded_era5",
@@ -83,7 +85,7 @@
       "id": "dem_raw_processed_geometry",
       "role": "dataset",
       "path": "results/final_evidence/experiments/referee_2026_11_29/P2_2_dem_route_elevation_compare.csv",
-      "disposition": "executed_passed_geometry_reopt_deferred"
+      "disposition": "executed_passed_incl_processed_reoptimization_m2"
     },
     {
       "id": "hgv_executed_edge_audit",
@@ -97,6 +99,36 @@
       "path": "results/final_evidence/experiments/referee_2026_11_29/matched_corrected_224_panel.csv",
       "disposition": "superseded_wrong_OD_SOC_registry_diagnostic_only",
       "refuse_as_active": true
+    },
+    {
+      "id": "weather_expanded_solver_m1",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T39_weather_expanded_comparison.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "dem_processed_solver_m2",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T40_dem_processed_comparison.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "hot_respiration_corrected_m3",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T43_corrected_hot_respiration.csv",
+      "disposition": "executed_passed_supersedes_p12_p14_respiration_cells"
+    },
+    {
+      "id": "vehicle_physics_sensitivity_m4",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T41_vehicle_physics_sensitivity.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "limit_escalation_merged_m5",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T42_limit_escalation_merged.csv",
+      "disposition": "executed_passed"
     }
   ]
 }
