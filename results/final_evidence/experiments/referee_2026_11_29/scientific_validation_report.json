@@ -1,0 +1,100 @@
+{
+  "all_passed": true,
+  "n_checks": 15,
+  "checks": [
+    {
+      "check_id": "unknown_weather_rejected",
+      "passed": true,
+      "detail": "\"Unknown weather_id='warm'; configured keys=['cool', 'hot']. Do not alias unsupported strings (e.g. 'warm'); use 'hot' or 'cool'.\""
+    },
+    {
+      "check_id": "historical_cool_loads",
+      "passed": true,
+      "detail": {
+        "date": "2025-01-15",
+        "n": 3
+      }
+    },
+    {
+      "check_id": "historical_hot_loads",
+      "passed": true,
+      "detail": {
+        "date": "2025-07-15",
+        "n": 3
+      }
+    },
+    {
+      "check_id": "respiration_midpoint_band",
+      "passed": true,
+      "detail": 234.84152777777777
+    },
+    {
+      "check_id": "r34_is_reserve_not_invalid_joint",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "check_id": "invalid_joint_preserved_withdrawn",
+      "passed": true,
+      "detail": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\E-Track_Location_Routing\\results\\final_evidence\\experiments\\referee_2026_11_29\\withdrawn\\joint_adverse_uncertainty_WITHDRAWN_invalid_treatment.csv"
+    },
+    {
+      "check_id": "p12_uses_hot_not_warm",
+      "passed": true,
+      "detail": [
+        "hot"
+      ]
+    },
+    {
+      "check_id": "p12_has_nine_cells",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "check_id": "p12_no_fake_zero_energy_served",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check_id": "p11_reserve_raises_emin",
+      "passed": true,
+      "detail": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "check_id": "p11_records_coverage_change_or_equal",
+      "passed": true,
+      "detail": {
+        "coverage_loss_flag": 1
+      }
+    },
+    {
+      "check_id": "p13_derate_increases_or_equal_charge_time",
+      "passed": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "check_id": "r27e_two_unlocks_pinned",
+      "passed": true,
+      "detail": 2
+    },
+    {
+      "check_id": "registry_has_withdrawn_refusals",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "check_id": "p21_weather_acquired",
+      "passed": true,
+      "detail": "acquired"
+    }
+  ]
+}

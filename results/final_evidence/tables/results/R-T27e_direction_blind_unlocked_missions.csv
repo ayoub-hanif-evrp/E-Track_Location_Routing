@@ -1,1 +1,3 @@
-od_id,vehicle_key,infra_tag,direction_aware,direction_blind,unlocked_by_blind
+od_id,vehicle_key,infra_tag,aware_served,blind_served,treatment_changed,unlock,aware_status,blind_status
+agadir_casa,eactros_600,I1,False,True,True,True,INFEASIBLE,OPTIMAL
+agadir_casa,eactros_600,I2,False,True,True,True,INFEASIBLE,OPTIMAL

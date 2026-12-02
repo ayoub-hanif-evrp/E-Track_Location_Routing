@@ -1,0 +1,18 @@
+{
+  "n_scenario_rows": 224,
+  "n_planned": 224,
+  "n_missing_physical_keys": 0,
+  "missing_keys": [],
+  "verified_feasible_scenario_rows": 166,
+  "status_counts": {
+    "OPTIMAL": 166,
+    "INFEASIBLE": 58
+  },
+  "certification_counts": {
+    "verified_feasible": 166,
+    "restricted_discrete_infeasible": 58
+  },
+  "unique_physical_keys_used": 136,
+  "wall_sec_this_run": 281.13437581062317,
+  "note": "Scenario rows = historical registry (stressed may equal common80; shared physical evaluation flagged). Discrete INFEASIBLE is model/grid-relative."
+}

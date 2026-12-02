@@ -1,0 +1,59 @@
+{
+  "mechanism": [
+    "load_weather raises KeyError for weather_id='warm' (not in pilot_scenarios.yaml)",
+    "load_weather_for_multiroute(allow_synthetic=False) rejects warm instead of substituting synthetic 20\u00b0C/2 m/s/1013.25 hPa",
+    "cool: date=2025-01-15, n_points=3, assumed=False",
+    "hot: date=2025-07-15, n_points=3, assumed=False",
+    "multiroute_replay fails continuous certification when ctx.weather_assumed with reason weather_assumed_not_historical \u2014 matches R-T35 warm OPTIMAL+replay_fail"
+  ],
+  "tests": {
+    "warm_keyerror": {
+      "passed": true,
+      "message": "\"Unknown weather_id='warm'; configured keys=['cool', 'hot']. Do not alias unsupported strings (e.g. 'warm'); use 'hot' or 'cool'.\""
+    },
+    "warm_no_synthetic": {
+      "passed": true,
+      "message": "INPUT_FAILED: cannot load historical weather_id='warm' from C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\E-Track_Location_Routing\\configs\\optimization\\morocco_pilot.yaml: KeyError: \"Unknown weather_id='warm'; configured keys=['cool', 'hot']. Do not alias unsupported strings (e.g. 'warm'); use 'hot' or 'cool'.\""
+    },
+    "load_cool": {
+      "passed": true,
+      "assumed": false,
+      "date": "2025-01-15",
+      "day_id": "cool",
+      "n_points": 3,
+      "T_mean_c": {
+        "casablanca_end": 11.904166666666667,
+        "marrakech_mid": 11.416666666666666,
+        "agadir_end": 16.583333333333332
+      }
+    },
+    "load_hot": {
+      "passed": true,
+      "assumed": false,
+      "date": "2025-07-15",
+      "day_id": "hot",
+      "n_points": 3,
+      "T_mean_c": {
+        "casablanca_end": 25.458333333333332,
+        "marrakech_mid": 35.791666666666664,
+        "agadir_end": 29.370833333333334
+      }
+    },
+    "cool_hot_differ": {
+      "passed": true,
+      "cool": {
+        "casablanca_end": 11.904166666666667,
+        "marrakech_mid": 11.416666666666666,
+        "agadir_end": 16.583333333333332
+      },
+      "hot": {
+        "casablanca_end": 25.458333333333332,
+        "marrakech_mid": 35.791666666666664,
+        "agadir_end": 29.370833333333334
+      }
+    }
+  },
+  "root_cause": "run_referee_p2_refrigeration_family.py used weather_id='warm'; pilot_scenarios.yaml defines only hot/cool; KeyError \u2192 former Exception catch in load_weather_for_multiroute \u2192 synthetic placeholder \u2192 search could still return OPTIMAL while continuous replay rejected weather_assumed_not_historical.",
+  "fix": "Use configured weather_id='hot' (2025-07-15 fixtures); reject unknown keys.",
+  "all_passed": true
+}

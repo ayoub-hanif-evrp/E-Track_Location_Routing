@@ -1,0 +1,262 @@
+{
+  "product": "ERA5 via Open-Meteo archive-api",
+  "docs": "https://open-meteo.com/en/docs/historical-weather-api",
+  "retrieval_utc": "2026-11-29T14:37:49.855734+00:00",
+  "dates": [
+    "2025-01-15",
+    "2025-07-15"
+  ],
+  "points_requested": [
+    {
+      "id": "casablanca",
+      "lat": 33.5731,
+      "lon": -7.5898
+    },
+    {
+      "id": "rabat",
+      "lat": 34.0209,
+      "lon": -6.8416
+    },
+    {
+      "id": "tangier",
+      "lat": 35.7595,
+      "lon": -5.834
+    },
+    {
+      "id": "fes",
+      "lat": 34.0181,
+      "lon": -5.0078
+    },
+    {
+      "id": "marrakech",
+      "lat": 31.6295,
+      "lon": -7.9811
+    },
+    {
+      "id": "agadir",
+      "lat": 30.4278,
+      "lon": -9.5981
+    },
+    {
+      "id": "settat_approx",
+      "lat": 33.001,
+      "lon": -7.616
+    },
+    {
+      "id": "benguerir_approx",
+      "lat": 32.24,
+      "lon": -7.95
+    }
+  ],
+  "results": [
+    {
+      "id": "casablanca",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "2cca78f44791d2fd21fc0ed189e3853b5a1be913b92004c9c9df407318827fff",
+      "returned_lat": 33.56766,
+      "returned_lon": -7.5836487,
+      "elevation_m": 44.0,
+      "n_hours": 24,
+      "T_mean_c": 11.904166666666667,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/casablanca_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=33.5731&longitude=-7.5898&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "casablanca",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "51db782b2c4abbacd988c7d7e096b8d80209c9c62a8aafb138614c1aab3bbaf6",
+      "returned_lat": 33.56766,
+      "returned_lon": -7.5836487,
+      "elevation_m": 44.0,
+      "n_hours": 24,
+      "T_mean_c": 25.458333333333332,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/casablanca_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=33.5731&longitude=-7.5898&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "rabat",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "9b20a6e1e86d6063f70a8fa4e8b75781b0de1ce1cd1cee4700f258dee29ef1c2",
+      "returned_lat": 33.989452,
+      "returned_lon": -6.8539124,
+      "elevation_m": 18.0,
+      "n_hours": 24,
+      "T_mean_c": 12.304166666666667,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/rabat_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=34.0209&longitude=-6.8416&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "rabat",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "718b053a20d7a757d38d0b15459b0e33776486931c9d67c34989608475817f33",
+      "returned_lat": 33.989452,
+      "returned_lon": -6.8539124,
+      "elevation_m": 18.0,
+      "n_hours": 24,
+      "T_mean_c": 24.208333333333332,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/rabat_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=34.0209&longitude=-6.8416&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "tangier",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "459ac13d632e73c7c1f53b50738b050bfc0e84082b52b70ca54f7c0b4e272e3a",
+      "returned_lat": 35.74692,
+      "returned_lon": -5.7989807,
+      "elevation_m": 48.0,
+      "n_hours": 24,
+      "T_mean_c": 11.845833333333333,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/tangier_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=35.7595&longitude=-5.834&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "tangier",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "56501dc613cf5e64b617518bd087f45aea477465a83e5939e5e0ee86312055bc",
+      "returned_lat": 35.74692,
+      "returned_lon": -5.7989807,
+      "elevation_m": 48.0,
+      "n_hours": 24,
+      "T_mean_c": 27.170833333333334,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/tangier_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=35.7595&longitude=-5.834&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "fes",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "c5f39d3cc550b7121c041193d0163d8636bf93f969bdab791ef4a1cf6ace74dc",
+      "returned_lat": 33.989452,
+      "returned_lon": -5.056183,
+      "elevation_m": 425.0,
+      "n_hours": 24,
+      "T_mean_c": 8.387500000000001,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/fes_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=34.0181&longitude=-5.0078&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "fes",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "9401148844ab33b3aca112501668f188c5a89e33a67338a9adc242ea3c2c792b",
+      "returned_lat": 33.989452,
+      "returned_lon": -5.056183,
+      "elevation_m": 425.0,
+      "n_hours": 24,
+      "T_mean_c": 32.30833333333333,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/fes_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=34.0181&longitude=-5.0078&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "marrakech",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "d18d1a2f07dc2a22d70bcbeb115701c1be174ba07796163087e778865c1c68ca",
+      "returned_lat": 31.599297,
+      "returned_lon": -7.976074,
+      "elevation_m": 469.0,
+      "n_hours": 24,
+      "T_mean_c": 11.416666666666666,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/marrakech_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=31.6295&longitude=-7.9811&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "marrakech",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "83a32075068fc8ee908de6b08a5d4ac6f6f401fe911864fcd47338281f5a2664",
+      "returned_lat": 31.599297,
+      "returned_lon": -7.976074,
+      "elevation_m": 469.0,
+      "n_hours": 24,
+      "T_mean_c": 35.791666666666664,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/marrakech_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=31.6295&longitude=-7.9811&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "agadir",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "462de09f9eee595af2eeea5f3c1ddbfa24511c9205be487f2c79b4c738cb1250",
+      "returned_lat": 30.474516,
+      "returned_lon": -9.623993,
+      "elevation_m": 62.0,
+      "n_hours": 24,
+      "T_mean_c": 16.583333333333332,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/agadir_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=30.4278&longitude=-9.5981&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "agadir",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "d977c3907a985a42337ddac98cc94a307daed87b1bf14d255ecc3908a5f60d0b",
+      "returned_lat": 30.474516,
+      "returned_lon": -9.623993,
+      "elevation_m": 62.0,
+      "n_hours": 24,
+      "T_mean_c": 29.370833333333334,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/agadir_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=30.4278&longitude=-9.5981&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "settat_approx",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "e4e36cc7789a3ed5f293f67d4742c7f095c8da18abe675b74e061c0684a6e513",
+      "returned_lat": 33.005272,
+      "returned_lon": -7.619629,
+      "elevation_m": 368.0,
+      "n_hours": 24,
+      "T_mean_c": 9.383333333333333,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/settat_approx_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=33.001&longitude=-7.616&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "settat_approx",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "9ea709df30de5add98e91f40c996eb9b6fedc506b32f53e4887bfe08fe2f288a",
+      "returned_lat": 33.005272,
+      "returned_lon": -7.619629,
+      "elevation_m": 368.0,
+      "n_hours": 24,
+      "T_mean_c": 29.054166666666664,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/settat_approx_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=33.001&longitude=-7.616&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "benguerir_approx",
+      "date": "2025-01-15",
+      "ok": true,
+      "sha256": "6bff043f814dfbd9d5790bbd454331bdb6c7e934ad824b9a7f7c428bd44f43ff",
+      "returned_lat": 32.231983,
+      "returned_lon": -7.9539795,
+      "elevation_m": 467.0,
+      "n_hours": 24,
+      "T_mean_c": 10.875,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/benguerir_approx_2025-01-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=32.24&longitude=-7.95&start_date=2025-01-15&end_date=2025-01-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    },
+    {
+      "id": "benguerir_approx",
+      "date": "2025-07-15",
+      "ok": true,
+      "sha256": "dc14090f4f042cd1320b32ab5e948fa473fed321ed87d1b0e55d78a04d58239f",
+      "returned_lat": 32.231983,
+      "returned_lon": -7.9539795,
+      "elevation_m": 467.0,
+      "n_hours": 24,
+      "T_mean_c": 32.34583333333333,
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_raw/benguerir_approx_2025-07-15.json",
+      "url": "https://archive-api.open-meteo.com/v1/era5?latitude=32.24&longitude=-7.95&start_date=2025-07-15&end_date=2025-07-15&hourly=temperature_2m%2Cpressure_msl%2Cwind_speed_10m%2Cwind_direction_10m&timezone=UTC"
+    }
+  ],
+  "status": "acquired"
+}

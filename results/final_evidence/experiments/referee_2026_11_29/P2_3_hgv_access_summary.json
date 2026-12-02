@@ -1,0 +1,54 @@
+{
+  "task": "P2.3",
+  "n_micro_edges_audited": 13251,
+  "n_unique_osm_way_ids": 473,
+  "n_executed_scope_rows": 13241,
+  "n_facility_scope_rows": 12,
+  "n_unique_executed_uv_pairs": 13241,
+  "n_unique_facility_uv_pairs": 12,
+  "class_counts": {
+    "unknown_missing": 13251
+  },
+  "research_gcm_kg": 40000.0,
+  "processed_tags_available": [
+    "hgv_tag",
+    "access",
+    "goods_tag",
+    "hgv_access"
+  ],
+  "extended_tags_policy": "maxweight/maxheight/turn/conditional require raw OSM; use --enrich-osm-tags for pyrosm tags column on focused ways.",
+  "raw_osm_tag_enrichment": true,
+  "zero_service_road_edges_on_facility_entrance_exit_paths": true,
+  "n_service_highway_rows_on_facility_paths": 0,
+  "facility_disclaimer": "hypothetical chargers; OSM topology \u2260 legal truck certification",
+  "length_metric_note": "Directed motorway/link km \u2260 ADM route-km; not centerline certification.",
+  "n_site_audit_rows": 10,
+  "n_matched_osm": 6,
+  "n_retained_directional_candidates": 6,
+  "n_investment_sites": 9,
+  "reconciliation": "10 CSV rows = 5 ADM facilities \u00d7 2 travel directions; 19 inventory \u2192 11 OSM-matched \u2192 9 access-qualified investments (excludes unmatched Marrakech/Oum Rbii, Berrechid opposite-only, Oujda-related ODs).",
+  "unmatched_rows": [
+    {
+      "official_name": "ADS MARRAKECH de Agadir --> Casablanca",
+      "evidence": "No OSM service-area POI matched token 'marrakech'"
+    },
+    {
+      "official_name": "ADS MARRAKECH de Casablanca --> Agadir",
+      "evidence": "No OSM service-area POI matched token 'marrakech'"
+    },
+    {
+      "official_name": "ADS OUM RBII de Agadir --> Casablanca",
+      "evidence": "No OSM service-area POI matched token 'oum rbii'"
+    },
+    {
+      "official_name": "ADS OUM RBII de Casablanca --> Agadir",
+      "evidence": "No OSM service-area POI matched token 'oum rbii'"
+    }
+  ],
+  "opposite_carriageway_only": [
+    {
+      "official_name": "ADS BERRCHID de Agadir --> Casablanca",
+      "evidence": "OSM osm_id=286371423 name='Aire de Service de Berrechid est' (score=7.00). Facility attaches only to opposite carriageway topology; refusing opposite-direction snap"
+    }
+  ]
+}

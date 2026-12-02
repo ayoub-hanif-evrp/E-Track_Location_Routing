@@ -1,0 +1,102 @@
+{
+  "registry_version": "2026-11-29",
+  "baseline_commit": "cb860a37476801fcf2a7475b4dede9fe212919bd",
+  "families": [
+    {
+      "id": "historical_224_ts5",
+      "role": "historical",
+      "path": "results/final_evidence/tables/results/R-T02_infrastructure_coverage.csv",
+      "protocol": "ts=5 historical",
+      "disposition": "preserved_historical"
+    },
+    {
+      "id": "matched_corrected_64_2026_11_28",
+      "role": "diagnostic",
+      "path": "results/final_evidence/tables/results/R-T31_matched_corrected_primary_subset.csv",
+      "protocol": "ts=2 cool pilot",
+      "disposition": "diagnostic_not_replacement_for_224"
+    },
+    {
+      "id": "direction_blind_repaired_48",
+      "role": "authoritative",
+      "path": "results/final_evidence/experiments/referee_2026_11_28/direction_blind_missions_repaired.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "direction_blind_closure_invalid",
+      "role": "withdrawn",
+      "path": "results/final_evidence/experiments/closure_2026_11_28/direction_blind_missions.csv",
+      "disposition": "withdrawn",
+      "refuse_as_active": true
+    },
+    {
+      "id": "refrigeration_ts2_invalid",
+      "role": "withdrawn",
+      "path": "results/final_evidence/experiments/closure_2026_11_28/refrigeration_controlled_ts2.csv",
+      "disposition": "withdrawn",
+      "refuse_as_active": true
+    },
+    {
+      "id": "joint_adverse_r34_invalid",
+      "role": "withdrawn",
+      "path": "results/final_evidence/experiments/referee_2026_11_29/withdrawn/joint_adverse_uncertainty_WITHDRAWN_invalid_treatment.csv",
+      "disposition": "withdrawn",
+      "refuse_as_active": true
+    },
+    {
+      "id": "reserve_sensitivity_p11",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T34_reserve_sensitivity.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "hot_thermal_p12",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T35_hot_thermal_family.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "charge_derate_p13",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T36_charge_envelope_derate.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "matched_corrected_224",
+      "role": "authoritative_pending",
+      "path": "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "combined_adverse_p14",
+      "role": "authoritative",
+      "path": "results/final_evidence/tables/results/R-T38_combined_adverse.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "weather_expanded_era5",
+      "role": "dataset",
+      "path": "results/final_evidence/experiments/referee_2026_11_29/weather_expanded_era5_sample.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "dem_raw_processed_geometry",
+      "role": "dataset",
+      "path": "results/final_evidence/experiments/referee_2026_11_29/P2_2_dem_route_elevation_compare.csv",
+      "disposition": "executed_passed_geometry_reopt_deferred"
+    },
+    {
+      "id": "hgv_executed_edge_audit",
+      "role": "dataset",
+      "path": "results/final_evidence/experiments/referee_2026_11_29/hgv_executed_edge_audit.csv",
+      "disposition": "executed_passed"
+    },
+    {
+      "id": "p3_v1_wrong_registry",
+      "role": "withdrawn",
+      "path": "results/final_evidence/experiments/referee_2026_11_29/matched_corrected_224_panel.csv",
+      "disposition": "superseded_wrong_OD_SOC_registry_diagnostic_only",
+      "refuse_as_active": true
+    }
+  ]
+}

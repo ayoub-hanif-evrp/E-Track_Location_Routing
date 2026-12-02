@@ -1,0 +1,13 @@
+{
+  "source": "https://postharvest.ucdavis.edu/ar/produce-facts-sheets/tomato",
+  "access_date": "2026-11-29",
+  "formula": "Q_W = r * 122 * m_t * 4184 / 86400",
+  "rate_ml_co2_per_kg_h_midpoint": 7.5,
+  "payload_t": 5.3,
+  "Q_respiration_W": 234.84152777777777,
+  "range_5p3t_W": [
+    219,
+    250
+  ],
+  "note": "Previous 61.2 kcal factor was wrong; 15 ml/kg/h assumption withdrawn"
+}

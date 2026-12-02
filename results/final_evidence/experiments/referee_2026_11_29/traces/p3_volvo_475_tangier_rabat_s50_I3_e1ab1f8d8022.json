@@ -1,0 +1,1 @@
+{"action_trace_json": null, "certification_status": "restricted_discrete_infeasible", "min_soc": null, "objective": null, "physical_failure_reason": null, "preparation_fingerprint_sha256": "6151ac38a08ff140a213a915aaf31c86e97328d82995e6af08d0012b12b5b9d5", "solver_action_trace_json": null, "status": "INFEASIBLE"}
