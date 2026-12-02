@@ -122,6 +122,14 @@ def prepare_multiroute_mission(
     soc_min_override: float | None = None,
     charge_power_derate: float | None = None,
     respiration_w: float | None = None,
+    cda_override: float | None = None,
+    crr_override: float | None = None,
+    eta_prop_override: float | None = None,
+    eta_regen_override: float | None = None,
+    p_aux_w_override: float | None = None,
+    cruise_mps_override: float | None = None,
+    weather_points_mode: str = "pilot",
+    terrain_profile_version: str = "stored",
 ) -> PreparedMultirouteMission:
     """Build fixed path-union graph once; template has active_stations=∅."""
     import dataclasses as _dc
@@ -173,6 +181,14 @@ def prepare_multiroute_mission(
         soc_min_override=soc_min_override,
         charge_power_derate=charge_power_derate,
         respiration_w=respiration_w,
+        cda_override=cda_override,
+        crr_override=crr_override,
+        eta_prop_override=eta_prop_override,
+        eta_regen_override=eta_regen_override,
+        p_aux_w_override=p_aux_w_override,
+        cruise_mps_override=cruise_mps_override,
+        weather_points_mode=weather_points_mode,
+        terrain_profile_version=terrain_profile_version,
     )
     return PreparedMultirouteMission(
         mission=mission, template=inst, ctx=ctx, station_notes=list(notes)
@@ -428,6 +444,14 @@ def prepare_multiroute_placement_context(
     soc_min_override: float | None = None,
     charge_power_derate: float | None = None,
     respiration_w: float | None = None,
+    cda_override: float | None = None,
+    crr_override: float | None = None,
+    eta_prop_override: float | None = None,
+    eta_regen_override: float | None = None,
+    p_aux_w_override: float | None = None,
+    cruise_mps_override: float | None = None,
+    weather_points_mode: str = "pilot",
+    terrain_profile_version: str = "stored",
 ) -> dict[str, Any]:
     from morocco_etruck.optimization.drive_table_cache import file_sha256
     from morocco_etruck.optimization.placement_cache import build_mission_energy_fingerprint
@@ -454,6 +478,14 @@ def prepare_multiroute_placement_context(
             soc_min_override=soc_min_override,
             charge_power_derate=charge_power_derate,
             respiration_w=respiration_w,
+            cda_override=cda_override,
+            crr_override=crr_override,
+            eta_prop_override=eta_prop_override,
+            eta_regen_override=eta_regen_override,
+            p_aux_w_override=p_aux_w_override,
+            cruise_mps_override=cruise_mps_override,
+            weather_points_mode=weather_points_mode,
+            terrain_profile_version=terrain_profile_version,
         )
 
     # Serviceability: probe with all sites installed (optional; Stage C rescore skips)

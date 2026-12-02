@@ -1,0 +1,10 @@
+{
+ "point_id": "tangier_north",
+ "lat": 35.7595,
+ "lon": -5.834,
+ "date": "2025-01-15",
+ "T_mean_c": 11.845833333333333,
+ "wind_speed_mean_mps": 4.025532402115013,
+ "wind_dir_mean_deg": 75.86130127327363,
+ "pressure_mean_hpa": 1020.8958333333334
+}

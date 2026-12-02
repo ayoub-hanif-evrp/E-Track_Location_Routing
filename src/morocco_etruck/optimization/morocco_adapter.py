@@ -26,6 +26,7 @@ from morocco_etruck.optimization.arc_preprocessing import (
 )
 from morocco_etruck.optimization.drive_table_cache import (
     build_drive_table_fingerprint,
+    effective_params_digest,
     load_cached_table,
     save_cached_table,
     terrain_sample_hash,
@@ -421,6 +422,8 @@ def build_routing_instance(
         fp = build_drive_table_fingerprint(
             vehicle_yaml=vehicle_yaml,
             fridge_yaml=fridge_yaml,
+            vehicle_params_digest=effective_params_digest(ctx.vehicle),
+            fridge_params_digest=effective_params_digest(ctx.fridge),
             weather_points=weather_ser,
             terrain_mode=ctx.terrain_mode,
             terrain_source=macro.terrain.source,

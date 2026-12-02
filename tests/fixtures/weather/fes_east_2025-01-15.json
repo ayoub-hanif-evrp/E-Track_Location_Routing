@@ -1,0 +1,10 @@
+{
+ "point_id": "fes_east",
+ "lat": 34.0181,
+ "lon": -5.0078,
+ "date": "2025-01-15",
+ "T_mean_c": 8.387500000000001,
+ "wind_speed_mean_mps": 4.298552030727532,
+ "wind_dir_mean_deg": 77.91352994273211,
+ "pressure_mean_hpa": 973.9875000000001
+}

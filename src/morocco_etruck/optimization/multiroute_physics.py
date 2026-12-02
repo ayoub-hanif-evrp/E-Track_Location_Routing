@@ -25,6 +25,7 @@ from morocco_etruck.optimization.arc_preprocessing import (
 )
 from morocco_etruck.optimization.drive_table_cache import (
     build_drive_table_fingerprint,
+    effective_params_digest,
     load_cached_table,
     save_cached_table,
     terrain_sample_hash,
@@ -233,6 +234,7 @@ def load_weather_for_multiroute(
     morocco_pilot_yaml: Path,
     weather_id: str = "cool",
     allow_synthetic: bool = False,
+    energy_pilot_config_override: str | None = None,
 ) -> tuple[CorridorWeatherDay, bool]:
     """
     Returns (weather, assumed).
@@ -257,6 +259,11 @@ def load_weather_for_multiroute(
 
     try:
         cfg = yaml.safe_load(Path(morocco_pilot_yaml).read_text(encoding="utf-8"))
+        if energy_pilot_config_override:
+            # Typed pre-prepare weather-points mode (referee 2026-11-29 M1):
+            # expanded ERA5 sampling points, same historical dates/loader.
+            cfg = dict(cfg)
+            cfg["energy_pilot_config"] = str(energy_pilot_config_override)
         weather = load_weather(cfg, weather_id=wid, root=root)
         return weather, False
     except Exception as exc:
@@ -378,6 +385,8 @@ def drive_table_for_macro(
     fp = build_drive_table_fingerprint(
         vehicle_yaml=vehicle_yaml,
         fridge_yaml=fridge_yaml,
+        vehicle_params_digest=effective_params_digest(vehicle),
+        fridge_params_digest=effective_params_digest(fridge),
         weather_points={k: vars(v) for k, v in weather.points.items()},
         terrain_mode=str(macro.meta.get("terrain_mode") or "flat"),
         terrain_source=str(macro.terrain.source),

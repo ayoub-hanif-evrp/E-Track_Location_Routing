@@ -130,6 +130,14 @@ def _prepare_one(
     soc_min: float | None = None,
     charge_power_derate: float | None = None,
     respiration_w: float | None = None,
+    cda_override: float | None = None,
+    crr_override: float | None = None,
+    eta_prop_override: float | None = None,
+    eta_regen_override: float | None = None,
+    p_aux_w_override: float | None = None,
+    cruise_mps_override: float | None = None,
+    weather_points_mode: str = "pilot",
+    terrain_profile_version: str = "stored",
 ):
     """Single-OD prep (fast path used by smoke / frontier). Cached in-process."""
     key = (
@@ -143,6 +151,14 @@ def _prepare_one(
         None if soc_min is None else float(soc_min),
         None if charge_power_derate is None else float(charge_power_derate),
         None if respiration_w is None else float(respiration_w),
+        None if cda_override is None else float(cda_override),
+        None if crr_override is None else float(crr_override),
+        None if eta_prop_override is None else float(eta_prop_override),
+        None if eta_regen_override is None else float(eta_regen_override),
+        None if p_aux_w_override is None else float(p_aux_w_override),
+        None if cruise_mps_override is None else float(cruise_mps_override),
+        str(weather_points_mode),
+        str(terrain_profile_version),
     )
     if key in _PREP_CACHE:
         return _PREP_CACHE[key]
@@ -174,6 +190,22 @@ def _prepare_one(
         if charge_power_derate is None
         else float(charge_power_derate),
         respiration_w=None if respiration_w is None else float(respiration_w),
+        cda_override=None if cda_override is None else float(cda_override),
+        crr_override=None if crr_override is None else float(crr_override),
+        eta_prop_override=None
+        if eta_prop_override is None
+        else float(eta_prop_override),
+        eta_regen_override=None
+        if eta_regen_override is None
+        else float(eta_regen_override),
+        p_aux_w_override=None
+        if p_aux_w_override is None
+        else float(p_aux_w_override),
+        cruise_mps_override=None
+        if cruise_mps_override is None
+        else float(cruise_mps_override),
+        weather_points_mode=str(weather_points_mode),
+        terrain_profile_version=str(terrain_profile_version),
     )
     pilot = load_multiroute_pilot_config(cfg.multiroute_pilot_path, root=ROOT)
     path_rows = pd.read_csv(pilot.path_alternatives_csv).to_dict(orient="records")

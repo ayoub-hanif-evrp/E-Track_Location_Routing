@@ -41,11 +41,37 @@ def speed_policy_digest(speed_policy: dict[str, Any] | None) -> str:
     return fingerprint_payload({"speed_policy": dict(speed_policy)})
 
 
+def effective_params_digest(obj: Any) -> str:
+    """Digest of an effective (post-override) parameter dataclass.
+
+    Typed pre-prepare overrides (soc_min, respiration, CdA, ...) replace
+    dataclass fields without changing the source YAML files, so file hashes
+    alone cannot distinguish their DRIVE tables. Excludes the ``raw`` blob.
+    """
+    import dataclasses
+
+    if obj is None:
+        return fingerprint_payload({"params": None})
+    if dataclasses.is_dataclass(obj):
+        parts = {
+            f.name: getattr(obj, f.name)
+            for f in dataclasses.fields(obj)
+            if f.name != "raw"
+        }
+    elif isinstance(obj, dict):
+        parts = {k: v for k, v in obj.items() if k != "raw"}
+    else:
+        parts = {"repr": repr(obj)}
+    return fingerprint_payload({"params": parts})
+
+
 def build_drive_table_fingerprint(
     *,
     vehicle_yaml: Path,
     fridge_yaml: Path,
     weather_points: dict[str, Any],
+    vehicle_params_digest: str | None = None,
+    fridge_params_digest: str | None = None,
     terrain_mode: str,
     terrain_source: str,
     terrain_hash: str,
@@ -72,6 +98,10 @@ def build_drive_table_fingerprint(
             "preprocess_model_version": preprocess_model_version,
             "vehicle_sha": file_sha256(vehicle_yaml),
             "fridge_sha": file_sha256(fridge_yaml),
+            # Effective post-override parameters (None only for legacy callers
+            # that pass unmodified file-loaded objects; see callers).
+            "vehicle_params_digest": vehicle_params_digest,
+            "fridge_params_digest": fridge_params_digest,
             "weather": weather_points,
             "terrain_mode": terrain_mode,
             "terrain_source": terrain_source,

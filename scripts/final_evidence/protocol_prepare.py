@@ -43,6 +43,14 @@ def protocol_fingerprint(
     soc_min: float | None = None,
     charge_power_derate: float | None = None,
     respiration_w: float | None = None,
+    cda_override: float | None = None,
+    crr_override: float | None = None,
+    eta_prop_override: float | None = None,
+    eta_regen_override: float | None = None,
+    p_aux_w_override: float | None = None,
+    cruise_mps_override: float | None = None,
+    weather_points_mode: str = "pilot",
+    terrain_profile_version: str = "stored",
     full_sha: bool = False,
 ) -> str:
     blob = json.dumps(
@@ -62,6 +70,22 @@ def protocol_fingerprint(
             if charge_power_derate is None
             else float(charge_power_derate),
             "respiration_w": None if respiration_w is None else float(respiration_w),
+            "cda_override": None if cda_override is None else float(cda_override),
+            "crr_override": None if crr_override is None else float(crr_override),
+            "eta_prop_override": None
+            if eta_prop_override is None
+            else float(eta_prop_override),
+            "eta_regen_override": None
+            if eta_regen_override is None
+            else float(eta_regen_override),
+            "p_aux_w_override": None
+            if p_aux_w_override is None
+            else float(p_aux_w_override),
+            "cruise_mps_override": None
+            if cruise_mps_override is None
+            else float(cruise_mps_override),
+            "weather_points_mode": str(weather_points_mode),
+            "terrain_profile_version": str(terrain_profile_version),
             "hos_rounding": "floor_drive_ceil_break",
         },
         sort_keys=True,
@@ -86,6 +110,14 @@ def prepare_mission(
     soc_min: float | None = None,
     charge_power_derate: float | None = None,
     respiration_w: float | None = None,
+    cda_override: float | None = None,
+    crr_override: float | None = None,
+    eta_prop_override: float | None = None,
+    eta_regen_override: float | None = None,
+    p_aux_w_override: float | None = None,
+    cruise_mps_override: float | None = None,
+    weather_points_mode: str = "pilot",
+    terrain_profile_version: str = "stored",
 ) -> dict[str, Any]:
     """Prepare one OD mission under the authoritative closure protocol.
 
@@ -133,6 +165,22 @@ def prepare_mission(
             if charge_power_derate is None
             else float(charge_power_derate),
             respiration_w=None if respiration_w is None else float(respiration_w),
+            cda_override=None if cda_override is None else float(cda_override),
+            crr_override=None if crr_override is None else float(crr_override),
+            eta_prop_override=None
+            if eta_prop_override is None
+            else float(eta_prop_override),
+            eta_regen_override=None
+            if eta_regen_override is None
+            else float(eta_regen_override),
+            p_aux_w_override=None
+            if p_aux_w_override is None
+            else float(p_aux_w_override),
+            cruise_mps_override=None
+            if cruise_mps_override is None
+            else float(cruise_mps_override),
+            weather_points_mode=str(weather_points_mode),
+            terrain_profile_version=str(terrain_profile_version),
         )
         mid = context["missions"][0].id
         tmpl = context["prepared"][mid].template
@@ -163,6 +211,28 @@ def prepare_mission(
                 expected_emin,
             )
 
+        # Typed vehicle overrides must be effective in the prepared physics
+        # BEFORE any table is read (ctx.vehicle is the table-building object).
+        _eff_vehicle = getattr(ctx, "vehicle", None)
+        if _eff_vehicle is not None:
+            for _attr, _req in (
+                ("CdA_m2", cda_override),
+                ("Crr", crr_override),
+                ("eta_prop", eta_prop_override),
+                ("eta_regen", eta_regen_override),
+                ("P_aux_w", p_aux_w_override),
+                ("cruise_mps", cruise_mps_override),
+            ):
+                if _req is not None:
+                    assert abs(float(getattr(_eff_vehicle, _attr)) - float(_req)) < 1e-12, (
+                        _attr,
+                        getattr(_eff_vehicle, _attr),
+                        _req,
+                    )
+        if str(weather_points_mode) == "expanded":
+            _pts = set(getattr(ctx.weather, "points", {}).keys())
+            assert len(_pts) >= 8, f"expanded weather points not effective: {_pts}"
+
         prep_fp_full = protocol_fingerprint(
             vehicle_key=vehicle_key,
             od_id=od_id,
@@ -179,6 +249,22 @@ def prepare_mission(
             if charge_power_derate is None
             else float(charge_power_derate),
             respiration_w=None if respiration_w is None else float(respiration_w),
+            cda_override=None if cda_override is None else float(cda_override),
+            crr_override=None if crr_override is None else float(crr_override),
+            eta_prop_override=None
+            if eta_prop_override is None
+            else float(eta_prop_override),
+            eta_regen_override=None
+            if eta_regen_override is None
+            else float(eta_regen_override),
+            p_aux_w_override=None
+            if p_aux_w_override is None
+            else float(p_aux_w_override),
+            cruise_mps_override=None
+            if cruise_mps_override is None
+            else float(cruise_mps_override),
+            weather_points_mode=str(weather_points_mode),
+            terrain_profile_version=str(terrain_profile_version),
             full_sha=True,
         )
         meta = {
@@ -199,6 +285,27 @@ def prepare_mission(
             if charge_power_derate is None
             else float(charge_power_derate),
             "respiration_w": float(respiration_w or 0.0),
+            "cda_override": None if cda_override is None else float(cda_override),
+            "crr_override": None if crr_override is None else float(crr_override),
+            "eta_prop_override": None
+            if eta_prop_override is None
+            else float(eta_prop_override),
+            "eta_regen_override": None
+            if eta_regen_override is None
+            else float(eta_regen_override),
+            "p_aux_w_override": None
+            if p_aux_w_override is None
+            else float(p_aux_w_override),
+            "cruise_mps_override": None
+            if cruise_mps_override is None
+            else float(cruise_mps_override),
+            "weather_points_mode": str(weather_points_mode),
+            "terrain_profile_version": str(terrain_profile_version),
+            "weather_points_effective": sorted(
+                str(k) for k in getattr(ctx.weather, "points", {}).keys()
+            )
+            if getattr(ctx, "weather", None) is not None
+            else [],
             "weather_assumed": bool(getattr(ctx, "weather_assumed", False)),
             "hos_max_continuous_steps": max_d,
             "hos_min_break_steps": min_b,

@@ -327,6 +327,8 @@ def evaluate_mission_operational(
         simulate_drive_fn=simulate_drive_from_soc,
     )
     row["audit_ok"] = bool(audit.ok)
+    row["audit_failure_reason"] = getattr(audit, "failure_reason", None)
+    row["audit_floor_loss_kwh"] = getattr(audit, "cumulative_floor_loss_kwh", None)
 
     actions_use = list(res.actions)
     extras_use = extras
@@ -334,7 +336,9 @@ def evaluate_mission_operational(
     sched_raw = validate_schedule_from_replay_trace(extras.action_trace)
     row["schedule_valid_raw"] = bool(sched_raw.ok)
 
-    fridge = load_refrigeration(fridge_path)
+    # Effective (post-override) fridge from the prepared physics context;
+    # reloading the YAML file would silently drop typed respiration.
+    fridge = getattr(prep.ctx, "fridge", None) or load_refrigeration(fridge_path)
     mid_t = 20.0
     try:
         mid = next(iter(prep.ctx.weather.points.values()))
@@ -464,6 +468,20 @@ def evaluate_mission_operational(
     row["certification_status"] = (
         "verified_feasible" if row["operationally_served"] else "replay_failed"
     )
+    if not row["operationally_served"] and not row.get("physical_failure_reason"):
+        # Name the actual blocker instead of an unexplained replay failure.
+        if not row["audit_ok"]:
+            row["physical_failure_reason"] = (
+                f"audit_failed:{row.get('audit_failure_reason')}"
+            )
+        elif not row["schedule_valid"]:
+            row["physical_failure_reason"] = "schedule_or_hos_invalid"
+        elif not row.get("speed_policy_ok", False):
+            row["physical_failure_reason"] = "speed_policy_violation"
+        elif row.get("daily_driving_ok") is not True:
+            row["physical_failure_reason"] = "daily_driving_limit"
+        elif row.get("duty_scope") == DUTY_MULTI_DAY_OUT_OF_SCOPE:
+            row["physical_failure_reason"] = "multi_day_out_of_scope"
     return row
 
 

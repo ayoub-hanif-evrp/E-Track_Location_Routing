@@ -1,0 +1,76 @@
+# Expanded weather sampling (referee 2026-11-29 M1): pilot scenarios +
+# five ERA5 points (Rabat, Tangier, Fes, Settat-approx, Benguerir-approx).
+# Same frozen dates (cool=2025-01-15, hot=2025-07-15); solver assigns the
+# nearest point per arc midpoint (CorridorWeatherDay.nearest).
+vehicle_config: configs/vehicles/eactros_600.yaml
+refrigeration_config: configs/energy/refrigeration_approx.yaml
+baseline_geojson: results/baseline_routes.geojson
+baseline_json: results/baseline_routes.json
+cruise_kmh: 80.0
+gcm_scenarios:
+  light:
+    gcm_kg: 25000.0
+    label: gcm_light_25t
+    note: Pilot light gross combination mass (GCM), not cargo payload
+  heavy:
+    gcm_kg: 40000.0
+    label: gcm_heavy_40t
+    note: GCM matching maker published range-test towing-weight condition order (~40
+      t)
+directions:
+- casablanca_to_agadir
+- agadir_to_casablanca
+weather_days:
+  hot:
+    label: hot_day
+    default_date: '2025-07-15'
+  cool:
+    label: cool_day
+    default_date: '2025-01-15'
+refrigeration:
+- 'off'
+- 'on'
+terrain:
+- flat
+- dem
+power_source:
+- A
+- B
+corridor_weather_points:
+  casablanca_end:
+    lat: 33.5731
+    lon: -7.5898
+    label: Casablanca-end
+  marrakech_mid:
+    lat: 31.6295
+    lon: -7.9811
+    label: Marrakech-mid
+  agadir_end:
+    lat: 30.4278
+    lon: -9.5981
+    label: Agadir-end
+  rabat_north:
+    label: Rabat-north (expanded ERA5)
+    lat: 34.0209
+    lon: -6.8416
+  tangier_north:
+    label: Tangier-north (expanded ERA5)
+    lat: 35.7595
+    lon: -5.834
+  fes_east:
+    label: Fes-east (expanded ERA5)
+    lat: 34.0181
+    lon: -5.0078
+  settat_mid:
+    label: Settat-mid approx (expanded ERA5)
+    lat: 33.001
+    lon: -7.616
+  benguerir_mid:
+    label: Benguerir-mid approx (expanded ERA5)
+    lat: 32.24
+    lon: -7.95
+outputs:
+  csv: results/energy_pilot.csv
+  figures_dir: reports/figures
+  dem_meta: data/processed/energy/dem_sampling_meta.json
+  weather_selection: data/raw/weather/selection.json

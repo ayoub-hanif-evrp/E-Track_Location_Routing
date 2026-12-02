@@ -411,6 +411,14 @@ def build_physics_od_instance(
     soc_min_override: float | None = None,
     charge_power_derate: float | None = None,
     respiration_w: float | None = None,
+    cda_override: float | None = None,
+    crr_override: float | None = None,
+    eta_prop_override: float | None = None,
+    eta_regen_override: float | None = None,
+    p_aux_w_override: float | None = None,
+    cruise_mps_override: float | None = None,
+    weather_points_mode: str = "pilot",
+    terrain_profile_version: str = "stored",
 ) -> tuple[RoutingInstance, MultirouteMissionContext, list[str]]:
     """
     Scientific Task 05B/05C builder: OD path-union + DRIVE tables.
@@ -511,6 +519,32 @@ def build_physics_od_instance(
             raise ValueError(f"INPUT_FAILED: soc_min_override={sm} out of [0,1]")
         vehicle = _dc.replace(vehicle, soc_min=sm)
         station_notes.append(f"soc_min_override={sm}")
+    # Typed pre-prepare vehicle physics overrides (referee 2026-11-29 M4):
+    # applied BEFORE drive-table construction; never mutate after tables exist.
+    _veh_overrides: dict[str, float] = {}
+    for _name, _val, _lo, _hi in (
+        ("CdA_m2", cda_override, 0.0, 30.0),
+        ("Crr", crr_override, 0.0, 0.1),
+        ("eta_prop", eta_prop_override, 0.0, 1.0),
+        ("eta_regen", eta_regen_override, 0.0, 1.0),
+        ("P_aux_w", p_aux_w_override, 0.0, 100_000.0),
+        ("cruise_mps", cruise_mps_override, 0.0, 60.0),
+    ):
+        if _val is None:
+            continue
+        _v = float(_val)
+        if not (_lo < _v <= _hi):
+            raise ValueError(
+                f"INPUT_FAILED: vehicle override {_name}={_v} out of ({_lo},{_hi}]"
+            )
+        _veh_overrides[_name] = _v
+    if _veh_overrides:
+        vehicle = _dc.replace(vehicle, **_veh_overrides)
+        station_notes.append(
+            "vehicle_overrides=" + ",".join(
+                f"{k}:{v}" for k, v in sorted(_veh_overrides.items())
+            )
+        )
     f_yaml = Path(fridge_yaml) if fridge_yaml is not None else cfg.fridge_yaml
     if not f_yaml.is_absolute():
         f_yaml = root / f_yaml
@@ -523,12 +557,45 @@ def build_physics_od_instance(
         station_notes.append(f"respiration_w={rw}")
     # Certified historical cool/hot: never silently substitute synthetic weather.
     # Explicit flat/synthetic IDs require allow_synthetic (handled inside loader).
+    _wpm = str(weather_points_mode or "pilot")
+    if _wpm not in {"pilot", "expanded"}:
+        raise ValueError(
+            f"INPUT_FAILED: weather_points_mode={_wpm!r} not in {{'pilot','expanded'}}"
+        )
     weather, weather_assumed = load_weather_for_multiroute(
         root=root,
         morocco_pilot_yaml=cfg.morocco_pilot_yaml,
         weather_id=weather_id,
         allow_synthetic=str(weather_id) in {"flat", "synthetic"},
+        energy_pilot_config_override=(
+            "configs/energy/pilot_scenarios_expanded.yaml"
+            if _wpm == "expanded"
+            else None
+        ),
     )
+    station_notes.append(f"weather_points_mode={_wpm}")
+    # Typed pre-prepare terrain profile version (referee 2026-11-29 M2):
+    # processed GLO-30 profile directories generated offline from the frozen
+    # protocol; the stored baseline directory is never rewritten.
+    _tpv = str(terrain_profile_version or "stored")
+    _terrain_dirs = {
+        "stored": None,
+        "glo30_ma30": "data/processed/multiroute/elevation_glo30_ma30",
+        "glo30_ma90": "data/processed/multiroute/elevation_glo30_ma90",
+    }
+    if _tpv not in _terrain_dirs:
+        raise ValueError(
+            f"INPUT_FAILED: terrain_profile_version={_tpv!r} not in {sorted(_terrain_dirs)}"
+        )
+    elevation_dir = cfg.elevation_dir
+    if _terrain_dirs[_tpv] is not None:
+        _cand = root / _terrain_dirs[_tpv]
+        if not _cand.is_dir():
+            raise ValueError(
+                f"INPUT_FAILED: terrain_profile_version={_tpv!r} directory missing: {_cand}"
+            )
+        elevation_dir = _cand
+    station_notes.append(f"terrain_profile_version={_tpv}")
     q = int(energy_quantum_kwh if energy_quantum_kwh is not None else cfg.energy_quantum_kwh)
     mission_gcm_kg = float(cfg.gcm_kg if gcm_kg is None else gcm_kg)
     validate_gcm(mission_gcm_kg, vehicle)
@@ -624,7 +691,7 @@ def build_physics_od_instance(
         refrigeration_on=refrigeration_on,
         power_source="A",
         terrain_mode=terrain_mode or cfg.terrain_mode,
-        elevation_dir=cfg.elevation_dir,
+        elevation_dir=elevation_dir,
         cache_dir=cfg.drive_cache_dir,
         time_step_min=cfg.time_step_min,
         energy_quantum_kwh=q,
