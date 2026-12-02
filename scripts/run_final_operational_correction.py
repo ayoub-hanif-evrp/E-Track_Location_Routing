@@ -266,11 +266,28 @@ def evaluate_mission_operational(
     }
     if energy_trace_json is not None:
         row["energy_action_trace_json"] = energy_trace_json
+    # Persist solver status independently of replay/certification.
+    row["solver_status"] = res.status.value
+    row["certification_status"] = "not_evaluated"
+    if res.actions:
+        # Keep failed/successful discrete actions for diagnostics (P0.3).
+        row["solver_action_trace_json"] = json.dumps(res.actions, allow_nan=False)
+        row["n_solver_actions"] = len(res.actions)
     if res.status.value != "OPTIMAL" or not res.actions:
+        if res.status.value == "LIMIT_REACHED":
+            row["certification_status"] = "limit_unresolved"
+        elif res.status.value == "INFEASIBLE":
+            row["certification_status"] = "restricted_discrete_infeasible"
         return row
 
     disc = replay_solution(inst, res.actions, expected_cost=res.objective)
     row["discrete_replay_valid"] = bool(disc.ok)
+    if not disc.ok:
+        row["certification_status"] = "replay_failed"
+        row["physical_failure_reason"] = getattr(disc, "reason", None) or "discrete_replay_failed"
+        # Do not invent zero-energy journey metrics from absent valid replay.
+        return row
+
     crep, extras = continuous_replay_multiroute(
         prep.ctx,
         inst,
@@ -281,6 +298,28 @@ def evaluate_mission_operational(
         emit_trace=True,
     )
     row["physical_replay_valid"] = bool(crep.ok)
+    if not crep.ok:
+        # P0.3: failed continuous replay must NOT be audited as a compliant journey.
+        row["certification_status"] = "replay_failed"
+        row["physical_failure_reason"] = getattr(crep, "reason", None) or "physical_replay_failed"
+        row["audit_ok"] = None  # NOT_EVALUATED
+        row["schedule_valid_raw"] = None
+        row["schedule_valid"] = None
+        row["hos_ok"] = None
+        row["daily_driving_ok"] = None
+        row["daily_driving_min"] = None
+        row["duty_scope"] = DUTY_NOT_EVALUATED
+        row["min_soc"] = None
+        row["arrival_soc"] = None
+        row["road_km"] = None
+        row["drive_min_phys"] = None
+        row["charge_min_phys"] = None
+        row["wait_min_phys"] = None
+        row["n_trace_actions"] = 0
+        row["action_trace_json"] = None
+        row["operationally_served"] = False
+        return row
+
     audit = audit_solved_actions_exact(
         inst,
         res.actions,
@@ -421,6 +460,9 @@ def evaluate_mission_operational(
         and row.get("daily_driving_ok") is True
         and not bool(row.get("hos_adjusted"))
         and row.get("duty_scope") != DUTY_MULTI_DAY_OUT_OF_SCOPE
+    )
+    row["certification_status"] = (
+        "verified_feasible" if row["operationally_served"] else "replay_failed"
     )
     return row
 

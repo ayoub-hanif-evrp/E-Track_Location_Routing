@@ -97,7 +97,15 @@ def load_weather(
     energy_cfg = yaml.safe_load(
         _resolve(root, cfg["energy_pilot_config"]).read_text(encoding="utf-8")
     )
-    date = energy_cfg["weather_days"][weather_id]["default_date"]
+    days = energy_cfg.get("weather_days") or {}
+    wid = str(weather_id)
+    if wid not in days:
+        known = sorted(str(k) for k in days.keys())
+        raise KeyError(
+            f"Unknown weather_id={wid!r}; configured keys={known}. "
+            "Do not alias unsupported strings (e.g. 'warm'); use 'hot' or 'cool'."
+        )
+    date = days[wid]["default_date"]
     points_cfg = energy_cfg["corridor_weather_points"]
     for d in (
         _resolve(root, cfg["weather_cache_dir"]),
@@ -113,8 +121,8 @@ def load_weather(
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             pts[pid] = WeatherPointDay(**raw)
         if ok and pts:
-            return CorridorWeatherDay(day_id=weather_id, date=date, points=pts)
-    raise FileNotFoundError(f"No weather fixtures for {weather_id} date={date}")
+            return CorridorWeatherDay(day_id=wid, date=date, points=pts)
+    raise FileNotFoundError(f"No weather fixtures for {wid} date={date}")
 
 
 def load_baseline_path(

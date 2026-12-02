@@ -408,6 +408,9 @@ def build_physics_od_instance(
     fridge_yaml: Path | None = None,
     charger_power_kw: float | None = None,
     max_alternatives_for_union: int | None = None,
+    soc_min_override: float | None = None,
+    charge_power_derate: float | None = None,
+    respiration_w: float | None = None,
 ) -> tuple[RoutingInstance, MultirouteMissionContext, list[str]]:
     """
     Scientific Task 05B/05C builder: OD path-union + DRIVE tables.
@@ -496,16 +499,35 @@ def build_physics_od_instance(
         active = set()
         station_notes.append("active_chargers=[]")
 
+    import dataclasses as _dc
+
     v_yaml = Path(vehicle_yaml) if vehicle_yaml is not None else cfg.vehicle_yaml
     if not v_yaml.is_absolute():
         v_yaml = root / v_yaml
     vehicle = load_vehicle(v_yaml)
+    if soc_min_override is not None:
+        sm = float(soc_min_override)
+        if not (0.0 <= sm <= 1.0):
+            raise ValueError(f"INPUT_FAILED: soc_min_override={sm} out of [0,1]")
+        vehicle = _dc.replace(vehicle, soc_min=sm)
+        station_notes.append(f"soc_min_override={sm}")
     f_yaml = Path(fridge_yaml) if fridge_yaml is not None else cfg.fridge_yaml
     if not f_yaml.is_absolute():
         f_yaml = root / f_yaml
     fridge = load_refrigeration(f_yaml)
+    if respiration_w is not None:
+        rw = float(respiration_w)
+        if rw < 0:
+            raise ValueError(f"INPUT_FAILED: respiration_w={rw} must be >= 0")
+        fridge = _dc.replace(fridge, respiration_w=rw)
+        station_notes.append(f"respiration_w={rw}")
+    # Certified historical cool/hot: never silently substitute synthetic weather.
+    # Explicit flat/synthetic IDs require allow_synthetic (handled inside loader).
     weather, weather_assumed = load_weather_for_multiroute(
-        root=root, morocco_pilot_yaml=cfg.morocco_pilot_yaml, weather_id=weather_id
+        root=root,
+        morocco_pilot_yaml=cfg.morocco_pilot_yaml,
+        weather_id=weather_id,
+        allow_synthetic=str(weather_id) in {"flat", "synthetic"},
     )
     q = int(energy_quantum_kwh if energy_quantum_kwh is not None else cfg.energy_quantum_kwh)
     mission_gcm_kg = float(cfg.gcm_kg if gcm_kg is None else gcm_kg)
@@ -514,6 +536,7 @@ def build_physics_od_instance(
     dl_steps = int(cfg.deadline_steps if deadline_steps is None else deadline_steps)
     station_notes.append(f"deadline_steps={dl_steps}")
     station_notes.append(f"fridge_yaml={f_yaml.name}")
+    station_notes.append(f"soc_min_effective={float(vehicle.soc_min)}")
 
     derive = bool(cfg.raw.get("derive_energy_from_vehicle", True))
     if derive or E_truck_cap is None or E_truck_min is None or E_truck_init is None:
@@ -562,6 +585,27 @@ def build_physics_od_instance(
             for k, st in stations.items()
         }
         station_notes.append(f"ccs_accept_cap_kw={cap_kw}")
+
+    if charge_power_derate is not None:
+        der = float(charge_power_derate)
+        if not (0.0 < der <= 1.0 + 1e-15):
+            raise ValueError(f"INPUT_FAILED: charge_power_derate={der} must be in (0,1]")
+        stations = {
+            k: StationData(
+                node=st.node,
+                power_kw=float(st.power_kw) * der,
+                eta=st.eta,
+                price_cents_per_grid_kwh=st.price_cents_per_grid_kwh,
+                compatible=st.compatible,
+                official_name=st.official_name,
+                hypothetical_access=st.hypothetical_access,
+                hgv_status=st.hgv_status,
+                osm_id=st.osm_id,
+                snap_distance_m=st.snap_distance_m,
+            )
+            for k, st in stations.items()
+        }
+        station_notes.append(f"charge_power_derate={der}")
 
     rckm = float(cfg.road_cost_per_km if road_cost_per_km is None else road_cost_per_km)
     term_target = terminal_target_truck_kwh if terminal_target_truck_kwh is not None else E_cap

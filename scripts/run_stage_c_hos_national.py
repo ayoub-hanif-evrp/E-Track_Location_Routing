@@ -127,6 +127,9 @@ def _prepare_one(
     q: int = 2,
     refrigeration_on: bool = True,
     weather_id: str = "cool",
+    soc_min: float | None = None,
+    charge_power_derate: float | None = None,
+    respiration_w: float | None = None,
 ):
     """Single-OD prep (fast path used by smoke / frontier). Cached in-process."""
     key = (
@@ -137,6 +140,9 @@ def _prepare_one(
         int(q),
         bool(refrigeration_on),
         str(weather_id),
+        None if soc_min is None else float(soc_min),
+        None if charge_power_derate is None else float(charge_power_derate),
+        None if respiration_w is None else float(respiration_w),
     )
     if key in _PREP_CACHE:
         return _PREP_CACHE[key]
@@ -163,6 +169,11 @@ def _prepare_one(
         charger_power_kw=350.0,
         max_alternatives_for_union=2,
         probe_serviceability=False,
+        soc_min_override=None if soc_min is None else float(soc_min),
+        charge_power_derate=None
+        if charge_power_derate is None
+        else float(charge_power_derate),
+        respiration_w=None if respiration_w is None else float(respiration_w),
     )
     pilot = load_multiroute_pilot_config(cfg.multiroute_pilot_path, root=ROOT)
     path_rows = pd.read_csv(pilot.path_alternatives_csv).to_dict(orient="records")
@@ -180,9 +191,24 @@ def _prepare_one(
             ctx.refrigeration_on,
             refrigeration_on,
         )
+    # Effective vehicle for callers: honor typed soc_min override (pre-prepare).
+    if soc_min is not None:
+        import dataclasses as _dc
+        import math as _math
+
+        vehicle = _dc.replace(vehicle, soc_min=float(soc_min))
+        expected_emin = int(_math.ceil(float(soc_min) * float(vehicle.usable_kwh) / q) * q)
+        assert int(tmpl.E_truck_min) == expected_emin, (
+            tmpl.E_truck_min,
+            expected_emin,
+            soc_min,
+            vehicle.usable_kwh,
+            q,
+        )
     print(
         f"  prep {vehicle_key} {od_id} p={payload} soc={soc} q={q} "
         f"refrig={refrigeration_on} weather={weather_id} "
+        f"soc_min={vehicle.soc_min} E_min={tmpl.E_truck_min} "
         f"sec={time.perf_counter()-t0:.1f}",
         flush=True,
     )

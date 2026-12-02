@@ -119,14 +119,21 @@ def prepare_multiroute_mission(
     fridge_yaml: Path | None = None,
     charger_power_kw: float | None = None,
     max_alternatives_for_union: int | None = None,
+    soc_min_override: float | None = None,
+    charge_power_derate: float | None = None,
+    respiration_w: float | None = None,
 ) -> PreparedMultirouteMission:
     """Build fixed path-union graph once; template has active_stations=∅."""
+    import dataclasses as _dc
+
     from morocco_etruck.energy.vehicle import load_vehicle
 
     v_yaml = Path(vehicle_yaml) if vehicle_yaml is not None else cfg_pilot.vehicle_yaml
     if not v_yaml.is_absolute():
         v_yaml = root / v_yaml
     vehicle = load_vehicle(v_yaml)
+    if soc_min_override is not None:
+        vehicle = _dc.replace(vehicle, soc_min=float(soc_min_override))
     mission_gcm = (
         float(gcm_kg)
         if gcm_kg is not None
@@ -163,6 +170,9 @@ def prepare_multiroute_mission(
         fridge_yaml=fridge_yaml,
         charger_power_kw=charger_power_kw,
         max_alternatives_for_union=max_alternatives_for_union,
+        soc_min_override=soc_min_override,
+        charge_power_derate=charge_power_derate,
+        respiration_w=respiration_w,
     )
     return PreparedMultirouteMission(
         mission=mission, template=inst, ctx=ctx, station_notes=list(notes)
@@ -415,6 +425,9 @@ def prepare_multiroute_placement_context(
     charger_power_kw: float | None = None,
     max_alternatives_for_union: int | None = None,
     probe_serviceability: bool = True,
+    soc_min_override: float | None = None,
+    charge_power_derate: float | None = None,
+    respiration_w: float | None = None,
 ) -> dict[str, Any]:
     from morocco_etruck.optimization.drive_table_cache import file_sha256
     from morocco_etruck.optimization.placement_cache import build_mission_energy_fingerprint
@@ -438,6 +451,9 @@ def prepare_multiroute_placement_context(
             fridge_yaml=fridge_yaml,
             charger_power_kw=charger_power_kw,
             max_alternatives_for_union=max_alternatives_for_union,
+            soc_min_override=soc_min_override,
+            charge_power_derate=charge_power_derate,
+            respiration_w=respiration_w,
         )
 
     # Serviceability: probe with all sites installed (optional; Stage C rescore skips)

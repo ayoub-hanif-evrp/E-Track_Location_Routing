@@ -40,6 +40,10 @@ def protocol_fingerprint(
     apply_taper: bool,
     refrigeration_on: bool,
     weather_id: str = "cool",
+    soc_min: float | None = None,
+    charge_power_derate: float | None = None,
+    respiration_w: float | None = None,
+    full_sha: bool = False,
 ) -> str:
     blob = json.dumps(
         {
@@ -53,11 +57,18 @@ def protocol_fingerprint(
             "apply_taper": bool(apply_taper),
             "refrigeration_on": bool(refrigeration_on),
             "weather_id": str(weather_id),
+            "soc_min": None if soc_min is None else float(soc_min),
+            "charge_power_derate": None
+            if charge_power_derate is None
+            else float(charge_power_derate),
+            "respiration_w": None if respiration_w is None else float(respiration_w),
             "hos_rounding": "floor_drive_ceil_break",
         },
         sort_keys=True,
+        allow_nan=False,
     )
-    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+    digest = hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    return digest if full_sha else digest[:16]
 
 
 def prepare_mission(
@@ -72,13 +83,19 @@ def prepare_mission(
     speed_patch: bool = True,
     refrigeration_on: bool = True,
     weather_id: str = "cool",
+    soc_min: float | None = None,
+    charge_power_derate: float | None = None,
+    respiration_w: float | None = None,
 ) -> dict[str, Any]:
     """Prepare one OD mission under the authoritative closure protocol.
 
-    Refrigeration/weather are applied BEFORE physics construction (P0.2).
-    Returns cfg, vehicle, context, masks, and effective protocol metadata.
-    Restores the config loader afterward.
+    All physical treatments (refrigeration, weather, reserve, charge derate,
+    respiration) are applied BEFORE physics construction. Never mutate after tables exist.
     """
+    if weather_id in {"warm"}:
+        raise ValueError(
+            "INPUT_FAILED: weather_id='warm' is not configured; use 'hot' or 'cool'"
+        )
     true_loader = mpe.load_multiroute_pilot_config
     speed_orig = None
     if speed_patch:
@@ -111,9 +128,15 @@ def prepare_mission(
             q=q,
             refrigeration_on=bool(refrigeration_on),
             weather_id=str(weather_id),
+            soc_min=None if soc_min is None else float(soc_min),
+            charge_power_derate=None
+            if charge_power_derate is None
+            else float(charge_power_derate),
+            respiration_w=None if respiration_w is None else float(respiration_w),
         )
         mid = context["missions"][0].id
         tmpl = context["prepared"][mid].template
+        ctx = context["prepared"][mid].ctx
         tmpl.apply_charge_taper = bool(apply_taper)
         # Ensure wait budget matches ceil break.
         if int(getattr(tmpl, "wait_max_steps", 0) or 0) < min_b:
@@ -123,7 +146,41 @@ def prepare_mission(
             tmpl.refrigeration_on,
             refrigeration_on,
         )
+        if bool(getattr(ctx, "weather_assumed", False)):
+            raise ValueError(
+                f"INPUT_FAILED: weather_assumed for weather_id={weather_id!r}; "
+                "certified historical runs require real fixtures"
+            )
+        effective_soc_min = float(vehicle.soc_min)
+        if soc_min is not None:
+            assert abs(effective_soc_min - float(soc_min)) < 1e-12, (
+                effective_soc_min,
+                soc_min,
+            )
+            expected_emin = int(math.ceil(float(soc_min) * float(vehicle.usable_kwh) / q) * q)
+            assert int(tmpl.E_truck_min) == expected_emin, (
+                tmpl.E_truck_min,
+                expected_emin,
+            )
 
+        prep_fp_full = protocol_fingerprint(
+            vehicle_key=vehicle_key,
+            od_id=od_id,
+            payload=payload,
+            soc=soc,
+            q=q,
+            time_step_min=time_step_min,
+            speed_patch=speed_patch,
+            apply_taper=apply_taper,
+            refrigeration_on=bool(refrigeration_on),
+            weather_id=str(weather_id),
+            soc_min=None if soc_min is None else float(soc_min),
+            charge_power_derate=None
+            if charge_power_derate is None
+            else float(charge_power_derate),
+            respiration_w=None if respiration_w is None else float(respiration_w),
+            full_sha=True,
+        )
         meta = {
             "vehicle_key": vehicle_key,
             "od_id": od_id,
@@ -137,23 +194,20 @@ def prepare_mission(
             "apply_taper": bool(apply_taper),
             "refrigeration_on": bool(refrigeration_on),
             "weather_id": str(weather_id),
+            "soc_min": effective_soc_min,
+            "charge_power_derate": None
+            if charge_power_derate is None
+            else float(charge_power_derate),
+            "respiration_w": float(respiration_w or 0.0),
+            "weather_assumed": bool(getattr(ctx, "weather_assumed", False)),
             "hos_max_continuous_steps": max_d,
             "hos_min_break_steps": min_b,
             "hos_max_daily_steps": max_day,
             "hos_rounding": "floor_drive_ceil_break",
-            "protocol_fp": protocol_fingerprint(
-                vehicle_key=vehicle_key,
-                od_id=od_id,
-                payload=payload,
-                soc=soc,
-                q=q,
-                time_step_min=time_step_min,
-                speed_patch=speed_patch,
-                apply_taper=apply_taper,
-                refrigeration_on=bool(refrigeration_on),
-                weather_id=str(weather_id),
-            ),
+            "protocol_fp": prep_fp_full[:16],
+            "preparation_fingerprint_sha256": prep_fp_full,
             "E_truck_init_kwh": int(tmpl.E_truck_init),
+            "E_truck_min_kwh": int(tmpl.E_truck_min),
             "E_truck_cap_kwh": int(tmpl.E_truck_cap),
             "usable_kwh": float(vehicle.usable_kwh),
             "mission_id": mid,

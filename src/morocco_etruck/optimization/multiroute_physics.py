@@ -232,20 +232,40 @@ def load_weather_for_multiroute(
     root: Path,
     morocco_pilot_yaml: Path,
     weather_id: str = "cool",
+    allow_synthetic: bool = False,
 ) -> tuple[CorridorWeatherDay, bool]:
     """
     Returns (weather, assumed).
 
-    ``assumed=True`` when historical pilot fixtures are missing and a synthetic
-    placeholder is used — not valid for historical-weather certification.
-    """
-    try:
-        from morocco_etruck.optimization.morocco_adapter import load_weather
+    For certified historical runs (``allow_synthetic=False``, default), unknown
+    weather IDs, missing/corrupt cache fixtures and load failures raise — they
+    must not silently become a synthetic 20°C placeholder.
 
-        cfg = yaml.safe_load(Path(morocco_pilot_yaml).read_text(encoding="utf-8"))
-        return load_weather(cfg, weather_id=weather_id, root=root), False
-    except Exception:
+    ``allow_synthetic=True`` is only for explicitly labeled synthetic sensitivity
+    scenarios; never for historical records.
+    """
+    from morocco_etruck.optimization.morocco_adapter import load_weather
+
+    wid = str(weather_id)
+    if wid in {"flat", "synthetic"}:
+        if not allow_synthetic:
+            raise ValueError(
+                f"INPUT_FAILED: weather_id={wid!r} is synthetic; "
+                "set allow_synthetic=True only for labeled synthetic sensitivities"
+            )
         return _flat_weather_placeholder(), True
+
+    try:
+        cfg = yaml.safe_load(Path(morocco_pilot_yaml).read_text(encoding="utf-8"))
+        weather = load_weather(cfg, weather_id=wid, root=root)
+        return weather, False
+    except Exception as exc:
+        if allow_synthetic:
+            return _flat_weather_placeholder(), True
+        raise ValueError(
+            f"INPUT_FAILED: cannot load historical weather_id={wid!r} "
+            f"from {morocco_pilot_yaml}: {type(exc).__name__}: {exc}"
+        ) from exc
 
 
 def try_load_macro_dem(elevation_dir: Path, arc_id: str) -> TerrainSample | None:
