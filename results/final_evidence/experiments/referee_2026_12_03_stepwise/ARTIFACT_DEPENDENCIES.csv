@@ -1,0 +1,31 @@
+artifact,kind,generated_by,consumed_by,status,sha256_first16_or_note
+results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv,table,run_referee_2026_11_29_p3_authoritative_registry.py,R-T37b coverage; Step1 recount; Steps 6/8 panels,authoritative_baseline_frozen,fcfb1a6725b6ae48
+results/final_evidence/tables/results/R-T37b_corrected_224_coverage.csv,table,run_referee_2026_11_29_p3_authoritative_registry.py,coverage claims,authoritative_baseline_frozen,8a4720a3d9bf92f5
+results/final_evidence/tables/results/R-T34_reserve_sensitivity.csv,table,run_referee_2026_11_29_p1_families.py,Step 4 margin-unit fix; Step 6 reserve diagnosis; R5 figures,authoritative_with_known_unit_defect,0c16cbe197d818c7
+results/final_evidence/tables/results/R-T35_hot_thermal_family.csv,table,run_referee_2026_11_29_p1_families.py,Step 8 thermal merge (superseded cell via R-T43),authoritative_partially_superseded,8f46569817df2101
+results/final_evidence/tables/results/R-T38_combined_adverse.csv,table,run_referee_2026_11_29_p14_combined.py,Step 8 thermal merge,authoritative_partially_superseded,cc032b3c75a8fffd
+results/final_evidence/tables/results/R-T43_corrected_hot_respiration.csv,table,build_mandatory_completion_packaging.py (M3 reruns),Step 8 canonical thermal precedence,authoritative,c02cd1f498390cd0
+results/final_evidence/tables/results/R-T39_weather_expanded_comparison.csv,table,run_referee_2026_11_29_mandatory.py (M1),Step 7 weather audit; Step 8 consolidation,authoritative,c6bd61fb3a8bd2a0
+results/final_evidence/tables/results/R-T40_dem_processed_comparison.csv,table,run_referee_2026_11_29_mandatory.py (M2),Step 5 diagnosis input; Step 6 panel design,authoritative_negative_result_preserved,a379bd59621a950f
+results/final_evidence/tables/results/R-T41_vehicle_physics_sensitivity.csv,table,run_referee_2026_11_29_mandatory.py (M4),Step 7.1 sensitivity preservation,authoritative,6eef4833f34c9cb7
+results/final_evidence/tables/results/R-T42_limit_escalation_merged.csv,table,build_mandatory_completion_packaging.py,"Step 8 ladder merge (summary only, needs source attempts)",authoritative_summary,88d547a86c19b9c1
+results/final_evidence/tables/results/R-T29_limit_witness_escalation.csv,table,closure campaign P0.3,Step 8 source attempts for ladder,authoritative,88ee63eab54ab336
+results/final_evidence/tables/results/R-T27e_direction_blind_unlocked_missions.csv,table,referee 2026-11-28 P0,Step 8 direction-blind recheck,authoritative,1c1effbd07b64e75
+results/final_evidence/tables/results/R-T11_energy_grid_resolution.csv,table,historical q-grid runs,Step 6.3 historical preservation,historical_protocol_specific,b35d65f2789e1739
+results/final_evidence/tables/results/R-T16_external_benchmarks.csv,table,benchmark compilation,Step 7.1 provenance update,supplementary,09bfdf4e1489b0ed
+results/final_evidence/tables/results/R-T23b_charging_identical_soc_interval.csv,table,charging taper campaign,Step 7.2 charging reconciliation,authoritative,05a0737abe755bc3
+results/final_evidence/experiments/referee_2026_11_29/AUTHORITATIVE_SOURCE_REGISTRY.json,registry,2026-11-29 campaign + mandatory completion,all consumers; Step 10 final registry supersedes,authoritative_pending_role_noted,a39a8058f1c83e44
+results/final_evidence/manifests/release_manifest_sha256.json,manifest,executable_validation.py (generated last),CI release-manifest-verify; Step 10 regeneration,authoritative_for_c89dd9a_bytes,32ef5dea060e3ddd
+data/processed/multiroute/decision_graph.json,data,graph build (OSM 2026-11-06 snapshot),solver graph input; Step 10 archive hash,tracked_input,4f52ae1ac38eb423
+data/processed/multiroute/elevation,data,"COP-DEM GLO-30 fetch (150 m, MA5)",stored-terrain physics input,tracked_input_baseline,glob_or_dir
+data/processed/multiroute/elevation_glo30_ma30,data,build_processed_dem_profiles.py,MA30 physics input (Steps 5-6),tracked_input,glob_or_dir
+data/processed/multiroute/elevation_glo30_ma90,data,build_processed_dem_profiles.py,MA90 physics input (Steps 5-6),tracked_input,glob_or_dir
+tests/fixtures/weather,data,Open-Meteo ERA5 fetches (pilot + expanded),weather fixture bytes; Step 4 byte-identity,tracked_input,glob_or_dir
+configs/energy/pilot_scenarios.yaml,config,project,pilot weather assignment,tracked_input,b880bd460d855af0
+configs/energy/pilot_scenarios_expanded.yaml,config,build_expanded_weather_fixtures.py,expanded weather assignment,tracked_input,7b9486457d55932e
+src/morocco_etruck/optimization/reference_solver.py,code,project,Step 2 state-key fix target,to_be_corrected_step2,c9e9d6e6216396b5
+src/morocco_etruck/optimization/label_setting.py,code,project,Step 3 dominance/LIMIT fixes target,to_be_verified_step3,5a644c9784f327b5
+src/morocco_etruck/optimization/dominance.py,code,project,Step 3 dominance analysis target,to_be_verified_step3,7c72fa590efc7527
+src/morocco_etruck/optimization/resource_transitions.py,code,project,Steps 2-3 HOS transition target,to_be_verified_steps2_3,c82e65d1939cdaab
+scripts/final_evidence/protocol_prepare.py,code,project,Step 4 fingerprint completion target,to_be_corrected_step4,38b1b8db2d0410c2
+paper/,manuscript,author,none (research index marks non-authoritative),non_authoritative_do_not_edit,glob_or_dir

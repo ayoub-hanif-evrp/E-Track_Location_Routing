@@ -1,0 +1,385 @@
+{
+ "n_rows": 224,
+ "n_distinct_physical_keys": 136,
+ "n_served_rows": 166,
+ "n_distinct_served_keys": 97,
+ "n_restricted_infeasible_rows": 58,
+ "n_distinct_infeasible_keys": 39,
+ "certification_status_counts": {
+  "verified_feasible": 166,
+  "restricted_discrete_infeasible": 58
+ },
+ "solver_status_counts": {
+  "OPTIMAL": 166,
+  "INFEASIBLE": 58
+ },
+ "n_limit_rows": 0,
+ "n_replay_failed_rows": 0,
+ "n_input_failed_rows": 0,
+ "error_nonempty": 0,
+ "served_flag_failures": {
+  "discrete_replay_valid": 0,
+  "physical_replay_valid": 0,
+  "audit_ok": 0,
+  "schedule_valid": 0,
+  "daily_driving_ok": 0,
+  "speed_policy_ok": 0
+ },
+ "distinct_served_min_soc_below_12pct": 10,
+ "distinct_served_min_soc_below_15pct": 21,
+ "distinct_served_min_soc_lowest": 0.1131299305059438,
+ "distinct_served_min_soc_lowest_key": "eactros_600|agadir_casa|0.8|5300.0|I3_benguerir_ca_larache_benguerir_ac",
+ "nesting_regressions": [],
+ "distinct_served_trace_paths_ok": 97,
+ "missing_traces": [],
+ "coverage_served_of_14": {
+  "eactros_600|common_soc_80": {
+   "I0_none": {
+    "served": 11,
+    "denominator": 14
+   },
+   "I1_benguerir_ca": {
+    "served": 12,
+    "denominator": 14
+   },
+   "I2_benguerir_larache": {
+    "served": 13,
+    "denominator": 14
+   },
+   "I3_benguerir_ca_larache_benguerir_ac": {
+    "served": 14,
+    "denominator": 14
+   }
+  },
+  "eactros_600|stressed_mixed": {
+   "I0_none": {
+    "served": 9,
+    "denominator": 14
+   },
+   "I1_benguerir_ca": {
+    "served": 11,
+    "denominator": 14
+   },
+   "I2_benguerir_larache": {
+    "served": 12,
+    "denominator": 14
+   },
+   "I3_benguerir_ca_larache_benguerir_ac": {
+    "served": 13,
+    "denominator": 14
+   }
+  },
+  "volvo_475|common_soc_80": {
+   "I0_none": {
+    "served": 9,
+    "denominator": 14
+   },
+   "I1_benguerir_ca": {
+    "served": 10,
+    "denominator": 14
+   },
+   "I2_benguerir_larache": {
+    "served": 11,
+    "denominator": 14
+   },
+   "I3_benguerir_ca_larache_benguerir_ac": {
+    "served": 11,
+    "denominator": 14
+   }
+  },
+  "volvo_475|stressed_mixed": {
+   "I0_none": {
+    "served": 7,
+    "denominator": 14
+   },
+   "I1_benguerir_ca": {
+    "served": 7,
+    "denominator": 14
+   },
+   "I2_benguerir_larache": {
+    "served": 8,
+    "denominator": 14
+   },
+   "I3_benguerir_ca_larache_benguerir_ac": {
+    "served": 8,
+    "denominator": 14
+   }
+  }
+ },
+ "r_t37b_rows": [
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I0",
+   "n_served": 11,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I1",
+   "n_served": 12,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I2",
+   "n_served": 13,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I3",
+   "n_served": 14,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I0",
+   "n_served": 9,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I1",
+   "n_served": 11,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I2",
+   "n_served": 12,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I3",
+   "n_served": 13,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I0",
+   "n_served": 9,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I1",
+   "n_served": 10,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I2",
+   "n_served": 11,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "common_soc_80",
+   "infra_tag": "I3",
+   "n_served": 11,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I0",
+   "n_served": 7,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I1",
+   "n_served": 7,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I2",
+   "n_served": 8,
+   "n_missions": 14
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "soc_scenario": "stressed_mixed",
+   "infra_tag": "I3",
+   "n_served": 8,
+   "n_missions": 14
+  }
+ ],
+ "ods_with_identical_soc_across_registries": [
+  "agadir_casa",
+  "agadir_marrakech",
+  "casa_rabat",
+  "casa_tangier",
+  "fes_rabat",
+  "marrakech_casa",
+  "rabat_casa",
+  "rabat_fes",
+  "rabat_tangier",
+  "tangier_casa",
+  "tangier_rabat"
+ ],
+ "stressed_soc_by_od": {
+  "casa_agadir": 0.5,
+  "agadir_casa": 0.8,
+  "casa_marrakech": 0.5,
+  "marrakech_casa": 0.8,
+  "casa_rabat": 0.8,
+  "rabat_casa": 0.8,
+  "casa_tangier": 0.8,
+  "tangier_casa": 0.8,
+  "fes_rabat": 0.8,
+  "rabat_fes": 0.8,
+  "marrakech_agadir": 0.5,
+  "agadir_marrakech": 0.8,
+  "rabat_tangier": 0.8,
+  "tangier_rabat": 0.8
+ },
+ "protocol_values_in_panel": {
+  "payload_kg": [
+   "5300.0"
+  ],
+  "q": [
+   "2.0"
+  ],
+  "time_step_min": [
+   "2.0"
+  ],
+  "weather_id": [
+   "cool"
+  ],
+  "soc_min": [
+   "0.1"
+  ],
+  "eval_max_seconds": [
+   "300.0"
+  ],
+  "hos_rounding": [
+   "floor_drive_ceil_break"
+  ],
+  "deadline_wall_h": [
+   "20.0"
+  ],
+  "refrigeration_on": [
+   "True"
+  ],
+  "speed_patch": [
+   "True"
+  ],
+  "apply_taper": [
+   "True"
+  ],
+  "weather_assumed": [
+   "False"
+  ],
+  "include_energy_only": [
+   "False"
+  ]
+ },
+ "energy_status_values": {
+  "SKIPPED": 224
+ },
+ "energy_feasible_true_rows": 0,
+ "r34_margin_unit_observations": [
+  {
+   "vehicle_key": "eactros_600",
+   "od_id": "casa_agadir",
+   "soc_min": 0.1,
+   "min_soc": 0.118226345997014,
+   "recorded_reserve_margin_pp": 0.018226345997014,
+   "correct_pp": 1.822634599701399,
+   "correct_fraction": 0.01822634599701399,
+   "correct_kwh_at_usable": 10.935807598208394,
+   "recorded_equals_fraction_not_pp": true
+  },
+  {
+   "vehicle_key": "eactros_600",
+   "od_id": "casa_marrakech",
+   "soc_min": 0.1,
+   "min_soc": 0.1146456991040628,
+   "recorded_reserve_margin_pp": 0.0146456991040628,
+   "correct_pp": 1.4645699104062797,
+   "correct_fraction": 0.014645699104062798,
+   "correct_kwh_at_usable": 8.78741946243768,
+   "recorded_equals_fraction_not_pp": true
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "od_id": "casa_agadir",
+   "soc_min": 0.1,
+   "min_soc": 0.1268489099433443,
+   "recorded_reserve_margin_pp": 0.0268489099433442,
+   "correct_pp": 2.6848909943344297,
+   "correct_fraction": 0.026848909943344296,
+   "correct_kwh_at_usable": 12.75323222308854,
+   "recorded_equals_fraction_not_pp": true
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "od_id": "casa_agadir",
+   "soc_min": 0.15,
+   "min_soc": 0.1766367153976193,
+   "recorded_reserve_margin_pp": 0.0266367153976193,
+   "correct_pp": 2.66367153976193,
+   "correct_fraction": 0.026636715397619304,
+   "correct_kwh_at_usable": 12.652439813869169,
+   "recorded_equals_fraction_not_pp": true
+  },
+  {
+   "vehicle_key": "volvo_475",
+   "od_id": "marrakech_agadir",
+   "soc_min": 0.1,
+   "min_soc": 0.1448653454281531,
+   "recorded_reserve_margin_pp": 0.0448653454281531,
+   "correct_pp": 4.48653454281531,
+   "correct_fraction": 0.0448653454281531,
+   "correct_kwh_at_usable": 21.311039078372723,
+   "recorded_equals_fraction_not_pp": true
+  }
+ ],
+ "pinned_file_sha256": {
+  "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv": "fcfb1a6725b6ae48fc583d582e3d2afd1d6838fd1a5f12cf6341d99a643a9f86",
+  "results/final_evidence/tables/results/R-T37b_corrected_224_coverage.csv": "8a4720a3d9bf92f57124c58e7eec4c35d42c19b7ef3d253fe090f1a2d9e16332",
+  "results/final_evidence/experiments/referee_2026_11_29/FINAL_TECHNICAL_REPORT.md": "b58e6c0a9a2b255831a99450eac34eea18a5dc10ab475e5b006dedb60d306e2f",
+  "results/final_evidence/experiments/referee_2026_11_29/AUTHORITATIVE_SOURCE_REGISTRY.json": "a39a8058f1c83e441037e653dac3b306dba563284fd6736632f4b99a6fa6da78",
+  "results/final_evidence/experiments/referee_2026_11_29/REFEREE_ISSUE_RESOLUTION_MATRIX.md": "5e05f63ae2147408cfaaa6cfd820d0853689292fc73fe5241c2c540d9bf7d1f1",
+  "results/final_evidence/manifests/release_manifest_sha256.json": "32ef5dea060e3dddf0104ad815f1985a202c98a674fbded22f82057f3bc6a01a",
+  "data/processed/multiroute/decision_graph.json": "4f52ae1ac38eb4231b50ab29df1c4a185b967d172a6fa5cdd1cefd62bce7931d",
+  "configs/energy/pilot_scenarios.yaml": "b880bd460d855af069d0c9b33516c0fa857fe8976f8147da0ad3f32277f5d3db",
+  "configs/energy/pilot_scenarios_expanded.yaml": "7b9486457d55932edc90f14c5bb8b9fc4b669a81abebe3d5fe28f603d0ffb7e8"
+ },
+ "git_head": "c89dd9ac2ccecbfcc1849adafa658a81543bb7f4",
+ "git_status_porcelain": "?? prompts/2026-12-03_referee_method_and_results_stepwise_revision.md\n?? scripts/final_evidence/stepwise_step1_baseline_recount.py",
+ "python": "3.12.10",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "hardware": {
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700",
+  "logical_cpus": 24,
+  "ram_gb": 15.7,
+  "workers": 1
+ },
+ "package_versions": {
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "shapely": "2.2.0",
+  "networkx": "3.6.1",
+  "pyyaml": "6.0.3",
+  "rasterio": "1.5.2",
+  "matplotlib": "3.11.2",
+  "pytest": "9.1.1"
+ }
+}

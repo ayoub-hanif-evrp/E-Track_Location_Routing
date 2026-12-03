@@ -1,0 +1,11 @@
+step_id,title,status,primary_outputs,acceptance_gate
+STEP-01,Freeze baseline and controlled evidence inventory,PASSED,BASELINE_RECOUNT.json; checkpoint step01,Independent recount agrees with pinned evidence
+STEP-02,HOS reference-state equivalence + independent oracle,NOT_STARTED,reference_solver fix; oracle benchmark records,Defect reproduced on counterexample; corrected reference agrees with oracle
+STEP-03,Production dominance/action/HOS/LIMIT verification,NOT_STARTED,solver fixes; verification report,Step 2 fixtures + Step 3 regressions pass; exactness scoped
+STEP-04,"Numerical semantics, provenance, experiment integrity",NOT_STARTED,schema; fingerprint spec; cache tests,Status/unit corrections live; adversarial cache tests fail as expected
+STEP-05,Agadir terrain reversal diagnosis,NOT_STARTED,arc/segment mechanism tables; violation logs,Each reversal explained or explicitly unresolved; no coverage-based terrain choice
+STEP-06,Matched terrain robustness + reserve/q-grid diagnosis,NOT_STARTED,matched panel; intersection/union bounds,Matched keys; status-aware denominators; <=96 targeted solves predeclared
+STEP-07,Physical/geographical evidence strengthening,NOT_STARTED,provenance register; sensitivity records,Effective treatments validated; conditional data tasks disposed with evidence; ~30 new cells max
+STEP-08,Reconcile authoritative numerical evidence,NOT_STARTED,final panel registry; Volvo matched comparison,Counts derived from source rows; complete matched keys or honest bounds
+STEP-09,Operating margins + final figures/tables,NOT_STARTED,D1-D5/R1-R8 figure groups; margin tables,All figures visually inspected; traceable to canonical tables
+STEP-10,"Reproducibility, clean release, final closure",NOT_STARTED,lockfile; required CI; final ledgers,Clean-checkout verification at exact commit; required CI green
