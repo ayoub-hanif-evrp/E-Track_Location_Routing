@@ -1,0 +1,95 @@
+{
+  "summary": {
+    "n_sampled": 5,
+    "n_trace_exists": 5,
+    "n_panel_discrete_ok": 5,
+    "n_panel_physical_ok": 5,
+    "vehicles": [
+      "eactros_600",
+      "volvo_475"
+    ],
+    "note": "Existing panel traces are feasible witnesses under current transitions. The Step-3 dominance correction may invalidate prior restricted-discrete INFEASIBLE certificates from energy-monotone dominance; served feasible witnesses remain valid. Full affected-key reoptimization is deferred to Step 8 with an explicit protocol decision."
+  },
+  "rows": [
+    {
+      "mission_id": "F_casa_agadir_p5300_s50_r1_cool",
+      "od_id": "casa_agadir",
+      "vehicle_key": "eactros_600",
+      "infra_tag": "I1",
+      "soc_scenario": "stressed_mixed",
+      "min_soc": 0.118226345997014,
+      "charge_min_phys": 64.0,
+      "wait_min_phys": 0.0,
+      "trace_path": "results/final_evidence/experiments/referee_2026_11_29/traces/p3_eactros_600_casa_agadir_s50_I1_94dc827b47b8.json",
+      "panel_discrete_replay_valid": true,
+      "panel_physical_replay_valid": true,
+      "panel_hos_ok": true,
+      "trace_exists": true,
+      "trace_bytes": 8149
+    },
+    {
+      "mission_id": "F_casa_marrakech_p5300_s80_r1_cool",
+      "od_id": "casa_marrakech",
+      "vehicle_key": "eactros_600",
+      "infra_tag": "I0",
+      "soc_scenario": "common_soc_80",
+      "min_soc": 0.3852042328707691,
+      "charge_min_phys": 0.0,
+      "wait_min_phys": 0.0,
+      "trace_path": "results/final_evidence/experiments/referee_2026_11_29/traces/p3_eactros_600_casa_marrakech_s80_I0_af858ffba5b1.json",
+      "panel_discrete_replay_valid": true,
+      "panel_physical_replay_valid": true,
+      "panel_hos_ok": true,
+      "trace_exists": true,
+      "trace_bytes": 3854
+    },
+    {
+      "mission_id": "F_casa_agadir_p5300_s80_r1_cool",
+      "od_id": "casa_agadir",
+      "vehicle_key": "eactros_600",
+      "infra_tag": "I1",
+      "soc_scenario": "common_soc_80",
+      "min_soc": 0.1195615399088536,
+      "charge_min_phys": 30.0,
+      "wait_min_phys": 16.0,
+      "trace_path": "results/final_evidence/experiments/referee_2026_11_29/traces/p3_eactros_600_casa_agadir_s80_I1_095cd8dfa787.json",
+      "panel_discrete_replay_valid": true,
+      "panel_physical_replay_valid": true,
+      "panel_hos_ok": true,
+      "trace_exists": true,
+      "trace_bytes": 8588
+    },
+    {
+      "mission_id": "F_casa_agadir_p5300_s80_r1_cool",
+      "od_id": "casa_agadir",
+      "vehicle_key": "volvo_475",
+      "infra_tag": "I1",
+      "soc_scenario": "common_soc_80",
+      "min_soc": 0.1268489099433443,
+      "charge_min_phys": 54.0,
+      "wait_min_phys": 0.0,
+      "trace_path": "results/final_evidence/experiments/referee_2026_11_29/traces/p3_volvo_475_casa_agadir_s80_I1_2af263a5dd8b.json",
+      "panel_discrete_replay_valid": true,
+      "panel_physical_replay_valid": true,
+      "panel_hos_ok": true,
+      "trace_exists": true,
+      "trace_bytes": 8125
+    },
+    {
+      "mission_id": "F_casa_marrakech_p5300_s80_r1_cool",
+      "od_id": "casa_marrakech",
+      "vehicle_key": "volvo_475",
+      "infra_tag": "I0",
+      "soc_scenario": "common_soc_80",
+      "min_soc": 0.272118975981418,
+      "charge_min_phys": 0.0,
+      "wait_min_phys": 0.0,
+      "trace_path": "results/final_evidence/experiments/referee_2026_11_29/traces/p3_volvo_475_casa_marrakech_s80_I0_cf452fe6baf3.json",
+      "panel_discrete_replay_valid": true,
+      "panel_physical_replay_valid": true,
+      "panel_hos_ok": true,
+      "trace_exists": true,
+      "trace_bytes": 3841
+    }
+  ]
+}

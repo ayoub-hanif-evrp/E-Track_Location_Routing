@@ -1,0 +1,61 @@
+{
+  "step": 3,
+  "baseline_panel": "R-T37_matched_corrected_224_panel.csv",
+  "changes": [
+    {
+      "change_id": "S3-DOM-01",
+      "description": "Conservative dominance: require energy equality by default; energy-monotone opt-in only (unsound with charge quanta/headroom and SOC taper). Exact-state+cost dedup under dominance-on.",
+      "affects": {
+        "verified_physical_witness": false,
+        "restricted_discrete_infeasibility": true,
+        "cost_optimality": true,
+        "time_tie": false,
+        "placement_certification": true
+      },
+      "rationale": "Headroom/quantum counterexample: MRLS with energy-monotone dominance returned INFEASIBLE while oracle/reference/MRLS-off returned OPTIMAL. Prior INFEASIBLE certificates from dominance-on searches are not trusted. Served feasible traces remain valid witnesses. Optimality certificates under the old energy-monotone rule are withdrawn for the production default.",
+      "panel_action": "Do not auto-rerun all 136 keys in Step 3. Step 8 decides full-panel re-certification under the conservative dominance protocol; until then, INFEASIBLE cells are marked certificate-uncertain if produced under energy-monotone dominance."
+    },
+    {
+      "change_id": "S3-LEX-01",
+      "description": "Terminal-mode prune changed from cost>=best_total to cost>best_total so equal-total earlier arrivals are retained.",
+      "affects": {
+        "verified_physical_witness": false,
+        "restricted_discrete_infeasibility": false,
+        "cost_optimality": false,
+        "time_tie": true,
+        "placement_certification": false
+      },
+      "rationale": "Objective-safe; only secondary arrival-time exactness. Primary panel uses enroute_incremental_cost for ops solves; impact on baseline coverage counts is null.",
+      "panel_action": "No panel rerun required for coverage claims. Arrival-time tie claims now supported under terminal mode."
+    },
+    {
+      "change_id": "S3-LIMIT-01",
+      "description": "LIMIT_REACHED reconstructs incumbent itinerary from predecessor labels; independent replay sets feasible_incumbent_verified; optimality_proven=false; objective_bound only as feasible UB when witness verifies.",
+      "affects": {
+        "verified_physical_witness": true,
+        "restricted_discrete_infeasibility": false,
+        "cost_optimality": false,
+        "time_tie": false,
+        "placement_certification": true
+      },
+      "rationale": "Prevents losing valid LIMIT witnesses (path_nodes/actions were previously cleared). Does not convert LIMIT to OPTIMAL or INFEASIBLE.",
+      "panel_action": "No automatic panel rerun. Future LIMIT cells must expose witness flags."
+    },
+    {
+      "change_id": "S2-REF-01",
+      "description": "Reference solver HOS state-key fix (Step 2).",
+      "affects": {
+        "verified_physical_witness": false,
+        "restricted_discrete_infeasibility": false,
+        "cost_optimality": false,
+        "time_tie": false,
+        "placement_certification": false
+      },
+      "rationale": "Reference-only; MRLS already agreed on production fixtures. Confirmed again by Step-3 carryover re-verify.",
+      "panel_action": "No panel rerun."
+    }
+  ],
+  "stratified_trace_replay": "step3/STRATIFIED_TRACE_REPLAY.json",
+  "carryover_reverify": "step3/CARRYOVER_REVERIFY.json",
+  "exactness_scope": "Optimality claims for MRLS are within the implemented action set (DRIVE, one CHARGE burst per visit, HOS-restricted WAIT) under conservative same-(node,time) dominance with energy equality. Energy-monotone dominance is not the production default."
+}

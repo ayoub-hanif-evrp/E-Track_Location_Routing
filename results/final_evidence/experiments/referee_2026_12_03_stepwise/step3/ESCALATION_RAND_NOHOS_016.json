@@ -1,0 +1,12 @@
+{
+  "status": "INFEASIBLE",
+  "objective": null,
+  "stats": {
+    "labels_generated": 5639164,
+    "labels_expanded": 575137,
+    "labels_dominated": 5064027,
+    "runtime_s": 549.2069495000032,
+    "best_cost": null,
+    "best_enroute_cost": null
+  }
+}

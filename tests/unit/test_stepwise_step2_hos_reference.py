@@ -19,7 +19,7 @@ from __future__ import annotations
 import pytest
 
 from morocco_etruck.optimization.independent_oracle import solve_oracle, spec_from_instance
-from morocco_etruck.optimization.label_setting import SolverStatus, solve_mrls
+from morocco_etruck.optimization.label_setting import solve_mrls
 from morocco_etruck.optimization.problem import ArcData, RoutingInstance, StationData
 from morocco_etruck.optimization.reference_solver import solve_reference
 from morocco_etruck.optimization.replay import replay_solution
@@ -312,14 +312,6 @@ def test_reference_matches_oracle_targeted(name, builder, status, obj, arr):
         assert rep_o.ok, (name, rep_o.reason)
 
 
-# Fixtures where MRLS with dominance enabled does not terminate within budget
-# even though the instance is tiny and HOS is off (Step-3 carry-over anomaly:
-# the dominance store retains equal-state twins because dominance requires a
-# strict component; MRLS without dominance agrees with the oracle on all of
-# them). Pinned here at a small deterministic budget as regression evidence.
-MRLS_DOM_LIMIT_ANOMALY = {"charge_opportunity", "terminal_mode", "parallel_arcs_open", "no_path"}
-
-
 @pytest.mark.parametrize("name,builder,status,obj,arr", TARGETED, ids=[c[0] for c in TARGETED])
 def test_mrls_matches_oracle_restricted_universe(name, builder, status, obj, arr):
     inst = builder()
@@ -327,10 +319,6 @@ def test_mrls_matches_oracle_restricted_universe(name, builder, status, obj, arr
     oracle = solve_oracle(spec, wait_policy="restricted")
     assert (oracle["status"], oracle["objective"]) == (status, obj), name
     for use_dom in (False, True):
-        if use_dom and name in MRLS_DOM_LIMIT_ANOMALY:
-            res = solve_mrls(inst, use_dominance=True, max_expansions=20_000, max_seconds=5.0)
-            assert res.status == SolverStatus.LIMIT_REACHED, (name, res.status)
-            continue
         res = solve_mrls(inst, use_dominance=use_dom, max_expansions=2_000_000, max_seconds=60.0)
         assert _outcome(res)[:2] == (status, obj), (name, use_dom, res.status, res.objective)
         if arr is not None and status == "OPTIMAL":
@@ -340,14 +328,11 @@ def test_mrls_matches_oracle_restricted_universe(name, builder, status, obj, arr
             assert rep.ok, (name, use_dom, rep.reason)
 
 
-def test_diamond_hosoff_control_and_mrls_limit_anomaly():
-    """HOS-off control: reference/oracle/MRLS-no-dominance agree on (18, 56).
+def test_diamond_hosoff_control_and_mrls_dominance_terminates():
+    """HOS-off control: reference/oracle/MRLS (both dominance modes) agree.
 
-    MRLS with dominance enabled does not terminate on this 5-node toy within
-    a 20k-expansion budget (equal-state labels are never strictly dominated,
-    so the Pareto store retains combinatorially many twins). This pins the
-    anomaly as a Step-3 carry-over fixture; it is not asserted to be correct
-    behaviour.
+    Step 3 added exact-state deduplication under dominance-on; the former
+    twin-label LIMIT anomaly on this fixture is resolved.
     """
     inst = diamond_continuous(True, hos=False)
     spec = spec_from_instance(inst)
@@ -358,7 +343,8 @@ def test_diamond_hosoff_control_and_mrls_limit_anomaly():
     off = solve_mrls(inst, use_dominance=False, max_expansions=2_000_000, max_seconds=60.0)
     assert _outcome(off) == ("OPTIMAL", 18, 56)
     on = solve_mrls(inst, use_dominance=True, max_expansions=20_000, max_seconds=5.0)
-    assert on.status == SolverStatus.LIMIT_REACHED  # Step-3 carry-over, see report
+    assert _outcome(on) == ("OPTIMAL", 18, 56)
+
 
 
 # ---------------------------------------------------------------------------

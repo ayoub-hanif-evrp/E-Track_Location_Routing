@@ -12,6 +12,7 @@ from morocco_etruck.optimization.problem import (
     total_objective_cents,
     validate_routing_instance,
 )
+from morocco_etruck.optimization.replay import replay_solution
 from morocco_etruck.optimization.resource_transitions import (
     Label,
     apply_charge,
@@ -46,6 +47,9 @@ def solve_reference(
 
     Under ``energy_replenishment_cost``, first destination pop is not sufficient:
     continue while unfinished labels can improve the best completed total.
+    Unfinished labels with ``cost == incumbent_total`` are retained so an
+    equal-total earlier arrival is not discarded; only ``cost > incumbent``
+    is pruned.
     """
     validate_routing_instance(inst)
     t0 = time.perf_counter()
@@ -107,31 +111,50 @@ def solve_reference(
             "best_enroute_cost": best.cost if best else None,
         }
 
+    def _limit(reason: str) -> SolveResult:
+        path: list[str] = []
+        actions: list[dict[str, Any]] = []
+        witness_ok = False
+        witness_reason: str | None = None
+        if best is not None and best_total is not None:
+            path, actions = reconstruct(best)
+            rep = replay_solution(inst, actions, expected_cost=best_total)
+            witness_ok = bool(rep.ok)
+            witness_reason = None if rep.ok else rep.reason
+            if not rep.ok:
+                path, actions = [], []
+        stats = _stats()
+        stats.update(
+            {
+                "termination_reason": reason,
+                "optimality_proven": False,
+                "feasible_incumbent_verified": witness_ok,
+                "incumbent_replay_ok": witness_ok,
+                "incumbent_replay_reason": witness_reason,
+                "objective_bound_kind": ("feasible_ub" if witness_ok else None),
+                "objective_bound": (best_total if witness_ok else None),
+            }
+        )
+        return SolveResult(
+            status=SolverStatus.LIMIT_REACHED,
+            objective=best_total,
+            path_nodes=path,
+            actions=actions,
+            final_label=best,
+            stats=stats,
+        )
+
     while heap:
         if max_seconds is not None and (time.perf_counter() - t0) > max_seconds:
-            return SolveResult(
-                status=SolverStatus.LIMIT_REACHED,
-                objective=best_total,
-                path_nodes=[],
-                actions=[],
-                final_label=best,
-                stats=_stats(),
-            )
+            return _limit("max_seconds")
         if max_expansions is not None and expanded >= max_expansions:
-            return SolveResult(
-                status=SolverStatus.LIMIT_REACHED,
-                objective=best_total,
-                path_nodes=[],
-                actions=[],
-                final_label=best,
-                stats=_stats(),
-            )
+            return _limit("max_expansions")
 
         cost, _t, lid = heappop(heap)
         lab = labels_by_id[lid]
         if cost > best_cost.get(label_state_key(lab), cost):
             continue
-        if terminal_mode and best_total is not None and lab.cost >= best_total:
+        if terminal_mode and best_total is not None and lab.cost > best_total:
             continue
 
         if lab.node == inst.destination:
@@ -162,7 +185,7 @@ def solve_reference(
 
         def _push(nxt: Label) -> None:
             nonlocal next_id, generated
-            if terminal_mode and best_total is not None and nxt.cost >= best_total:
+            if terminal_mode and best_total is not None and nxt.cost > best_total:
                 return
             key = label_state_key(nxt)
             prev = best_cost.get(key)

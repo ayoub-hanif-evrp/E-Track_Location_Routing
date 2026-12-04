@@ -1,0 +1,985 @@
+{
+  "summary": {
+    "n": 31,
+    "n_agree": 30,
+    "n_mrls_on_limit": 0,
+    "n_disagree": 1,
+    "n_agree_after_escalation": 31,
+    "note": "rand_nohos_016 MRLS-off LIMIT at benchmark budget; escalation 5M/600s proves INFEASIBLE agreeing with oracle/reference/MRLS-on. MRLS-on LIMIT count now 0/31."
+  },
+  "rows": [
+    {
+      "case_id": "targeted:charge_opportunity",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        3,
+        16
+      ],
+      "reference": [
+        "OPTIMAL",
+        3,
+        16
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        3,
+        16
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        3,
+        16
+      ],
+      "mrls_on_stats": {
+        "expanded": 614,
+        "dominated": 4316,
+        "runtime_s": 0.031
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "targeted:terminal_mode",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        40,
+        5
+      ],
+      "reference": [
+        "OPTIMAL",
+        40,
+        5
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        40,
+        5
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        40,
+        5
+      ],
+      "mrls_on_stats": {
+        "expanded": 460,
+        "dominated": 3560,
+        "runtime_s": 0.017
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "targeted:parallel_arcs_open",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        3,
+        9
+      ],
+      "reference": [
+        "OPTIMAL",
+        3,
+        9
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        3,
+        9
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        3,
+        9
+      ],
+      "mrls_on_stats": {
+        "expanded": 21,
+        "dominated": 124,
+        "runtime_s": 0.0
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "targeted:no_path",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 39,
+        "dominated": 241,
+        "runtime_s": 0.001
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "targeted:diamond_hosoff",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        18,
+        56
+      ],
+      "reference": [
+        "OPTIMAL",
+        18,
+        56
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        18,
+        56
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        18,
+        56
+      ],
+      "mrls_on_stats": {
+        "expanded": 168,
+        "dominated": 1236,
+        "runtime_s": 0.004
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_hos_022",
+      "prior_classification": "REFERENCE_LIMIT_UNRESOLVED",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 3980,
+        "dominated": 16324,
+        "runtime_s": 0.285
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_hos_060",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 17224,
+        "dominated": 75007,
+        "runtime_s": 1.387
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_000",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "reference": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "mrls_on_stats": {
+        "expanded": 535,
+        "dominated": 4346,
+        "runtime_s": 0.025
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_001",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 529,
+        "dominated": 4292,
+        "runtime_s": 0.017
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_002",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 1323,
+        "dominated": 12144,
+        "runtime_s": 0.056
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_003",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        6,
+        12
+      ],
+      "reference": [
+        "OPTIMAL",
+        6,
+        12
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        6,
+        12
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        6,
+        12
+      ],
+      "mrls_on_stats": {
+        "expanded": 42,
+        "dominated": 268,
+        "runtime_s": 0.001
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_004",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 402,
+        "dominated": 3042,
+        "runtime_s": 0.014
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_005",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        2,
+        2
+      ],
+      "reference": [
+        "OPTIMAL",
+        2,
+        2
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        2,
+        2
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        2,
+        2
+      ],
+      "mrls_on_stats": {
+        "expanded": 52,
+        "dominated": 352,
+        "runtime_s": 0.001
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_006",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 390,
+        "dominated": 2209,
+        "runtime_s": 0.012
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_007",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 65,
+        "dominated": 476,
+        "runtime_s": 0.002
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_008",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        6,
+        6
+      ],
+      "reference": [
+        "OPTIMAL",
+        6,
+        6
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        6,
+        6
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        6,
+        6
+      ],
+      "mrls_on_stats": {
+        "expanded": 445,
+        "dominated": 2773,
+        "runtime_s": 0.022
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_009",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 65,
+        "dominated": 476,
+        "runtime_s": 0.003
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_010",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        4,
+        2
+      ],
+      "reference": [
+        "OPTIMAL",
+        4,
+        2
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        4,
+        2
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        4,
+        2
+      ],
+      "mrls_on_stats": {
+        "expanded": 65,
+        "dominated": 476,
+        "runtime_s": 0.002
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_011",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 27,
+        "dominated": 172,
+        "runtime_s": 0.001
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_012",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        11,
+        11
+      ],
+      "reference": [
+        "OPTIMAL",
+        11,
+        11
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        11,
+        11
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        11,
+        11
+      ],
+      "mrls_on_stats": {
+        "expanded": 83,
+        "dominated": 541,
+        "runtime_s": 0.002
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_013",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        6,
+        5
+      ],
+      "reference": [
+        "OPTIMAL",
+        6,
+        5
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        6,
+        5
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        6,
+        5
+      ],
+      "mrls_on_stats": {
+        "expanded": 65,
+        "dominated": 476,
+        "runtime_s": 0.003
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_014",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        11,
+        18
+      ],
+      "reference": [
+        "OPTIMAL",
+        11,
+        18
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        11,
+        18
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        11,
+        18
+      ],
+      "mrls_on_stats": {
+        "expanded": 298,
+        "dominated": 2393,
+        "runtime_s": 0.012
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_015",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 25,
+        "dominated": 156,
+        "runtime_s": 0.001
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_016",
+      "prior_classification": "MRLS_OFF_LIMIT_UNRESOLVED",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "LIMIT_REACHED",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 16085,
+        "dominated": 191411,
+        "runtime_s": 2.381
+      },
+      "agree_identical_universe": false,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_017",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 65,
+        "dominated": 476,
+        "runtime_s": 0.004
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_018",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 65,
+        "dominated": 476,
+        "runtime_s": 0.002
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_020",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        5,
+        5
+      ],
+      "reference": [
+        "OPTIMAL",
+        5,
+        5
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        5,
+        5
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        5,
+        5
+      ],
+      "mrls_on_stats": {
+        "expanded": 863,
+        "dominated": 10488,
+        "runtime_s": 0.141
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_021",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "reference": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        5,
+        8
+      ],
+      "mrls_on_stats": {
+        "expanded": 57,
+        "dominated": 393,
+        "runtime_s": 0.003
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_022",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 10427,
+        "dominated": 93715,
+        "runtime_s": 1.698
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_023",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "OPTIMAL",
+        7,
+        16
+      ],
+      "reference": [
+        "OPTIMAL",
+        7,
+        16
+      ],
+      "mrls_off": [
+        "OPTIMAL",
+        7,
+        16
+      ],
+      "mrls_on": [
+        "OPTIMAL",
+        7,
+        16
+      ],
+      "mrls_on_stats": {
+        "expanded": 177,
+        "dominated": 1394,
+        "runtime_s": 0.005
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    },
+    {
+      "case_id": "rand_nohos_024",
+      "prior_classification": "MRLS_ON_LIMIT_CARRYOVER",
+      "oracle": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "reference": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_off": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on": [
+        "INFEASIBLE",
+        null,
+        null
+      ],
+      "mrls_on_stats": {
+        "expanded": 65,
+        "dominated": 476,
+        "runtime_s": 0.003
+      },
+      "agree_identical_universe": true,
+      "mrls_on_still_limit": false
+    }
+  ],
+  "escalation_rand_nohos_016": {
+    "status": "INFEASIBLE",
+    "objective": null,
+    "stats": {
+      "labels_generated": 5639164,
+      "labels_expanded": 575137,
+      "labels_dominated": 5064027,
+      "runtime_s": 549.2069495000032,
+      "best_cost": null,
+      "best_enroute_cost": null
+    }
+  }
+}

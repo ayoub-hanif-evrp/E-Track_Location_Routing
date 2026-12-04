@@ -14,6 +14,7 @@ from morocco_etruck.optimization.problem import (
     total_objective_cents,
     validate_routing_instance,
 )
+from morocco_etruck.optimization.replay import replay_solution
 from morocco_etruck.optimization.resource_transitions import (
     Label,
     apply_charge,
@@ -63,26 +64,88 @@ def _uses_terminal_valuation(inst: RoutingInstance) -> bool:
     return getattr(inst, "objective_mode", "enroute_incremental_cost") == "energy_replenishment_cost"
 
 
+def _limit_result(
+    *,
+    best: Label | None,
+    best_total: int | None,
+    labels_by_id: dict[int, Label],
+    inst: RoutingInstance,
+    generated: int,
+    expanded: int,
+    dominated: int,
+    t0: float,
+    reason: str,
+) -> SolveResult:
+    """LIMIT_REACHED with reconstructed incumbent when one exists.
+
+    An independently replay-valid incumbent certifies modeled feasibility of
+    that itinerary but **not** optimality. Objective is reported as the
+    incumbent value (a feasible upper bound on the optimum); it is not a
+    proved dual bound. Without a destination incumbent the objective is null.
+    """
+    path: list[str] = []
+    actions: list[dict[str, Any]] = []
+    witness_ok = False
+    witness_reason: str | None = None
+    if best is not None and best_total is not None:
+        path, actions = _reconstruct(labels_by_id, best)
+        rep = replay_solution(inst, actions, expected_cost=best_total)
+        witness_ok = bool(rep.ok)
+        witness_reason = None if rep.ok else rep.reason
+        if not rep.ok:
+            # Keep diagnostics but do not advertise a failed itinerary as a witness.
+            path, actions = [], []
+    stats = _stats(generated, expanded, dominated, t0, best, best_total)
+    stats.update(
+        {
+            "termination_reason": reason,
+            "optimality_proven": False,
+            "feasible_incumbent_verified": witness_ok,
+            "incumbent_replay_ok": witness_ok,
+            "incumbent_replay_reason": witness_reason,
+            # Feasible incumbent objective is an upper bound on the true optimum
+            # when the witness verifies; otherwise unknown.
+            "objective_bound_kind": ("feasible_ub" if witness_ok else None),
+            "objective_bound": (best_total if witness_ok else None),
+        }
+    )
+    return SolveResult(
+        status=SolverStatus.LIMIT_REACHED,
+        objective=best_total if witness_ok else (best_total if best is not None else None),
+        path_nodes=path,
+        actions=actions,
+        final_label=best if witness_ok else best,
+        stats=stats,
+    )
+
+
 def solve_mrls(
     inst: RoutingInstance,
     *,
     use_dominance: bool = True,
+    compare_energy: bool = False,
     max_expansions: int | None = 200_000,
     max_seconds: float | None = 30.0,
 ) -> SolveResult:
     """
     Exact MRLS for the finite discrete instance (with optional computational limits).
 
-    Priority: minimize en-route cost, then time.
+    Priority: minimize total objective cost, then arrival time among equal totals.
+
+    Dominance (default): conservative same-(node,time) rule that requires energy
+    equality (``compare_energy=False``). Energy-monotone pruning is available only
+    under an explicit opt-in and is known to be unsound with charge quanta /
+    headroom and SOC taper — see Step 3 verification report.
 
     ``enroute_incremental_cost``: first destination label popped is optimal.
     ``energy_replenishment_cost``: continue while unfinished labels can beat the
     best completed total (en-route + nonnegative terminal shortfall); prune when
-    ``lab.cost >= incumbent_total`` (admissible residual LB = 0).
+    ``lab.cost > incumbent_total`` (strict). Equal-cost unfinished labels are kept
+    so an equal-total earlier arrival is not discarded.
     """
     validate_routing_instance(inst)
     t0 = time.perf_counter()
-    store = DominanceStore(enabled=use_dominance)
+    store = DominanceStore(enabled=use_dominance, compare_energy=compare_energy)
     labels_by_id: dict[int, Label] = {}
     next_id = 0
     terminal_mode = _uses_terminal_valuation(inst)
@@ -113,30 +176,37 @@ def solve_mrls(
 
     while heap:
         if max_seconds is not None and (time.perf_counter() - t0) > max_seconds:
-            # Incomplete search — never claim OPTIMAL.
-            return SolveResult(
-                status=SolverStatus.LIMIT_REACHED,
-                objective=best_total,
-                path_nodes=[],
-                actions=[],
-                final_label=best,
-                stats=_stats(generated, expanded, store.dominated_count, t0, best, best_total),
+            return _limit_result(
+                best=best,
+                best_total=best_total,
+                labels_by_id=labels_by_id,
+                inst=inst,
+                generated=generated,
+                expanded=expanded,
+                dominated=store.dominated_count,
+                t0=t0,
+                reason="max_seconds",
             )
         if max_expansions is not None and expanded >= max_expansions:
-            return SolveResult(
-                status=SolverStatus.LIMIT_REACHED,
-                objective=best_total,
-                path_nodes=[],
-                actions=[],
-                final_label=best,
-                stats=_stats(generated, expanded, store.dominated_count, t0, best, best_total),
+            return _limit_result(
+                best=best,
+                best_total=best_total,
+                labels_by_id=labels_by_id,
+                inst=inst,
+                generated=generated,
+                expanded=expanded,
+                dominated=store.dominated_count,
+                t0=t0,
+                reason="max_expansions",
             )
 
         _c, _t, lid = heappop(heap)
         lab = labels_by_id[lid]
 
-        # Admissible prune under terminal valuation: residual en-route + terminal ≥ 0.
-        if terminal_mode and best_total is not None and lab.cost >= best_total:
+        # Strict prune under terminal valuation: residual en-route + terminal ≥ 0,
+        # so cost > incumbent_total cannot improve; cost == incumbent_total may
+        # still reach an equal-total earlier arrival.
+        if terminal_mode and best_total is not None and lab.cost > best_total:
             continue
 
         if lab.node == inst.destination:
@@ -174,7 +244,7 @@ def solve_mrls(
             generated += 1
             nxt = r.label
             next_id += 1
-            if terminal_mode and best_total is not None and nxt.cost >= best_total:
+            if terminal_mode and best_total is not None and nxt.cost > best_total:
                 continue
             if store.accept(nxt):
                 labels_by_id[nxt.label_id] = nxt
@@ -191,7 +261,7 @@ def solve_mrls(
                 generated += 1
                 nxt = r.label
                 next_id += 1
-                if terminal_mode and best_total is not None and nxt.cost >= best_total:
+                if terminal_mode and best_total is not None and nxt.cost > best_total:
                     continue
                 if store.accept(nxt):
                     labels_by_id[nxt.label_id] = nxt
@@ -225,7 +295,7 @@ def solve_mrls(
             generated += 1
             nxt = r.label
             next_id += 1
-            if terminal_mode and best_total is not None and nxt.cost >= best_total:
+            if terminal_mode and best_total is not None and nxt.cost > best_total:
                 continue
             if store.accept(nxt):
                 labels_by_id[nxt.label_id] = nxt
