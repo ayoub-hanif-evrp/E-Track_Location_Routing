@@ -17,6 +17,7 @@ from morocco_etruck.optimization.resource_transitions import (
     apply_charge,
     apply_drive,
     apply_wait,
+    label_state_key,
 )
 
 
@@ -29,8 +30,19 @@ def solve_reference(
     """
     Exact shortest-path over the full discrete state graph.
 
-    Visited key: (node, t, E_truck, E_trailer, can_charge). Keeps best en-route
-    cost only per key (equality pruning, not Pareto dominance across unequal energies).
+    Visited key: :func:`label_state_key` -- (node, t, E_truck, E_trailer,
+    can_charge, drive_since_break_steps, daily_drive_steps,
+    stationary_accum_steps). The HOS clocks are part of the state identity:
+    two labels that agree on (node, t, energies, charge opportunity) but
+    differ in a driving clock have different feasible continuations, so the
+    key keeps the best en-route cost per *complete* state only (equality
+    pruning, not Pareto dominance across unequal states). En-route cost is
+    the Dijkstra distance, not state identity.
+
+    Exactness scope: exhaustive over the implemented action set (DRIVE along
+    the given arcs, one CHARGE burst per visit via ``can_charge``, WAIT
+    1..``wait_max_steps`` where the transition permits) on the finite
+    discrete model. It certifies nothing about actions outside that set.
 
     Under ``energy_replenishment_cost``, first destination pop is not sufficient:
     continue while unfinished labels can improve the best completed total.
@@ -57,8 +69,7 @@ def solve_reference(
     )
     next_id += 1
     labels_by_id[start.label_id] = start
-    sk0 = (start.node, start.t, start.E_truck, start.E_trailer, start.can_charge)
-    best_cost[sk0] = 0
+    best_cost[label_state_key(start)] = 0
 
     heap: list[tuple[int, int, int]] = [(0, 0, start.label_id)]
     generated = 1
@@ -118,8 +129,7 @@ def solve_reference(
 
         cost, _t, lid = heappop(heap)
         lab = labels_by_id[lid]
-        sk = (lab.node, lab.t, lab.E_truck, lab.E_trailer, lab.can_charge)
-        if cost > best_cost.get(sk, cost):
+        if cost > best_cost.get(label_state_key(lab), cost):
             continue
         if terminal_mode and best_total is not None and lab.cost >= best_total:
             continue
@@ -154,7 +164,7 @@ def solve_reference(
             nonlocal next_id, generated
             if terminal_mode and best_total is not None and nxt.cost >= best_total:
                 return
-            key = (nxt.node, nxt.t, nxt.E_truck, nxt.E_trailer, nxt.can_charge)
+            key = label_state_key(nxt)
             prev = best_cost.get(key)
             if prev is not None and prev <= nxt.cost:
                 return

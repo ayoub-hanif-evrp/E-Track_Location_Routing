@@ -1,0 +1,39 @@
+{
+  "git_head": "c28ae76753d3f5de68d7f44bfc200d36e80db4ab",
+  "results": [
+    {
+      "case_id": "rand_hos_022",
+      "solver": "reference (corrected key)",
+      "budget": "5,000,000 expansions / 600 s (frozen escalation)",
+      "status": "INFEASIBLE",
+      "objective": null,
+      "runtime_s": 11.15,
+      "stats": {
+        "labels_generated": 184230,
+        "labels_expanded": 184230,
+        "labels_dominated": 0,
+        "runtime_s": 11.130205400000705,
+        "best_cost": null,
+        "best_enroute_cost": null
+      },
+      "expected_from_oracle": "INFEASIBLE"
+    },
+    {
+      "case_id": "rand_nohos_016",
+      "solver": "MRLS dominance off",
+      "budget": "5,000,000 expansions / 600 s (frozen escalation)",
+      "status": "INFEASIBLE",
+      "objective": null,
+      "runtime_s": 392.2,
+      "stats": {
+        "labels_generated": 5639164,
+        "labels_expanded": 575137,
+        "labels_dominated": 5064027,
+        "runtime_s": 392.14857589999883,
+        "best_cost": null,
+        "best_enroute_cost": null
+      },
+      "expected_from_oracle": "INFEASIBLE"
+    }
+  ]
+}

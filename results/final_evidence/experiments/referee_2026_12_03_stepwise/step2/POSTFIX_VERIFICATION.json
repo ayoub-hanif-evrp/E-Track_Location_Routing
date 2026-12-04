@@ -1,0 +1,210 @@
+{
+  "git_head": "c28ae76753d3f5de68d7f44bfc200d36e80db4ab",
+  "cases": [
+    {
+      "case": "diamond_continuous_badfirst",
+      "expected_hand_derived": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "production_reference": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "production_mrls_dominance_on": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "production_mrls_dominance_off": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "key_variants_harness": {
+        "legacy_no_hos": {
+          "status": "INFEASIBLE",
+          "objective": null,
+          "arrival_t": null
+        },
+        "partial_dsb_daily": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 65
+        },
+        "full_with_accum": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 65
+        }
+      },
+      "reference_matches_expected": true
+    },
+    {
+      "case": "diamond_continuous_goodfirst",
+      "expected_hand_derived": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "production_reference": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "production_mrls_dominance_on": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "production_mrls_dominance_off": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 65
+      },
+      "key_variants_harness": {
+        "legacy_no_hos": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 65
+        },
+        "partial_dsb_daily": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 65
+        },
+        "full_with_accum": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 65
+        }
+      },
+      "reference_matches_expected": true
+    },
+    {
+      "case": "diamond_continuous_hosoff",
+      "expected_hand_derived": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 56
+      },
+      "production_reference": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 56
+      },
+      "production_mrls_dominance_on": {
+        "status": "LIMIT_REACHED",
+        "objective": null,
+        "arrival_t": null
+      },
+      "production_mrls_dominance_off": {
+        "status": "OPTIMAL",
+        "objective": 18,
+        "arrival_t": 56
+      },
+      "key_variants_harness": {
+        "legacy_no_hos": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 56
+        },
+        "partial_dsb_daily": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 56
+        },
+        "full_with_accum": {
+          "status": "OPTIMAL",
+          "objective": 18,
+          "arrival_t": 56
+        }
+      },
+      "reference_matches_expected": true
+    },
+    {
+      "case": "diamond_daily_badfirst",
+      "expected_hand_derived": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "production_reference": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "production_mrls_dominance_on": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "production_mrls_dominance_off": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "key_variants_harness": {
+        "legacy_no_hos": {
+          "status": "INFEASIBLE",
+          "objective": null,
+          "arrival_t": null
+        },
+        "partial_dsb_daily": {
+          "status": "OPTIMAL",
+          "objective": 15,
+          "arrival_t": 121
+        },
+        "full_with_accum": {
+          "status": "OPTIMAL",
+          "objective": 15,
+          "arrival_t": 121
+        }
+      },
+      "reference_matches_expected": true
+    },
+    {
+      "case": "diamond_daily_goodfirst",
+      "expected_hand_derived": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "production_reference": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "production_mrls_dominance_on": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "production_mrls_dominance_off": {
+        "status": "OPTIMAL",
+        "objective": 15,
+        "arrival_t": 121
+      },
+      "key_variants_harness": {
+        "legacy_no_hos": {
+          "status": "INFEASIBLE",
+          "objective": null,
+          "arrival_t": null
+        },
+        "partial_dsb_daily": {
+          "status": "OPTIMAL",
+          "objective": 15,
+          "arrival_t": 121
+        },
+        "full_with_accum": {
+          "status": "OPTIMAL",
+          "objective": 15,
+          "arrival_t": 121
+        }
+      },
+      "reference_matches_expected": true
+    }
+  ]
+}

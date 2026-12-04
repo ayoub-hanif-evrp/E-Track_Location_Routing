@@ -1,6 +1,6 @@
 step_id,title,status,primary_outputs,acceptance_gate
 STEP-01,Freeze baseline and controlled evidence inventory,PASSED,BASELINE_RECOUNT.json; checkpoint step01,Independent recount agrees with pinned evidence
-STEP-02,HOS reference-state equivalence + independent oracle,NOT_STARTED,reference_solver fix; oracle benchmark records,Defect reproduced on counterexample; corrected reference agrees with oracle
+STEP-02,HOS reference-state equivalence + independent oracle,PASSED,reference_solver fix; oracle benchmark records,Defect reproduced on counterexample; corrected reference agrees with oracle
 STEP-03,Production dominance/action/HOS/LIMIT verification,NOT_STARTED,solver fixes; verification report,Step 2 fixtures + Step 3 regressions pass; exactness scoped
 STEP-04,"Numerical semantics, provenance, experiment integrity",NOT_STARTED,schema; fingerprint spec; cache tests,Status/unit corrections live; adversarial cache tests fail as expected
 STEP-05,Agadir terrain reversal diagnosis,NOT_STARTED,arc/segment mechanism tables; violation logs,Each reversal explained or explicitly unresolved; no coverage-based terrain choice

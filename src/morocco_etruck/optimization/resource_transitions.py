@@ -33,6 +33,36 @@ class Label:
     stationary_accum_steps: int = 0
 
 
+def label_state_key(lab: Label) -> tuple:
+    """Complete future-relevant state identity of a label.
+
+    Two labels with the same key have identical feasible successor sets and
+    identical successor costs under :func:`apply_drive`, :func:`apply_charge`
+    and :func:`apply_wait`, so a shortest-path search may keep only the
+    cheapest label per key. The en-route ``cost`` is the Dijkstra distance
+    payload, *not* part of the state identity; ``pred_id``, ``label_id`` and
+    the producing ``action`` payload are bookkeeping.
+
+    The previous action *class* is not a separate key field: it is determined
+    by ``stationary_accum_steps``. Only CHARGE/WAIT successors have
+    ``stationary_accum_steps >= 1`` (DRIVE and START reset it to 0), and both
+    :func:`_hos_stationary_update` and the restricted WAIT generation treat
+    CHARGE and WAIT predecessors identically, so ``accum > 0`` exactly encodes
+    "previous action was stationary at this node". ``E_trailer=None``
+    (single-battery configuration) is a distinct state from any integer.
+    """
+    return (
+        lab.node,
+        lab.t,
+        lab.E_truck,
+        lab.E_trailer,
+        lab.can_charge,
+        lab.drive_since_break_steps,
+        lab.daily_drive_steps,
+        lab.stationary_accum_steps,
+    )
+
+
 @dataclass
 class TransitionResult:
     ok: bool

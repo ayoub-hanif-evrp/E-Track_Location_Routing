@@ -1,7 +1,10 @@
 experiment_id,step,description,kind,budget,status,output,acceptance
 EXP-S1-01,1,Independent baseline recount from R-T37 source rows,computational_verification,none (read-only),EXECUTED,BASELINE_RECOUNT.json,All pinned counts reproduced exactly
 EXP-S1-02,1,Read-only release manifest verification,verification,none,EXECUTED,VERIFIED ok n=838,Read-only; manifest untouched
-EXP-S2-01,2,Independent oracle benchmark: >=20 targeted + 100 seeded HOS-aware + HOS-off controls,tiny_oracle,finite state caps; no real-graph retries,NOT_STARTED,,Agreement for identical action sets
+EXP-S2-01,2,Independent oracle benchmark: >=20 targeted + 100 seeded HOS-aware + HOS-off controls,tiny_oracle,finite state caps; no real-graph retries,EXECUTED,step2/HOS_BENCHMARK_RECORDS.csv; step2/HOS_BENCHMARK_SUMMARY.json,142 cases: 111 AGREE; 29 MRLS-on LIMIT (Step-3 carry); 2 budget LIMITs escalated to agreement; 0 unexplained mismatches; 0 witness replay failures
+EXP-S2-02,2,Pre/post-fix defect reproduction harness (diamond fixtures + key-variant Dijkstra),tiny_oracle,none,EXECUTED,step2/PREFIX_DEFECT_REPRODUCTION.json; step2/POSTFIX_VERIFICATION.json,Pre-fix reference INFEASIBLE vs hand-derived OPTIMAL on 2 families; post-fix matches on all 5 cases
+EXP-S2-03,2,Escalation diagnostics for 2 budget-unresolved benchmark cases,tiny_oracle,<=5M expansions / 600 s each (frozen escalation),EXECUTED,step2/ESCALATION_DIAGNOSTICS.json,Both agree with oracle (INFEASIBLE); MRLS-off needed 5.6M labels (Step-3 pathology)
+EXP-S2-04,2,Repeat-burst vs single-burst oracle universe comparison (142 instances),tiny_oracle,300k states,EXECUTED,step2/REPEAT_BURST_CHECK.json,0 divergences; one-burst restriction non-binding on this suite
 EXP-S3-01,3,"Stratified trace replay sample (both vehicles, charge/no-charge, reserve boundary, rest overlap, terrain-sensitive)",replay,replay only; reoptimize affected keys only,NOT_STARTED,,Per-change impact classification
 EXP-S4-01,4,Clean vs warm cache/resume matrix: 2 vehicles x nominal/changed thermal/terrain/reserve controls,preparation_matrix,small,NOT_STARTED,,Digest/status/trace equivalence
 EXP-S5-01,5,Fixed-itinerary terrain replays: original Agadir sequences x stored/MA30/MA90 + blocked-arc diagnostics,replay,no new optimization,NOT_STARTED,,First-failure mechanism per arc

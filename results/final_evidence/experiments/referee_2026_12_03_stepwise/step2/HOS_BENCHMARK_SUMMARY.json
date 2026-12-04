@@ -1,0 +1,23 @@
+{
+  "git_head": "c28ae76753d3f5de68d7f44bfc200d36e80db4ab",
+  "runtime_s": 321.98,
+  "n_cases": 142,
+  "classification_counts": {
+    "AGREE": 111,
+    "MRLS_ON_LIMIT_CARRYOVER": 29,
+    "REFERENCE_LIMIT_UNRESOLVED": 1,
+    "MRLS_OFF_LIMIT_UNRESOLVED": 1
+  },
+  "legacy_key_disagreements": 6,
+  "partial_key_disagreements": 1,
+  "reference_disagreements": 1,
+  "action_policy_divergences_full_vs_restricted": 0,
+  "witness_replay_failures": 0,
+  "oracle_states_max": 228285,
+  "budgets": {
+    "reference": "1,000,000 expansions / 10 s",
+    "mrls_off": "400,000 expansions / 12 s",
+    "mrls_on": "60,000 expansions / 6 s",
+    "oracle": "300,000 states"
+  }
+}
