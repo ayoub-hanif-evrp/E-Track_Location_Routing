@@ -1,0 +1,22 @@
+{
+  "rt34_n": 8,
+  "rt34_example": {
+    "min_soc": 0.118226345997014,
+    "reserve": 0.1,
+    "usable_kwh": 600.0,
+    "legacy_reserve_margin_pp": 0.018226345997014,
+    "reserve_margin_fraction": 0.01822634599701399,
+    "reserve_margin_pp": 1.822634599701399,
+    "reserve_margin_kwh": 10.935807598208394
+  },
+  "rt37_n": 224,
+  "rt37_energy_served_mask_true": 0,
+  "rt37_energy_evaluated_false": 224,
+  "rt37_init_step8_keys": 3,
+  "volvo_50_example": {
+    "E_truck_init_kwh": 238.0,
+    "nominal_init_kwh": 237.5,
+    "corrected_floor_q_init_kwh": 236.0,
+    "undeclared_init_kwh_vs_floor_q": 2.0
+  }
+}

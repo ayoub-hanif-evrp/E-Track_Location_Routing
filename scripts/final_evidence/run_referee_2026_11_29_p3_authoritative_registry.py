@@ -63,20 +63,48 @@ def _save_trace(row: dict, stem: str) -> str:
 
 
 def load_physical() -> dict:
+    """Index physical evaluations by content-addressed preparation identity.
+
+    Legacy rows without ``preparation_fingerprint_sha256`` are retained under a
+    label-only key but tagged ``compatibility_uncertain`` so they cannot be
+    silently promoted as fingerprint-matched evidence for a new protocol.
+    Prefer fingerprint keys when present; never overwrite a fingerprint-keyed
+    row with a label-only clone.
+    """
     phys: dict[tuple, dict] = {}
+
+    def _ingest(df: pd.DataFrame) -> None:
+        for _, r in df.iterrows():
+            row = r.to_dict()
+            od = str(row["od_id"])
+            vk = str(row["vehicle_key"])
+            soc = float(row["soc_frac"])
+            tag = str(row["infra_tag"])
+            fp = row.get("preparation_fingerprint_sha256")
+            fp_s = None if fp is None or (isinstance(fp, float) and pd.isna(fp)) else str(fp)
+            if fp_s:
+                key = (od, vk, soc, tag, fp_s)
+                row["registry_compatibility"] = "fingerprint_matched"
+            else:
+                key = (od, vk, soc, tag, "NO_PREP_FP")
+                row["registry_compatibility"] = "compatibility_uncertain"
+                row["registry_note_step4"] = (
+                    "legacy_label_only_reuse; missing preparation_fingerprint_sha256"
+                )
+            # Do not let a weaker key overwrite a stronger fingerprint entry.
+            if key in phys and phys[key].get("registry_compatibility") == "fingerprint_matched":
+                if row.get("registry_compatibility") != "fingerprint_matched":
+                    continue
+            phys[key] = row
+
     src = OUT / "matched_corrected_224_panel.csv"
     if src.exists():
         df = pd.read_csv(src)
         df = df[df["status"] != "INPUT_FAILED"]
-        for _, r in df.iterrows():
-            key = (str(r["od_id"]), str(r["vehicle_key"]), float(r["soc_frac"]), str(r["infra_tag"]))
-            phys[key] = r.to_dict()
+        _ingest(df)
     missing = OUT / "p3_fes_physical_cells.csv"
     if missing.exists():
-        df = pd.read_csv(missing)
-        for _, r in df.iterrows():
-            key = (str(r["od_id"]), str(r["vehicle_key"]), float(r["soc_frac"]), str(r["infra_tag"]))
-            phys[key] = r.to_dict()
+        _ingest(pd.read_csv(missing))
     return phys
 
 
@@ -130,6 +158,18 @@ def main() -> int:
     run_missing_fes(phys)
     phys = load_physical()
 
+    def _lookup_physical(od: str, vk: str, soc: float, tag: str) -> dict | None:
+        # Prefer any fingerprint-keyed row for this label; else legacy NO_PREP_FP.
+        matches = [
+            v
+            for k, v in phys.items()
+            if k[0] == od and k[1] == vk and abs(float(k[2]) - float(soc)) < 1e-12 and k[3] == tag
+        ]
+        if not matches:
+            return None
+        matched = [m for m in matches if m.get("registry_compatibility") == "fingerprint_matched"]
+        return matched[0] if matched else matches[0]
+
     scenario_rows: list[dict] = []
     missing_keys = []
     for od in ODS:
@@ -137,7 +177,7 @@ def main() -> int:
             for scen, soc in (("stressed_mixed", STRESSED[od]), ("common_soc_80", 0.8)):
                 for tag in I:
                     key = (od, vk, float(soc), tag)
-                    base = phys.get(key)
+                    base = _lookup_physical(od, vk, float(soc), tag)
                     if base is None:
                         missing_keys.append(key)
                         scenario_rows.append({
@@ -152,11 +192,21 @@ def main() -> int:
                     r["soc_scenario"] = scen
                     r["infra_config_id"] = INFRA_HIST[tag]
                     r["family"] = "matched_corrected_224_authoritative"
-                    r["registry_note"] = (
-                        "physical_evaluation_shared_stressed_equals_common80"
-                        if scen == "stressed_mixed" and abs(float(soc) - 0.8) < 1e-12
-                        else "physical_evaluation_direct"
-                    )
+                    if r.get("registry_compatibility") == "compatibility_uncertain":
+                        r["registry_note"] = (
+                            "legacy_label_reuse_compatibility_uncertain;"
+                            + (
+                                "physical_evaluation_shared_stressed_equals_common80"
+                                if scen == "stressed_mixed" and abs(float(soc) - 0.8) < 1e-12
+                                else "physical_evaluation_direct"
+                            )
+                        )
+                    else:
+                        r["registry_note"] = (
+                            "physical_evaluation_shared_stressed_equals_common80"
+                            if scen == "stressed_mixed" and abs(float(soc) - 0.8) < 1e-12
+                            else "physical_evaluation_direct"
+                        )
                     scenario_rows.append(r)
 
     df = pd.DataFrame(scenario_rows)

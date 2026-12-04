@@ -100,10 +100,17 @@ def run_p11_reserve() -> pd.DataFrame:
             row["family"] = "p11_reserve_sensitivity"
             row["reserve_tag"] = f"reserve_{int(rsv*100)}"
             if row.get("min_soc") is not None:
-                row["reserve_margin_pp"] = float(row["min_soc"]) - float(rsv)
-                row["reserve_margin_kwh"] = (
-                    float(row["min_soc"]) - float(rsv)
-                ) * float(row["usable_kwh"])
+                from morocco_etruck.optimization.numerical_semantics import (
+                    reserve_margins,
+                )
+
+                row.update(
+                    reserve_margins(
+                        min_soc=float(row["min_soc"]),
+                        reserve_frac=float(rsv),
+                        usable_kwh=float(row["usable_kwh"]),
+                    )
+                )
             print(
                 f"  -> {row.get('status')} cert={row.get('certification_status')} "
                 f"served={row.get('operationally_served')} E_min={row.get('E_truck_min_kwh')} "

@@ -121,11 +121,17 @@ def main() -> int:
     panel.to_csv(out_dir / "primary_i0_i3_missions.csv", index=False)
     panel.to_csv(TAB / "R-T03_mission_level_operational_results.csv", index=False)
 
+    from morocco_etruck.optimization.numerical_semantics import energy_served_mask
+
+    panel = panel.copy()
+    panel["_energy_served_mask"] = [
+        energy_served_mask(r) for _, r in panel.iterrows()
+    ]
     summary = (
         panel.groupby(["vehicle_key", "soc_scenario", "infra_config_id"], as_index=False)
         .agg(
             ops_served=("operationally_served", "sum"),
-            energy_served=("energy_feasible_energy_only", "sum"),
+            energy_served=("_energy_served_mask", "sum"),
             n_missions=("od_id", "count"),
             n_directional_installations=("n_directional_installations", "first"),
             directional_site_ids=("directional_site_ids", "first"),
@@ -133,7 +139,12 @@ def main() -> int:
         )
     )
     summary["ops_coverage"] = summary["ops_served"] / summary["n_missions"]
+    # energy_coverage is among evaluated energy-only cells only when any exist;
+    # with SKIPPED legacy panels this is 0/n (not "all infeasible").
     summary["energy_coverage"] = summary["energy_served"] / summary["n_missions"]
+    summary["energy_coverage_note"] = (
+        "energy_served uses energy_served_mask; SKIPPED/null never count as infeasible False"
+    )
     summary.to_csv(out_dir / "primary_i0_i3_summary.csv", index=False)
     summary.to_csv(TAB / "R-T02_infrastructure_coverage.csv", index=False)
 

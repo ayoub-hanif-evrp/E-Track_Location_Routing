@@ -155,6 +155,12 @@ def prepare_multiroute_mission(
     soc_frac = getattr(mission, "E_init_soc_frac", None)
     if soc_frac is not None and E_truck_init is None:
         usable = float(vehicle.usable_kwh)
+        # HISTORICAL / CURRENT production policy (optimistic): int(round(soc*usable)).
+        # Example: Volvo usable 475 × 0.50 = 237.5 → 238 kWh (+0.5 undeclared).
+        # Corrected discrete protocol (Step 4 diagnosis; Step 8 re-solve if adopted):
+        # floor_q(soc*usable, q) via battery_bounds.derive_discrete_energy_bounds.
+        # Production path left unchanged here to avoid silent mid-campaign protocol
+        # drift; prepare_mission records nominal vs corrected init for Step 8 keys.
         e_init = int(round(float(soc_frac) * usable))
     inst, ctx, notes = build_physics_od_instance(
         cfg=cfg_pilot,

@@ -107,7 +107,9 @@ def coverage_from_mission_rows(mission_rows: list[dict[str, Any]]) -> dict[str, 
             n_optimal += 1
         elif status == "INFEASIBLE":
             n_infeasible += 1
-        if mr.get("energy_feasible_energy_only") or mr.get("energy_feasible"):
+        from morocco_etruck.optimization.numerical_semantics import energy_served_mask
+
+        if energy_served_mask(mr):
             w_energy += w
         if mr.get("operationally_served"):
             w_ops += w
@@ -160,15 +162,28 @@ def evaluate_mission_operational(
     present = active_keys & set(prep.template.stations)
     base_name = f"{prep.mission.id}|{','.join(sorted(installed)) or 'none'}"
 
+    from morocco_etruck.optimization.numerical_semantics import (  # noqa: WPS433
+        CERT_FEASIBLE_INCUMBENT_VERIFIED,
+        CERT_NOT_EVALUATED,
+        CERT_RESTRICTED_DISCRETE_INFEASIBLE,
+        CERT_REPLAY_FAILED,
+        CERT_UNRESOLVED_LIMIT,
+        CERT_VERIFIED_FEASIBLE,
+        energy_fields,
+    )
+
     t0 = time.perf_counter()
-    energy_only = False
+    energy_only: bool | None = None
     energy_status = "SKIPPED"
+    energy_evaluated = False
     energy_drive_min = None
     energy_road_km = None
     energy_trace_json = None
     energy_n_actions = 0
     if include_energy_only:
         # --- Energy-only baseline (hos_in_search=False) ---
+        energy_evaluated = True
+        energy_only = False
         inst_e = clone_physics_instance_for_subset(
             prep.template,
             active_stations=present,
@@ -223,6 +238,9 @@ def evaluate_mission_operational(
         mutate_ops_instance(inst)
     t1 = time.perf_counter()
     res = solve_mrls(inst, max_seconds=max_seconds, max_expansions=max_expansions)
+    efields = energy_fields(evaluated=energy_evaluated, feasible=energy_only)
+    if energy_evaluated:
+        efields["energy_status"] = energy_status
     row: dict[str, Any] = {
         "mission_id": prep.mission.id,
         "od_id": prep.mission.od_id,
@@ -231,9 +249,7 @@ def evaluate_mission_operational(
         "objective": res.objective,
         "solve_sec": (time.perf_counter() - t0),
         "hos_solve_sec": (time.perf_counter() - t1),
-        "energy_status": energy_status,
-        "energy_feasible_energy_only": bool(energy_only),
-        "energy_feasible": bool(energy_only),
+        **efields,
         "energy_drive_min": energy_drive_min,
         "energy_road_km": energy_road_km,
         "energy_n_actions": energy_n_actions,
@@ -268,22 +284,39 @@ def evaluate_mission_operational(
         row["energy_action_trace_json"] = energy_trace_json
     # Persist solver status independently of replay/certification.
     row["solver_status"] = res.status.value
-    row["certification_status"] = "not_evaluated"
+    row["certification_status"] = CERT_NOT_EVALUATED
+    row["optimality_proven"] = False
+    row["feasible_incumbent_verified"] = False
     if res.actions:
         # Keep failed/successful discrete actions for diagnostics (P0.3).
         row["solver_action_trace_json"] = json.dumps(res.actions, allow_nan=False)
         row["n_solver_actions"] = len(res.actions)
     if res.status.value != "OPTIMAL" or not res.actions:
         if res.status.value == "LIMIT_REACHED":
-            row["certification_status"] = "limit_unresolved"
+            # Step 3/4: a replay-valid LIMIT incumbent is a feasibility lower
+            # bound, not an optimality certificate.
+            stats = getattr(res, "stats", None) or {}
+            witness = bool(stats.get("feasible_incumbent_verified")) and bool(res.actions)
+            row["feasible_incumbent_verified"] = witness
+            row["optimality_proven"] = False
+            if witness:
+                disc_lim = replay_solution(inst, res.actions, expected_cost=res.objective)
+                row["discrete_replay_valid"] = bool(disc_lim.ok)
+                row["certification_status"] = (
+                    CERT_FEASIBLE_INCUMBENT_VERIFIED
+                    if disc_lim.ok
+                    else CERT_UNRESOLVED_LIMIT
+                )
+            else:
+                row["certification_status"] = CERT_UNRESOLVED_LIMIT
         elif res.status.value == "INFEASIBLE":
-            row["certification_status"] = "restricted_discrete_infeasible"
+            row["certification_status"] = CERT_RESTRICTED_DISCRETE_INFEASIBLE
         return row
 
     disc = replay_solution(inst, res.actions, expected_cost=res.objective)
     row["discrete_replay_valid"] = bool(disc.ok)
     if not disc.ok:
-        row["certification_status"] = "replay_failed"
+        row["certification_status"] = CERT_REPLAY_FAILED
         row["physical_failure_reason"] = getattr(disc, "reason", None) or "discrete_replay_failed"
         # Do not invent zero-energy journey metrics from absent valid replay.
         return row
@@ -300,7 +333,7 @@ def evaluate_mission_operational(
     row["physical_replay_valid"] = bool(crep.ok)
     if not crep.ok:
         # P0.3: failed continuous replay must NOT be audited as a compliant journey.
-        row["certification_status"] = "replay_failed"
+        row["certification_status"] = CERT_REPLAY_FAILED
         row["physical_failure_reason"] = getattr(crep, "reason", None) or "physical_replay_failed"
         row["audit_ok"] = None  # NOT_EVALUATED
         row["schedule_valid_raw"] = None
@@ -465,8 +498,9 @@ def evaluate_mission_operational(
         and not bool(row.get("hos_adjusted"))
         and row.get("duty_scope") != DUTY_MULTI_DAY_OUT_OF_SCOPE
     )
+    row["optimality_proven"] = bool(row["operationally_served"])
     row["certification_status"] = (
-        "verified_feasible" if row["operationally_served"] else "replay_failed"
+        CERT_VERIFIED_FEASIBLE if row["operationally_served"] else CERT_REPLAY_FAILED
     )
     if not row["operationally_served"] and not row.get("physical_failure_reason"):
         # Name the actual blocker instead of an unexplained replay failure.
@@ -510,6 +544,8 @@ def evaluate_subset(
     max_seconds: float | None = None,
     max_expansions: int | None = None,
 ) -> dict[str, Any]:
+    from morocco_etruck.optimization.numerical_semantics import energy_served_mask
+
     mission_rows = []
     sec = float(max_seconds) if max_seconds is not None else float(cfg.solver_max_seconds)
     exp = int(max_expansions) if max_expansions is not None else int(cfg.solver_max_expansions)
@@ -554,9 +590,7 @@ def evaluate_subset(
         "energy_coverage": cov["energy_coverage"],
         "operational_coverage": cov["operational_coverage"],
         "n_energy_served": sum(
-            1
-            for r in mission_rows
-            if r.get("energy_feasible_energy_only") or r.get("energy_feasible")
+            1 for r in mission_rows if energy_served_mask(r)
         ),
         "n_operationally_served": cov["n_operationally_served"],
         "n_limit_reached": cov["n_limit_reached"],

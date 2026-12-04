@@ -1,0 +1,4 @@
+mission_id,vehicle_key,od_id,soc_frac,E_truck_init_kwh,corrected_floor_q_init_kwh,undeclared_init_kwh_vs_floor_q
+F_casa_agadir_p5300_s50_r1_cool,volvo_475,casa_agadir,0.5,238.0,236,2.0
+F_casa_marrakech_p5300_s50_r1_cool,volvo_475,casa_marrakech,0.5,238.0,236,2.0
+F_marrakech_agadir_p5300_s50_r1_cool,volvo_475,marrakech_agadir,0.5,238.0,236,2.0

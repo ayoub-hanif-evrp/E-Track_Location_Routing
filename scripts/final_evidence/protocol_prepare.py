@@ -28,6 +28,93 @@ DEFAULT_TIME_STEP_MIN = 2
 DEFAULT_Q = 2
 
 
+def _file_sha256(path: Path | None) -> str | None:
+    if path is None:
+        return None
+    p = Path(path)
+    if not p.is_file():
+        return None
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _module_code_identity() -> dict[str, str]:
+    """Content hashes of physics/prep/solver modules (no commit self-reference)."""
+    from morocco_etruck.optimization.drive_table_cache import file_sha256
+
+    roots = [
+        ROOT / "scripts" / "final_evidence" / "protocol_prepare.py",
+        ROOT / "src" / "morocco_etruck" / "optimization" / "resource_transitions.py",
+        ROOT / "src" / "morocco_etruck" / "optimization" / "dominance.py",
+        ROOT / "src" / "morocco_etruck" / "optimization" / "label_setting.py",
+        ROOT / "src" / "morocco_etruck" / "optimization" / "drive_table_cache.py",
+        ROOT / "src" / "morocco_etruck" / "energy" / "battery_bounds.py",
+    ]
+    out: dict[str, str] = {}
+    for p in roots:
+        if p.is_file():
+            out[str(p.relative_to(ROOT)).replace("\\", "/")] = file_sha256(p)
+    return out
+
+
+def build_preparation_content_identity(
+    *,
+    vehicle_yaml: Path | None,
+    fridge_yaml: Path | None,
+    weather_fixture_paths: list[Path] | None,
+    E_truck_init_kwh: int,
+    E_truck_min_kwh: int,
+    E_truck_cap_kwh: int,
+    usable_kwh: float,
+    station_powers_kw: dict[str, float],
+    hos_rest_nodes: list[str],
+    hos_max_continuous_steps: int,
+    hos_min_break_steps: int,
+    hos_max_daily_steps: int,
+    deadline_steps: int,
+    terrain_profile_version: str,
+    terrain_hash: str | None,
+    route_mask_hash: str | None,
+    weather_points_effective: list[str],
+    weather_assumed: bool,
+    effective_vehicle_digest: str | None,
+    effective_fridge_digest: str | None,
+    speed_policy_digest: str | None,
+) -> dict[str, Any]:
+    """Canonical content-addressed preparation identity (full SHA inputs)."""
+    wx_paths = sorted(str(Path(p).as_posix()) for p in (weather_fixture_paths or []))
+    wx_bytes = {
+        str(Path(p).as_posix()): _file_sha256(Path(p))
+        for p in (weather_fixture_paths or [])
+        if Path(p).is_file()
+    }
+    return {
+        "vehicle_yaml_sha256": _file_sha256(vehicle_yaml),
+        "fridge_yaml_sha256": _file_sha256(fridge_yaml),
+        "weather_fixture_paths": wx_paths,
+        "weather_fixture_sha256": wx_bytes,
+        "weather_points_effective": list(weather_points_effective),
+        "weather_assumed": bool(weather_assumed),
+        "E_truck_init_kwh": int(E_truck_init_kwh),
+        "E_truck_min_kwh": int(E_truck_min_kwh),
+        "E_truck_cap_kwh": int(E_truck_cap_kwh),
+        "usable_kwh": float(usable_kwh),
+        "station_powers_kw": {str(k): float(v) for k, v in sorted(station_powers_kw.items())},
+        "hos_rest_nodes": sorted(str(n) for n in hos_rest_nodes),
+        "hos_max_continuous_steps": int(hos_max_continuous_steps),
+        "hos_min_break_steps": int(hos_min_break_steps),
+        "hos_max_daily_steps": int(hos_max_daily_steps),
+        "deadline_steps": int(deadline_steps),
+        "terrain_profile_version": str(terrain_profile_version),
+        "terrain_hash": terrain_hash,
+        "route_mask_hash": route_mask_hash,
+        "effective_vehicle_digest": effective_vehicle_digest,
+        "effective_fridge_digest": effective_fridge_digest,
+        "speed_policy_digest": speed_policy_digest,
+        "code_identity": _module_code_identity(),
+        "hos_rounding": "floor_drive_ceil_break",
+    }
+
+
 def protocol_fingerprint(
     *,
     vehicle_key: str,
@@ -51,8 +138,15 @@ def protocol_fingerprint(
     cruise_mps_override: float | None = None,
     weather_points_mode: str = "pilot",
     terrain_profile_version: str = "stored",
+    content_identity: dict[str, Any] | None = None,
     full_sha: bool = False,
 ) -> str:
+    """Preparation identity = treatment labels + content-addressed inputs.
+
+    Scenario names alone are never sufficient: when ``content_identity`` is
+    omitted the digest still includes the treatment vector (legacy callers),
+    but ``prepare_mission`` always supplies the content block.
+    """
     blob = json.dumps(
         {
             "vehicle_key": vehicle_key,
@@ -87,9 +181,11 @@ def protocol_fingerprint(
             "weather_points_mode": str(weather_points_mode),
             "terrain_profile_version": str(terrain_profile_version),
             "hos_rounding": "floor_drive_ceil_break",
+            "content_identity": content_identity,
         },
         sort_keys=True,
         allow_nan=False,
+        default=str,
     )
     digest = hashlib.sha256(blob.encode("utf-8")).hexdigest()
     return digest if full_sha else digest[:16]
@@ -233,6 +329,106 @@ def prepare_mission(
             _pts = set(getattr(ctx.weather, "points", {}).keys())
             assert len(_pts) >= 8, f"expanded weather points not effective: {_pts}"
 
+        from morocco_etruck.optimization.drive_table_cache import (  # noqa: WPS433
+            effective_params_digest,
+            speed_policy_digest,
+        )
+        from morocco_etruck.optimization.numerical_semantics import (  # noqa: WPS433
+            diagnose_initial_energy,
+        )
+        from run_paper_scientific_results_campaign import VEHICLES  # noqa: WPS433
+
+        vehicle_yaml = Path(VEHICLES[str(vehicle_key)])
+        if not vehicle_yaml.is_absolute():
+            vehicle_yaml = ROOT / vehicle_yaml
+        fridge_yaml = Path(stage_c.FRIDGE)
+        if not fridge_yaml.is_absolute():
+            fridge_yaml = ROOT / fridge_yaml
+
+        weather_fixture_paths: list[Path] = []
+        wx = getattr(ctx, "weather", None)
+        wx_date = getattr(wx, "date", None) if wx is not None else None
+        wx_points = (
+            sorted(str(k) for k in getattr(wx, "points", {}).keys())
+            if wx is not None
+            else []
+        )
+        # Resolve fixture files from pilot weather dirs when date is known.
+        if wx_date is not None:
+            for dname in (
+                "results/weather_cache",
+                "data/weather_fixtures",
+                "data/weather",
+                "configs/weather",
+            ):
+                d = ROOT / dname
+                if not d.is_dir():
+                    continue
+                found = [d / f"{pid}_{wx_date}.json" for pid in wx_points]
+                if found and all(p.is_file() for p in found):
+                    weather_fixture_paths = found
+                    break
+
+        station_powers = {
+            sid: float(st.power_kw)
+            for sid, st in (tmpl.stations or {}).items()
+        }
+        rest_nodes = sorted(
+            str(n)
+            for n in (
+                getattr(tmpl, "hos_rest_nodes", None)
+                or frozenset(tmpl.stations.keys())
+            )
+        )
+        terrain_hash = None
+        for attr in ("terrain_hash", "dem_hash", "profile_hash"):
+            val = getattr(ctx, attr, None)
+            if val:
+                terrain_hash = str(val)
+                break
+        # Mask hash from prepared masks if present (all-arcs set).
+        route_mask_hash = None
+        try:
+            mask_all = masks[mid]["all"]
+            route_mask_hash = hashlib.sha256(
+                json.dumps(sorted(str(a) for a in mask_all), allow_nan=False).encode(
+                    "utf-8"
+                )
+            ).hexdigest()
+        except Exception:  # noqa: BLE001
+            route_mask_hash = None
+
+        content_identity = build_preparation_content_identity(
+            vehicle_yaml=vehicle_yaml,
+            fridge_yaml=fridge_yaml,
+            weather_fixture_paths=weather_fixture_paths,
+            E_truck_init_kwh=int(tmpl.E_truck_init),
+            E_truck_min_kwh=int(tmpl.E_truck_min),
+            E_truck_cap_kwh=int(tmpl.E_truck_cap),
+            usable_kwh=float(vehicle.usable_kwh),
+            station_powers_kw=station_powers,
+            hos_rest_nodes=rest_nodes,
+            hos_max_continuous_steps=int(max_d),
+            hos_min_break_steps=int(min_b),
+            hos_max_daily_steps=int(max_day),
+            deadline_steps=int(deadline),
+            terrain_profile_version=str(terrain_profile_version),
+            terrain_hash=terrain_hash,
+            route_mask_hash=route_mask_hash,
+            weather_points_effective=wx_points,
+            weather_assumed=bool(getattr(ctx, "weather_assumed", False)),
+            effective_vehicle_digest=effective_params_digest(
+                getattr(ctx, "vehicle", None)
+            ),
+            effective_fridge_digest=effective_params_digest(
+                getattr(ctx, "fridge", None)
+            ),
+            speed_policy_digest=speed_policy_digest(
+                getattr(getattr(ctx, "cfg", None), "speed_policy", None)
+                if getattr(ctx, "cfg", None) is not None
+                else None
+            ),
+        )
         prep_fp_full = protocol_fingerprint(
             vehicle_key=vehicle_key,
             od_id=od_id,
@@ -265,7 +461,14 @@ def prepare_mission(
             else float(cruise_mps_override),
             weather_points_mode=str(weather_points_mode),
             terrain_profile_version=str(terrain_profile_version),
+            content_identity=content_identity,
             full_sha=True,
+        )
+        init_diag = diagnose_initial_energy(
+            soc_frac=float(soc),
+            usable_kwh=float(vehicle.usable_kwh),
+            quantum_kwh=int(q),
+            effective_init_kwh=int(tmpl.E_truck_init),
         )
         meta = {
             "vehicle_key": vehicle_key,
@@ -301,11 +504,7 @@ def prepare_mission(
             else float(cruise_mps_override),
             "weather_points_mode": str(weather_points_mode),
             "terrain_profile_version": str(terrain_profile_version),
-            "weather_points_effective": sorted(
-                str(k) for k in getattr(ctx.weather, "points", {}).keys()
-            )
-            if getattr(ctx, "weather", None) is not None
-            else [],
+            "weather_points_effective": wx_points,
             "weather_assumed": bool(getattr(ctx, "weather_assumed", False)),
             "hos_max_continuous_steps": max_d,
             "hos_min_break_steps": min_b,
@@ -313,11 +512,24 @@ def prepare_mission(
             "hos_rounding": "floor_drive_ceil_break",
             "protocol_fp": prep_fp_full[:16],
             "preparation_fingerprint_sha256": prep_fp_full,
+            "preparation_content_identity_json": json.dumps(
+                content_identity, sort_keys=True, allow_nan=False, default=str
+            ),
             "E_truck_init_kwh": int(tmpl.E_truck_init),
             "E_truck_min_kwh": int(tmpl.E_truck_min),
             "E_truck_cap_kwh": int(tmpl.E_truck_cap),
             "usable_kwh": float(vehicle.usable_kwh),
             "mission_id": mid,
+            "nominal_init_kwh": init_diag["nominal_init_kwh"],
+            "corrected_floor_q_init_kwh": init_diag["corrected_floor_q_init_kwh"],
+            "undeclared_init_kwh_vs_floor_q": init_diag[
+                "undeclared_init_kwh_vs_floor_q"
+            ],
+            "historical_rounding_policy": init_diag["historical_rounding_policy"],
+            "corrected_rounding_policy": init_diag["corrected_rounding_policy"],
+            "init_protocol_change_requires_step8": init_diag[
+                "protocol_change_requires_step8"
+            ],
         }
         # Assert effective settings after prepare.
         assert int(tmpl.time_step_min) == int(time_step_min), meta

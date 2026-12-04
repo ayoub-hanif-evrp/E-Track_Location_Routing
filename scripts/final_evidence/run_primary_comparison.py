@@ -130,11 +130,14 @@ def _eval_panel(
 
 
 def _summarize(missions: pd.DataFrame) -> pd.DataFrame:
+    from morocco_etruck.optimization.numerical_semantics import energy_served_mask
+
     rows = []
     for (veh, soc_sc, infra), g in missions.groupby(
         ["vehicle_key", "soc_scenario", "infra_config_id"], sort=False
     ):
         n = len(g)
+        n_energy = int(sum(1 for _, r in g.iterrows() if energy_served_mask(r)))
         rows.append(
             {
                 "vehicle_key": veh,
@@ -143,7 +146,16 @@ def _summarize(missions: pd.DataFrame) -> pd.DataFrame:
                 "n_missions": n,
                 "ops_served": int(g["operationally_served"].fillna(False).astype(bool).sum()),
                 "ops_frac": float(g["operationally_served"].fillna(False).astype(bool).mean()),
-                "energy_served": int(g["energy_feasible"].fillna(False).astype(bool).sum()),
+                # SKIPPED / null energy fields never count as energy-served.
+                "energy_served": n_energy,
+                "n_energy_evaluated": int(
+                    sum(
+                        1
+                        for _, r in g.iterrows()
+                        if bool(r.get("energy_evaluated"))
+                        or str(r.get("energy_status") or "") not in {"SKIPPED", "", "nan"}
+                    )
+                ),
                 "n_optimal": int((g["status"] == "OPTIMAL").sum()),
                 "n_infeasible": int((g["status"] == "INFEASIBLE").sum()),
                 "n_limit_reached": int((g["status"] == "LIMIT_REACHED").sum()),

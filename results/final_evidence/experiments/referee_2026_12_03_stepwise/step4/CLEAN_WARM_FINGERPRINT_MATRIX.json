@@ -1,0 +1,24 @@
+[
+  {
+    "vehicle": "eactros_600",
+    "fp_a": "dd7c98c60a67f434e5f295f620724f26ef9b35b237c448d58db44f933c6d745e",
+    "fp_b": "dd7c98c60a67f434e5f295f620724f26ef9b35b237c448d58db44f933c6d745e",
+    "deterministic": true,
+    "reserve_changes_fp": true,
+    "init": 300,
+    "corrected": 300,
+    "step8": false,
+    "has_content": true
+  },
+  {
+    "vehicle": "volvo_475",
+    "fp_a": "7d17dc9d2a145d040649ecb24a514360f5f688164c5a685a9f07f8843717404a",
+    "fp_b": "7d17dc9d2a145d040649ecb24a514360f5f688164c5a685a9f07f8843717404a",
+    "deterministic": true,
+    "reserve_changes_fp": true,
+    "init": 238,
+    "corrected": 236,
+    "step8": true,
+    "has_content": true
+  }
+]
