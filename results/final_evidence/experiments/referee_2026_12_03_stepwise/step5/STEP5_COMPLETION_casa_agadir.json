@@ -1,0 +1,812 @@
+{
+  "protocol": "Step5 completion: geometry/profile audit + arc mechanism + bounded replay speed sensitivity",
+  "cases": [
+    "casa_agadir"
+  ],
+  "rows": [
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "baseline",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": {
+        "i": 8,
+        "action_type": "DRIVE",
+        "arc_id": "4cdd8ccfa29a6839",
+        "u": "J697375281",
+        "v": "amskroud_ca",
+        "length_m": 175568.55980666113,
+        "cum_distance_m": 433670.5429835493,
+        "t_start_s": 15771.74565603807,
+        "t_end_s": 19229.072132014386,
+        "dt_s": 3457.326475976315,
+        "soc_before": 0.519259816160822,
+        "soc_after": 0.29000325477816924,
+        "soc_min_along": 0.29000325477816924,
+        "E_traction_kwh": 136.96080334955144,
+        "E_aux_kwh": 2.4001973358884654,
+        "E_refrig_kwh": 0.08106535415314249,
+        "E_regen_credit_kwh": 1.8881292100013143,
+        "violation": "peak_motor_power_exceeded"
+      },
+      "min_soc": 0.14454719636669722,
+      "arrival_soc": 0.29000325477816924,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 4131,
+        "P_wheel_max_kw": 1088.9802354145033,
+        "P_wheel_p95_kw": 250.55835875729124,
+        "n_above_peak": 1,
+        "frac_above_peak": 0.0002420721374969741
+      },
+      "energy_kwh": {
+        "traction": 469.05291560834166,
+        "regen_credit": 18.88966557762277,
+        "aux_drive": 10.686131819248246,
+        "refrig_drive": 0.3423260093712914,
+        "aux_stationary": 2.6666666666666665,
+        "refrig_stationary": 0.13967260709327808,
+        "charge_total": 338.0
+      },
+      "failing_arc_macro_stats": {
+        "arc_id": "4cdd8ccfa29a6839",
+        "terrain_note": "dem_parent_slice",
+        "parent_arc_id": "f3860037def5a311",
+        "grade_stats": {
+          "n_points": 5854,
+          "length_m": 175568.5598066611,
+          "ascent_m": 2813.9744843440026,
+          "descent_m": 3065.2750046903443,
+          "max_abs_grade_pct": 108.7307905270427,
+          "q50_abs_grade_pct": 2.034334336573996,
+          "q95_abs_grade_pct": 9.733925382159512
+        },
+        "window_counts_ma30_like": {
+          "min": 1,
+          "median": 1,
+          "max": 2,
+          "p95": 1
+        },
+        "window_counts_ma90_like": {
+          "min": 2,
+          "median": 3,
+          "max": 4,
+          "p95": 3
+        }
+      }
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "no_adapt",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": null,
+      "min_soc": 0.41789766608518436,
+      "arrival_soc": 0.4179601216318497,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 51.595753038514886,
+        "regen_credit": 3.710897126642709,
+        "aux_drive": 1.3855849441798154,
+        "refrig_drive": 0.04797877196017289,
+        "aux_stationary": 0.0,
+        "refrig_stationary": 0.0,
+        "charge_total": 0.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "adapt_40kmh",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": null,
+      "min_soc": 0.14454719636669722,
+      "arrival_soc": 0.29000325477816924,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 469.05291560834166,
+        "regen_credit": 18.88966557762277,
+        "aux_drive": 10.686131819248246,
+        "refrig_drive": 0.3423260093712914,
+        "aux_stationary": 2.6666666666666665,
+        "refrig_stationary": 0.13967260709327808,
+        "charge_total": 338.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "adapt_20kmh",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": null,
+      "min_soc": 0.14454719636669722,
+      "arrival_soc": 0.2834428035855312,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 475.8538550325816,
+        "regen_credit": 21.81689919180207,
+        "aux_drive": 10.743154348131268,
+        "refrig_drive": 0.34786838601038905,
+        "aux_stationary": 2.6666666666666665,
+        "refrig_stationary": 0.13967260709327808,
+        "charge_total": 338.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "baseline",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": {
+        "i": 8,
+        "action_type": "DRIVE",
+        "arc_id": "4cdd8ccfa29a6839",
+        "u": "J697375281",
+        "v": "amskroud_ca",
+        "length_m": 175568.55980666113,
+        "cum_distance_m": 433670.5429835493,
+        "t_start_s": 15771.248162631597,
+        "t_end_s": 19227.91070367499,
+        "dt_s": 3456.6625410433903,
+        "soc_before": 0.5250755504536424,
+        "soc_after": 0.2967275171768574,
+        "soc_min_along": 0.2967275171768574,
+        "E_traction_kwh": 135.4381716216384,
+        "E_aux_kwh": 2.399736269962823,
+        "E_refrig_kwh": 0.08104853859068623,
+        "E_regen_credit_kwh": 0.9101364641205091,
+        "violation": "peak_motor_power_exceeded"
+      },
+      "min_soc": 0.1483348872590901,
+      "arrival_soc": 0.2967275171768574,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 4131,
+        "P_wheel_max_kw": 998.426996497166,
+        "P_wheel_p95_kw": 224.44546531364108,
+        "n_above_peak": 1,
+        "frac_above_peak": 0.0002420721374969741
+      },
+      "energy_kwh": {
+        "traction": 458.38336614565867,
+        "regen_credit": 12.253838228112498,
+        "aux_drive": 10.685325271790328,
+        "refrig_drive": 0.34229723078937313,
+        "aux_stationary": 2.6666666666666665,
+        "refrig_stationary": 0.13967260709327808,
+        "charge_total": 338.0
+      },
+      "failing_arc_macro_stats": {
+        "arc_id": "4cdd8ccfa29a6839",
+        "terrain_note": "dem_parent_slice",
+        "parent_arc_id": "f3860037def5a311",
+        "grade_stats": {
+          "n_points": 5854,
+          "length_m": 175568.5598066611,
+          "ascent_m": 2032.0657602402803,
+          "descent_m": 2282.933718351114,
+          "max_abs_grade_pct": 86.41040687418126,
+          "q50_abs_grade_pct": 1.5174795049793488,
+          "q95_abs_grade_pct": 6.681319362887051
+        },
+        "window_counts_ma30_like": {
+          "min": 1,
+          "median": 1,
+          "max": 2,
+          "p95": 1
+        },
+        "window_counts_ma90_like": {
+          "min": 2,
+          "median": 3,
+          "max": 4,
+          "p95": 3
+        }
+      }
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "no_adapt",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": null,
+      "min_soc": 0.1483348872590901,
+      "arrival_soc": 0.29918539914491615,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 458.4113861026335,
+        "regen_credit": 12.253838228112498,
+        "aux_drive": 10.684553732937381,
+        "refrig_drive": 0.3422222400971242,
+        "aux_stationary": 2.6666666666666665,
+        "refrig_stationary": 0.13967260709327808,
+        "charge_total": 338.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "adapt_40kmh",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": null,
+      "min_soc": 0.1483348872590901,
+      "arrival_soc": 0.2967275171768574,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 458.38336614565867,
+        "regen_credit": 12.253838228112498,
+        "aux_drive": 10.685325271790328,
+        "refrig_drive": 0.34229723078937313,
+        "aux_stationary": 2.6666666666666665,
+        "refrig_stationary": 0.13967260709327808,
+        "charge_total": 338.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "role": "affected",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "adapt_20kmh",
+      "replay_ok": false,
+      "replay_reason": "tractor_soc_floor",
+      "first_violation": null,
+      "min_soc": 0.10009143529248485,
+      "arrival_soc": 0.10009143529248485,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 594.8495798968427,
+        "regen_credit": 32.74904977504521,
+        "aux_drive": 12.939303751042921,
+        "refrig_drive": 0.5613755128849531,
+        "aux_stationary": 2.6666666666666665,
+        "refrig_stationary": 0.13967260709327808,
+        "charge_total": 338.0
+      },
+      "failing_arc_macro_stats": null
+    }
+  ],
+  "same_geometry_profile_audit": [
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "8d60931bd7beb5de",
+      "glo30_ma30": {
+        "u": "O",
+        "v": "J4078130426",
+        "length_m": 7960.773374598825,
+        "n_path_nodes": 121,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "O",
+        "v": "J4078130426",
+        "length_m": 7960.773374598825,
+        "n_path_nodes": 121,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "6c4f95681ab9f1ba",
+      "glo30_ma30": {
+        "u": "J4078130426",
+        "v": "J2553587307",
+        "length_m": 30211.841546916366,
+        "n_path_nodes": 542,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "J4078130426",
+        "v": "J2553587307",
+        "length_m": 30211.841546916366,
+        "n_path_nodes": 542,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "269c6dce38729786",
+      "glo30_ma30": {
+        "u": "J2553587307",
+        "v": "J2786507000",
+        "length_m": 1194.2212503316387,
+        "n_path_nodes": 51,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "J2553587307",
+        "v": "J2786507000",
+        "length_m": 1194.2212503316387,
+        "n_path_nodes": 51,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "f15872bbbb4bf894",
+      "glo30_ma30": {
+        "u": "J2786507000",
+        "v": "settat_ca",
+        "length_m": 46330.365486846415,
+        "n_path_nodes": 544,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "9c410ae78e7db250",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "J2786507000",
+        "v": "settat_ca",
+        "length_m": 46330.365486846415,
+        "n_path_nodes": 544,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "9c410ae78e7db250",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "d0b604a7ae8a0f7f",
+      "glo30_ma30": {
+        "u": "settat_ca",
+        "v": "benguerir_ca",
+        "length_m": 77824.44297765655,
+        "n_path_nodes": 898,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "9c410ae78e7db250",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "settat_ca",
+        "v": "benguerir_ca",
+        "length_m": 77824.44297765655,
+        "n_path_nodes": 898,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "9c410ae78e7db250",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "ecef67b3d31a5afc",
+      "glo30_ma30": {
+        "u": "benguerir_ca",
+        "v": "J2187273358",
+        "length_m": 45962.36380352649,
+        "n_path_nodes": 565,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "9c410ae78e7db250",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "benguerir_ca",
+        "v": "J2187273358",
+        "length_m": 45962.36380352649,
+        "n_path_nodes": 565,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "9c410ae78e7db250",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "64f3faedd8750af7",
+      "glo30_ma30": {
+        "u": "J2187273358",
+        "v": "J697375281",
+        "length_m": 48617.97473701182,
+        "n_path_nodes": 679,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "J2187273358",
+        "v": "J697375281",
+        "length_m": 48617.97473701182,
+        "n_path_nodes": 679,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "4cdd8ccfa29a6839",
+      "glo30_ma30": {
+        "u": "J697375281",
+        "v": "amskroud_ca",
+        "length_m": 175568.55980666113,
+        "n_path_nodes": 2016,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "f3860037def5a311",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "J697375281",
+        "v": "amskroud_ca",
+        "length_m": 175568.55980666113,
+        "n_path_nodes": 2016,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "f3860037def5a311",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "1e92a9be629565c7",
+      "glo30_ma30": {
+        "u": "amskroud_ca",
+        "v": "J797139430",
+        "length_m": 4948.224361328608,
+        "n_path_nodes": 30,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "f3860037def5a311",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "amskroud_ca",
+        "v": "J797139430",
+        "length_m": 4948.224361328608,
+        "n_path_nodes": 30,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "f3860037def5a311",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "becbec81e2a1610d",
+      "glo30_ma30": {
+        "u": "J797139430",
+        "v": "D",
+        "length_m": 6997.371012109698,
+        "n_path_nodes": 98,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "J797139430",
+        "v": "D",
+        "length_m": 6997.371012109698,
+        "n_path_nodes": 98,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    }
+  ],
+  "processing_vs_sampling_audit": [
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "8d60931bd7beb5de",
+      "raw30_grade": {
+        "n_points": 266,
+        "length_m": 7918.176530965474,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 266,
+        "length_m": 7918.176530965474,
+        "ascent_m": 102.22539520263672,
+        "descent_m": 93.79761505126953,
+        "max_abs_grade_pct": 12.608275994864648,
+        "q50_abs_grade_pct": 1.6860345076970595,
+        "q95_abs_grade_pct": 6.775214317133353
+      },
+      "ma90_grade": {
+        "n_points": 266,
+        "length_m": 7918.176530965474,
+        "ascent_m": 60.485598246256544,
+        "descent_m": 52.815137227376326,
+        "max_abs_grade_pct": 5.3842691563234935,
+        "q50_abs_grade_pct": 1.108766770861954,
+        "q95_abs_grade_pct": 4.1558887938706945
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "6c4f95681ab9f1ba",
+      "raw30_grade": {
+        "n_points": 1003,
+        "length_m": 30016.595574912935,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 1003,
+        "length_m": 30016.595574912935,
+        "ascent_m": 357.94085693359375,
+        "descent_m": 287.2701416015625,
+        "max_abs_grade_pct": 15.180131348658227,
+        "q50_abs_grade_pct": 1.4197263469935568,
+        "q95_abs_grade_pct": 6.8195674764321685
+      },
+      "ma90_grade": {
+        "n_points": 1003,
+        "length_m": 30016.595574912935,
+        "ascent_m": 216.04993311564135,
+        "descent_m": 145.06372706095385,
+        "max_abs_grade_pct": 10.448482030941438,
+        "q50_abs_grade_pct": 0.7329759556342872,
+        "q95_abs_grade_pct": 4.145818078459266
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "269c6dce38729786",
+      "raw30_grade": {
+        "n_points": 41,
+        "length_m": 1181.4559935260065,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 41,
+        "length_m": 1181.4559935260065,
+        "ascent_m": 32.51206970214844,
+        "descent_m": 34.97908020019531,
+        "max_abs_grade_pct": 28.021642957116793,
+        "q50_abs_grade_pct": 2.967281715590153,
+        "q95_abs_grade_pct": 20.264630122872134
+      },
+      "ma90_grade": {
+        "n_points": 41,
+        "length_m": 1181.4559935260065,
+        "ascent_m": 16.37308375040692,
+        "descent_m": 18.50492731730145,
+        "max_abs_grade_pct": 10.339764710898212,
+        "q50_abs_grade_pct": 1.993329317930756,
+        "q95_abs_grade_pct": 8.903891194787679
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    },
+    {
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "arc_id": "64f3faedd8750af7",
+      "raw30_grade": {
+        "n_points": 1622,
+        "length_m": 48606.72818774704,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 1622,
+        "length_m": 48606.72818774704,
+        "ascent_m": 394.0080871582031,
+        "descent_m": 563.9604187011719,
+        "max_abs_grade_pct": 23.721192242616855,
+        "q50_abs_grade_pct": 1.3581132348204852,
+        "q95_abs_grade_pct": 6.0791746290561415
+      },
+      "ma90_grade": {
+        "n_points": 1622,
+        "length_m": 48606.72818774704,
+        "ascent_m": 158.23313395182282,
+        "descent_m": 329.18925984700513,
+        "max_abs_grade_pct": 7.667732093411818,
+        "q50_abs_grade_pct": 0.714480884868642,
+        "q95_abs_grade_pct": 2.895248743394468
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    }
+  ]
+}

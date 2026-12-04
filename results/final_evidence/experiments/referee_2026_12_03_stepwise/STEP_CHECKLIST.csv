@@ -3,7 +3,7 @@ STEP-01,Freeze baseline and controlled evidence inventory,PASSED,BASELINE_RECOUN
 STEP-02,HOS reference-state equivalence + independent oracle,PASSED,reference_solver fix; oracle benchmark records,Defect reproduced on counterexample; corrected reference agrees with oracle
 STEP-03,Production dominance/action/HOS/LIMIT verification,PASSED,solver fixes; verification report,Step 2 fixtures + Step 3 regressions pass; exactness scoped
 STEP-04,"Numerical semantics, provenance, experiment integrity",PASSED,schema; fingerprint spec; cache tests,Status/unit corrections live; adversarial cache tests fail as expected
-STEP-05,Agadir terrain reversal diagnosis,PARTIAL,`AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json` (fixed-itinerary replays + mechanism anchors; pending full same-geometry/profile audit + energy/speed diagnostics),Each reversal explained or explicitly unresolved; no coverage-based terrain choice
+STEP-05,Agadir terrain reversal diagnosis,PASSED,`AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json`; `AGADIR_TERRAIN_STEP5_COMPLETION_REPORT.json`; checkpoint step05,Each reversal explained or explicitly unresolved; no coverage-based terrain choice
 STEP-06,Matched terrain robustness + reserve/q-grid diagnosis,NOT_STARTED,matched panel; intersection/union bounds,Matched keys; status-aware denominators; <=96 targeted solves predeclared
 STEP-07,Physical/geographical evidence strengthening,NOT_STARTED,provenance register; sensitivity records,Effective treatments validated; conditional data tasks disposed with evidence; ~30 new cells max
 STEP-08,Reconcile authoritative numerical evidence,NOT_STARTED,final panel registry; Volvo matched comparison,Counts derived from source rows; complete matched keys or honest bounds

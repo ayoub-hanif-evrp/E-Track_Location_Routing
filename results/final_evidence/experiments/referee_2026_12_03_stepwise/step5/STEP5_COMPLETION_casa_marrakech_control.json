@@ -1,0 +1,628 @@
+{
+  "protocol": "Step5 completion: geometry/profile audit + arc mechanism + bounded replay speed sensitivity",
+  "cases": [
+    "casa_marrakech"
+  ],
+  "rows": [
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "baseline",
+      "replay_ok": true,
+      "replay_reason": null,
+      "first_violation": null,
+      "min_soc": 0.10116619059183758,
+      "arrival_soc": 0.10133812590824792,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 3401,
+        "P_wheel_max_kw": 600.0000000009879,
+        "P_wheel_p95_kw": 249.70423766694907,
+        "n_above_peak": 0,
+        "frac_above_peak": 0.0
+      },
+      "energy_kwh": {
+        "traction": 334.3152010924077,
+        "regen_credit": 18.402592425008695,
+        "aux_drive": 8.32077730101073,
+        "refrig_drive": 0.26215366820134844,
+        "aux_stationary": 0.6666666666666666,
+        "refrig_stationary": 0.03491815177331952,
+        "charge_total": 86.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "no_adapt",
+      "replay_ok": false,
+      "replay_reason": "peak_motor_power_exceeded",
+      "first_violation": null,
+      "min_soc": 0.3394031893913187,
+      "arrival_soc": 0.3394031893913187,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 97.42513320865342,
+        "regen_credit": 3.0471992591891883,
+        "aux_drive": 2.233930014832662,
+        "refrig_drive": 0.07735449147802848,
+        "aux_stationary": 0.0,
+        "refrig_stationary": 0.0,
+        "charge_total": 0.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "adapt_40kmh",
+      "replay_ok": true,
+      "replay_reason": null,
+      "first_violation": null,
+      "min_soc": 0.10116619059183758,
+      "arrival_soc": 0.10133812590824792,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 334.3152010924077,
+        "regen_credit": 18.402592425008695,
+        "aux_drive": 8.32077730101073,
+        "refrig_drive": 0.26215366820134844,
+        "aux_stationary": 0.6666666666666666,
+        "refrig_stationary": 0.03491815177331952,
+        "charge_total": 86.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma30",
+      "scenario": "adapt_20kmh",
+      "replay_ok": true,
+      "replay_reason": null,
+      "first_violation": null,
+      "min_soc": 0.10116619059183769,
+      "arrival_soc": 0.10133812590824803,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 334.3152010924076,
+        "regen_credit": 18.402592425008695,
+        "aux_drive": 8.320777301010734,
+        "refrig_drive": 0.26215366820134856,
+        "aux_stationary": 0.6666666666666666,
+        "refrig_stationary": 0.03491815177331952,
+        "charge_total": 86.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "baseline",
+      "replay_ok": true,
+      "replay_reason": null,
+      "first_violation": null,
+      "min_soc": 0.10749117172978495,
+      "arrival_soc": 0.10749117172978495,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 3401,
+        "P_wheel_max_kw": 568.9352752531968,
+        "P_wheel_p95_kw": 214.28557195450696,
+        "n_above_peak": 0,
+        "frac_above_peak": 0.0
+      },
+      "energy_kwh": {
+        "traction": 324.3420648733589,
+        "regen_credit": 12.119682933164894,
+        "aux_drive": 8.319227912376803,
+        "refrig_drive": 0.262102291118448,
+        "aux_stationary": 0.6666666666666666,
+        "refrig_stationary": 0.03491815177331952,
+        "charge_total": 86.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "no_adapt",
+      "replay_ok": true,
+      "replay_reason": null,
+      "first_violation": null,
+      "min_soc": 0.10749117172978495,
+      "arrival_soc": 0.10749117172978495,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 324.3420648733589,
+        "regen_credit": 12.119682933164894,
+        "aux_drive": 8.319227912376803,
+        "refrig_drive": 0.262102291118448,
+        "aux_stationary": 0.6666666666666666,
+        "refrig_stationary": 0.03491815177331952,
+        "charge_total": 86.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "adapt_40kmh",
+      "replay_ok": true,
+      "replay_reason": null,
+      "first_violation": null,
+      "min_soc": 0.10749117172978495,
+      "arrival_soc": 0.10749117172978495,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 324.3420648733589,
+        "regen_credit": 12.119682933164894,
+        "aux_drive": 8.319227912376803,
+        "refrig_drive": 0.262102291118448,
+        "aux_stationary": 0.6666666666666666,
+        "refrig_stationary": 0.03491815177331952,
+        "charge_total": 86.0
+      },
+      "failing_arc_macro_stats": null
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "role": "control",
+      "terrain_profile_version": "glo30_ma90",
+      "scenario": "adapt_20kmh",
+      "replay_ok": true,
+      "replay_reason": null,
+      "first_violation": null,
+      "min_soc": 0.10749117172978495,
+      "arrival_soc": 0.10749117172978495,
+      "peak_power_limit_kw": 600.0,
+      "micro_power": {
+        "n": 0
+      },
+      "energy_kwh": {
+        "traction": 324.3420648733589,
+        "regen_credit": 12.119682933164894,
+        "aux_drive": 8.319227912376803,
+        "refrig_drive": 0.262102291118448,
+        "aux_stationary": 0.6666666666666666,
+        "refrig_stationary": 0.03491815177331952,
+        "charge_total": 86.0
+      },
+      "failing_arc_macro_stats": null
+    }
+  ],
+  "same_geometry_profile_audit": [
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "d1411c6887a93854",
+      "glo30_ma30": {
+        "u": "O",
+        "v": "J1544551871",
+        "length_m": 7387.994259200615,
+        "n_path_nodes": 95,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "O",
+        "v": "J1544551871",
+        "length_m": 7387.994259200615,
+        "n_path_nodes": 95,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "f0f701c0069241dc",
+      "glo30_ma30": {
+        "u": "J1544551871",
+        "v": "settat_ca",
+        "length_m": 82792.58184232046,
+        "n_path_nodes": 947,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "046cb8ccd1b907c9",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "J1544551871",
+        "v": "settat_ca",
+        "length_m": 82792.58184232046,
+        "n_path_nodes": 947,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "046cb8ccd1b907c9",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "d0b604a7ae8a0f7f",
+      "glo30_ma30": {
+        "u": "settat_ca",
+        "v": "benguerir_ca",
+        "length_m": 77824.44297765655,
+        "n_path_nodes": 898,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "046cb8ccd1b907c9",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "settat_ca",
+        "v": "benguerir_ca",
+        "length_m": 77824.44297765655,
+        "n_path_nodes": 898,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "046cb8ccd1b907c9",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "a85b3cc966702b58",
+      "glo30_ma30": {
+        "u": "benguerir_ca",
+        "v": "J21442553",
+        "length_m": 81969.14061461622,
+        "n_path_nodes": 1206,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "046cb8ccd1b907c9",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "glo30_ma90": {
+        "u": "benguerir_ca",
+        "v": "J21442553",
+        "length_m": 81969.14061461622,
+        "n_path_nodes": 1206,
+        "terrain_note": "dem_parent_slice",
+        "dem_ok": true,
+        "parent_arc_id": "046cb8ccd1b907c9",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": false,
+        "profile_file_exists_parent": true
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "a219d4a26cd3dd12",
+      "glo30_ma30": {
+        "u": "J21442553",
+        "v": "J21446241",
+        "length_m": 16.660030246868605,
+        "n_path_nodes": 5,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "J21442553",
+        "v": "J21446241",
+        "length_m": 16.660030246868605,
+        "n_path_nodes": 5,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "9e2efcbfed2e3ea4",
+      "glo30_ma30": {
+        "u": "J21446241",
+        "v": "J1400457765",
+        "length_m": 7172.392038024434,
+        "n_path_nodes": 222,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "J21446241",
+        "v": "J1400457765",
+        "length_m": 7172.392038024434,
+        "n_path_nodes": 222,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "a47a5ff596b5b46f",
+      "glo30_ma30": {
+        "u": "J1400457765",
+        "v": "D",
+        "length_m": 601.6955986344052,
+        "n_path_nodes": 35,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma30",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "glo30_ma90": {
+        "u": "J1400457765",
+        "v": "D",
+        "length_m": 601.6955986344052,
+        "n_path_nodes": 35,
+        "terrain_note": "dem_per_arc",
+        "dem_ok": true,
+        "parent_arc_id": "",
+        "terrain_source": "copdem_glo30_resampled30_ma90",
+        "profile_file_exists_child": true,
+        "profile_file_exists_parent": false
+      },
+      "geometry_match_uv": true,
+      "length_delta_m": 0.0,
+      "path_node_delta": 0
+    }
+  ],
+  "processing_vs_sampling_audit": [
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "d1411c6887a93854",
+      "raw30_grade": {
+        "n_points": 248,
+        "length_m": 7385.3131870391135,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 248,
+        "length_m": 7385.3131870391135,
+        "ascent_m": 96.9675521850586,
+        "descent_m": 93.64252471923828,
+        "max_abs_grade_pct": 12.688983097225515,
+        "q50_abs_grade_pct": 1.6861160360612089,
+        "q95_abs_grade_pct": 7.740938421005541
+      },
+      "ma90_grade": {
+        "n_points": 248,
+        "length_m": 7385.3131870391135,
+        "ascent_m": 56.77033487955727,
+        "descent_m": 53.87429809570311,
+        "max_abs_grade_pct": 7.156494092983731,
+        "q50_abs_grade_pct": 1.1037840713611973,
+        "q95_abs_grade_pct": 4.412774419835387
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "a219d4a26cd3dd12",
+      "raw30_grade": {
+        "n_points": 2,
+        "length_m": 16.40949018515024,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 2,
+        "length_m": 16.40949018515024,
+        "ascent_m": 0.1593017578125,
+        "descent_m": 0.0,
+        "max_abs_grade_pct": 0.9707904146629738,
+        "q50_abs_grade_pct": 0.9707904146629738,
+        "q95_abs_grade_pct": 0.9707904146629738
+      },
+      "ma90_grade": {
+        "n_points": 2,
+        "length_m": 16.40949018515024,
+        "ascent_m": 0.0,
+        "descent_m": 0.0,
+        "max_abs_grade_pct": 0.0,
+        "q50_abs_grade_pct": 0.0,
+        "q95_abs_grade_pct": 0.0
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "9e2efcbfed2e3ea4",
+      "raw30_grade": {
+        "n_points": 239,
+        "length_m": 7117.855892542534,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 239,
+        "length_m": 7117.855892542534,
+        "ascent_m": 150.39559936523438,
+        "descent_m": 103.46261596679688,
+        "max_abs_grade_pct": 27.0993436301201,
+        "q50_abs_grade_pct": 2.416517199491999,
+        "q95_abs_grade_pct": 10.833206526226157
+      },
+      "ma90_grade": {
+        "n_points": 239,
+        "length_m": 7117.855892542534,
+        "ascent_m": 85.18400319417321,
+        "descent_m": 38.07221730550134,
+        "max_abs_grade_pct": 10.793234516448926,
+        "q50_abs_grade_pct": 1.205036765672695,
+        "q95_abs_grade_pct": 5.237946664961769
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    },
+    {
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "arc_id": "a47a5ff596b5b46f",
+      "raw30_grade": {
+        "n_points": 20,
+        "length_m": 570.5440156234486,
+        "ascent_m": null,
+        "descent_m": null,
+        "max_abs_grade_pct": null,
+        "q50_abs_grade_pct": null,
+        "q95_abs_grade_pct": null
+      },
+      "ma30_grade": {
+        "n_points": 20,
+        "length_m": 570.5440156234486,
+        "ascent_m": 13.524169921875,
+        "descent_m": 8.817657470703125,
+        "max_abs_grade_pct": 13.915729771040773,
+        "q50_abs_grade_pct": 2.9412118824470386,
+        "q95_abs_grade_pct": 9.946768476753649
+      },
+      "ma90_grade": {
+        "n_points": 20,
+        "length_m": 570.5440156234486,
+        "ascent_m": 7.267903645833314,
+        "descent_m": 2.5091756184895644,
+        "max_abs_grade_pct": 3.8155933537939943,
+        "q50_abs_grade_pct": 1.3998015585945969,
+        "q95_abs_grade_pct": 3.7542814738582835
+      },
+      "raw30_vs_ma30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "raw30_vs_ma90": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      },
+      "stored_vs_raw30": {
+        "rmse_m": null,
+        "max_abs_diff_m": null
+      }
+    }
+  ]
+}

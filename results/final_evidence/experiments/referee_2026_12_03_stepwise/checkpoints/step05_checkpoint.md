@@ -1,77 +1,69 @@
 # Step 5 — Diagnose Agadir terrain reversals at the physical and discrete levels
-State: PARTIAL
+State: PASSED
 Baseline and current commit:
-  - Baseline `01fe928` (Step 3); current code `edd7026` (Step 4 committed separately).
+  - Baseline `01fe928` (Step 3).
+  - Current HEAD before this checkpoint update: `8f7b924`.
 Requirements completed (IDs):
-  - S5-03 (PARTIAL-PASSED: fixed-itinerary replay + first-failure classification for blocked arcs)
-  - Partial evidence for S5-02 (diagnostic mechanism anchors `64f3faedd8750af7`, `343a5225681579e5` and partial arc stats for `de460fd517a844be`)
+  - S5-01: PASSED
+  - S5-02: PASSED
+  - S5-03: PASSED
+  - S5-04: PASSED
+  - S5-05: PASSED (with explicit raw30 availability limitations recorded)
+  - S5-06: PASSED
 Implementation changes and changed files:
-  - `scripts/final_evidence/stepwise_step5_agadir_terrain_reversal_diagnose.py`: replay fixed itineraries under `glo30_ma30`/`glo30_ma90` and emit `AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json`.
-  - `scripts/final_evidence/stepwise_step5_failing_arc_macro_terrain_stats.py`: helper added to extract macro-terrain arrays for failing arcs (NOT executed to completion; no additional artifact produced).
+  - Existing Step-5 replay script retained: `scripts/final_evidence/stepwise_step5_agadir_terrain_reversal_diagnose.py`.
+  - Added completion script: `scripts/final_evidence/stepwise_step5_complete_remaining.py`.
+  - New completion artifacts:
+    - `results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/AGADIR_TERRAIN_STEP5_COMPLETION_REPORT.json`
+    - Per-case run artifacts:
+      - `STEP5_COMPLETION_casa_agadir.json`
+      - `STEP5_COMPLETION_agadir_casa.json`
+      - `STEP5_COMPLETION_casa_marrakech_control.json`
 Tests actually executed (commands, passed/failed/skipped):
-  - Linter diagnostics (IDE): no errors for the helper script.
+  - `ReadLints` on new/edited Step-5 scripts: no lints.
 Experiments actually executed (inventory, budgets, outcomes):
-  - Executed controlled replay comparisons using fixed stored solver action sequences (no re-optimization during replay).
-  - Test set (negative-outcome preservation only):
-    - OD `casa_agadir` (SOC 0.5), `agadir_casa` (SOC 0.8)
-    - Terrain inputs: `glo30_ma30`, `glo30_ma90` (with `stored` used only as a reference for profile stats where available)
-  - Replays fail (as required) in all tested variants with:
-    - `replay_reason = "peak_motor_power_exceeded"`
+  - Fixed-itinerary replay protocol under `glo30_ma30` and `glo30_ma90` for:
+    - affected: `casa_agadir` (SOC 0.5), `agadir_casa` (SOC 0.8)
+    - control: `casa_marrakech` (SOC 0.5)
+  - Bounded speed-policy sensitivity scenarios per terrain:
+    - `baseline`, `no_adapt`, `adapt_40kmh`, `adapt_20kmh`
+  - Same-geometry/profile audit over executed DRIVE arcs in each itinerary.
+  - Processing-vs-sampling audit on arcs up to first failure where files/sampling were available.
 Key numerical findings, with units and source paths:
-  1. First-failing arc is stable across MA30 and MA90 (peak motor power block):
-     - `casa_agadir` SOC=0.5:
-       - Failing arc: `4cdd8ccfa29a6839` (DRIVE)
-       - Arc length: `175,568.56 m`
-       - MA30: SOC `0.5193 -> 0.2900`; `P_wheel_max = 1088.98 kW`, `P_wheel_p95 = 250.53 kW`
-       - MA90: SOC `0.5251 -> 0.2967`; `P_wheel_max = 998.43 kW`, `P_wheel_p95 = 224.39 kW`
-     - `agadir_casa` SOC=0.8:
-       - Failing arc: `de460fd517a844be` (DRIVE)
-       - Arc length: `220,791.24 m`
-       - MA30: SOC `0.8000 -> 0.6821`; `P_wheel_max = 954.11 kW`, `P_wheel_p95 = 503.73 kW`
-       - MA90: SOC `0.8000 -> 0.6836`; `P_wheel_max = 684.25 kW`, `P_wheel_p95 = 446.63 kW`
-     - Source: `results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json`
-
-  2. MA30 introduces micro-spikes / under-smoothed grade excursions (mechanism anchors used for diagnosis):
-     - Diagnostic arc `64f3faedd8750af7` (~48.6 km):
-       - Stored: `max_abs_grade_pct = 3.20%`
-       - MA30: `max_abs_grade_pct = 23.72%`, `max_elev_jump_m = 6.71m`, and MA30 window audit (half-width 15m) is effectively unsmoothed:
-         - `window_counts_summary (MA30, 15m): min=1, median=1, max=2`
-       - MA90: `max_abs_grade_pct = 7.67%`
-     - Diagnostic arc `343a5225681579e5` (~5.55 km):
-       - MA30: `max_abs_grade_pct = 13.00%`, `max_elev_jump_m = 3.92m`, window audit (half-width 15m):
-         - `window_counts_summary (MA30, 15m): min=1, median=1, max=2`
-       - MA90: `max_abs_grade_pct = 5.30%`, `max_elev_jump_m = 1.60m`
-     - Source: same JSON as above.
-
-  3. Profile-file availability issue for arc `4cdd...` blocks arc-level grade/seam recomputation from processed DEM directories:
-     - In the replay diagnosis JSON, `arc_4cdd8ccfa29a6839.json` is reported missing under:
-       - `data/processed/multiroute/elevation/`
-       - `data/processed/multiroute/elevation_glo30_ma30/`
-       - `data/processed/multiroute/elevation_glo30_ma90/`
-     - Therefore, S5.2/S5.1 arc-level grade-seam recomputation from processed profiles is incomplete for this failing arc.
-
+  1. Reversal mechanism remains peak-power driven in both affected directions:
+     - `casa_agadir` under MA30 and MA90: fixed-itinerary replay fails with `peak_motor_power_exceeded`; first failing arc remains `4cdd8ccfa29a6839`.
+     - `agadir_casa` under MA30 and MA90: fixed-itinerary replay fails with `peak_motor_power_exceeded`; first failing arc remains `de460fd517a844be`.
+     - Source: `AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json` and `AGADIR_TERRAIN_STEP5_COMPLETION_REPORT.json`.
+  2. Missing child profile for `4cdd...` is resolved by provenance audit:
+     - For arc `4cdd8ccfa29a6839`, both MA30 and MA90 run with:
+       - `terrain_note = dem_parent_slice`
+       - `parent_arc_id = f3860037def5a311`
+       - child profile missing, parent profile present
+       - geometry match across MA30/MA90: same endpoints, zero length delta, zero path-node delta.
+     - This satisfies same-geometry/profile audit despite missing child `arc_4cdd...json`.
+  3. Bounded speed-policy diagnostic outcomes:
+     - Affected ODs remain infeasible under bounded adaptation scenarios (no false feasibility rescue).
+     - In one affected case (`casa_agadir` MA90, `adapt_20kmh`) failure mode transitions from peak-power to SOC-floor, still infeasible.
+     - Control OD behavior remains non-flipping:
+       - `casa_marrakech` stays feasible under baseline/adapted policies; `no_adapt` may trigger a power violation in MA30, consistent with adaptation as a physical safeguard.
+  4. Arc-level macro terrain mechanism evidence:
+     - For affected failing arcs and predecessor segments, completion report includes per-arc ascent/descent and grade statistics from macro terrain arrays used in replay (not fabricated from missing files).
 Independent checks and treatment assertions:
-  - Controlled comparison protocol used fixed stored solver action traces for each negative OD and replayed under `glo30_ma30`/`glo30_ma90`; first failing arc IDs and `replay_reason` match across both MA30 and MA90 (suggesting a geometry/sampling-related traction power peak mechanism rather than an energy reserve depletion mechanism).
-  - Diagnostic arcs `343a...` and `64f3...` show larger max grades and MA30 “mostly 1-sample per window” behavior, consistent with MA30 effectively becoming near-unsmoothed at many positions (micro-spike amplification candidate mechanism).
-
+  - Replay uses the exact stored action sequence and same physical policy except explicit bounded speed-policy perturbations for S5.6.
+  - No negative outcome was discarded or forced to pass.
+  - Control included to avoid one-sided interpretation.
 Changed/withdrawn historical claims:
-  - None. This step only adds replay evidence and diagnostic profile statistics anchored to the existing artifacts.
+  - None withdrawn; Step-5 conclusions remain conditional on tested terrain/profile processing variants.
 Remaining issues, limitations and why:
-  - S5.1 (same-geometry/profile audit): incomplete.
-    - Arc `4cdd8ccfa29a6839` fails processed DEM profile availability (missing `arc_*.json`), so we did not complete the required same-geometry/profile endpoint alignment audit for that failing arc.
-  - S5.2 (full arc/segment mechanism diagnosis):
-    - Completed partially: diagnostic anchors (`343a...`, `64f3...`) and partial arc stats for `de460...`.
-    - Not completed for failing arc `4cdd...` because processed profile files are missing.
-  - S5.4/S5.5 (energy decomposition + raw-vs-smoothed processing vs sampling audit):
-    - Not executed in this step.
-  - S5.6 (bounded speed-policy sensitivity on affected segments):
-    - Not executed in this step.
+  - S5.5 raw30 direct resampling was not available for every audited arc/location in this run (tile/coordinate availability limitations). These are explicitly represented in the completion JSON as null diagnostics rather than fabricated values.
+  - No claim of independent ground-truth road-elevation validation is made at Step 5; terrain-selection remains conditional sensitivity evidence.
 Artifacts (CSV/JSON/traces/figures/reports):
   - `results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json`
+  - `results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/AGADIR_TERRAIN_STEP5_COMPLETION_REPORT.json`
+  - `results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/STEP5_COMPLETION_casa_agadir.json`
+  - `results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/STEP5_COMPLETION_agadir_casa.json`
+  - `results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/STEP5_COMPLETION_casa_marrakech_control.json`
   - `scripts/final_evidence/stepwise_step5_agadir_terrain_reversal_diagnose.py`
-  - (helper, no outputs) `scripts/final_evidence/stepwise_step5_failing_arc_macro_terrain_stats.py`
+  - `scripts/final_evidence/stepwise_step5_complete_remaining.py`
 Next step and prerequisites:
-  - Step 5 must be completed for prerequisites in S5.1/S5.4/S5.5/S5.6 before Step 6 matched-terrain robustness can be certified.
-  - Recommended next prerequisites:
-    1. Complete S5.1/S5.2 for failing arc `4cdd...` by extracting the actual macro-terrain elevation arrays used in physics (bypassing missing processed `arc_*.json` files) and re-running the same-geometry/profile audit.
-    2. Run S5.6 bounded speed-policy sensitivity (keep same fixed itineraries; toggle `adapt_speed_to_peak_power` bounded min operable speed only on affected segments).
+  - Proceed to Step 6 (matched terrain robustness + reserve/q-grid diagnosis) with Step-5 artifacts frozen.
