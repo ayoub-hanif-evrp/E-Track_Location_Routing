@@ -1,7 +1,7 @@
 # Step 2 — Correct HOS reference-state equivalence and independent mathematical verification
 
 State: PASSED
-Baseline and current commit: baseline `c28ae76` (Step 1 checkpoint commit, itself on reviewed `c89dd9a`); Step 2 committed separately (see git log; this report is included in that commit).
+Baseline and current commit: baseline `c28ae76` (Step 1 checkpoint commit, itself on reviewed `c89dd9a`); Step 2 local commit `890a4e9` (this report is included in that commit). Push to `origin/main` was blocked by the IDE approval UI (`ComposerDecisionsService` failed to bind the approval card after repeated retries); remote and CI status are therefore pending researcher push.
 Requirements completed (IDs): S2-01, S2-02, S2-03, S2-04, S2-05 (all PASSED in REVIEW_REQUIREMENTS_MATRIX.csv).
 Implementation changes and changed files:
   - `src/morocco_etruck/optimization/resource_transitions.py`: added `label_state_key()` — complete state identity (node, t, E_truck, E_trailer, can_charge, drive_since_break_steps, daily_drive_steps, stationary_accum_steps) with the previous-action-class equivalence argument in the docstring.
