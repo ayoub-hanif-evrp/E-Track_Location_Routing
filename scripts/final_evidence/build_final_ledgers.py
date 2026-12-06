@@ -597,9 +597,9 @@ def build_ledger(f: dict) -> list[dict]:
         "charging cases in R-T23b / R-T36", "conditional", f"{S}/step7/STEP7_CHARGING_REPORT.json; {T}/R-T36_charge_envelope_derate.csv",
         "charging power treatment", "as primary protocol with treatment variants", "reconciliation records", "The envelope is not a measured OEM curve; queues and dwell not modelled", "7")
     add("C12", "operational_feasibility_envelopes",
-        "Battery counterfactual at equal absolute initial energy (380 kWh): dispatchable energy at 10% reserve is 320 kWh for the counterfactual pack vs 332.5 kWh for the Volvo reference; all six controls are served.",
+        "Battery counterfactual (non-OEM 600 kWh usable pack) vs the 475 kWh usable baseline: at equal absolute initial energy (380 kWh) dispatchable energy at 10% reserve is 320 kWh vs 332.5 kWh; at equal SOC fraction (480 kWh initial) it is 420 kWh. All six controls are OPTIMAL.",
         "2 ODs x 3 controls; 6/6 OPTIMAL", "conditional", f"{S}/step7/STEP7_BATTERY_CF_EQUAL_CONTROLS.csv",
-        "equal initial kWh is not equal dispatchable energy", "equal payload/gross, 10% reserve", "EXP-S7-02",
+        "equal initial kWh is not equal dispatchable energy because the 10% reserve scales with usable capacity", "equal payload/gross, 10% reserve", "EXP-S7-02",
         "Non-OEM pack; parameter packs are not universal brand rankings", "7")
     add("C13", "operational_feasibility_envelopes",
         "Speed policy: casa_agadir eActros s80 drive time 385.6 min at 70 km/h vs 339.7 min at 90 km/h; both served; casa_marrakech is mostly power-limited (231.9 vs 229.0 min).",
@@ -650,7 +650,7 @@ def build_ledger(f: dict) -> list[dict]:
         "3 exclusions", "supported_within_model", f"{S}/step8/STEP8_VOLVO_I3_EXCLUSION_MECHANISMS.json",
         "restricted model", PROTO, "Step-8 mechanism record", "Restricted model scope", "8")
     add("C24", "software_verification",
-        "Graph provenance: pre-prune 391,885 nodes / 397,493 edges; post-prune 391,653 nodes / 397,255 edges (232 isolates and 238 HGV-rejected edges removed); HGV access is unknown on all 397,255 edges.",
+        "Graph provenance: pre-prune 391,885 nodes / 397,493 edges; post-prune 391,653 nodes / 397,255 edges (build manifest: 232 isolates removed; 238 edges fewer, reported as n_hgv_no_rejected); HGV access is unknown on all 397,255 edges.",
         "391,653 nodes; 397,255 edges", "supported_within_model", "data/processed/multiroute/build_manifest.json",
         "OSM morocco-261106 graph build", "task 05B", "pin and restore tests", "Raw PBF absent from workspace; grade-scale harmonisation not re-audited in Step 10", "10")
     add("C25", "operational_feasibility_envelopes",
@@ -674,7 +674,7 @@ def build_ledger(f: dict) -> list[dict]:
 
 # --------------------------------------------------------------------------- referee matrix
 def build_matrix() -> list[dict]:
-    rows = list(csv.DictReader((ROOT / REVIEW).read_text(encoding="utf-8").splitlines()))
+    rows = list(csv.DictReader((ROOT / REVIEW).read_text(encoding="utf-8-sig").splitlines()))
     out = []
     for r in rows:
         out.append(

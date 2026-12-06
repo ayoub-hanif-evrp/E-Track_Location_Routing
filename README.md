@@ -15,6 +15,98 @@
 
 Historical screened E (Benguerir alone) remains 11/14. Report I2 separately.
 
+## Start here: final revision evidence (Step 10)
+
+**Status: PARTIAL.** Revision Steps 1-9 passed. Step 10 is partial: the required remote CI has not run, the graph release asset is not published, and the clean-checkout check ran on Windows, not Linux. Details: [`results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md`](results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md).
+
+The manuscript in `paper/` is **not current evidence**. It was left untouched and may be stale.
+
+### Where to look
+
+- Index: [`results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md`](results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md)
+- Authoritative registry (status, paths, hashes, replacements): [`results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json`](results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json)
+- Claim-to-evidence ledger: [`results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv`](results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv)
+- Referee resolution matrix: [`results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv`](results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv)
+- Step checkpoints: `results/final_evidence/experiments/referee_2026_12_03_stepwise/checkpoints/`
+
+### Quickstart (Windows PowerShell; verified on Windows 11, Python 3.12.10)
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-lock.txt
+pip install -e ".[dev,dem,extract]"
+```
+
+`requirements-lock.txt` pins 47 packages. It was built and tested on Windows only. Linux wheel availability is not verified.
+
+### Graph recovery (graph CSVs are git-ignored)
+
+The restored files are `data/processed/multiroute/road_nodes.csv` (391,653 rows) and `road_edges.csv` (397,255 rows). The archive is `artifacts/multiroute_graph.zip` (22,792,413 bytes), SHA-256 `14ab1665133bef94cd6a8fee21248362c072255263d1c17fb45d7ab2dff5b05f`. The pin is `data/metadata/multiroute_graph_archive_pin.json`.
+
+```powershell
+python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --archive artifacts/multiroute_graph.zip
+python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --check-only
+# once the release asset is published:
+python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --url <release-asset-url>
+```
+
+The archive SHA-256 is checked before extraction. Exit codes: 0 ok; 1 check-only failure; 2 no source or download failure; 3 archive mismatch (nothing extracted); 4 member mismatch (nothing copied). Data license: derived from OpenStreetMap, ODbL 1.0. Derived data inherits ODbL.
+
+### Tests, skips and validators
+
+```powershell
+pytest -q -m "not integration" --junitxml=unit.xml
+python scripts/final_evidence/check_test_skips.py unit.xml --json skip_unit.json
+pytest -q -m integration --junitxml=integ.xml
+python scripts/final_evidence/check_test_skips.py integ.xml --json skip_integ.json
+pytest -q tests/unit/test_final_validators_negative.py tests/unit/test_multiroute_graph_restore.py
+python scripts/final_evidence/validate_final_evidence.py --json validator.json
+```
+
+Expected in the locked Windows environment: unit suite 425 passed, 7 skipped (all allowlisted in `tests/skip_policy.json` as `generator_absent`, none unexpected); integration 3 passed; validators 15 of 15 checks pass. Any unallowlisted skip fails `check_test_skips.py`.
+
+### One-command smoke reproduction
+
+Requires the restored graph. It runs the HOS oracle tests and one representative primary replay, and writes `results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/SMOKE_REPRODUCTION_LOG.json`.
+
+```powershell
+python scripts/final_evidence/smoke_reproduce.py
+```
+
+Recorded result (locked Windows environment): 46 oracle tests passed; representative replay `replay_ok` true; trace digest matches; minimum SOC matches the panel to 8.3e-17.
+
+### Release manifest
+
+Generation and verification are separate. Generate only from a clean committed tree; verify read-only.
+
+```powershell
+python scripts/final_evidence/generate_release_manifest.py   # writes results/final_evidence/manifests/release_manifest_sha256.json from HEAD blobs
+python scripts/final_evidence/verify_release_manifest.py --git  # read-only; exit 1 on any change or missing file
+```
+
+### Known limitations
+
+- Constructed, equally weighted OD scenarios. No representative freight flows.
+- Hypothetical charging sites. HGV access, charging, parking and grid are unverified.
+- Simplified single duty; assumed rest eligibility; no legal compliance certificate.
+- No Moroccan truck or transport-refrigeration field calibration.
+- Steady respiration thermal load, not a cargo-temperature model.
+- Terrain sensitivity is large: matched MA30/MA90 gives 8 OPTIMAL / 32 INFEASIBLE of 40 cells; see the technical validation report.
+- Restricted finite graph and action model. No queues, fleet coupling, depot scheduling or global optimal placement.
+- The raw OSM PBF is absent from the workspace. Graph provenance is the build manifest only.
+- The northbound PASS 2 tests depend on an absent generator and are allowlisted skips.
+
+### Licences and citation
+
+No LICENSE or `CITATION.cff` has been created. Author and institution rights and approvals are not yet confirmed. No DOI is claimed. Third-party data terms (OSM ODbL, Copernicus, ERA5/Open-Meteo, ADM, operator and OEM data) apply separately from any code licence.
+
+---
+
+## Historical task-stage commands (pre-revision, kept for provenance)
+
+> The commands and tables below are from earlier task stages. They are retained for provenance and are not the final workflow. Use [Start here](#start-here-final-revision-evidence-step-10). Not verified in Step 10: several `scripts/run_*` and `scripts/write_*` entry points named below are absent from this repository (for example the northbound PASS 2 generators), so those commands cannot be re-run here. Old graph filenames (`nodes.csv`/`edges.csv`) and the "~45 MB" size are superseded: the current files are `road_nodes.csv` / `road_edges.csv` in a 22.8 MB archive.
+
 ## Reproduce Path A evidence
 
 ```bash

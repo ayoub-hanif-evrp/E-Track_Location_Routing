@@ -1,0 +1,1231 @@
+{
+  "registry_version": "2026-12-06+step10",
+  "supersedes": "2026-11-29+mandatory-2026-12-02 (results/final_evidence/experiments/referee_2026_11_29/AUTHORITATIVE_SOURCE_REGISTRY.json)",
+  "hash_basis": "SHA-256 of the committed blob at HEAD at build time (tree hash for directories)",
+  "status_vocabulary": [
+    "active",
+    "historical",
+    "withdrawn",
+    "superseded",
+    "conditional",
+    "unresolved",
+    "diagnostic"
+  ],
+  "release_status": "conditional: local verification only; no remote CI run; no Linux checkout (see step10 validation record)",
+  "entries": [
+    {
+      "id": "primary_panel_224",
+      "role": "primary",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv",
+          "bytes": 205703,
+          "sha256_or_tree": "fcfb1a6725b6ae48fc583d582e3d2afd1d6838fd1a5f12cf6341d99a643a9f86"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step4/R-T37_energy_semantics_migrated.csv",
+          "bytes": 216961,
+          "sha256_or_tree": "02d1c7a5bf471b1ea0392cf1064fb6bd98de3ce3fd5258e68078c50963d8a082"
+        }
+      ],
+      "protocol": "ts=2 min; q=2; 5.3 t payload; cool weather; stored terrain; 10% reserve; taper on; refrigeration on; 300 s / 1,000,000 expansions standard, <=1 escalation 600 s / 5e6",
+      "source_attempt_ids": [
+        "EXP-S1-01",
+        "EXP-S8-02"
+      ],
+      "replaces": "matched_corrected_224 (authoritative_pending, 2026-11-29 registry)",
+      "replaced_by": null,
+      "claim_scope": "14 constructed equally weighted OD scenarios x 2 vehicles x 2 SOC scenarios x I0-I3 infrastructure ladder; not representative freight flows; hypothetical sites",
+      "reason": "Recount reproduces 224/136/166/97/58/39 (V01); served flags, traces and nesting verified (V02-V07, V12); Step-8 certification 97/97; energy semantics migration in step4 overlay. Release status conditional: no remote CI and no Linux checkout run (see S10-05).",
+      "prior_status": "authoritative_pending -> resolved to active (scientific gates) with release_conditional"
+    },
+    {
+      "id": "served_certification_step8",
+      "role": "primary",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_SERVED_KEY_CERTIFICATION.csv",
+          "bytes": 49015,
+          "sha256_or_tree": "1e4c4d806911e861f65a1d6eea051ec161cf6404644cdfd07600cfdf939b1cf0"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_CERTIFY_SUMMARY.json",
+          "bytes": 96,
+          "sha256_or_tree": "35f3be423117bdd1581ffc6de0cdcec67948a4d910225fab09098451c3ec1a21"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_NESTING_REGRESSIONS.csv",
+          "bytes": 1,
+          "sha256_or_tree": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        }
+      ],
+      "protocol": "as primary_panel_224",
+      "source_attempt_ids": [
+        "EXP-S8-02"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "97 distinct served physical keys",
+      "reason": "97/97 cert_pass; 0 nesting regressions",
+      "prior_status": null
+    },
+    {
+      "id": "infeasible_recert_step8",
+      "role": "negative_result_retained",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_INFEASIBLE_RECERT.csv",
+          "bytes": 113486,
+          "sha256_or_tree": "9b1b903dc4a859678ef9b39330dd99f0125db980b1cbfde91b70ab497bd8689e"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_INFEASIBLE_REOPT_INVENTORY.csv",
+          "bytes": 5754,
+          "sha256_or_tree": "0946772e984f5a980af979c05e990afa6f382fb08e2be99f9a5756765c578f82"
+        }
+      ],
+      "protocol": "as primary_panel_224; conservative dominance; <=1 escalation",
+      "source_attempt_ids": [
+        "EXP-S8-02"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "39 distinct INFEASIBLE keys under the restricted discrete action set",
+      "reason": "39/39 remain restricted_discrete_infeasible; not a physical proof of impossibility",
+      "prior_status": null
+    },
+    {
+      "id": "coverage_historical_ts5",
+      "role": "historical",
+      "status": "historical",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T02_infrastructure_coverage.csv",
+          "bytes": 2238,
+          "sha256_or_tree": "2e3a4591b26f926131c7d012444cbb42dce5ab17f00e2c1d4e45ca4be367046a"
+        }
+      ],
+      "protocol": "ts=5 min historical",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "primary_panel_224",
+      "claim_scope": "historical 5-minute protocol coverage",
+      "reason": "Preserved; superseded for claims by the 2-minute primary panel",
+      "prior_status": null
+    },
+    {
+      "id": "diagnostic_matched_subset_r31",
+      "role": "diagnostic",
+      "status": "diagnostic",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T31_matched_corrected_primary_subset.csv",
+          "bytes": 39152,
+          "sha256_or_tree": "76601949248e734917550d963052947554565039358ac5843cde38d7c981659a"
+        }
+      ],
+      "protocol": "pilot subset",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "primary_panel_224",
+      "claim_scope": "pilot subset only",
+      "reason": "diagnostic_not_replacement_for_224",
+      "prior_status": null
+    },
+    {
+      "id": "volvo_settat_benguerir_matched_step8",
+      "role": "comparison",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T02b_volvo_settat_vs_benguerir_matched_step8.csv",
+          "bytes": 116108,
+          "sha256_or_tree": "c8118baa4505f2c2080669b2711f464a2e45d3248903acc430eb705a2c23023f"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T02b_volvo_settat_vs_benguerir_paired_deltas_step8.csv",
+          "bytes": 2899,
+          "sha256_or_tree": "da0fd2f571f85f075a9f7ef91b1b645e4bc1aaca1f4587825b381d499ab2fcec"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_VOLVO_MATCHED_REPORT.json",
+          "bytes": 1322,
+          "sha256_or_tree": "d6d241763bb2e0131ea9a9a9e2216ec0800fede10a5cb65909957e68373d4ab3"
+        }
+      ],
+      "protocol": "ts=2; Volvo 475 kWh; 2 hypothetical sites; standard + <=1 escalation",
+      "source_attempt_ids": [
+        "EXP-S8-01"
+      ],
+      "replaces": "volvo 5-min summary",
+      "replaced_by": null,
+      "claim_scope": "14 ODs, 18 jointly served pairs; stressed Benguerir 8 vs Settat 9; common80 Benguerir 11 vs Settat 10",
+      "reason": "Paired deltas only on jointly served pairs; small paired sample; sites hypothetical",
+      "prior_status": null
+    },
+    {
+      "id": "volvo_settat_benguerir_5min_historical",
+      "role": "historical",
+      "status": "historical",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T02_volvo_settat_vs_benguerir_summary.csv",
+          "bytes": 475,
+          "sha256_or_tree": "b8c346cae8a3b01faa164b03b70772a6f4581e7611942e56f4b297b024f3e358"
+        }
+      ],
+      "protocol": "ts=5 min historical",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "volvo_settat_benguerir_matched_step8",
+      "claim_scope": "historical 5-minute summary (common80 10 vs 9)",
+      "reason": "Differs from corrected 2-minute matched comparison (11 vs 10); both retained",
+      "prior_status": null
+    },
+    {
+      "id": "agadir_terrain_reversal_step5",
+      "role": "mechanism",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json",
+          "bytes": 41625,
+          "sha256_or_tree": "37f5d532cd759be6376d6bad2d767eeeaf3094a5ec5c518fa2b2cd8d8731e58b"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/AGADIR_TERRAIN_STEP5_COMPLETION_REPORT.json",
+          "bytes": 61008,
+          "sha256_or_tree": "11c1a5dec379bac8ca04bad5b7f80538689223c601a32c48c34799251a70accf"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step5/AGADIR_TERRAIN_FAILING_ARC_MACRO_TERRAIN_STATS.json",
+          "bytes": 201111,
+          "sha256_or_tree": "3da5ffdab0bae5cf8f451b6348f0fab3e73317403ac58553ffa5d9ebbc1415d1"
+        }
+      ],
+      "protocol": "fixed-itinerary replays under stored, MA30 and MA90 terrain; bounded speed-policy diagnostics",
+      "source_attempt_ids": [
+        "EXP-S5-01",
+        "EXP-S5-02"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "casa_agadir and agadir_casa; control casa_marrakech",
+      "reason": "peak_motor_power_exceeded on arcs 4cdd8ccfa29a6839 and de460fd517a844be; DEM-based terrain, no independent road-elevation validation",
+      "prior_status": null
+    },
+    {
+      "id": "matched_terrain_reopt_step6",
+      "role": "terrain_robustness",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_MATCHED_TERRAIN_REOPT.csv",
+          "bytes": 117619,
+          "sha256_or_tree": "325a3bad1a98456f7723c7e0072a9249359ea63efd3914d4eaefc1ee1367824f"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_MATCHED_PANEL_INVENTORY.csv",
+          "bytes": 8049,
+          "sha256_or_tree": "8521f5e8c7e4173383efc2629ea3f537b6aa048b886326bcb19eec7c2659235c"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_FIXED_ITINERARY_CROSSPROFILE_REPLAY.csv",
+          "bytes": 7631,
+          "sha256_or_tree": "a4ba0c8100b389d8ae2cebc3e53694e93b5a7af11ad9e29886a5a9fc3defbaf7"
+        }
+      ],
+      "protocol": "matched MA30/MA90 reoptimization, 10% reserve",
+      "source_attempt_ids": [
+        "EXP-S6-01",
+        "EXP-S6-03"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "40 matched cells: 8 OPTIMAL / 32 INFEASIBLE; fixed-itinerary 8 ok / 10 fail",
+      "reason": "Terrain choice changes feasibility; no coverage-based terrain selection",
+      "prior_status": null
+    },
+    {
+      "id": "terrain_robustness_bounds_step6",
+      "role": "terrain_robustness",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_ROBUSTNESS_BOUNDS.csv",
+          "bytes": 4172,
+          "sha256_or_tree": "b846aa770c4e67e9baf359a5bee08fb7093de82cb9b4796631e4e74dc65f74b8"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_ROBUSTNESS_BOUNDS.json",
+          "bytes": 975,
+          "sha256_or_tree": "52c0a25d333bc7cd117c1df6fe1925b1dacacd2fd87ea36f4623dc1542183d4d"
+        }
+      ],
+      "protocol": "restricted discrete model + verified physical witnesses",
+      "source_attempt_ids": [
+        "EXP-S6-01",
+        "EXP-S6-03"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "23 physical keys: robust intersection 1, union 8; 20 partial_or_unresolved",
+      "reason": "Bounds are not national extrapolation",
+      "prior_status": null
+    },
+    {
+      "id": "reserve_first_failure_step6",
+      "role": "diagnostic",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_RESERVE_FIRST_FAILURE.csv",
+          "bytes": 29964,
+          "sha256_or_tree": "778f0a1d36b4f4331e88d28ef65980a7f0f271d1a9c45d7bcf75e90cfb15d3fd"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_RESERVE_DIAGNOSIS_INVENTORY.json",
+          "bytes": 791,
+          "sha256_or_tree": "486b7b4dbd4585c418d4c85309e1a81653898499595558f139ba0ddcff53a66e"
+        }
+      ],
+      "protocol": "15% reserve, q=2 vs q=1",
+      "source_attempt_ids": [
+        "EXP-S6-02"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "4 keys, 16 cells",
+      "reason": "q=1 does not rescue eActros stressed keys; only two q values tested",
+      "prior_status": null
+    },
+    {
+      "id": "screening_136_step6",
+      "role": "screening",
+      "status": "diagnostic",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_SCREENING_136KEYS.csv",
+          "bytes": 6718,
+          "sha256_or_tree": "ee931f8b1fb7098e5257a32ab99f0e63441fb0476b3db407c6b2296b9f9a16ee"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_SCREENING_SUMMARY.json",
+          "bytes": 1467,
+          "sha256_or_tree": "e9283be1a2634441100967b173c2769c18fa1b3e41b6fedc5e09f956968d0383"
+        }
+      ],
+      "protocol": "read-only screen",
+      "source_attempt_ids": [
+        "EXP-S6-04"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "136 infra-tagged keys -> 50 installed-deduped physical keys",
+      "reason": "Selection of matched ladder only; not a result",
+      "prior_status": null
+    },
+    {
+      "id": "reserve_sensitivity_r34_uncorrected",
+      "role": "units_superseded",
+      "status": "superseded",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T34_reserve_sensitivity.csv",
+          "bytes": 7194,
+          "sha256_or_tree": "0c16cbe197d818c73fbc892f78fb9ac7bab2a27a8e13d980440503faa76fc689"
+        }
+      ],
+      "protocol": "pre-Step-4 units",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "reserve_sensitivity_r34_corrected",
+      "claim_scope": "none (units)",
+      "reason": "Recorded pp column held fractions (e.g. 0.118226 vs 0.10); do not read as percentage points",
+      "prior_status": null
+    },
+    {
+      "id": "reserve_sensitivity_r34_corrected",
+      "role": "units_corrected",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step4/R-T34_reserve_sensitivity_corrected.csv",
+          "bytes": 7408,
+          "sha256_or_tree": "1da05d9cfa758aec3b0d00efb2f30d9ed79cff690a83f5e3218798a8375ea541"
+        }
+      ],
+      "protocol": "units corrected (fraction / pp / kWh)",
+      "source_attempt_ids": [
+        "EXP-S4-01"
+      ],
+      "replaces": "reserve_sensitivity_r34_uncorrected",
+      "replaced_by": null,
+      "claim_scope": "reserve sensitivity",
+      "reason": "pp = 100 x fraction; kWh = fraction x usable",
+      "prior_status": null
+    },
+    {
+      "id": "operating_margins_step9",
+      "role": "margins",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T44_operating_margins.csv",
+          "bytes": 141774,
+          "sha256_or_tree": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_OPERATING_MARGINS.csv",
+          "bytes": 141774,
+          "sha256_or_tree": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_MARGINS_SUMMARY.json",
+          "bytes": 698,
+          "sha256_or_tree": "876b64c402c98a5477b45cb6ac13e4bbcf34fdcf59e49eefb3f5842729184dfb"
+        }
+      ],
+      "protocol": "as primary_panel_224",
+      "source_attempt_ids": [
+        "EXP-S8-02"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "97 unique served keys: <2 pp 10; 2-<5 pp 11; >=5 pp 76; 166 scenario rows 11/15/140",
+      "reason": "Deterministic margin bins, not probabilities; unserved rows carry nulls",
+      "prior_status": null
+    },
+    {
+      "id": "hot_thermal_r35_partial",
+      "role": "thermal",
+      "status": "superseded",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T35_hot_thermal_family.csv",
+          "bytes": 8453,
+          "sha256_or_tree": "8f46569817df2101ce4c3b6f920b14358bab90a6c1a38db06b6fa38525ebaee8"
+        }
+      ],
+      "protocol": "pre-correction hot thermal family",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "merged_thermal_adverse_step8",
+      "claim_scope": "Volvo casa_agadir hot_tx_resp cell superseded",
+      "reason": "Fingerprint defect (M3); see R-T43",
+      "prior_status": null
+    },
+    {
+      "id": "combined_adverse_r38_respiration_cells",
+      "role": "thermal",
+      "status": "superseded",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T38_combined_adverse.csv",
+          "bytes": 7770,
+          "sha256_or_tree": "cc032b3c75a8fffd73a25682878e5d024fc3c1943852a28c3007be9a6c3d56e9"
+        }
+      ],
+      "protocol": "pre-correction respiration cells",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "merged_thermal_adverse_step8",
+      "claim_scope": "respiration cells only",
+      "reason": "Superseded by R-T43 corrected reruns",
+      "prior_status": null
+    },
+    {
+      "id": "corrected_hot_respiration_r43",
+      "role": "thermal",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T43_corrected_hot_respiration.csv",
+          "bytes": 8896,
+          "sha256_or_tree": "c02cd1f498390cd01a25026b6ad2b7649bf4c1bec48110c9869d92a6a73c91fd"
+        }
+      ],
+      "protocol": "corrected respiration reruns",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "hot thermal respiration cells",
+      "reason": "Supersedes p12/p14 respiration cells",
+      "prior_status": null
+    },
+    {
+      "id": "merged_thermal_adverse_step8",
+      "role": "thermal",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T43b_merged_thermal_adverse_step8.csv",
+          "bytes": 26973,
+          "sha256_or_tree": "0388823f9c7a6a0f1b755347f32c5d306120214206624f737d714304c03ad3b3"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_MERGED_THERMAL_ADVERSE.csv",
+          "bytes": 26973,
+          "sha256_or_tree": "0388823f9c7a6a0f1b755347f32c5d306120214206624f737d714304c03ad3b3"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_MERGE_SUMMARY.json",
+          "bytes": 531,
+          "sha256_or_tree": "655b345626da7fbd0e32f6d41443fa013dce0257cf0716beb005124be8af938a"
+        }
+      ],
+      "protocol": "key-wise merge with run IDs and hashes",
+      "source_attempt_ids": [],
+      "replaces": "R-T35/R-T38 respiration cells",
+      "replaced_by": null,
+      "claim_scope": "27 canonical merged rows",
+      "reason": "Precedence documented in merge summary",
+      "prior_status": null
+    },
+    {
+      "id": "limit_payload_soc_merged_step8",
+      "role": "ladders",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_MERGED_LIMIT_PAYLOAD_SOC.csv",
+          "bytes": 6577,
+          "sha256_or_tree": "3f60f5661e3b9fd9d25f8546c1333b6d29678dd0bae30938268bd95477b305f8"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_PAYLOAD_SOC_LADDER_NOTE.json",
+          "bytes": 296,
+          "sha256_or_tree": "4b9060725629fafc326d2d636395a371a468182ee13957e526ca7c1bff002b0b"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T42_limit_escalation_merged.csv",
+          "bytes": 1029,
+          "sha256_or_tree": "88d547a86c19b9c1ad15e2549718cf9c73a4798191897584ba25c158e49e0d46"
+        }
+      ],
+      "protocol": "LIMIT escalation and payload/SOC ladders",
+      "source_attempt_ids": [
+        "EXP-S2-03"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "11 merged rows",
+      "reason": "10t 74/64/52/42 min verified; wait reported separately",
+      "prior_status": null
+    },
+    {
+      "id": "refrigeration_physics_step7",
+      "role": "physics",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_THERMAL_REPORT.json",
+          "bytes": 513,
+          "sha256_or_tree": "17cf343c1f3c8eb5f9ec022e1a2beed103a9badb4a5e4fbc7dd40ccd1b5214f1"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_RESPIRATION_RECHECK.csv",
+          "bytes": 2014,
+          "sha256_or_tree": "7349420b6fc00ff2eb84cf96cbce496db5f3a6f4b0e73d5a04594964b39a3a54"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_THERMAL_ISOLATION.csv",
+          "bytes": 784,
+          "sha256_or_tree": "b8b5063d9f7a7ae26c54446707705ed9a8fc3c95119e6e256a1610a5187d5fda"
+        }
+      ],
+      "protocol": "steady respiration load; UC Davis 7.5 mL/kg/h midpoint; 122 factor",
+      "source_attempt_ids": [
+        "EXP-S7-01"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "234.8415 W at 5.3 t; 443.10 W at 10 t; 664.65 W at 15 t",
+      "reason": "Steady load, not a cargo-temperature model; Bank et al. as benchmark, not validation",
+      "prior_status": null
+    },
+    {
+      "id": "battery_cf_equal_controls_step7",
+      "role": "sensitivity",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_BATTERY_CF_EQUAL_CONTROLS.csv",
+          "bytes": 20427,
+          "sha256_or_tree": "2e44969485f76bf8398ff8e1eb167998a2c634321a7992ea63aa9cc43d49c533"
+        }
+      ],
+      "protocol": "equal payload/gross and equal absolute initial kWh (380 kWh)",
+      "source_attempt_ids": [
+        "EXP-S7-02"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "casa_marrakech, casa_agadir; 6/6 OPTIMAL",
+      "reason": "Non-OEM pack; equal initial energy gives unequal dispatchable energy at 10% reserve",
+      "prior_status": null
+    },
+    {
+      "id": "charging_envelope_step7",
+      "role": "physics",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_CHARGING_REPORT.json",
+          "bytes": 520,
+          "sha256_or_tree": "e5ecdd42f87d6d0fe99d9c1506e28917cdac9c44d755130987d2b7f6f31aeb9c"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_CHARGING_RECONCILIATION.csv",
+          "bytes": 1078,
+          "sha256_or_tree": "b6d1c038587987d4ccbc6147d9ef19999f022f993db525c7c725088cd9d1d626"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_CHARGING_DERATE_PRESERVED.csv",
+          "bytes": 719,
+          "sha256_or_tree": "8147021bd8c065c307a8de4b0a5b14d4c487a21916409e772a13950f11c84f6b"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T23b_charging_identical_soc_interval.csv",
+          "bytes": 1329,
+          "sha256_or_tree": "05a0737abe755bc35381978bf32f6d71ff531db78083d1d8a22e05705cabcd9b"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T36_charge_envelope_derate.csv",
+          "bytes": 5821,
+          "sha256_or_tree": "8ec1881efd5988083ec8ba8499adf33363770b1e8fcd5bfa5b59708b93e7a7e5"
+        }
+      ],
+      "protocol": "constant vs taper vs 20-80% envelope vs 0.85 derate",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "charging time and power reconciliation",
+      "reason": "Envelope is not a measured OEM curve; queue/dwell not modelled",
+      "prior_status": null
+    },
+    {
+      "id": "speed_policy_step7",
+      "role": "sensitivity",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_SPEED_POLICY.csv",
+          "bytes": 14271,
+          "sha256_or_tree": "649bfecf7f80c56874612ed35301b3fbca71d3b572a0d09eb74e8406443dcf60"
+        }
+      ],
+      "protocol": "segment-policy cruise cap 70/90 km/h + peak-power adapt",
+      "source_attempt_ids": [
+        "EXP-S7-03"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "casa_agadir eActros s80: 70 km/h 385.6 min vs 90 km/h 339.7 min (drive)",
+      "reason": "Cruise_mps alone was non-binding; segment caps are the binding treatment",
+      "prior_status": null
+    },
+    {
+      "id": "weather_hourly_step7",
+      "role": "weather",
+      "status": "unresolved",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_WEATHER_REPORT.json",
+          "bytes": 1020,
+          "sha256_or_tree": "fc851c08d79f9f46a624cd0188c97b3ae5868fadd1d2f01f03cbf7d5e62dde50"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_WEATHER_ASSIGNMENT_AUDIT.csv",
+          "bytes": 2209,
+          "sha256_or_tree": "ddb40a251dc8ce1a1a94f37163fc6be3abe05f259aea3a575739d8ac9ac64cef"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_HOURLY_WEATHER_INPUT_SENSITIVITY.csv",
+          "bytes": 3748,
+          "sha256_or_tree": "74d66f145a43683c9bc33e086de87aa8d8490d892fcbe97189b399572bd79ef5"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T39_weather_expanded_comparison.csv",
+          "bytes": 1421,
+          "sha256_or_tree": "c6bd61fb3a8bd2a01c6d074f54cc0bf2963760a34b0f33edd587a5507aeca5a8"
+        }
+      ],
+      "protocol": "expanded ERA5 assignment; hourly input sensitivity",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "input sensitivity only",
+      "reason": "Hourly mission re-optimization not executed (no time-dependent tables); weather uncertainty limited",
+      "prior_status": null
+    },
+    {
+      "id": "dem_processed_r40",
+      "role": "terrain",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T40_dem_processed_comparison.csv",
+          "bytes": 632,
+          "sha256_or_tree": "a379bd59621a950facdc0a71996720d7bd84ab19e07173222b323253bb2e35fd"
+        }
+      ],
+      "protocol": "processed DEM comparison",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "DEM processing comparison",
+      "reason": "Terrain sensitivity prominent; no independent road-elevation ground truth",
+      "prior_status": null
+    },
+    {
+      "id": "vehicle_physics_r41",
+      "role": "vehicle_physics",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T41_vehicle_physics_sensitivity.csv",
+          "bytes": 5878,
+          "sha256_or_tree": "6eef4833f34c9cb70de68d291145c555e4432b0af45200ba76e679e5695b8275"
+        }
+      ],
+      "protocol": "vehicle physics sensitivity",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "parameter sensitivity",
+      "reason": "Parameter packs are not universal brand rankings",
+      "prior_status": null
+    },
+    {
+      "id": "direction_blind_unlocks_step8",
+      "role": "direction_blind",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_DIRECTION_BLIND_UNLOCKS.csv",
+          "bytes": 532,
+          "sha256_or_tree": "02fdbe40e88a6b32a689fb02c033125ca85266dade0fa2df5826407cc7484eeb"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T27e_direction_blind_unlocked_missions_step8.csv",
+          "bytes": 532,
+          "sha256_or_tree": "02fdbe40e88a6b32a689fb02c033125ca85266dade0fa2df5826407cc7484eeb"
+        }
+      ],
+      "protocol": "direction-blind regenerated with effective sets",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "2 unlocks",
+      "reason": "National effect not claimed",
+      "prior_status": null
+    },
+    {
+      "id": "parameter_provenance_step7",
+      "role": "provenance",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T30b_parameter_provenance_step7.csv",
+          "bytes": 13159,
+          "sha256_or_tree": "1f276e0097786d89551f9faf2af9c749dce353f5e707f29fad88d28da5301994"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_PARAMETER_PROVENANCE.csv",
+          "bytes": 13159,
+          "sha256_or_tree": "1f276e0097786d89551f9faf2af9c749dce353f5e707f29fad88d28da5301994"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_BENCHMARK_PLAUSIBILITY.csv",
+          "bytes": 814,
+          "sha256_or_tree": "da3263254c50879b22ca8b8fd6120a1de1b258d23907e84870eefee124b1735e"
+        }
+      ],
+      "protocol": "provenance register",
+      "source_attempt_ids": [],
+      "replaces": "R-T30 provenance labels",
+      "replaced_by": null,
+      "claim_scope": "manufacturer / literature / assumed / unverified labels",
+      "reason": "No field calibration; Daimler 1.03 kWh/km order-of-magnitude only",
+      "prior_status": null
+    },
+    {
+      "id": "dataset_access_step7",
+      "role": "dataset",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_DATASET_QUALITY_REPORT.json",
+          "bytes": 1270,
+          "sha256_or_tree": "2f0cb365c1c3d6fc0bbe337189a6fef1c56fe3e33f24efe5b1048439b050f171"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_DATASET_STAGE_COUNTS.csv",
+          "bytes": 1634,
+          "sha256_or_tree": "9938b37c7e2e94a76c8e8cceace5c6f697583706b233fd2a7a202a2209ffa4b4"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_ADM_OPERATOR_SEARCH.csv",
+          "bytes": 364,
+          "sha256_or_tree": "b6b16bef312ef5888aae0da167cf0e7ae572ec27e00184a02acea3d37f0b3e40"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_OD_CARGO_CONTEXT.csv",
+          "bytes": 770,
+          "sha256_or_tree": "4b31897c4fac601712b1668fa7f71504a0a7d498618343e7a3536365162bc8aa"
+        }
+      ],
+      "protocol": "stage count reconciliation; HGV audit; ADM/operator search",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "HGV access unknown on all edges; no verified candidate site",
+      "reason": "Confirmed-only sensitivity not run (no verified candidate)",
+      "prior_status": null
+    },
+    {
+      "id": "hos_oracle_step2",
+      "role": "software_verification",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step2/HOS_BENCHMARK_RECORDS.csv",
+          "bytes": 30256,
+          "sha256_or_tree": "873a6f4f4a609b16011b9dbe899068f9e9ada234242b54172c88bdfd72dd00f5"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step2/HOS_BENCHMARK_SUMMARY.json",
+          "bytes": 662,
+          "sha256_or_tree": "1a78d0cd0d14d69bd65dda5558e61c5a9e82faec3ba2541e2191e121bd202db1"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step2/STEP2_MATHEMATICAL_VERIFICATION_REPORT.md",
+          "bytes": 9186,
+          "sha256_or_tree": "623a4ab14aacf82608a571336adb53885f6f6c0dc6dff1d811f5ca97e60069c1"
+        },
+        {
+          "path": "tests/unit/test_stepwise_step2_hos_reference.py",
+          "bytes": 23908,
+          "sha256_or_tree": "0bd597e2f4a2a8c9abdf816290548bf64df337429b294f9ad2d47dddd30e3cef"
+        }
+      ],
+      "protocol": "independent finite-state oracle on synthetic arcs + constant-power charging",
+      "source_attempt_ids": [
+        "EXP-S2-01",
+        "EXP-S2-03"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "142 cases: 111 agree; 29 MRLS-on LIMIT carried; 0 unexplained mismatches",
+      "reason": "Software equivalence within the restricted model; not physical validation",
+      "prior_status": null
+    },
+    {
+      "id": "prefix_defect_step2",
+      "role": "software_verification",
+      "status": "superseded",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step2/PREFIX_DEFECT_REPRODUCTION.json",
+          "bytes": 5158,
+          "sha256_or_tree": "b56d65f1ee19d11e0e615925e70a1cab7fe1cf3179bd1fcb723b1bd0d9d5e399"
+        }
+      ],
+      "protocol": "pre-fix reference solver",
+      "source_attempt_ids": [
+        "EXP-S2-02"
+      ],
+      "replaces": null,
+      "replaced_by": "postfix_verification_step2",
+      "claim_scope": "defect reproduction",
+      "reason": "Kept as evidence of the defect",
+      "prior_status": null
+    },
+    {
+      "id": "postfix_verification_step2",
+      "role": "software_verification",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step2/POSTFIX_VERIFICATION.json",
+          "bytes": 5136,
+          "sha256_or_tree": "31c3843924602ed62f97a4c74a18ec542eb2d215af9c537831d4e419dbb658b3"
+        }
+      ],
+      "protocol": "post-fix reference solver",
+      "source_attempt_ids": [
+        "EXP-S2-02"
+      ],
+      "replaces": "prefix_defect_step2",
+      "replaced_by": null,
+      "claim_scope": "5 defect cases",
+      "reason": "Post-fix matches hand-derived OPTIMAL on all 5",
+      "prior_status": null
+    },
+    {
+      "id": "solver_dominance_step3",
+      "role": "software_verification",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step3/STEP3_SOLVER_VERIFICATION_REPORT.md",
+          "bytes": 4084,
+          "sha256_or_tree": "9b791563aaf31ae1424fbb5ce347ffa9c4b2c9aa121abdbae31c99e3732c93b9"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step3/CARRYOVER_REVERIFY.json",
+          "bytes": 18860,
+          "sha256_or_tree": "ca167535d49f516c86495c1ae6a875a18e2d22b4230e2ab2c2f56dc4a565ecf6"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step3/IMPACT_MAP.json",
+          "bytes": 3591,
+          "sha256_or_tree": "356856febc7226a0bbb08e6db5461cd748fa7680c420f83f8b99f3897fe2c656"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step3/STRATIFIED_TRACE_REPLAY.json",
+          "bytes": 3552,
+          "sha256_or_tree": "54f731b167f76aeccdb221ec7af7fe99c4c19cac390c98a1bfc7a9d0467a749c"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step3/HOS_LEGAL_SCOPE_NOTE.md",
+          "bytes": 4116,
+          "sha256_or_tree": "7b740fbf97d5f1a0549f3d7790e65c27690676486f6178361a149c4bc49b37a4"
+        }
+      ],
+      "protocol": "energy-equality conservative dominance; exact-state dedup; strict > pruning",
+      "source_attempt_ids": [
+        "EXP-S3-01",
+        "EXP-S3-02",
+        "EXP-S3-03"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "31/31 carryover fixtures agree after escalation",
+      "reason": "Energy-monotone dominance was unsound (headroom/quantum counterexample)",
+      "prior_status": null
+    },
+    {
+      "id": "graph_provenance_multiroute",
+      "role": "data_provenance",
+      "status": "active",
+      "paths": [
+        {
+          "path": "data/metadata/multiroute_graph_archive_pin.json",
+          "bytes": 1458,
+          "sha256_or_tree": "62fa9e92b065423c82d4bd7eb4dd3160f008976048074f5680bd6523f5714a38"
+        },
+        {
+          "path": "data/processed/multiroute/build_manifest.json",
+          "bytes": 4540,
+          "sha256_or_tree": "92a1d72d7ade76763857217fca64d775d5f9f3fc94589e6d986325520211c797"
+        },
+        {
+          "path": "scripts/pack_multiroute_graph_artifact.py",
+          "bytes": 4487,
+          "sha256_or_tree": "27313d460faf508139743d2f344db93140edd3aea2e8e87a90a08dbe56121063"
+        },
+        {
+          "path": "scripts/final_evidence/restore_multiroute_graph.py",
+          "bytes": 5362,
+          "sha256_or_tree": "1eb7cde98d7fb12a322246569e393ce6f622ece38aec3b4dc32da9d126bedff8"
+        }
+      ],
+      "protocol": "OSM morocco-261106 (data timestamp hint 2026-11-07); built 2026-11-18 (task 05B); pre-prune 391,885 nodes / 397,493 edges; post-prune 391,653 / 397,255",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "archive SHA-256 14ab1665...; members pinned; graph CSVs not in git",
+      "reason": "Raw PBF absent from workspace; provenance limited to the build manifest; ODbL inherited",
+      "prior_status": null
+    },
+    {
+      "id": "figures_step9",
+      "role": "figures",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_FIGURE_TABLE_CATALOG.csv",
+          "bytes": 3500,
+          "sha256_or_tree": "6d308d19e128b25484c818145fcdc66f196b3e267a3e9a74a21727706b31bdda"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_FIGURE_INSPECTION_LOG.csv",
+          "bytes": 4250,
+          "sha256_or_tree": "eab5c5494a81683e22f64372f0c6d852a036c5948f3ad961d4a7fea60b833894"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T00_figure_table_catalog_step9.csv",
+          "bytes": 3500,
+          "sha256_or_tree": "6d308d19e128b25484c818145fcdc66f196b3e267a3e9a74a21727706b31bdda"
+        }
+      ],
+      "protocol": "figures from canonical tables",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "19 catalog rows",
+      "reason": "All 13 PNGs inspected; D4/R3 titles fixed",
+      "prior_status": null
+    },
+    {
+      "id": "withdrawn_direction_blind_closure_invalid",
+      "role": "withdrawn",
+      "status": "withdrawn",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/closure_2026_11_28/direction_blind_missions.csv",
+          "bytes": 27506,
+          "sha256_or_tree": "89de535a3abc3616f0edb457c915d298d8cff683ea6b2266fa028c352fb2f04e"
+        }
+      ],
+      "protocol": "invalid closure treatment",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "direction_blind_repaired_48",
+      "claim_scope": "none",
+      "reason": "Refuse as active (from 2026-11-29 registry)",
+      "prior_status": null
+    },
+    {
+      "id": "direction_blind_repaired_48",
+      "role": "direction_blind",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_11_28/direction_blind_missions_repaired.csv",
+          "bytes": 34190,
+          "sha256_or_tree": "2428bd8b23da6e9505dce293f3bd2fc215f3ab4eaae2989fb459bbf04a00a60b"
+        }
+      ],
+      "protocol": "repaired direction-blind missions",
+      "source_attempt_ids": [],
+      "replaces": "withdrawn_direction_blind_closure_invalid",
+      "replaced_by": null,
+      "claim_scope": "48 executed missions",
+      "reason": "executed_passed in 2026-11-29 registry",
+      "prior_status": null
+    },
+    {
+      "id": "withdrawn_refrigeration_ts2_invalid",
+      "role": "withdrawn",
+      "status": "withdrawn",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/closure_2026_11_28/refrigeration_controlled_ts2.csv",
+          "bytes": 3035,
+          "sha256_or_tree": "839d81f7db1ccf026a106dd400b8ee929771c10975e2493e7ced2e316310f067"
+        }
+      ],
+      "protocol": "invalid ts=2 refrigeration",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "none",
+      "reason": "Refuse as active",
+      "prior_status": null
+    },
+    {
+      "id": "withdrawn_joint_adverse_r34_invalid",
+      "role": "withdrawn",
+      "status": "withdrawn",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_11_29/withdrawn/joint_adverse_uncertainty_WITHDRAWN_invalid_treatment.csv",
+          "bytes": 5852,
+          "sha256_or_tree": "53cc0e381a81ae29221af09a826c6688ab6755e5e71204f9239e08930dccf1e9"
+        }
+      ],
+      "protocol": "invalid treatment",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "none",
+      "reason": "Refuse as active",
+      "prior_status": null
+    },
+    {
+      "id": "withdrawn_p3_v1_wrong_registry",
+      "role": "withdrawn",
+      "status": "withdrawn",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_11_29/matched_corrected_224_panel.csv",
+          "bytes": 162613,
+          "sha256_or_tree": "aae7619295a6f3648fcdc0d934a5c70c8fbc4125904e67398e5298a596009514"
+        }
+      ],
+      "protocol": "v1 wrong OD/SOC registry",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "primary_panel_224",
+      "claim_scope": "none",
+      "reason": "Superseded wrong OD/SOC registry; diagnostic only",
+      "prior_status": null
+    },
+    {
+      "id": "withdrawn_claims_step8",
+      "role": "claims",
+      "status": "withdrawn",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_CLAIM_CORRECTIONS.csv",
+          "bytes": 974,
+          "sha256_or_tree": "b77a23ce53ae4db9f60621efcca21d91848ab58424e82f4bac731ba6f85806b7"
+        }
+      ],
+      "protocol": "claim corrections",
+      "source_attempt_ids": [
+        "EXP-S8-01"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "global best-at-cardinality and cost-effective investment selection; 512-subset campaign not evaluated",
+      "reason": "Unsupported by the evidence; not launched",
+      "prior_status": null
+    },
+    {
+      "id": "northbound_pass2_unresolved",
+      "role": "unresolved",
+      "status": "unresolved",
+      "paths": [
+        {
+          "path": "tests/skip_policy.json",
+          "bytes": 2655,
+          "sha256_or_tree": "f5d48a5e84865ae00abe46890de0c53dc0112429077037c3fd64b22ad79e0bd7"
+        }
+      ],
+      "protocol": "northbound route expansion and speed/grade tests",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "7 skipped tests with category generator_absent",
+      "reason": "Generator absent from repository; not reproducible here",
+      "prior_status": null
+    },
+    {
+      "id": "validator_gap_dem_weather_digest",
+      "role": "unresolved",
+      "status": "unresolved",
+      "paths": [
+        {
+          "path": "scripts/final_evidence/validate_final_evidence.py",
+          "bytes": 10974,
+          "sha256_or_tree": "27c1906076dd2c7ea1f336e6e9fc6b060a75caadb3465f2d2df9f4cba7c9bf9a"
+        }
+      ],
+      "protocol": "stale DEM / weather digest check",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "validators check graph restore and trace/figure freshness; DEM/weather digests not compared",
+      "reason": "Not implemented; adversarial stale-DEM/weather negative tests not written",
+      "prior_status": null
+    },
+    {
+      "id": "legacy_final_reports_2026_11",
+      "role": "legacy_report",
+      "status": "superseded",
+      "paths": [
+        {
+          "path": "results/final_evidence/validation/FINAL_NUMERICAL_VALIDATION_REPORT.md",
+          "bytes": 2982,
+          "sha256_or_tree": "b35ef5bc9dc6c1cda960940f9d3c73639b458e78b71e2346ad208d2bc26f1671"
+        },
+        {
+          "path": "results/final_evidence/validation/FINAL_SCIENTIFIC_RESULTS_REPORT.md",
+          "bytes": 3915,
+          "sha256_or_tree": "5b6ac1f0f0e72e02d9eb5bfc8eac3ddadcb27cea7089e2bc8850ff539923e479"
+        },
+        {
+          "path": "results/final_evidence/validation/claim_to_evidence_ledger.csv",
+          "bytes": 3739,
+          "sha256_or_tree": "2959cac520628409fea2e8d6ca98b2a6b5230df9055545cb564018bbc92db0d6"
+        },
+        {
+          "path": "results/final_evidence/validation/claim_to_evidence_ledger_referee.csv",
+          "bytes": 3954,
+          "sha256_or_tree": "ef68bbab298a2c256bf2b8bebeb9c36bc4053b4450f5d5dc309812a2ca2c010c"
+        },
+        {
+          "path": "results/final_evidence/validation/SCIENTIFIC_CLOSURE_STATUS.md",
+          "bytes": 2298,
+          "sha256_or_tree": "df4cbcb47486a761d9e4e44eb7463fc3038473e9e84f56103cf22efef12b1022"
+        }
+      ],
+      "protocol": "pre-revision",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "FINAL_TECHNICAL_VALIDATION_REPORT.md",
+      "claim_scope": "none (historical)",
+      "reason": "Retained; superseded by Step-10 ledgers",
+      "prior_status": null
+    },
+    {
+      "id": "prior_registry_2026_11_29",
+      "role": "registry",
+      "status": "superseded",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_11_29/AUTHORITATIVE_SOURCE_REGISTRY.json",
+          "bytes": 5016,
+          "sha256_or_tree": "a39a8058f1c83e441037e653dac3b306dba563284fd6736632f4b99a6fa6da78"
+        }
+      ],
+      "protocol": "registry 2026-11-29+mandatory-2026-12-02",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": "FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json",
+      "claim_scope": "none (historical)",
+      "reason": "Retained; baseline commit cb860a3",
+      "prior_status": null
+    },
+    {
+      "id": "path_a_and_campaign_historical",
+      "role": "historical",
+      "status": "historical",
+      "paths": [
+        {
+          "path": "results/validation/path_a",
+          "bytes": 0,
+          "sha256_or_tree": "git-tree:f5e1866eeb2782cf1fda88af4f6ccbb1a9398646"
+        },
+        {
+          "path": "results/paper_campaign",
+          "bytes": 0,
+          "sha256_or_tree": "git-tree:809789bbdff4246319464b23b6dde0735e76e494"
+        }
+      ],
+      "protocol": "pre-revision Path A and paper campaign",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "historical",
+      "reason": "Preserved; tree hash shown (not re-reviewed in Step 10)",
+      "prior_status": null
+    },
+    {
+      "id": "manuscript_paper_non_authoritative",
+      "role": "manuscript",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "paper",
+          "bytes": 0,
+          "sha256_or_tree": "git-tree:d00d72f08b2270380140700a3ead19e89b6e90c1"
+        }
+      ],
+      "protocol": "manuscript (not current evidence)",
+      "source_attempt_ids": [],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "none",
+      "reason": "Stale; deliberately untouched; not authoritative for numerical claims",
+      "prior_status": null
+    }
+  ]
+}

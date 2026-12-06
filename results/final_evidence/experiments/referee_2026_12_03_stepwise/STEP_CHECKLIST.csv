@@ -8,4 +8,4 @@ STEP-06,Matched terrain robustness + reserve/q-grid diagnosis,PASSED,matched pan
 STEP-07,Physical/geographical evidence strengthening,PASSED,provenance register; sensitivity records; checkpoint step07,Effective treatments validated; conditional data tasks disposed with evidence; 10/30 new cells
 STEP-08,Reconcile authoritative numerical evidence,PASSED,final panel registry; Volvo matched comparison; checkpoint step08,Counts derived from source rows; complete matched keys or honest bounds
 STEP-09,Operating margins + final figures/tables,PASSED,D1-D5/R1-R8 figure groups; margin tables; checkpoint step09,All figures visually inspected; traceable to canonical tables (D4/R3 titles fixed and re-viewed)
-STEP-10,"Reproducibility, clean release, final closure",NOT_STARTED,lockfile; required CI; final ledgers,Clean-checkout verification at exact commit; required CI green
+STEP-10,"Reproducibility, clean release, final closure",PARTIAL,lockfile; required CI; final ledgers,"Clean-checkout verification at exact commit; required CI green. Not met: no remote CI, no release asset, no Linux checkout (see S10-01/S10-05)"
