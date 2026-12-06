@@ -9,7 +9,7 @@ Not the full campaign. It runs:
      continuous_replay_multiroute, and compare replay min SOC and trace digest with the panel.
 
 Requires the pinned graph (run restore_multiroute_graph.py first) and the locked environment.
-Writes a JSON log to the Step-10 folder. Exit 0 only if every item passes.
+Writes a JSON log to artifacts/verification/ (git-ignored). Exit 0 only if every item passes.
 """
 from __future__ import annotations
 
@@ -27,7 +27,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/final_evidence")]
 CERT = ROOT / "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_SERVED_KEY_CERTIFICATION.csv"
-LOG = ROOT / "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/SMOKE_REPRODUCTION_LOG.json"
+# Mutable run output goes to the git-ignored artifacts/ tree so that re-running
+# never dirties a clean checkout. The committed Step-10 record is kept under
+# results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/ and is not overwritten.
+LOG = ROOT / "artifacts/verification/SMOKE_REPRODUCTION_LOG.json"
 TOL = 1e-6
 
 

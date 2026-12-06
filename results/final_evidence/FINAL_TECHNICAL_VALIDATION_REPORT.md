@@ -23,7 +23,7 @@ Companion files: `FINAL_RESEARCH_EVIDENCE_INDEX.md`, `FINAL_AUTHORITATIVE_SOURCE
 
 | Check | Result | Record |
 |---|---|---|
-| Unit suite, locked venv | 425 passed, 7 skipped (allowlisted `generator_absent`), 3 deselected; 0 unexpected skips | `step10/SKIP_CHECK_UNIT_LOCKED.json` |
+| Unit suite, locked venv | 440 passed, 7 skipped (allowlisted `generator_absent`), 3 deselected (447 non-integration tests collected; 0 unexpected skips). The earlier figure of 425 predated the 15 negative-validator tests | `step10/SKIP_CHECK_UNIT_LOCKED.json` |
 | Integration suite, locked venv | 3 passed, 0 skipped | `step10/SKIP_CHECK_INTEGRATION_LOCKED.json` |
 | HOS reference vs independent oracle | 46 passed | `step10/SMOKE_REPRODUCTION_LOG.json` |
 | Representative primary replay (eActros 600, casa_marrakech, 50%, I1) | `replay_ok` true; trace digest equals certification digest; min SOC equals panel to 8.3e-17 | `step10/SMOKE_REPRODUCTION_LOG.json` |

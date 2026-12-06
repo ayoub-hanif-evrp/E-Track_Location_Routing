@@ -36,7 +36,8 @@ data/processed/multiroute/pilot_network.geojson
 data/processed/multiroute/road_nodes.csv
 data/processed/multiroute/road_edges.csv
 # Packed CI graph artifact (host as release asset; see pack_multiroute_graph_artifact.py)
-artifacts/multiroute_graph.zip
+# and mutable verification outputs (test reports, smoke log). Nothing under artifacts/ is tracked.
+artifacts/
 # Large multiroute graph CSVs (CI downloads multiroute-graph-v1 release asset)
 data/processed/multiroute/nodes.csv
 data/processed/multiroute/edges.csv

@@ -1,5 +1,5 @@
 {
-  "junit": "C:\\Users\\AYOUB\\AppData\\Local\\Temp\\junit_locked_integration.xml",
+  "junit": "integ.xml",
   "policy": "tests/skip_policy.json",
   "total_tests": 3,
   "skipped": 0,

@@ -1,7 +1,7 @@
 {
-  "junit": "C:\\Users\\AYOUB\\AppData\\Local\\Temp\\junit_locked_unit.xml",
+  "junit": "unit.xml",
   "policy": "tests/skip_policy.json",
-  "total_tests": 432,
+  "total_tests": 447,
   "skipped": 7,
   "allowlisted_skips": 7,
   "unexpected_skips": [],

@@ -55,20 +55,23 @@ The archive SHA-256 is checked before extraction. Exit codes: 0 ok; 1 check-only
 
 ### Tests, skips and validators
 
+Mutable outputs go to `artifacts/verification/` (git-ignored), so a run leaves the tracked tree unchanged.
+
 ```powershell
-pytest -q -m "not integration" --junitxml=unit.xml
-python scripts/final_evidence/check_test_skips.py unit.xml --json skip_unit.json
-pytest -q -m integration --junitxml=integ.xml
-python scripts/final_evidence/check_test_skips.py integ.xml --json skip_integ.json
+New-Item -ItemType Directory -Force artifacts/verification | Out-Null
+pytest -q -m "not integration" --junitxml=artifacts/verification/unit.xml
+python scripts/final_evidence/check_test_skips.py artifacts/verification/unit.xml --json artifacts/verification/skip_unit.json
+pytest -q -m integration --junitxml=artifacts/verification/integ.xml
+python scripts/final_evidence/check_test_skips.py artifacts/verification/integ.xml --json artifacts/verification/skip_integ.json
 pytest -q tests/unit/test_final_validators_negative.py tests/unit/test_multiroute_graph_restore.py
-python scripts/final_evidence/validate_final_evidence.py --json validator.json
+python scripts/final_evidence/validate_final_evidence.py --json artifacts/verification/validator.json
 ```
 
-Expected in the locked Windows environment: unit suite 425 passed, 7 skipped (all allowlisted in `tests/skip_policy.json` as `generator_absent`, none unexpected); integration 3 passed; validators 15 of 15 checks pass. Any unallowlisted skip fails `check_test_skips.py`.
+Expected in the locked Windows environment: unit suite 440 passed, 7 skipped (all allowlisted in `tests/skip_policy.json` as `generator_absent`, none unexpected); integration 3 passed; validators 15 of 15 checks pass. Any unallowlisted skip fails `check_test_skips.py`.
 
 ### One-command smoke reproduction
 
-Requires the restored graph. It runs the HOS oracle tests and one representative primary replay, and writes `results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/SMOKE_REPRODUCTION_LOG.json`.
+Requires the restored graph. It runs the HOS oracle tests and one representative primary replay, and writes `artifacts/verification/SMOKE_REPRODUCTION_LOG.json` (git-ignored). The committed record of the Step-10 run is `results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/SMOKE_REPRODUCTION_LOG.json`; re-runs do not overwrite it.
 
 ```powershell
 python scripts/final_evidence/smoke_reproduce.py
