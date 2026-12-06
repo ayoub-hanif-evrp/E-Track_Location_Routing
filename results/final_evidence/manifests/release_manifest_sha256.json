@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "49da7cab1d4d72399ab35cffe5b9779d8db9fdf9",
+  "generated_from_commit": "8f398a72f53faa204736f76c92939409e32c2b40",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -35,13 +35,13 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 2018,
-      "sha256": "2d9b63d9a9d52268110e026b8540800d5eb968a3cb5e0548b50f6d8419562f73"
+      "bytes": 2097,
+      "sha256": "50d2067bc62d8412a56cd281d8da7c91d07e4d25f1cf0220235740ac001542e7"
     },
     {
       "path": "README.md",
-      "bytes": 35992,
-      "sha256": "7d3c929be8a05bdb3e0556b86316a82733095118c05eaee849206449cca162a2"
+      "bytes": 36471,
+      "sha256": "72284d96df6ef194e309155cc62f74ed2ce2c672b3313439fa8fb7dbdc91e88d"
     },
     {
       "path": "REPOSITORY_CLEANUP_REPORT.md",
@@ -4135,8 +4135,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv",
-      "bytes": 21642,
-      "sha256": "703bd308f360a8e24a7eb3e4d5754fb5ad73a2e245cf2be41ac459e06ce5f7aa"
+      "bytes": 21757,
+      "sha256": "c38c08653a69744e8f96b40823715294f65269d5d423e553b7c7db1836901212"
     },
     {
       "path": "results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md",
@@ -4145,8 +4145,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md",
-      "bytes": 10054,
-      "sha256": "f72f2dd31b272dd78129935979923bdbb46b1fc14f32bedd93f4e8f7efa4c183"
+      "bytes": 10160,
+      "sha256": "6ee0e43c5ab0b1b91865e2ea9f6721dce9649e2356bdc48953074b3cce912bd1"
     },
     {
       "path": "results/final_evidence/dataset/data_dictionary.csv",
@@ -10555,8 +10555,8 @@
     },
     {
       "path": "scripts/final_evidence/smoke_reproduce.py",
-      "bytes": 5383,
-      "sha256": "76db5de894380a6c716842c5d64a3e801e27d8eb3e81f4787d47375fc6cc3213"
+      "bytes": 5609,
+      "sha256": "ff930240fcef4012f0490d59d78852f4df1384e96bdfd97c220127e039264405"
     },
     {
       "path": "scripts/final_evidence/stepwise_step1_baseline_recount.py",
