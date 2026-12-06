@@ -51,7 +51,12 @@ def _excluded(rel: str) -> bool:
 
 
 def main() -> int:
-    dirty = _git("status", "--porcelain", "--untracked-files=no").decode().strip()
+    # The manifest file itself is the output and may be modified; everything else must be committed.
+    dirty = (
+        _git("status", "--porcelain", "--untracked-files=no", "--", ".", f":(exclude){MAN_REL}")
+        .decode()
+        .strip()
+    )
     if dirty:
         print("REFUSE: tracked files have uncommitted changes; commit first.")
         print(dirty)
