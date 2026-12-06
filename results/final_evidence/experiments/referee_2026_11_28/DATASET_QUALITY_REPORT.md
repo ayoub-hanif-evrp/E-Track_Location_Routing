@@ -20,7 +20,7 @@ Forward/reverse OD distances differ (e.g. Casa–Agadir ~445.62 vs ~429.15 km). 
 
 ## HGV / facility access
 
-- Audit: `hgv_access_edge_audit.csv` + `reports/site_access_audit.csv`.
+- Audit: `results/final_evidence/tables/dataset/D-T_hgv_access_edge_audit.csv` + `reports/site_access_audit.csv`. (The per-experiment copy `hgv_access_edge_audit.csv` in this folder was a byte-identical duplicate and was removed.)
 - Dominant evidence class: **unknown_missing** tags.
 - **Missing tags ≠ legal HGV permission.**
 - Zero service-road edges in original facility-access construction; entrance/exit paths establish directed OSM topology only.

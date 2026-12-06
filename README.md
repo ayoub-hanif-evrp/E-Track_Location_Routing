@@ -494,7 +494,7 @@ Outputs:
 
 ```bash
 pytest -q tests/unit/test_multiroute_speed_and_grid.py tests/unit
-python scripts/run_multiroute_numerical_sensitivity.py
+# moved to archive/historical_scripts/ (not runnable from scripts/): python scripts/run_multiroute_numerical_sensitivity.py
 python scripts/run_multiroute_experiments.py
 python scripts/run_multiroute_placement.py
 ```
@@ -514,7 +514,7 @@ Outputs:
 pytest -q tests/unit/test_exact_arc_replay.py \
          tests/unit/test_terminal_energy_cost.py \
          tests/unit/test_placement_grid_robustness.py
-python scripts/run_task06b_placement_grid.py --quanta 10,5,2
+# moved to archive/historical_scripts/ (not runnable from scripts/): python scripts/run_task06b_placement_grid.py --quanta 10,5,2
 ```
 
 Outputs:
@@ -531,7 +531,7 @@ Outputs:
 
 ```bash
 pytest -q tests/unit/test_multi_vehicle_06c.py tests/unit
-python scripts/run_task06c_vehicle_comparison.py --quanta 10,5
+# moved to archive/historical_scripts/ (not runnable from scripts/): python scripts/run_task06c_vehicle_comparison.py --quanta 10,5
 ```
 
 Outputs:
@@ -553,7 +553,7 @@ Outputs:
 
 ```bash
 pytest -q tests/unit/test_task06d_gcm_integrity.py tests/unit
-python scripts/run_task06d_vehicle_comparison.py --quanta 10,5
+# moved to archive/historical_scripts/ (not runnable from scripts/): python scripts/run_task06d_vehicle_comparison.py --quanta 10,5
 ```
 
 Outputs:
@@ -573,7 +573,7 @@ Outputs:
 
 ```bash
 pytest -q tests/unit/test_task07a_demand_integrity.py tests/unit
-python scripts/run_task07a_benchmark.py
+# script is not in this repository: python scripts/run_task07a_benchmark.py
 ```
 
 Outputs:
@@ -594,8 +594,8 @@ Outputs:
 
 ```bash
 pytest -q tests/unit/test_task07b_physical_realism.py
-python scripts/run_task07b_physical_validation.py --stages all
-python scripts/write_task07b_reports.py
+# script is not in this repository: python scripts/run_task07b_physical_validation.py --stages all
+# script is not in this repository: python scripts/write_task07b_reports.py
 ```
 
 Outputs:
@@ -616,8 +616,8 @@ Outputs:
 
 ```bash
 pytest -q tests/unit/test_task07c_route_nesting.py
-python scripts/run_task07c_final_freeze.py --stages all --terrain dem
-python scripts/write_task07c_reports.py
+# script is not in this repository: python scripts/run_task07c_final_freeze.py --stages all --terrain dem
+# script is not in this repository: python scripts/write_task07c_reports.py
 ```
 
 Outputs:
@@ -638,8 +638,8 @@ Outputs:
 
 ```bash
 pytest -q tests/unit/test_task08_nesting_and_realism.py tests/unit/test_task07c_route_nesting.py
-python scripts/run_task08_final_validation.py --stages all
-python scripts/write_task08_reports.py
+# script is not in this repository: python scripts/run_task08_final_validation.py --stages all
+# script is not in this repository: python scripts/write_task08_reports.py
 ```
 
 Outputs:
@@ -660,8 +660,8 @@ Outputs:
 
 ```bash
 pytest -q -m "not integration"
-python scripts/run_final_heavy_vehicle_diagnosis.py
-python scripts/run_task08_final_validation.py --stages benchmark
+# script is not in this repository: python scripts/run_final_heavy_vehicle_diagnosis.py
+# script is not in this repository: python scripts/run_task08_final_validation.py --stages benchmark
 ```
 
 Outputs:
@@ -691,8 +691,8 @@ Before any PASS 2 northbound scenario rewiring:
 
 ```bash
 python scripts/fetch_multiroute_dem.py --od-ids agadir_casa --merge-meta --max-alts 4
-python scripts/run_pass2a_northbound_benchmark.py
-python scripts/run_pass2b_discretization_refinement.py
+# script is not in this repository: python scripts/run_pass2a_northbound_benchmark.py
+# script is not in this repository: python scripts/run_pass2b_discretization_refinement.py
 pytest -q -m "not integration"
 ```
 
