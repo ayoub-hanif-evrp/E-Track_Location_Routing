@@ -1,0 +1,18 @@
+{
+  "junit": "C:\\Users\\AYOUB\\AppData\\Local\\Temp\\junit_locked_integration.xml",
+  "policy": "tests/skip_policy.json",
+  "total_tests": 3,
+  "skipped": 0,
+  "allowlisted_skips": 0,
+  "unexpected_skips": [],
+  "allowlisted_not_occurring": [
+    "tests.unit.test_northbound_route_expansion_integrity::test_diagnostics_artifact_documents_q10_artifact_and_q5_nesting",
+    "tests.unit.test_northbound_route_expansion_integrity::test_charger_keys_stable_across_rebuild_sizes_in_artifact",
+    "tests.unit.test_northbound_route_expansion_integrity::test_summary_acceptance_mentions_q5_nesting",
+    "tests.unit.test_northbound_route_expansion_integrity::test_placement_bb_enum_agree_on_canonical_q5_when_present",
+    "tests.unit.test_northbound_speed_grade_correction::test_pass2b_change_fields_separate_coverage_from_sites",
+    "tests.unit.test_northbound_speed_grade_correction::test_revalidation_bb_enum_agree_when_placement_completed",
+    "tests.unit.test_northbound_speed_grade_correction::test_served_rows_have_consistent_replay_flags"
+  ],
+  "passed": true
+}

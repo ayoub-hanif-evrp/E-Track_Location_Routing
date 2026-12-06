@@ -1,0 +1,82 @@
+name: Full reproducibility (required)
+
+# Required job. It fails on: missing or mismatched pinned graph archive, any unallowlisted
+# skipped test (tests/skip_policy.json), any scientific validator failure, any smoke failure,
+# or any changed/missing file in the release manifest. Lightweight unit CI is in tests.yml.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-reproduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install locked dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-lock.txt
+          python -m pip install -e ".[dev,dem,extract]" --no-deps
+
+      - name: Restore pinned graph archive (SHA-256 verified before extraction)
+        env:
+          GRAPH_ARTIFACT_URL: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v1/multiroute_graph.zip
+        run: |
+          set -euo pipefail
+          # Exit 0 only if all pinned members are present with pinned SHA-256, or the archive
+          # verifies and restores. Missing release asset -> exit 2 -> job fails (no silent skip).
+          python scripts/final_evidence/restore_multiroute_graph.py \
+            --pin data/metadata/multiroute_graph_archive_pin.json \
+            --url "$GRAPH_ARTIFACT_URL"
+
+      - name: Verify graph members (no network)
+        run: python scripts/final_evidence/restore_multiroute_graph.py --check-only
+
+      - name: Unit tests (offline)
+        run: pytest -q -m "not integration" -rs --junitxml=junit-unit.xml
+
+      - name: Integration tests
+        run: pytest -q -m "integration" -rs --junitxml=junit-integration.xml
+
+      - name: Mandatory-skip policy
+        run: |
+          set -euo pipefail
+          python scripts/final_evidence/check_test_skips.py junit-unit.xml --json skip-unit.json
+          python scripts/final_evidence/check_test_skips.py junit-integration.xml --json skip-integration.json
+
+      - name: Adversarial validator and restore tests
+        run: pytest -q tests/unit/test_final_validators_negative.py tests/unit/test_multiroute_graph_restore.py -p no:cacheprovider
+
+      - name: Scientific validators (read-only)
+        run: python scripts/final_evidence/validate_final_evidence.py --json validator-report.json
+
+      - name: One-command smoke reproduction
+        run: python scripts/final_evidence/smoke_reproduce.py
+
+      - name: Release manifest verification (read-only, must not regenerate)
+        run: python scripts/final_evidence/verify_release_manifest.py
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-reproduction-reports
+          path: |
+            junit-*.xml
+            skip-*.json
+            validator-report.json
+          if-no-files-found: warn

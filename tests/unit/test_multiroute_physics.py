@@ -368,10 +368,12 @@ def test_contract_od_path_union_compact():
     from morocco_etruck.optimization.multiroute_physics import contract_od_path_union
     from morocco_etruck.road_network import load_graph_from_csv
 
-    nodes = ROOT / "data/processed/multiroute/nodes.csv"
-    edges = ROOT / "data/processed/multiroute/edges.csv"
-    paths = ROOT / "data/processed/multiroute/path_alternatives.csv"
-    if not nodes.exists():
+    # Same resolution as multiroute_adapter: nodes.csv/edges.csv if present, else road_nodes/road_edges.
+    base = ROOT / "data/processed/multiroute"
+    nodes = base / "nodes.csv" if (base / "nodes.csv").exists() else base / "road_nodes.csv"
+    edges = base / "edges.csv" if (base / "edges.csv").exists() else base / "road_edges.csv"
+    paths = base / "path_alternatives.csv"
+    if not (nodes.exists() and edges.exists()):
         pytest.skip("multiroute artifacts missing")
     G = load_graph_from_csv(nodes, edges)
     rows = pd.read_csv(paths).to_dict(orient="records")

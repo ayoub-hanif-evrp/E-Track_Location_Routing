@@ -1,0 +1,48 @@
+{
+  "policy_id": "step10-skip-policy-v1",
+  "rule": "The full-reproduction job fails on ANY skipped test whose junit key is not listed in allowed_skips. Allowlist entries must match exactly; a listed skip that no longer occurs is reported but does not fail.",
+  "allowed_skips": [
+    {
+      "key": "tests.unit.test_northbound_route_expansion_integrity::test_diagnostics_artifact_documents_q10_artifact_and_q5_nesting",
+      "category": "generator_absent",
+      "reason": "Skips when results/northbound_route_expansion_diagnostics.csv is missing. That artifact and its generator (README PASS 2: scripts/run_pass2a_northbound_benchmark.py) are not in the repository.",
+      "disposition": "Not reproducible from this repository. PASS 2 northbound claims are historical until the generator is restored."
+    },
+    {
+      "key": "tests.unit.test_northbound_route_expansion_integrity::test_charger_keys_stable_across_rebuild_sizes_in_artifact",
+      "category": "generator_absent",
+      "reason": "Same missing artifact as above.",
+      "disposition": "Same as above."
+    },
+    {
+      "key": "tests.unit.test_northbound_route_expansion_integrity::test_summary_acceptance_mentions_q5_nesting",
+      "category": "generator_absent",
+      "reason": "results/northbound_route_expansion_summary.json is missing; its generator is not in the repository.",
+      "disposition": "Same as above."
+    },
+    {
+      "key": "tests.unit.test_northbound_route_expansion_integrity::test_placement_bb_enum_agree_on_canonical_q5_when_present",
+      "category": "generator_absent",
+      "reason": "Same missing diagnostics artifact.",
+      "disposition": "Same as above."
+    },
+    {
+      "key": "tests.unit.test_northbound_speed_grade_correction::test_pass2b_change_fields_separate_coverage_from_sites",
+      "category": "generator_absent",
+      "reason": "results/pass2_refinement_change_fields.json is missing; PASS 2B refinement generator (scripts/run_pass2b_discretization_refinement.py per README) is not in the repository.",
+      "disposition": "Same as above."
+    },
+    {
+      "key": "tests.unit.test_northbound_speed_grade_correction::test_revalidation_bb_enum_agree_when_placement_completed",
+      "category": "generator_absent",
+      "reason": "results/northbound_revalidated_placement.csv is missing; generator not in the repository.",
+      "disposition": "Same as above."
+    },
+    {
+      "key": "tests.unit.test_northbound_speed_grade_correction::test_served_rows_have_consistent_replay_flags",
+      "category": "generator_absent",
+      "reason": "Same missing revalidation CSV.",
+      "disposition": "Same as above."
+    }
+  ]
+}

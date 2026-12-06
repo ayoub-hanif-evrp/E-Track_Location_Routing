@@ -1,0 +1,82 @@
+{
+  "root": "C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\E-Track_Location_Routing",
+  "n_checks": 15,
+  "n_failed": 0,
+  "checks": [
+    {
+      "id": "V01_panel_recount_vs_baseline",
+      "passed": true,
+      "detail": "got={'n_rows': 224, 'n_distinct_physical_keys': 136, 'n_served_rows': 166, 'n_distinct_served_keys': 97, 'n_restricted_infeasible_rows': 58, 'n_distinct_infeasible_keys': 39}; mismatches={}"
+    },
+    {
+      "id": "V02_served_audit_flags_true",
+      "passed": true,
+      "detail": "failures={'discrete_replay_valid': 0, 'physical_replay_valid': 0, 'audit_ok': 0, 'schedule_valid': 0, 'daily_driving_ok': 0, 'hos_ok': 0}; absent_columns=[]"
+    },
+    {
+      "id": "V03_hos_state_present",
+      "passed": true,
+      "detail": "absent=[]"
+    },
+    {
+      "id": "V04_served_keys_equal_certified_keys",
+      "passed": true,
+      "detail": "served=97 certified=97 only_served=0 only_cert=0"
+    },
+    {
+      "id": "V05_certify_summary_consistent",
+      "passed": true,
+      "detail": "summary.n_cert_pass=97 distinct_served=97"
+    },
+    {
+      "id": "V06_trace_digest_and_min_soc",
+      "passed": true,
+      "detail": "checked=97 failures=[]"
+    },
+    {
+      "id": "V07_served_min_soc_at_or_above_reserve",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "id": "V08_margin_pp_equals_100x_fraction",
+      "passed": true,
+      "detail": "served_rows=166 max_abs_err=1.0658141036401503e-14"
+    },
+    {
+      "id": "V09_margin_kwh_equals_fraction_x_usable",
+      "passed": true,
+      "detail": "max_abs_err=6.039613253960852e-14"
+    },
+    {
+      "id": "V10_unserved_margin_not_zero_placeholder",
+      "passed": true,
+      "detail": "unserved_rows=58 non_nan=0"
+    },
+    {
+      "id": "V11_skipped_energy_not_infeasible",
+      "passed": true,
+      "detail": "skipped_rows_with_energy_cert=0 exclusion_energy_mechanisms=0 [info: legacy energy_feasible=False on SKIPPED rows in R-T37 = 224, not used for claims]"
+    },
+    {
+      "id": "V12_nesting_regressions_zero",
+      "passed": true,
+      "detail": "rows=0"
+    },
+    {
+      "id": "V13_served_trace_paths_exist",
+      "passed": true,
+      "detail": "absent=0"
+    },
+    {
+      "id": "V15_single_protocol_across_panel",
+      "passed": true,
+      "detail": "mixed_columns={} absent=[]"
+    },
+    {
+      "id": "V14_catalog_figures_present_and_hash_fresh",
+      "passed": true,
+      "detail": "entries=19 missing=[] stale=[]"
+    }
+  ]
+}

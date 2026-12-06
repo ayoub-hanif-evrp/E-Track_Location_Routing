@@ -40,5 +40,6 @@ where = ["src"]
 testpaths = ["tests"]
 markers = [
   "integration: tests that require built pilot artifacts or network downloads",
+  "slow: long-running tests (registered in Step 10 to remove unknown-mark warnings; not used to deselect by default)",
 ]
 filterwarnings = ["ignore::DeprecationWarning"]

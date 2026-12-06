@@ -1,0 +1,35 @@
+{
+  "artifact_id": "multiroute-graph-v1",
+  "archive_name": "multiroute_graph.zip",
+  "archive_sha256": "14ab1665133bef94cd6a8fee21248362c072255263d1c17fb45d7ab2dff5b05f",
+  "archive_bytes": 22792413,
+  "members": [
+    {
+      "name": "build_manifest.json",
+      "sha256": "1b20d4c33078d95fc8b277657122d22724fb67ad78cf7510581bce131b4cd817",
+      "bytes": 4685,
+      "data_rows": null
+    },
+    {
+      "name": "road_edges.csv",
+      "sha256": "ef59dab966bc1f4751bddb8d972c2ec795d6425123d89a4144ab97f3218b17f9",
+      "bytes": 74899010,
+      "data_rows": 397255
+    },
+    {
+      "name": "road_nodes.csv",
+      "sha256": "daa1b99a3564f4402d7f720ff23eca1bd165197d4ab0b0ec17596a5ab8498ec6",
+      "bytes": 19528005,
+      "data_rows": 391653
+    }
+  ],
+  "member_dir": "data/processed/multiroute",
+  "release_asset_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v1/multiroute_graph.zip",
+  "licence": "Derived from OpenStreetMap (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). Derived graph inherits ODbL obligations.",
+  "osm_source": {
+    "snapshot": "morocco-261106",
+    "raw_pbf_present_in_workspace": false,
+    "source_build_manifest": "data/processed/multiroute/build_manifest.json"
+  },
+  "restore_command": "python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --url <release-asset-url>"
+}

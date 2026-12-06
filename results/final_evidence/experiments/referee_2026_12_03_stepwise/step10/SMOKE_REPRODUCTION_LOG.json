@@ -1,0 +1,37 @@
+{
+  "script": "scripts/final_evidence/smoke_reproduce.py",
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "networkx": "3.7"
+  },
+  "items": [
+    {
+      "item": "hos_oracle_step2",
+      "command": "C:\\Users\\AYOUB\\AppData\\Local\\Temp\\e10_lock_venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider tests/unit/test_stepwise_step2_hos_reference.py",
+      "returncode": 0,
+      "summary": "46 passed in 1.24s",
+      "seconds": 2.24,
+      "passed": true
+    },
+    {
+      "item": "representative_case",
+      "case_id": "eactros_600|casa_marrakech|0.5|I1",
+      "trace_path": "results/final_evidence/experiments/referee_2026_11_29/traces/p3_eactros_600_casa_marrakech_s50_I1_1f08c012d72c.json",
+      "protocol": "prepare_mission(q=2, 2-min, stored terrain, cool, soc_min=0.1); continuous_replay_multiroute",
+      "replay_min_soc": 0.11464569910406289,
+      "panel_min_soc": 0.1146456991040628,
+      "abs_diff": 8.326672684688674e-17,
+      "checks": {
+        "trace_digest_matches_certification": true,
+        "replay_ok": true,
+        "replay_min_soc_matches_panel": true
+      },
+      "seconds": 132.5,
+      "passed": true
+    }
+  ],
+  "passed": true
+}
