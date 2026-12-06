@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "8f398a72f53faa204736f76c92939409e32c2b40",
+  "generated_from_commit": "4b54ac9e49400e7d08326acda8d3bfd677f48f20",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 36471,
-      "sha256": "72284d96df6ef194e309155cc62f74ed2ce2c672b3313439fa8fb7dbdc91e88d"
+      "bytes": 37311,
+      "sha256": "69336947b31af8f3dbfb9800a7965e0710d557b00ba2ed69e64af5aac3bb6a83"
     },
     {
       "path": "REPOSITORY_CLEANUP_REPORT.md",
@@ -4135,18 +4135,18 @@
     },
     {
       "path": "results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv",
-      "bytes": 21757,
-      "sha256": "c38c08653a69744e8f96b40823715294f65269d5d423e553b7c7db1836901212"
+      "bytes": 21862,
+      "sha256": "afb1274fc4162ea802c9ff4bd5fd22666e42f92ca65b6214083642a8510937a0"
     },
     {
       "path": "results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md",
-      "bytes": 5095,
-      "sha256": "70bc8cf65ba7d188580e199cbe6586c6bd1505dd3a564130a95a385fb26e6951"
+      "bytes": 5113,
+      "sha256": "4be67bf3a3eaebb6a2826e74d48df8898ad1b3bd3767f8c2420bd97a81378244"
     },
     {
       "path": "results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md",
-      "bytes": 10160,
-      "sha256": "6ee0e43c5ab0b1b91865e2ea9f6721dce9649e2356bdc48953074b3cce912bd1"
+      "bytes": 10398,
+      "sha256": "56ab629c0b29ecd4d405df354efef85be7876ecdee1d43730013f5fa8921a1e8"
     },
     {
       "path": "results/final_evidence/dataset/data_dictionary.csv",
