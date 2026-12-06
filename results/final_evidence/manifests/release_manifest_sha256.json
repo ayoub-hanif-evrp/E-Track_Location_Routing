@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "4b54ac9e49400e7d08326acda8d3bfd677f48f20",
+  "generated_from_commit": "79000bb0d4663dff7b3c0356f321ccdaf6f8ec73",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2295,
+  "n_artifacts": 2292,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 37311,
-      "sha256": "69336947b31af8f3dbfb9800a7965e0710d557b00ba2ed69e64af5aac3bb6a83"
+      "bytes": 37983,
+      "sha256": "8693754511b9cb710d55a7bf1a1eec135d12a8ff1b28164e9d6e077dfc2477a4"
     },
     {
       "path": "REPOSITORY_CLEANUP_REPORT.md",
@@ -4605,8 +4605,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_11_28/DATASET_QUALITY_REPORT.md",
-      "bytes": 2314,
-      "sha256": "c795b020be7fc9c4cd74f2494a25917666e528bbcaec7e7a434255b7421e5bfa"
+      "bytes": 2473,
+      "sha256": "f8fa6a603949d6d7c979b4680ffe50e453729e9f28a25f6fa941377d576fa733"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_11_28/EXPERIMENT_INVENTORY.md",
@@ -4737,11 +4737,6 @@
       "path": "results/final_evidence/experiments/referee_2026_11_28/freight_context_od_payload.csv",
       "bytes": 770,
       "sha256": "4b31897c4fac601712b1668fa7f71504a0a7d498618343e7a3536365162bc8aa"
-    },
-    {
-      "path": "results/final_evidence/experiments/referee_2026_11_28/hgv_access_edge_audit.csv",
-      "bytes": 22370018,
-      "sha256": "d8739a5c652c5ebe4537f0c316152a668d476813fe240bbafacd576246f15ea6"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_11_28/joint_adverse_uncertainty.csv",
@@ -10224,11 +10219,6 @@
       "sha256": "da54997043e12fcf21cc4df07683d091f771baf26168e1ebd179dd477c0c9d7b"
     },
     {
-      "path": "scripts/final_evidence/lf_normalize_status.py",
-      "bytes": 1035,
-      "sha256": "5a1f0cbbe7c137033b4415e9cdad7190afc92f0338d078e54c9cdbf8b5392cb7"
-    },
-    {
       "path": "scripts/final_evidence/lf_normalize_tree.py",
       "bytes": 1085,
       "sha256": "3f2f7ba222debec04a7975a365ab340070b438d191c0202263a0049d8c4be2b9"
@@ -10237,11 +10227,6 @@
       "path": "scripts/final_evidence/normalize_lf_and_hash_notes.md",
       "bytes": 740,
       "sha256": "cbfa94ce5e45ec2e72c877810ef318c7c6a76e23585e4c51b665a429a1230979"
-    },
-    {
-      "path": "scripts/final_evidence/normalize_scientific_lf.py",
-      "bytes": 1131,
-      "sha256": "7b18a8e3b71943f5bded4149b82fc8c2ec333091e7e7ad1be355048621023918"
     },
     {
       "path": "scripts/final_evidence/plot_casa_marrakech_terrain_triptych.py",
