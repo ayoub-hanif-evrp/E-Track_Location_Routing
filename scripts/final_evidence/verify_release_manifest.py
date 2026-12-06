@@ -42,16 +42,31 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _git_blob(rel: str) -> bytes | None:
+def _git_blobs(rels: list[str]) -> dict[str, bytes | None]:
+    """Committed blob bytes at HEAD for each path, read in one `git cat-file --batch` call."""
+    req = "".join(f"HEAD:{r}\n" for r in rels).encode("utf-8")
     try:
         out = subprocess.run(
-            ["git", "-C", str(ROOT), "cat-file", "blob", f"HEAD:{rel}"],
+            ["git", "-C", str(ROOT), "cat-file", "--batch"],
             check=True,
             capture_output=True,
-        )
-        return out.stdout
+            input=req,
+        ).stdout
     except (subprocess.CalledProcessError, FileNotFoundError):
-        return None
+        return {r: None for r in rels}
+    result: dict[str, bytes | None] = {}
+    pos = 0
+    for rel in rels:
+        eol = out.index(b"\n", pos)
+        header = out[pos:eol].split()
+        if len(header) < 3 or header[1] != b"blob":
+            result[rel] = None
+            pos = eol + 1
+            continue
+        size = int(header[2])
+        result[rel] = out[eol + 1 : eol + 1 + size]
+        pos = eol + 1 + size + 1
+    return result
 
 
 def verify(man: dict, use_git: bool) -> dict:
@@ -60,6 +75,7 @@ def verify(man: dict, use_git: bool) -> dict:
     if any(a.get("path") == MAN_REL for a in arts):
         fails.append({"path": MAN_REL, "reason": "manifest_included_in_self"})
     seen: set[str] = set()
+    blobs = _git_blobs([a.get("path", "") for a in arts]) if use_git else {}
     for a in arts:
         rel = a.get("path")
         if rel in seen:
@@ -78,7 +94,7 @@ def verify(man: dict, use_git: bool) -> dict:
                 {"path": rel, "reason": "hash_mismatch", "expected": a.get("sha256"), "actual": actual}
             )
         if use_git:
-            blob = _git_blob(rel)
+            blob = blobs.get(rel)
             if blob is None:
                 fails.append({"path": rel, "reason": "not_in_HEAD_tree"})
             elif _sha256_bytes(blob) != a.get("sha256") or len(blob) != a.get("bytes"):
