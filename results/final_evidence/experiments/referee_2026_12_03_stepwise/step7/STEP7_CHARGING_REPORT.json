@@ -1,0 +1,14 @@
+{
+  "constant_vs_taper": "R-T23b continuous offline minutes authoritative for identical SOC windows",
+  "oem_20_80_envelope": "Reference-time envelope constraint; NOT labeled measured OEM curve",
+  "derate_085": "R-T36 Casa-Agadir nominal vs 0.85 derate preserved; no new solves",
+  "missing_in_main_protocol": [
+    "queue",
+    "power-sharing",
+    "conditioning",
+    "grid sizing",
+    "verified interoperability"
+  ],
+  "queue_dwell_case": "conditional_not_required_for_central_conclusions",
+  "new_opt_cells": 0
+}

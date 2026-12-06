@@ -1,0 +1,44 @@
+{
+  "national_representativeness_claim": false,
+  "directed_length_vs_centerline": "Keep separate; directed motorway+link km != ADM route-km",
+  "hgv_audit": {
+    "rows": 58157,
+    "columns": [
+      "u",
+      "v",
+      "edge_key",
+      "osm_way_id",
+      "length_m",
+      "highway",
+      "oneway",
+      "maxspeed_raw",
+      "maxspeed_kmh",
+      "access",
+      "hgv_tag",
+      "goods_tag",
+      "hgv_access",
+      "name",
+      "ref",
+      "bearing_deg",
+      "geometry_wkt",
+      "crs_epsg",
+      "hgv_evidence_class",
+      "legal_access_inferred_from_missing_tags"
+    ],
+    "path": "results/final_evidence/tables/dataset/D-T_hgv_access_edge_audit.csv",
+    "interpretation": "Absence of restriction tag != legal confirmation; unknown/conflicting retained",
+    "length_col": "length_m",
+    "total_length": 3964250.2152543394
+  },
+  "confirmed_only_sensitivity": "not_run_no_verified_candidate",
+  "mission_scope": {
+    "one_constructed_directional_od": true,
+    "departure_soc_assumed": true,
+    "full_depot_pickup_loading_return_tour": false,
+    "weekly_or_fleet_coupling": false,
+    "investment_recommendation": false
+  },
+  "od_cargo_rows": 3,
+  "payload_5p3t": "scenario_assumption_not_typical_national_traffic",
+  "new_opt_cells": 0
+}

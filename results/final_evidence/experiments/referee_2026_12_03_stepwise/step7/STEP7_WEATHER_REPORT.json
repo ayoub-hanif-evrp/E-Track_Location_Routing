@@ -1,0 +1,38 @@
+{
+  "primary_baseline": "cool pilot weather + stored terrain (NOT expanded hourly protocol)",
+  "expanded_era5_dates": [
+    "2025-01-15",
+    "2025-07-15"
+  ],
+  "timezone_note": "Open-Meteo ERA5 timestamps treated as UTC in raw JSON",
+  "assignment_audit_rows": 12,
+  "hourly_raw_available": true,
+  "hourly_mission_reopt": "not_executed_requires_time_dependent_energy_tables",
+  "hourly_disposition": "fixed historical hourly inputs audited vs daily mean; no synthetic-as-historical",
+  "predeclared_selections": [
+    {
+      "label": "hot_afternoon",
+      "date": "2025-07-15",
+      "hours_utc": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "label": "cool_morning",
+      "date": "2025-01-15",
+      "hours_utc": [
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "northern_and_agadir_scope": "assignment stats cover casa_tangier/fes_rabat and casa_agadir",
+  "two_dates_limitation": "cannot prove seasonal reliability",
+  "new_opt_cells": 0,
+  "reuse_R-T39": true
+}

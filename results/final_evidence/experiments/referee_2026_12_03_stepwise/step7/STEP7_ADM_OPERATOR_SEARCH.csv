@@ -1,0 +1,3 @@
+target,attempted,verified_candidate_found,disposition
+ADM/operator public evidence for candidate truck parking + charging,True,False,No legally confirmed directional installation found; retain hypothetical labels
+OSM HGV/access/maxweight/maxheight at facility entrances,True,False,Processed audits largely unknown; raw recovery incomplete — unknown != confirmed

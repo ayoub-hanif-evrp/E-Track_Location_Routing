@@ -1,0 +1,11 @@
+case_id,family,vehicle_key,od_id,soc_frac,installed,control,note,cruise_kmh
+S7-CF-01,battery_cf_equal_controls,volvo_475,casa_marrakech,0.8,,baseline_equal_payload_gross,Volvo 475 baseline; mass-fixed pair for CF,
+S7-CF-02,battery_cf_equal_controls,volvo_usable600_cf,casa_marrakech,0.8,,equal_soc_frac_non_oem,Hypothetical 600 usable at equal SOC fraction; not OEM,
+S7-CF-03,battery_cf_equal_controls,volvo_usable600_cf,casa_marrakech,0.633333,,equal_absolute_init_kwh,init=380 kWh matches Volvo@0.8*475; dispatchable differs under 10% reserve,
+S7-CF-04,battery_cf_equal_controls,volvo_475,casa_agadir,0.8,y_benguerir_ca,baseline_equal_payload_gross,Demanding Agadir corridor; Benguerir installed,
+S7-CF-05,battery_cf_equal_controls,volvo_usable600_cf,casa_agadir,0.8,y_benguerir_ca,equal_soc_frac_non_oem,Hypothetical pack; equal SOC fraction,
+S7-CF-06,battery_cf_equal_controls,volvo_usable600_cf,casa_agadir,0.633333,y_benguerir_ca,equal_absolute_init_kwh,Equal absolute init kWh on Agadir corridor,
+S7-SP-01,speed_policy_cruise,eactros_600,casa_marrakech,0.8,,cruise_70,Segment policy + power/HOS recomputed; no illegal constant overspeed,70.0
+S7-SP-02,speed_policy_cruise,eactros_600,casa_marrakech,0.8,,cruise_90,Upper bound where road/power allow via speed_patch,90.0
+S7-SP-03,speed_policy_cruise,eactros_600,casa_agadir,0.8,y_benguerir_ca,cruise_70,Agadir corridor; Step5 peak-power exposure context,70.0
+S7-SP-04,speed_policy_cruise,eactros_600,casa_agadir,0.8,y_benguerir_ca,cruise_90,Agadir corridor upper cruise,90.0

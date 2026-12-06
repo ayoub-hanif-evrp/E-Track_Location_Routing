@@ -1,0 +1,10 @@
+{
+  "matched_field_data_found": false,
+  "calibration_claim": false,
+  "n_searches": 5,
+  "daimler_103_reconciled": true,
+  "artifacts": {
+    "search_log": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_EXTERNAL_SEARCH_LOG.csv",
+    "plausibility": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_BENCHMARK_PLAUSIBILITY.csv"
+  }
+}

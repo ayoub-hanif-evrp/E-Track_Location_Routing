@@ -1,0 +1,4 @@
+benchmark_id,value_kwh_per_km,gcm_t,conditions,range_note,comparable_to_primary_panel,noncomparability_reasons,use_class
+daimler_eactros600_tour_2024,1.03,40.0,European Testing Tour 2024; near-series prototype; mixed highways,0.85–1.40 kWh/km reported band,False,GCM 40t vs ~25t research; no refrigerated tomato duty; Europe vs Morocco DEM/weather; not matched SOC/speed policy,order_of_magnitude_plausibility
+literature_band_1.11_1.14,1.125,,Cited HD BEV averages in secondary literature (heterogeneous tests),1.11–1.14 kWh/km band,False,Exact test mass/route/weather/SOC often unspecified; not used as calibration target,context_only_not_calibration
+internal_energy_balance,,25.0,Model internal conservation audit on served keys,n/a,True,Internal verification ≠ field validation,internal_verification_only

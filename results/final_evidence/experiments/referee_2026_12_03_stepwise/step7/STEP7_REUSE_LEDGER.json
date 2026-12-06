@@ -1,0 +1,47 @@
+{
+  "S7-01_provenance_base": [
+    "tables/results/R-T15_parameter_provenance.csv",
+    "tables/results/R-T30_parameter_provenance.csv",
+    "configs/vehicles/eactros_600.yaml",
+    "configs/vehicles/volvo_fh_electric_4x2_540kwh.yaml"
+  ],
+  "S7-02_benchmarks": [
+    "tables/results/R-T16_external_benchmarks.csv",
+    "experiments/referee_2026_11_28/P2_1_external_benchmark_notes.md"
+  ],
+  "S7-03_m4_and_prior_cf": [
+    "tables/results/R-T41_vehicle_physics_sensitivity.csv",
+    "tables/results/R-T21_volvo_battery_capacity_counterfactual.csv",
+    "configs/vehicles/_counterfactual_volvo_usable600.yaml",
+    "step5/AGADIR_TERRAIN_STEP5_COMPLETION_REPORT.json"
+  ],
+  "S7-04_charging": [
+    "tables/results/R-T23_constant_vs_taper_charging.csv",
+    "tables/results/R-T23b_charging_identical_soc_interval.csv",
+    "tables/results/R-T36_charge_envelope_derate.csv"
+  ],
+  "S7-05_thermal": [
+    "tables/results/R-T43_corrected_hot_respiration.csv",
+    "tables/results/R-T17_refrigeration_on_off.csv",
+    "src/morocco_etruck/energy/refrigeration.py"
+  ],
+  "S7-06_weather": [
+    "tables/results/R-T39_weather_expanded_comparison.csv",
+    "experiments/referee_2026_11_29/m1_weather_assignment_stats.csv",
+    "experiments/referee_2026_11_29/weather_raw_expanded/"
+  ],
+  "S7-08_access": [
+    "tables/dataset/D-T_graph_count_inventory.csv",
+    "tables/dataset/D-T_hgv_access_edge_audit.csv",
+    "tables/results/R-T32_freight_context_od_payload.csv",
+    "tables/results/R-T10_od_candidate_accessibility_matrix.csv"
+  ],
+  "new_opt_cells_predeclared": 10,
+  "budget_cap": 30,
+  "deferred_optional": {
+    "combined_physics_stress_le4": "skipped; M4 + Step5 power diagnostics reused",
+    "charging_new_casa_agadir": "skipped; R-T23/23b/R-T36 cover claims",
+    "hourly_reopt": "deferred; hourly fixed-input audit without solver redesign",
+    "confirmed_only_access_sensitivity": "conditional; no verified candidate"
+  }
+}

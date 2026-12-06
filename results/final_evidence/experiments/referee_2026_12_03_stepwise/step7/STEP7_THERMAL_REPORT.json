@@ -1,0 +1,20 @@
+{
+  "ucdavis_midpoint_w_5p3t": 234.8415,
+  "ucdavis_midpoint_w_10t": 443.0972,
+  "ucdavis_midpoint_w_15t": 664.6458,
+  "conversion": "Q_W = r * 122 * m_t * 4184 / 86400",
+  "n_isolation_pairs": 1,
+  "missing_processes": [
+    "solar",
+    "infiltration/doors",
+    "pull-down",
+    "humidity",
+    "defrost/cycling",
+    "heating",
+    "fan loads",
+    "unverified tractor-to-TRU supply",
+    "temperature compliance without thermal state"
+  ],
+  "new_opt_cells": 0,
+  "reuse": "R-T43 hot_tx_on vs hot_tx_resp"
+}

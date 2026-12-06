@@ -1,0 +1,19 @@
+rate_ml_co2_per_kg_h,payload_t,heat_load_w,ambient_c_illustrative,ambient_tag,cop,electric_load_w,setpoint_c,note
+7.0,5.3,219.1854,15.0,coolish_15C,2.56,85.6193,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.0,5.3,219.1854,30.0,hotish_30C,1.96,111.8293,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.0,10.0,413.5574,15.0,coolish_15C,2.56,161.5459,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.0,10.0,413.5574,30.0,hotish_30C,1.96,210.9987,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.0,15.0,620.3361,15.0,coolish_15C,2.56,242.3188,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.0,15.0,620.3361,30.0,hotish_30C,1.96,316.498,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.5,5.3,234.8415,15.0,coolish_15C,2.56,91.735,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.5,5.3,234.8415,30.0,hotish_30C,1.96,119.8171,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.5,10.0,443.0972,15.0,coolish_15C,2.56,173.0849,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.5,10.0,443.0972,30.0,hotish_30C,1.96,226.07,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.5,15.0,664.6458,15.0,coolish_15C,2.56,259.6273,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+7.5,15.0,664.6458,30.0,hotish_30C,1.96,339.105,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+8.0,5.3,250.4976,15.0,coolish_15C,2.56,97.8506,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+8.0,5.3,250.4976,30.0,hotish_30C,1.96,127.8049,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+8.0,10.0,472.637,15.0,coolish_15C,2.56,184.6238,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+8.0,10.0,472.637,30.0,hotish_30C,1.96,241.1413,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+8.0,15.0,708.9556,15.0,coolish_15C,2.56,276.9358,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal
+8.0,15.0,708.9556,30.0,hotish_30C,1.96,361.712,9.0,Heat≠electric; midpoint 7.5@5.3t = 234.84 W thermal

@@ -1,0 +1,13 @@
+{
+  "n_new_opt_cells": 10,
+  "budget_cap": 30,
+  "within_budget": true,
+  "families": {
+    "battery_cf_equal_controls": 6,
+    "speed_policy_cruise": 4
+  },
+  "artifacts": {
+    "inventory_csv": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_NEW_OPT_INVENTORY.csv",
+    "reuse_ledger": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_REUSE_LEDGER.json"
+  }
+}

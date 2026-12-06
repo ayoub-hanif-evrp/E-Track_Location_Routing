@@ -1,0 +1,7 @@
+vehicle_key,od_id,soc_frac,charge_power_derate,envelope_tag,status,operationally_served,min_soc,charge_min_phys,wait_min_phys,objective,source
+eactros_600,casa_agadir,0.5,,nominal,OPTIMAL,True,0.118226345997014,64.0,0.0,51682,R-T36
+eactros_600,casa_agadir,0.5,0.85,conservative_085,OPTIMAL,True,0.1174955284778058,74.0,0.0,51682,R-T36
+eactros_600,casa_agadir,0.8,,nominal,OPTIMAL,True,0.1195615399088536,30.0,16.0,47902,R-T36
+eactros_600,casa_agadir,0.8,0.85,conservative_085,OPTIMAL,True,0.1195541440173786,36.0,10.0,47902,R-T36
+volvo_475,casa_agadir,0.8,,nominal,OPTIMAL,True,0.1268489099433443,54.0,0.0,49842,R-T36
+volvo_475,casa_agadir,0.8,0.85,conservative_085,OPTIMAL,True,0.1261103996081443,62.0,0.0,49842,R-T36

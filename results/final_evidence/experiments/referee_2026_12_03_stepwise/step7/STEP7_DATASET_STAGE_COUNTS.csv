@@ -1,0 +1,18 @@
+stage,nodes,directed_edges,source,note
+motorway_reference_prompt,58002.0,58157.0,prompt_7.4_stated,
+expanded_pre_prune_prompt,391885.0,397493.0,prompt_7.4_stated,
+expanded_post_prune_inventory,391653.0,397255.0,D-T_graph_count_inventory,
+reduced_decision_graph,198.0,293.0,D-T_graph_count_inventory,
+od_paths,,,D-T_graph_count_inventory,18 directional ODs / 36 paths; 14 headline; 4 Oujda-related excluded (connectivity/scope)
+service_areas_candidates,,,D-T_graph_count_inventory,19 initial service-area records; 11 entrance+exit matches; 9 retained directional candidates
+inventory::expanded_nodes,391653.0,,D-T_graph_count_inventory,original expanded network nodes (reference)
+inventory::expanded_directed_edges,,397255.0,D-T_graph_count_inventory,original expanded directed edges
+inventory::reduced_nodes,198.0,,D-T_graph_count_inventory,optimization decision graph nodes
+inventory::reduced_arcs,,293.0,D-T_graph_count_inventory,optimization decision graph arcs
+inventory::paths_in_union,,,D-T_graph_count_inventory,path alternatives in multiroute union
+inventory::ods,,,D-T_graph_count_inventory,OD pairs in inventory (headline subset used)
+inventory::headline_ods,,,D-T_graph_count_inventory,primary experimental ODs
+inventory::initial_service_areas,,,D-T_graph_count_inventory,initial service-area listing
+inventory::matched_service_areas,,,D-T_graph_count_inventory,OSM-matched service areas
+inventory::directional_candidates,,,D-T_graph_count_inventory,directional charger candidates
+inventory::directed_motorway_link_km,,,D-T_graph_count_inventory,directed carriageway+link km — NOT ADM route-km (~1800) and NOT centerline

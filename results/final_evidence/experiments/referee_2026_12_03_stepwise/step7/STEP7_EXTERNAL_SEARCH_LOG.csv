@@ -1,0 +1,6 @@
+query_family,attempted,matched_5p3t_refrig_morocco_dem,url_or_ref,disposition
+NACFE Run on Less Electric Depot,True,False,https://nacfe.org/research/run-on-less/,public fleet demos exist; duty/mass/route/weather not matched to 5.3t refrigerated Moroccan DEM missions
+ICCT heavy-duty BEV consumption analyses,True,False,https://theicct.org/,aggregate/regional analyses; not trip-matched telemetry for our OD/payload/weather
+OEM eActros 600 European Testing Tour 2024,True,False,https://www.daimlertruck.com/en/newsroom/events/2024/eactros-600-european-testing-tour-2024,1.03 kWh/km average at ~40 t GCM; order-of-magnitude only
+Matched TRU electrical/thermal field logs (tomato 9C),True,False,"Bank et al. trailer work (benchmark standard, not validation)",No matched TRU logs acquired; retain engineering TRU model + limitations
+Moroccan public freight/cold-chain OD payload observations,True,False,public aggregate statistics search,No matched OD-demand microdata; 5.3t remains scenario assumption not typical traffic
