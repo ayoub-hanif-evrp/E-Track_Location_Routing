@@ -1,0 +1,31 @@
+{
+  "n_baseline_panel_rows": 224,
+  "n_distinct_infra_tagged_keys_baseline_136": 136,
+  "n_distinct_installed_deduped_physical_keys": 50,
+  "n_primary_physical_keys_installed_deduped": 20,
+  "n_primary_reopt_cells": 40,
+  "n_expansion_reopt_cells": 12,
+  "n_fixed_itinerary_replays": 18,
+  "exposed_ods": [
+    "agadir_casa",
+    "agadir_marrakech",
+    "casa_agadir",
+    "marrakech_agadir"
+  ],
+  "expansion_triggers": {
+    "rule": "OD exposes Step5 failing/parent arcs in a served stored itinerary",
+    "triggered_ods": [
+      "agadir_marrakech",
+      "marrakech_agadir"
+    ],
+    "action": "include OD in optional expansion inventory; primary ladder remains mandatory"
+  },
+  "dedupe_note": "Reopt inventory dedupes I1/I2/I3 when installed_effective identical; baseline 136 counts infra_tag labels",
+  "artifacts": {
+    "screening_csv": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_SCREENING_136KEYS.csv",
+    "inventory_csv": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_MATCHED_PANEL_INVENTORY.csv",
+    "replay_inventory_csv": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_FIXED_ITINERARY_REPLAY_INVENTORY.csv",
+    "reserve_inventory_json": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_RESERVE_DIAGNOSIS_INVENTORY.json"
+  },
+  "budget_note": "Standard 300s/1e6 expansions; one escalation <=600s/5e6 per unresolved material key"
+}

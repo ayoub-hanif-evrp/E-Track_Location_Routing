@@ -1,0 +1,33 @@
+{
+  "max_keys": 4,
+  "keys": [
+    {
+      "vehicle_key": "eactros_600",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "installed": "y_benguerir_ca",
+      "why": "stressed approach near 15% discrete floor"
+    },
+    {
+      "vehicle_key": "eactros_600",
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "installed": "y_benguerir_ca",
+      "why": "historical physical approach SOC below 15%"
+    },
+    {
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.8,
+      "installed": "y_benguerir_ca",
+      "why": "only R-T34 success at 15% reserve"
+    },
+    {
+      "vehicle_key": "volvo_475",
+      "od_id": "marrakech_agadir",
+      "soc_frac": 0.8,
+      "installed": "",
+      "why": "min SOC ~14.5% at 10% reserve"
+    }
+  ]
+}

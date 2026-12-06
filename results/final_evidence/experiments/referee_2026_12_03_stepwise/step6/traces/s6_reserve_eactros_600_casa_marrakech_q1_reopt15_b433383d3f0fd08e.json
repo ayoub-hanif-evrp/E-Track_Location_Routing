@@ -1,0 +1,1 @@
+{"certification_status": "restricted_discrete_infeasible", "min_soc": null, "physical_failure_reason": null, "q": 1, "soc_min": 0.15, "solver_action_trace_json": null, "solver_status": "INFEASIBLE", "status": "INFEASIBLE", "terrain_profile_version": "stored"}

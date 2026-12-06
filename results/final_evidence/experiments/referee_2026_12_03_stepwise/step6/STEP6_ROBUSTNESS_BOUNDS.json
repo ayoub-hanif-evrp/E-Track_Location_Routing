@@ -1,0 +1,27 @@
+{
+  "semantics": {
+    "robust_intersection_verified": "served under every tested terrain including stored/MA30/MA90 when all present",
+    "union_at_least_one_verified": "served under at least one tested terrain",
+    "possible_intersection_excludes_any_infeasible": "False if restricted-infeasible in any tested terrain; True only if all three terrains present and none infeasible",
+    "scope": "restricted discrete model + verified physical witnesses; no national extrapolation"
+  },
+  "n_physical_keys_scored": 23,
+  "n_robust_intersection_verified": 1,
+  "n_union_verified": 8,
+  "transitions": {
+    "partial_or_unresolved": 20,
+    "1\u21920": 2,
+    "no_change_feasible": 1
+  },
+  "fixed_itinerary_replay": {
+    "n": 18,
+    "n_ok": 8,
+    "n_fail": 10,
+    "fail_reasons": {
+      "peak_motor_power_exceeded": 10
+    }
+  },
+  "artifacts": {
+    "bounds_csv": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_ROBUSTNESS_BOUNDS.csv"
+  }
+}
