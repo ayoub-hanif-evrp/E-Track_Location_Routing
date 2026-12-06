@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "e9f776e3cd5cbce388c9cd82cfcaa47122935f12",
+  "generated_from_commit": "49da7cab1d4d72399ab35cffe5b9779d8db9fdf9",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 35897,
-      "sha256": "a44098ab335d9639d16f43c4200a8522bdc758cd0e59d92efa09153e96d343f9"
+      "bytes": 35992,
+      "sha256": "7d3c929be8a05bdb3e0556b86316a82733095118c05eaee849206449cca162a2"
     },
     {
       "path": "REPOSITORY_CLEANUP_REPORT.md",
@@ -251,7 +251,7 @@
     {
       "path": "data/metadata/multiroute_graph_archive_pin.json",
       "bytes": 1458,
-      "sha256": "62fa9e92b065423c82d4bd7eb4dd3160f008976048074f5680bd6523f5714a38"
+      "sha256": "9ca9f60815a14a2e47ec6087d0b3dbfd7154e236e2a48d43c2d93d6bc2097570"
     },
     {
       "path": "data/metadata/sources.csv",
@@ -4125,8 +4125,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json",
-      "bytes": 48517,
-      "sha256": "92e4c37b76969cb1aca2c50cfb75617468be5f8bd17409373b78796daa596fd9"
+      "bytes": 48562,
+      "sha256": "1c3e05b98a8f51b3efab18097c10e6e15627e884f2bebcfb91f686e039088c11"
     },
     {
       "path": "results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv",
@@ -10100,8 +10100,8 @@
     },
     {
       "path": "scripts/final_evidence/build_final_ledgers.py",
-      "bytes": 48216,
-      "sha256": "a76ad5440df144b27d4573d8cba7f52ec4fa95c89b34576555fbf2961410cb7a"
+      "bytes": 48261,
+      "sha256": "29c9eaf5db124758f025906473b4e51d01fccb0c2efb9b56ad565b79657622d7"
     },
     {
       "path": "scripts/final_evidence/build_mandatory_completion_packaging.py",
@@ -10650,8 +10650,8 @@
     },
     {
       "path": "scripts/pack_multiroute_graph_artifact.py",
-      "bytes": 4487,
-      "sha256": "27313d460faf508139743d2f344db93140edd3aea2e8e87a90a08dbe56121063"
+      "bytes": 5568,
+      "sha256": "42ec751f070ca42ab81fc94c7ab0e9e6721e8e4ce758013444074435c8e388b5"
     },
     {
       "path": "scripts/path_a/build_coldchain_comparison.py",
