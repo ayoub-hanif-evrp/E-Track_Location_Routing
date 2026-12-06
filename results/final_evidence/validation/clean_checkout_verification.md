@@ -1,24 +1,48 @@
-# Clean-checkout manifest verification (read-only)
+# Clean-checkout verification record (Step 10, S10-05 / EXP-S10-06)
 
-## Commands (do not invert)
+Release commit: `b50f7600ab24af5ed07b2dfc255f4b86436d7d8c`
+Release manifest: `results/final_evidence/manifests/release_manifest_sha256.json` (2295 artifacts, generated from commit `8f398a72f53faa204736f76c92939409e32c2b40`, the commit before the manifest commit)
 
-```bash
-# 1) Generate (writes reports then hashes; excludes manifest from inventory)
-python scripts/final_evidence/executable_validation.py
+This record is excluded from the manifest because it is written after the release commit. The machine-readable form is `clean_checkout_verification.json` in the same folder.
 
-# 2) Verify read-only (must FAIL on any change/missing file; nonzero exit)
-python scripts/final_evidence/verify_release_manifest.py
-```
+## Scope and limits
 
-Never regenerate the manifest immediately before verification merely to clear mismatches.
+- Platform: Windows 11 (NT 10.0.26300), Python 3.12.10. A Windows clone is not a Linux checkout.
+- Linux clean checkout: **not run** (no WSL or Docker on this machine).
+- Remote CI (`.github/workflows/full-reproducibility.yml`): **not run** (no push; `gh` unavailable).
+- Release asset `multiroute-graph-v1`: **not published**. Restore used the local archive `artifacts/multiroute_graph.zip` (SHA-256 `9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a`).
 
-## This run
+## Procedure
 
-- Artifacts listed: **838**
-- Failures: **0**
-- Passed: **True**
+1. `git clone` of the local repository into a temporary directory, then `git checkout --detach b50f760...`.
+2. `git status` empty.
+3. `python -m venv .venv`; `pip install -r requirements-lock.txt`; `pip install -e ".[dev,dem,extract]"`. `morocco_etruck` resolves inside the clone.
+4. Copy the archive into `artifacts/`; `verify_release_manifest.py --git` (read-only).
+5. `restore_multiroute_graph.py --archive` then `--check-only`.
+6. Tamper test: append one line to `README.md`; `verify_release_manifest.py --git` must exit nonzero; revert with `git checkout`; verify exits 0 again.
+7. Unit suite, integration suite, each with `check_test_skips.py`.
+8. Negative validator and restore tests; `validate_final_evidence.py`; `smoke_reproduce.py`.
+9. `git status` after each stage.
 
-Verification reports live under `results/final_evidence/validation/clean_checkout_verification.*`
-(outside the hashed package).
+## Results
 
-`.gitattributes` enforces `eol=lf` for scientific text artifacts.
+| Check | Exit | Result |
+|---|---|---|
+| Clean at checkout | - | 0 entries |
+| Manifest verify (`--git`) | 0 | VERIFIED ok, 2295 artifacts, git blob comparison |
+| Restore from archive | 0 | 3 pinned members restored and verified |
+| Restore `--check-only` | 0 | OK |
+| Status after verify and restore | - | 0 entries |
+| Tamper (README append) verify | 1 | byte_count_mismatch and hash_mismatch reported |
+| Verify after revert | 0 | VERIFIED ok |
+| Unit suite | 0 | 440 passed, 7 skipped (allowlisted `generator_absent`), 3 deselected, 0 unexpected skips |
+| Integration suite | 0 | 3 passed, 0 skipped |
+| Negative validator + restore tests | 0 | 23 passed |
+| Validators V00-V15 | 0 | 15 of 15 checks, 0 failed |
+| Smoke reproduction | 0 | HOS oracle 46 passed; representative replay `replay_ok` true; min SOC diff 8.3e-17 |
+| Status after tests and smoke | - | 0 entries (test and smoke outputs are under the git-ignored `artifacts/`) |
+| Tracked files with CRLF | - | 0 |
+
+## Status
+
+S10-05 is **PARTIAL**. The Windows fresh-clone check passed. The Linux clean checkout and remote CI are still required by the spec.

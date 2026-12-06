@@ -1,8 +1,37 @@
 {
-  "manifest": "results/final_evidence/manifests/release_manifest_sha256.json",
-  "n_artifacts": 838,
-  "n_failures": 0,
-  "passed": true,
-  "failures": [],
-  "read_only": true
+  "record": "clean_checkout_verification",
+  "status": "PASSED_ON_WINDOWS_PARTIAL_OVERALL",
+  "release_commit": "b50f7600ab24af5ed07b2dfc255f4b86436d7d8c",
+  "release_manifest": "results/final_evidence/manifests/release_manifest_sha256.json",
+  "release_manifest_generated_from_commit": "8f398a72f53faa204736f76c92939409e32c2b40",
+  "release_manifest_artifacts": 2295,
+  "platform": "Windows-11-10.0.26300-SP0 (NT 10.0.26300), Python 3.12.10",
+  "linux_checkout": false,
+  "remote_ci_run": false,
+  "clone_method": "git clone of the local repository; git checkout --detach b50f7600ab24af5ed07b2dfc255f4b86436d7d8c; fresh .venv from requirements-lock.txt; pip install -e .[dev,dem,extract]",
+  "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
+  "checks": [
+    {"check": "status clean at checkout", "result": "pass", "detail": "0 entries in git status"},
+    {"check": "manifest verify, read-only, git blob comparison", "command": "python scripts/final_evidence/verify_release_manifest.py --git", "exit_code": 0, "result": "pass", "detail": "VERIFIED ok n=2295"},
+    {"check": "status clean after verify", "result": "pass"},
+    {"check": "restore from pinned archive", "command": "python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --archive artifacts/multiroute_graph.zip", "exit_code": 0, "result": "pass", "detail": "3 pinned members restored and verified; road_edges.csv 397255 rows; road_nodes.csv 391653 rows"},
+    {"check": "restore check-only", "command": "... --check-only", "exit_code": 0, "result": "pass"},
+    {"check": "status clean after restore", "result": "pass"},
+    {"check": "tamper test: one-line append to README.md", "command": "verify_release_manifest.py --git", "exit_code": 1, "result": "pass", "detail": "byte_count_mismatch and hash_mismatch reported for README.md; nonzero exit"},
+    {"check": "tamper test: revert README.md then verify", "exit_code": 0, "result": "pass"},
+    {"check": "unit suite (not integration), locked env", "command": "pytest -q -m \"not integration\"", "exit_code": 0, "result": "pass", "detail": "440 passed, 7 skipped, 3 deselected; check_test_skips passed; 0 unexpected skips"},
+    {"check": "integration suite, locked env", "command": "pytest -q -m integration", "exit_code": 0, "result": "pass", "detail": "3 passed, 0 skipped; check_test_skips passed"},
+    {"check": "negative validator tests and restore tests", "command": "pytest -q tests/unit/test_final_validators_negative.py tests/unit/test_multiroute_graph_restore.py", "exit_code": 0, "result": "pass", "detail": "23 passed"},
+    {"check": "validators V00-V15 on pristine evidence", "command": "python scripts/final_evidence/validate_final_evidence.py --json artifacts/verification/validator.json", "exit_code": 0, "result": "pass", "detail": "n_checks 15, n_failed 0"},
+    {"check": "one-command smoke reproduction", "command": "python scripts/final_evidence/smoke_reproduce.py", "exit_code": 0, "result": "pass", "detail": "HOS oracle 46 passed; representative eActros 600 casa_marrakech 50% I1 replay_ok true; trace digest matches; min SOC diff 8.3e-17"},
+    {"check": "status clean after tests, validators and smoke", "result": "pass", "detail": "test and smoke outputs written only under artifacts/ (git-ignored)"},
+    {"check": "no CRLF in tracked text files", "result": "pass", "detail": "git ls-files --eol shows 0 w/crlf"}
+  ],
+  "not_verified": [
+    "Linux clean checkout (no WSL or Docker on this machine)",
+    "Remote CI run of .github/workflows/full-reproducibility.yml",
+    "Release asset multiroute-graph-v1 download via --url",
+    "Branch protection"
+  ],
+  "supersedes": "An earlier record in this file (838 artifacts, manifest generated at an earlier commit using a different command set) was replaced; it did not verify the current release manifest."
 }
