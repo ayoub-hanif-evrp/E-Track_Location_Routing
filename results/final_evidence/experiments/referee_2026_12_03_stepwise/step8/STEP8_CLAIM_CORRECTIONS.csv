@@ -1,0 +1,5 @@
+claim_id,prior_claim,status,reason
+C-GLOBAL-BEST-CARDINALITY,Global best infrastructure subset at a given cardinality among 9 sites,WITHDRAWN_UNSUPPORTED,Exhaustive matched evaluation of 46/130/512 subsets not performed; scope is observed tested configurations only
+C-COST-EFFECTIVE-INVESTMENT,Modeled location service implies real cost-effective investment selection,WITHDRAWN_UNSUPPORTED,Hypothetical stations; no justified demand/annualization coupling; CAPEX kept separate from per-trip costs
+C-EACTROS-SETTAT-VS-VOLVO-REVERSAL,eActros Settat escalate preference related to Volvo Settat/Benguerir reversal,CORRECTED_SEPARATED,eActros singleton escalate is a solver-budget artifact (R-T04/R-T42); Volvo two-site reversal is a distinct SOC-dependent historical 5-min experiment
+C-14OD-TERRAIN-ROBUST-COVERAGE,Subset terrain results imply 14-OD robust coverage,WITHDRAWN_UNSUPPORTED,Full alternate-terrain panel not evaluated; use targeted denominators / Step6 bounds only

@@ -1,0 +1,98 @@
+{
+  "pinned_panel": "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv",
+  "n_rows_224": 224,
+  "n_distinct_physical_keys": 136,
+  "n_distinct_served": 97,
+  "n_distinct_infeasible": 39,
+  "step2_4_impact": [
+    {
+      "change_id": "S3-DOM-01",
+      "description": "Conservative dominance: require energy equality by default; energy-monotone opt-in only (unsound with charge quanta/headroom and SOC taper). Exact-state+cost dedup under dominance-on.",
+      "affects": {
+        "verified_physical_witness": false,
+        "restricted_discrete_infeasibility": true,
+        "cost_optimality": true,
+        "time_tie": false,
+        "placement_certification": true
+      },
+      "rationale": "Headroom/quantum counterexample: MRLS with energy-monotone dominance returned INFEASIBLE while oracle/reference/MRLS-off returned OPTIMAL. Prior INFEASIBLE certificates from dominance-on searches are not trusted. Served feasible traces remain valid witnesses. Optimality certificates under the old energy-monotone rule are withdrawn for the production default.",
+      "panel_action": "Do not auto-rerun all 136 keys in Step 3. Step 8 decides full-panel re-certification under the conservative dominance protocol; until then, INFEASIBLE cells are marked certificate-uncertain if produced under energy-monotone dominance."
+    },
+    {
+      "change_id": "S3-LEX-01",
+      "description": "Terminal-mode prune changed from cost>=best_total to cost>best_total so equal-total earlier arrivals are retained.",
+      "affects": {
+        "verified_physical_witness": false,
+        "restricted_discrete_infeasibility": false,
+        "cost_optimality": false,
+        "time_tie": true,
+        "placement_certification": false
+      },
+      "rationale": "Objective-safe; only secondary arrival-time exactness. Primary panel uses enroute_incremental_cost for ops solves; impact on baseline coverage counts is null.",
+      "panel_action": "No panel rerun required for coverage claims. Arrival-time tie claims now supported under terminal mode."
+    },
+    {
+      "change_id": "S3-LIMIT-01",
+      "description": "LIMIT_REACHED reconstructs incumbent itinerary from predecessor labels; independent replay sets feasible_incumbent_verified; optimality_proven=false; objective_bound only as feasible UB when witness verifies.",
+      "affects": {
+        "verified_physical_witness": true,
+        "restricted_discrete_infeasibility": false,
+        "cost_optimality": false,
+        "time_tie": false,
+        "placement_certification": true
+      },
+      "rationale": "Prevents losing valid LIMIT witnesses (path_nodes/actions were previously cleared). Does not convert LIMIT to OPTIMAL or INFEASIBLE.",
+      "panel_action": "No automatic panel rerun. Future LIMIT cells must expose witness flags."
+    },
+    {
+      "change_id": "S2-REF-01",
+      "description": "Reference solver HOS state-key fix (Step 2).",
+      "affects": {
+        "verified_physical_witness": false,
+        "restricted_discrete_infeasibility": false,
+        "cost_optimality": false,
+        "time_tie": false,
+        "placement_certification": false
+      },
+      "rationale": "Reference-only; MRLS already agreed on production fixtures. Confirmed again by Step-3 carryover re-verify.",
+      "panel_action": "No panel rerun."
+    }
+  ],
+  "certificate_decision": {
+    "served_keys": "REVALIDATE_TRACES_KEEP_WITNESSES",
+    "infeasible_keys": "REOPT_UNDER_CONSERVATIVE_DOMINANCE",
+    "full_136_rerun": false,
+    "rationale": "S3-DOM-01 withdraws INFEASIBLE/optimality certificates from energy-monotone dominance searches; verified physical witnesses remain valid. S2 reference-only; S3-LEX/LIMIT and S4 semantics do not require discarding served witnesses. Therefore revalidate 97 served traces and re-solve <=39 distinct INFEASIBLE keys under current conservative dominance + protocol_prepare fingerprints."
+  },
+  "volvo_common80_I3_exclusions": [
+    {
+      "od_id": "agadir_casa",
+      "status": "INFEASIBLE",
+      "certification_status": "restricted_discrete_infeasible",
+      "mechanism_placeholder": "to_be_filled_after_infeas_reopt_or_panel_reason"
+    },
+    {
+      "od_id": "casa_tangier",
+      "status": "INFEASIBLE",
+      "certification_status": "restricted_discrete_infeasible",
+      "mechanism_placeholder": "to_be_filled_after_infeas_reopt_or_panel_reason"
+    },
+    {
+      "od_id": "tangier_casa",
+      "status": "INFEASIBLE",
+      "certification_status": "restricted_discrete_infeasible",
+      "mechanism_placeholder": "to_be_filled_after_infeas_reopt_or_panel_reason"
+    }
+  ],
+  "protocol_separation": {
+    "historical_5min_ladder": "historical_protocol_specific",
+    "corrected_2min_primary": "R-T37 pinned baseline",
+    "terrain_physics_weather": "separate_families_not_mixed_into_14OD_coverage"
+  },
+  "budget": {
+    "served_cert_replays": 97,
+    "infeas_reopts_max": 39,
+    "volvo_matched_labeled_rows": 56,
+    "volvo_matched_distinct_keys_max": 34
+  }
+}

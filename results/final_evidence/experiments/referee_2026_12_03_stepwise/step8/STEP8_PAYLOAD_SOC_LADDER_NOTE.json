@@ -1,0 +1,17 @@
+{
+  "case": "eactros_600 casa_agadir payload=10000 soc_ladder",
+  "reported_charge_min_ladder": [
+    74,
+    64,
+    52,
+    42
+  ],
+  "soc_frac_ladder": [
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "wait_separate": true,
+  "verification": "retain_from_source_attempts; no fabricated frontier"
+}

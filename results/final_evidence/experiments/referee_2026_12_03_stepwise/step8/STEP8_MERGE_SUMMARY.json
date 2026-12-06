@@ -1,0 +1,21 @@
+{
+  "thermal_merged_rows": 27,
+  "thermal_key_cols": [
+    "vehicle_key",
+    "od_id",
+    "soc_frac",
+    "weather_id",
+    "respiration_w",
+    "charge_power_derate",
+    "thermal_tag"
+  ],
+  "R-T29_rows": 5,
+  "R-T42_rows": 6,
+  "limit_merged_rows": 11,
+  "direction_blind_rows": 2,
+  "direction_blind_unlocks": 2,
+  "eactros_settat_benguerir_separate": [
+    "results/final_evidence/tables/results/R-T04_settat_benguerir_singleton_ledger.csv",
+    "results/final_evidence/tables/results/R-T04_settat_budget_outcomes.csv"
+  ]
+}

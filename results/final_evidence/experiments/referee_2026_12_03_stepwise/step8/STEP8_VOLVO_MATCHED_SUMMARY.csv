@@ -1,0 +1,5 @@
+soc_scenario,infra_config_id,ops_served,n_missions,mean_road_km,mean_drive_min,mean_objective
+common_soc_80,V_benguerir_larache,11,14,232.88164818090834,188.03105323329535,23780.545454545456
+common_soc_80,V_settat_larache,10,14,211.60819916330038,172.84650936845145,21174.4
+stressed_mixed,V_benguerir_larache,8,14,199.49824161465452,154.23258833498954,19966.75
+stressed_mixed,V_settat_larache,9,14,205.97231558643728,159.28024184188436,20941.222222222223

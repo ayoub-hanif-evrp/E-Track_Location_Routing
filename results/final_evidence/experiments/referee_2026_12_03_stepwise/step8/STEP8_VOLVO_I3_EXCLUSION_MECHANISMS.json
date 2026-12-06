@@ -1,0 +1,26 @@
+[
+  {
+    "od_id": "agadir_casa",
+    "status": "INFEASIBLE",
+    "certification_status": "restricted_discrete_infeasible",
+    "mechanism": "restricted_discrete_infeasible",
+    "energy_status": "SKIPPED",
+    "note": "Do not assert energy-only infeasibility if energy was SKIPPED"
+  },
+  {
+    "od_id": "casa_tangier",
+    "status": "INFEASIBLE",
+    "certification_status": "restricted_discrete_infeasible",
+    "mechanism": "restricted_discrete_infeasible",
+    "energy_status": "SKIPPED",
+    "note": "Do not assert energy-only infeasibility if energy was SKIPPED"
+  },
+  {
+    "od_id": "tangier_casa",
+    "status": "INFEASIBLE",
+    "certification_status": "restricted_discrete_infeasible",
+    "mechanism": "restricted_discrete_infeasible",
+    "energy_status": "SKIPPED",
+    "note": "Do not assert energy-only infeasibility if energy was SKIPPED"
+  }
+]

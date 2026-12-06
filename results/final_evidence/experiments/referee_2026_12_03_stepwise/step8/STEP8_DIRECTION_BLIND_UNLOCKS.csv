@@ -1,0 +1,3 @@
+od_id,vehicle_key,infra_tag,aware_served,blind_served,treatment_changed,unlock,aware_status,blind_status,national_effect_claim,note
+agadir_casa,eactros_600,I1,False,True,True,True,INFEASIBLE,OPTIMAL,False,Historical corrected experiment; do not treat 2 cells as independent OD routes or percentage-point unlocks as national effects
+agadir_casa,eactros_600,I2,False,True,True,True,INFEASIBLE,OPTIMAL,False,Historical corrected experiment; do not treat 2 cells as independent OD routes or percentage-point unlocks as national effects

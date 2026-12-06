@@ -1,0 +1,47 @@
+{
+  "n_rows": 56,
+  "n_distinct_keys": 34,
+  "summary": [
+    {
+      "soc_scenario": "common_soc_80",
+      "infra_config_id": "V_benguerir_larache",
+      "ops_served": 11,
+      "n_missions": 14,
+      "mean_road_km": 232.88164818090834,
+      "mean_drive_min": 188.03105323329535,
+      "mean_objective": 23780.545454545456
+    },
+    {
+      "soc_scenario": "common_soc_80",
+      "infra_config_id": "V_settat_larache",
+      "ops_served": 10,
+      "n_missions": 14,
+      "mean_road_km": 211.60819916330038,
+      "mean_drive_min": 172.84650936845145,
+      "mean_objective": 21174.4
+    },
+    {
+      "soc_scenario": "stressed_mixed",
+      "infra_config_id": "V_benguerir_larache",
+      "ops_served": 8,
+      "n_missions": 14,
+      "mean_road_km": 199.49824161465452,
+      "mean_drive_min": 154.23258833498954,
+      "mean_objective": 19966.75
+    },
+    {
+      "soc_scenario": "stressed_mixed",
+      "infra_config_id": "V_settat_larache",
+      "ops_served": 9,
+      "n_missions": 14,
+      "mean_road_km": 205.97231558643728,
+      "mean_drive_min": 159.28024184188436,
+      "mean_objective": 20941.222222222223
+    }
+  ],
+  "n_jointly_served_pairs": 18,
+  "n_unlocked_by_settat": 1,
+  "n_lost_by_settat": 1,
+  "eactros_singleton_kept_separate": true,
+  "unpaired_conditional_means_as_causal": false
+}
