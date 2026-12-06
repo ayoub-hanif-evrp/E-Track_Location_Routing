@@ -86,8 +86,10 @@ obtained, so the Agadir results are conditional sensitivity findings, not valida
 
 - **Step 10 is PARTIAL.** Mandatory gates not met:
   - S10-01: the required full-reproducibility workflow has not run remotely. The archive pin and the restore
-    logic are implemented and tested locally. The release asset `multiroute-graph-v1` is not published,
-    `gh` is not installed, and no push was made. Branch protection is not verified.
+    logic are implemented and tested locally. The release `multiroute-graph-v1` exists (published 2026-11-22) but its asset is a
+    different archive (SHA-256 `8fd9bd0c...`, 45,583,144 bytes) from the pinned one
+    (`9c55942a...`, 22,792,404 bytes), so a `--url` restore fails the pin. Its road CSVs hash
+    identically to the pinned members. `gh` is not installed, and no push was made. Branch protection is not verified.
   - S10-02: the lock was built and tested on Windows only. Linux wheel availability is unverified
     (no WSL or Docker).
   - S10-03: the DEM and weather digest gap in section 3.

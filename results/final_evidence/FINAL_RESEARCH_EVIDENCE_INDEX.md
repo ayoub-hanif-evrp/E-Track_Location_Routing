@@ -1,8 +1,8 @@
 # Final research evidence index (Step 10, referee revision of 3 December 2026)
 
 Status: **PARTIAL**. Revision Steps 1-9 are PASSED. Step 10 is PARTIAL because the
-required remote CI has not run, the graph release asset `multiroute-graph-v1` is not
-published, and the clean-checkout check ran on Windows, not Linux. See
+required remote CI has not run, the release `multiroute-graph-v1` serves a different archive
+from the pinned one, and the clean-checkout check ran on Windows, not Linux. See
 `FINAL_TECHNICAL_VALIDATION_REPORT.md` section 6 and the release verification record
 `validation/clean_checkout_verification.md` (outside the hashed manifest).
 

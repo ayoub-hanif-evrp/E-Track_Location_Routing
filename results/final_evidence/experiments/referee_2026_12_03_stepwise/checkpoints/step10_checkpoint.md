@@ -1,6 +1,6 @@
 # Step 10 - Reproducibility, clean release, final closure
 
-State: **PARTIAL** (not closed). Steps 1-9 remain PASSED. Step 10 cannot be marked PASSED: the required remote CI has not run, the graph release asset is not published, the clean checkout was verified on Windows only, and branch protection has no evidence.
+State: **PARTIAL** (not closed). Steps 1-9 remain PASSED. Step 10 cannot be marked PASSED: the required remote CI has not run, the release `multiroute-graph-v1` serves a different archive from the pinned one, the clean checkout was verified on Windows only, and branch protection has no evidence.
 
 Commits in this step (in order):
 - `fa023d9` graph archive packer builds members from committed blobs; pin regenerated.
@@ -16,7 +16,7 @@ Superseded: release commit `72c8730` (manifest at `49da7ca`) was verified in a f
 
 | ID | Status | Basis | Blocker / gap |
 |---|---|---|---|
-| S10-01 | PARTIAL | `.github/workflows/full-reproducibility.yml` (`full-reproduction` job) written; YAML parses. Local restore tests pass (8). | No remote run. Release asset `multiroute-graph-v1` not published. `gh` unavailable. |
+| S10-01 | PARTIAL | `.github/workflows/full-reproducibility.yml` (`full-reproduction` job) written; YAML parses. Local restore tests pass (8). | No remote run. Release `multiroute-graph-v1` asset (45,583,144 bytes, SHA-256 `8fd9bd0c...`) is not the pinned archive, so `--url` restore fails with exit 3. `gh` unavailable. |
 | S10-02 | PARTIAL | `requirements-lock.txt` (47 pins) installed in a fresh venv in two clones; one-command smoke passes; skips classified. | Windows only. Linux wheel availability not verified. |
 | S10-03 | PARTIAL | Validators V01-V15 pristine 15/15; adversarial tests 15/15; V15 single-protocol check added. | Stale DEM/weather digest validation not implemented. |
 | S10-04 | PASSED | `FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json` (48 entries), `FINAL_RESEARCH_EVIDENCE_INDEX.md`, README Start-here section. `paper/` untouched. | CITATION.cff and LICENSE not created (rights and approval not confirmed). |
@@ -48,7 +48,7 @@ Superseded: release commit `72c8730` (manifest at `49da7ca`) was verified in a f
 ## Blockers to closing Step 10
 
 1. Remote CI (`full-reproduction` job, lightweight CI) has not run. Requires push, which needs authorization.
-2. Release asset `multiroute-graph-v1` is not published. The workflow restore path `--url` cannot be exercised remotely until it is.
+2. The pinned archive (SHA-256 `9c55942a...`, 22,792,404 bytes) is not what the `multiroute-graph-v1` release URL serves (`8fd9bd0c...`, 45,583,144 bytes). The workflow's `--url` restore therefore fails with exit 3 until the pinned archive is published. Publishing replaces or adds a public release asset, so it needs author approval.
 3. Linux clean checkout not run. No WSL or Docker on this machine.
 4. Branch protection not applied or evidenced.
 5. S10-03 gap: stale DEM and weather digest validation not implemented.
@@ -65,4 +65,4 @@ See the README "Known limitations" section and `FINAL_TECHNICAL_VALIDATION_REPOR
 
 ## Next action for the user
 
-Authorize (a) pushing the branch to remote so CI can run, and (b) publishing the release asset `multiroute-graph-v1`. Without these, Step 10 remains PARTIAL.
+Decide two things. (a) Whether to push: the repository is public (`private=false`), and `origin/main` is 17 commits behind this branch, so pushing publishes the Step 5-10 work. I did not push, because that exposure was not clearly authorized. A branch push would trigger CI, and the `--url` restore step would then fail until (b) is done. (b) Whether to publish the pinned archive as a release asset, which changes a public asset. Without these, Step 10 remains PARTIAL.

@@ -30,7 +30,7 @@
   "not_verified": [
     "Linux clean checkout (no WSL or Docker on this machine)",
     "Remote CI run of .github/workflows/full-reproducibility.yml",
-    "Release asset multiroute-graph-v1 download via --url",
+    "Restore via --url from the multiroute-graph-v1 release: the existing asset (SHA-256 8fd9bd0c..., 45583144 bytes) is not the pinned archive, so the pin check would fail (exit 3); the pinned archive is not published",
     "Branch protection"
   ],
   "supersedes": "An earlier record in this file (838 artifacts, manifest generated at an earlier commit using a different command set) was replaced; it did not verify the current release manifest."

@@ -10,7 +10,8 @@ This record is excluded from the manifest because it is written after the releas
 - Platform: Windows 11 (NT 10.0.26300), Python 3.12.10. A Windows clone is not a Linux checkout.
 - Linux clean checkout: **not run** (no WSL or Docker on this machine).
 - Remote CI (`.github/workflows/full-reproducibility.yml`): **not run** (no push; `gh` unavailable).
-- Release asset `multiroute-graph-v1`: **not published**. Restore used the local archive `artifacts/multiroute_graph.zip` (SHA-256 `9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a`).
+- Release `multiroute-graph-v1` exists (published 2026-11-22) but its asset is a different archive (SHA-256 `8fd9bd0cd1671a2b10e623846269c24cf4bf4e6e14ab97648860594907bc2598`, 45,583,144 bytes). The pinned archive is **not published**. This clone restored from the local pinned archive `artifacts/multiroute_graph.zip` (SHA-256 `9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a`).
+- Remote repository is public (`private=false`). Nothing was pushed.
 
 ## Procedure
 

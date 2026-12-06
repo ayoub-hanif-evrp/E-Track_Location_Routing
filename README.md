@@ -17,7 +17,7 @@ Historical screened E (Benguerir alone) remains 11/14. Report I2 separately.
 
 ## Start here: final revision evidence (Step 10)
 
-**Status: PARTIAL.** Revision Steps 1-9 passed. Step 10 is partial: the required remote CI has not run, the graph release asset is not published, and the clean-checkout check ran on Windows, not Linux. Details: [`results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md`](results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md).
+**Status: PARTIAL.** Revision Steps 1-9 passed. Step 10 is partial: the required remote CI has not run; the existing release asset `multiroute-graph-v1` is a different archive from the pinned one (see Graph recovery), so the pinned archive is not yet published; and the clean-checkout check ran on Windows, not Linux. Details: [`results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md`](results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md).
 
 The manuscript in `paper/` is **not current evidence**. It was left untouched and may be stale.
 
@@ -47,9 +47,12 @@ The restored files are `data/processed/multiroute/road_nodes.csv` (391,653 rows)
 ```powershell
 python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --archive artifacts/multiroute_graph.zip
 python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --check-only
-# once the release asset is published:
+# works only after the pinned archive is published at the URL. The asset currently at the
+# release URL is a different archive and fails the pin with exit 3:
 python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --url <release-asset-url>
 ```
+
+Remote status, checked 2026-12-06 with the GitHub API and a read-only download: release `multiroute-graph-v1` (published 2026-11-22) carries `multiroute_graph.zip`, 45,583,144 bytes, SHA-256 `8fd9bd0cd1671a2b10e623846269c24cf4bf4e6e14ab97648860594907bc2598`, with members `nodes.csv`, `edges.csv`, `road_nodes.csv`, `road_edges.csv` and `build_manifest.json` (4,685 bytes). Its `road_nodes.csv` and `road_edges.csv` hashes equal the pinned members, but the archive as a whole does not match the pin, so restore from that URL fails. Publishing the pinned archive as a release asset is an author decision.
 
 The archive SHA-256 is checked before extraction. Exit codes: 0 ok; 1 check-only failure; 2 no source or download failure; 3 archive mismatch (nothing extracted); 4 member mismatch (nothing copied). Data license: derived from OpenStreetMap, ODbL 1.0. Derived data inherits ODbL.
 
