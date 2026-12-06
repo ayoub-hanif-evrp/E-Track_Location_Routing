@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import zipfile
 from pathlib import Path
 
@@ -42,11 +43,32 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def count_data_rows(path: Path) -> int | None:
-    if path.suffix != ".csv":
+def member_bytes(base: Path, name: str) -> bytes:
+    """Bytes packed for one member.
+
+    A member tracked at HEAD is packed from its committed blob. Git stores these files as LF
+    (.gitattributes eol=lf); a Windows working copy may hold CRLF. Packing the working copy
+    would make a clean restore modify a tracked file. Untracked members (the git-ignored graph
+    CSVs) are packed from the working tree, and their digests are pinned.
+    """
+    try:
+        rel = (base / name).resolve().relative_to(ROOT).as_posix()
+    except ValueError:  # base outside this repository (e.g. a test fixture directory)
+        return (base / name).read_bytes()
+    probe = subprocess.run(
+        ["git", "-C", str(ROOT), "cat-file", "-e", f"HEAD:{rel}"], capture_output=True
+    )
+    if probe.returncode == 0:
+        return subprocess.run(
+            ["git", "-C", str(ROOT), "cat-file", "blob", f"HEAD:{rel}"], check=True, capture_output=True
+        ).stdout
+    return (base / name).read_bytes()
+
+
+def count_data_rows(name: str, data: bytes) -> int | None:
+    if not name.endswith(".csv"):
         return None
-    with path.open("rb") as f:
-        return max(sum(1 for _ in f) - 1, 0)
+    return max(len(data.splitlines()) - 1, 0)
 
 
 def pack(base: Path, out: Path) -> dict:
@@ -54,21 +76,22 @@ def pack(base: Path, out: Path) -> dict:
     if missing:
         raise SystemExit(f"Missing graph members in {base}: {missing}")
     out.parent.mkdir(parents=True, exist_ok=True)
+    payload = {name: member_bytes(base, name) for name in MEMBERS}
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for name in MEMBERS:
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            zf.writestr(info, (base / name).read_bytes(), compresslevel=9)
+            zf.writestr(info, payload[name], compresslevel=9)
     members = []
     for name in MEMBERS:
-        p = base / name
+        data = payload[name]
         members.append(
             {
                 "name": name,
-                "sha256": sha256_file(p),
-                "bytes": p.stat().st_size,
-                "data_rows": count_data_rows(p),
+                "sha256": hashlib.sha256(data).hexdigest(),
+                "bytes": len(data),
+                "data_rows": count_data_rows(name, data),
             }
         )
     return {

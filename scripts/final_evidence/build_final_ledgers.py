@@ -408,7 +408,7 @@ def build_registry() -> dict:
             protocol="OSM morocco-261106 (data timestamp hint 2026-11-07); built 2026-11-18 (task 05B); "
                      "pre-prune 391,885 nodes / 397,493 edges; post-prune 391,653 / 397,255",
             sources=[], replaces=None, replaced_by=None,
-            claim_scope="archive SHA-256 14ab1665...; members pinned; graph CSVs not in git",
+            claim_scope="archive SHA-256 9c55942a...; members pinned (build_manifest packed from committed bytes); graph CSVs not in git",
             reason="Raw PBF absent from workspace; provenance limited to the build manifest; ODbL inherited",
         ),
         "figures_step9": dict(

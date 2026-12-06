@@ -42,7 +42,7 @@ pip install -e ".[dev,dem,extract]"
 
 ### Graph recovery (graph CSVs are git-ignored)
 
-The restored files are `data/processed/multiroute/road_nodes.csv` (391,653 rows) and `road_edges.csv` (397,255 rows). The archive is `artifacts/multiroute_graph.zip` (22,792,413 bytes), SHA-256 `14ab1665133bef94cd6a8fee21248362c072255263d1c17fb45d7ab2dff5b05f`. The pin is `data/metadata/multiroute_graph_archive_pin.json`.
+The restored files are `data/processed/multiroute/road_nodes.csv` (391,653 rows) and `road_edges.csv` (397,255 rows). The archive is `artifacts/multiroute_graph.zip` (22,792,404 bytes), SHA-256 `9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a`. Its members are packed from committed bytes, so a clean restore does not modify tracked files. The pin is `data/metadata/multiroute_graph_archive_pin.json`.
 
 ```powershell
 python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --archive artifacts/multiroute_graph.zip

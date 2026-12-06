@@ -1,13 +1,13 @@
 {
   "artifact_id": "multiroute-graph-v1",
   "archive_name": "multiroute_graph.zip",
-  "archive_sha256": "14ab1665133bef94cd6a8fee21248362c072255263d1c17fb45d7ab2dff5b05f",
-  "archive_bytes": 22792413,
+  "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
+  "archive_bytes": 22792404,
   "members": [
     {
       "name": "build_manifest.json",
-      "sha256": "1b20d4c33078d95fc8b277657122d22724fb67ad78cf7510581bce131b4cd817",
-      "bytes": 4685,
+      "sha256": "92a1d72d7ade76763857217fca64d775d5f9f3fc94589e6d986325520211c797",
+      "bytes": 4540,
       "data_rows": null
     },
     {
