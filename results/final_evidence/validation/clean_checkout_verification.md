@@ -1,7 +1,9 @@
 # Clean-checkout verification record (Step 10, S10-05 / EXP-S10-06)
 
-Release commit: `b50f7600ab24af5ed07b2dfc255f4b86436d7d8c`
-Release manifest: `results/final_evidence/manifests/release_manifest_sha256.json` (2295 artifacts, generated from commit `8f398a72f53faa204736f76c92939409e32c2b40`, the commit before the manifest commit)
+Release commit: `eb955a4a907a14f301f83d0eb51df4edd6c36095`
+Release manifest: `results/final_evidence/manifests/release_manifest_sha256.json` (2295 artifacts, generated from commit `4b54ac9e49400e7d08326acda8d3bfd677f48f20`, the commit before the manifest commit)
+
+Full test, validator and smoke run: at `b50f7600ab24af5ed07b2dfc255f4b86436d7d8c`. Between `b50f760` and `eb955a4` the only changed files are documentation, trackers, the validation records and the manifest (`git diff --name-only b50f760 eb955a4` lists no scripts or source). The release-asset correction that produced `eb955a4` is documented below.
 
 This record is excluded from the manifest because it is written after the release commit. The machine-readable form is `clean_checkout_verification.json` in the same folder.
 
@@ -43,6 +45,10 @@ This record is excluded from the manifest because it is written after the releas
 | Smoke reproduction | 0 | HOS oracle 46 passed; representative replay `replay_ok` true; min SOC diff 8.3e-17 |
 | Status after tests and smoke | - | 0 entries (test and smoke outputs are under the git-ignored `artifacts/`) |
 | Tracked files with CRLF | - | 0 |
+| Re-check at `eb955a4` (fresh clone): clean at checkout | - | 0 entries |
+| Re-check: manifest verify (`--git`) | 0 | VERIFIED ok, 2295 artifacts |
+| Re-check: live `--url` restore from release `multiroute-graph-v1` | 3 | Archive SHA-256 mismatch (`8fd9bd0c...`, not the pin); nothing extracted; tree clean |
+| Re-check: restore from local archive, then `--check-only` | 0 | 3 pinned members verified; tree clean |
 
 ## Status
 

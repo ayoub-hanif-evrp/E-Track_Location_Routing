@@ -7,10 +7,12 @@ Commits in this step (in order):
 - `49da7ca` registry refreshed for the new archive pin.
 - `72c8730` release manifest (superseded; see below).
 - `8f398a7` verification outputs moved to git-ignored `artifacts/verification/`; unit count corrected to 440; S10-05 partial clean-clone record.
-- `b50f760` release manifest regenerated from committed blobs at `8f398a7`. **This is the release commit.**
-- Later commits in this step only change excluded files (checkpoint, trackers, `validation/clean_checkout_verification.*`). They were checked with `verify_release_manifest.py --git`.
+- `b50f760` release manifest regenerated from committed blobs at `8f398a7`. Full suites, validators and smoke were run in a fresh clone at this commit.
+- `4b54ac9` correction of release-asset status (README, report, index, trackers). No code change.
+- `eb955a4` release manifest regenerated from committed blobs at `4b54ac9`. **Current release commit.** `git diff --name-only b50f760 eb955a4` lists only documentation, trackers, validation records and the manifest. A fresh clone at `eb955a4` re-verified the manifest, ran the live `--url` restore (exit 3), and restored from the local archive (exit 0, check-only 0).
+- Later commits in this step only change excluded files (checkpoint, trackers, `validation/clean_checkout_verification.*`). They are checked with `verify_release_manifest.py --git`.
 
-Superseded: release commit `72c8730` (manifest at `49da7ca`) was verified in a first clean clone and then superseded, because the README/report counts and the smoke output path were corrected after it.
+Superseded: release commit `72c8730` (manifest at `49da7ca`) was verified in a first clean clone and then superseded, because the README/report counts and the smoke output path were corrected after it. Release commit `b50f760` was superseded by `eb955a4` because the release-asset status in the documents was wrong.
 
 ## Requirement status
 
@@ -23,7 +25,7 @@ Superseded: release commit `72c8730` (manifest at `49da7ca`) was verified in a f
 | S10-05 | PARTIAL | Release manifest generated from committed blobs (2295 artifacts) at `b50f760`; fresh Windows clone verified: manifest read-only verify, restore, clean status, tamper nonzero exit, unit/integration, validators, smoke. | No Linux checkout; no remote CI. |
 | S10-06 | PASSED | `FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv` (28 claims), `FINAL_REFEREE_RESOLUTION_MATRIX.csv` (63 rows), `FINAL_TECHNICAL_VALIDATION_REPORT.md`, index. Limitations explicit. | None for the ledger deliverables. |
 
-## Verification at the release commit (`b50f760`, Windows, locked env)
+## Verification at the full-suite commit (`b50f760`, Windows, locked env; code unchanged at `eb955a4`)
 
 - Unit suite (not integration): 440 passed, 7 skipped (all allowlisted `generator_absent`), 3 deselected, 0 unexpected skips.
 - Integration suite: 3 passed, 0 skipped.

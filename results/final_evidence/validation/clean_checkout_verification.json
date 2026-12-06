@@ -1,9 +1,11 @@
 {
   "record": "clean_checkout_verification",
   "status": "PASSED_ON_WINDOWS_PARTIAL_OVERALL",
-  "release_commit": "b50f7600ab24af5ed07b2dfc255f4b86436d7d8c",
+  "release_commit": "eb955a4a907a14f301f83d0eb51df4edd6c36095",
+  "full_suite_commit": "b50f7600ab24af5ed07b2dfc255f4b86436d7d8c",
   "release_manifest": "results/final_evidence/manifests/release_manifest_sha256.json",
-  "release_manifest_generated_from_commit": "8f398a72f53faa204736f76c92939409e32c2b40",
+  "release_manifest_generated_from_commit": "4b54ac9e49400e7d08326acda8d3bfd677f48f20",
+  "live_release_url_restore": {"url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v1/multiroute_graph.zip", "remote_asset_sha256": "8fd9bd0cd1671a2b10e623846269c24cf4bf4e6e14ab97648860594907bc2598", "remote_asset_bytes": 45583144, "exit_code": 3, "result": "archive SHA-256 mismatch; nothing extracted"},
   "release_manifest_artifacts": 2295,
   "platform": "Windows-11-10.0.26300-SP0 (NT 10.0.26300), Python 3.12.10",
   "linux_checkout": false,
