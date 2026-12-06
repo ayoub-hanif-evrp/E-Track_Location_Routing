@@ -1,7 +1,9 @@
 # Clean-checkout verification record (Step 10, S10-05 / EXP-S10-06)
 
-Release commit: `eb955a4a907a14f301f83d0eb51df4edd6c36095`
-Release manifest: `results/final_evidence/manifests/release_manifest_sha256.json` (2295 artifacts, generated from commit `4b54ac9e49400e7d08326acda8d3bfd677f48f20`, the commit before the manifest commit)
+Release commit: `fc9e77dfc3db566fb1622360b1f34813fa58dbaf` (after the cleanup; previous release commit `eb955a4a907a14f301f83d0eb51df4edd6c36095`)
+Release manifest: `results/final_evidence/manifests/release_manifest_sha256.json` (2292 artifacts, generated from commit `79000bb0d4663dff7b3c0356f321ccdaf6f8ec73`, the commit before the manifest commit)
+
+Cleanup between `eb955a4` and `fc9e77d`: removed the byte-identical duplicate `experiments/referee_2026_11_28/hgv_access_edge_audit.csv` (22.4 MB; the copy in `tables/dataset/` remains), removed the unreferenced `scripts/final_evidence/lf_normalize_status.py` and `normalize_scientific_lf.py`, and commented out 15 dead commands in the README historical section. A fresh clone at `fc9e77d` with a new locked venv re-checked: manifest verify (exit 0, 2292 artifacts), restore from archive (0), check-only (0), negative and restore tests (23 passed), validators (15 of 15), smoke reproduction (pass), 447 non-integration tests collected, clean status. The full unit and integration suites were not re-run after the cleanup; they last ran at `b50f760`, and neither test nor source files changed since.
 
 Full test, validator and smoke run: at `b50f7600ab24af5ed07b2dfc255f4b86436d7d8c`. Between `b50f760` and `eb955a4` the only changed files are documentation, trackers, the validation records and the manifest (`git diff --name-only b50f760 eb955a4` lists no scripts or source). The release-asset correction that produced `eb955a4` is documented below.
 

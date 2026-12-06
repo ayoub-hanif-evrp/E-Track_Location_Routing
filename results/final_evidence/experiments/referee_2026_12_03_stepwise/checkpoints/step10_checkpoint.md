@@ -9,7 +9,9 @@ Commits in this step (in order):
 - `8f398a7` verification outputs moved to git-ignored `artifacts/verification/`; unit count corrected to 440; S10-05 partial clean-clone record.
 - `b50f760` release manifest regenerated from committed blobs at `8f398a7`. Full suites, validators and smoke were run in a fresh clone at this commit.
 - `4b54ac9` correction of release-asset status (README, report, index, trackers). No code change.
-- `eb955a4` release manifest regenerated from committed blobs at `4b54ac9`. **Current release commit.** `git diff --name-only b50f760 eb955a4` lists only documentation, trackers, validation records and the manifest. A fresh clone at `eb955a4` re-verified the manifest, ran the live `--url` restore (exit 3), and restored from the local archive (exit 0, check-only 0).
+- `79000bb` cleanup: removed the byte-identical 22.4 MB `hgv_access_edge_audit.csv` duplicate under `experiments/referee_2026_11_28/`, two unreferenced LF-normalizer scripts, and annotated 15 dead README commands. Registry unchanged.
+- `fc9e77d` release manifest regenerated at `79000bb` (2292 artifacts). **Current release commit.** Re-checked in a fresh clone (manifest, restore, negatives, validators, smoke, status); full suites not re-run since `b50f760` (no test or source file changed).
+- `eb955a4` release manifest regenerated from committed blobs at `4b54ac9`. Superseded by `fc9e77d`. `git diff --name-only b50f760 eb955a4` lists only documentation, trackers, validation records and the manifest. A fresh clone at `eb955a4` re-verified the manifest, ran the live `--url` restore (exit 3), and restored from the local archive (exit 0, check-only 0).
 - Later commits in this step only change excluded files (checkpoint, trackers, `validation/clean_checkout_verification.*`). They are checked with `verify_release_manifest.py --git`.
 
 Superseded: release commit `72c8730` (manifest at `49da7ca`) was verified in a first clean clone and then superseded, because the README/report counts and the smoke output path were corrected after it. Release commit `b50f760` was superseded by `eb955a4` because the release-asset status in the documents was wrong.
