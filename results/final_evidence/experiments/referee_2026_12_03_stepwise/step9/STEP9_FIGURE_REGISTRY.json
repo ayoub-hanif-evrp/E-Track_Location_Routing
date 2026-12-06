@@ -1,0 +1,116 @@
+{
+  "groups": {
+    "R1": {
+      "title": "Corrected infrastructure ladder",
+      "source": "R-T37b_corrected_224_coverage.csv",
+      "denominator": "14 headline ODs per vehicle\u00d7SOC\u00d7infra",
+      "pdf": "results/final_evidence/figures/results/R-Figure1_infrastructure_coverage_step9.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure1_infrastructure_coverage_step9.png",
+      "sha256_png": "6e1c177a2b51a790d6822403897bca5ea6ea6a5a71171dc4944911732a056802"
+    },
+    "R2": {
+      "title": "OD transition / Volvo directional alternative",
+      "source": "R-T02b_*_step8.csv",
+      "denominator": "14 ODs \u00d7 2 SOC scenarios",
+      "note": "jointly served=18; unlocked_by_settat=1; lost_by_settat=1",
+      "eactros_settat_separate": true,
+      "pdf": "results/final_evidence/figures/results/R-Figure2_volvo_settat_benguerir_matched_step9.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure2_volvo_settat_benguerir_matched_step9.png",
+      "sha256_png": "fe3f770bb85224d86a228691834585df0ab4516d206cd2411be0ca85ad4fd0cd"
+    },
+    "R5": {
+      "title": "Operating margins",
+      "source": "R-T44_operating_margins.csv",
+      "denominator_unique_served": 97,
+      "bins": {
+        "<2pp": 10,
+        "2-<5pp": 11,
+        ">=5pp": 76
+      },
+      "pdf": "results/final_evidence/figures/results/R-Figure5_operating_margins_step9.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure5_operating_margins_step9.png",
+      "sha256_png": "f0bd5d63cd0feb94c83a6bd6b056d3096ea2ff17907265d3097fb6fb7cf96deb"
+    },
+    "D1": {
+      "title": "Study geography",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/dataset/D-Figure1_study_area.pdf",
+      "png": "results/final_evidence/figures/dataset/D-Figure1_study_area.png",
+      "sha256_png": "468004c9e14351b6e060b1330a2cd1d9ced20dd0ebaa68be2e98ff3de2a479ec",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "D2": {
+      "title": "Dataset construction",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/dataset/D-Figure2_graph_reduction.pdf",
+      "png": "results/final_evidence/figures/dataset/D-Figure2_graph_reduction.png",
+      "sha256_png": "0797efd23e1843f96e4e0dde6abf553adc18b625d22f77dc4a70c006a7d59b1c",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "D3": {
+      "title": "Directional accessibility",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/dataset/D-Figure4_directional_candidates.pdf",
+      "png": "results/final_evidence/figures/dataset/D-Figure4_directional_candidates.png",
+      "sha256_png": "c895c02e0b011e288d797bee797d2a4872f5b13b28104d6b3b6b89a15028a6e7",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "D4": {
+      "title": "Terrain/weather dataset",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.pdf",
+      "png": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.png",
+      "sha256_png": "455601f2a0426086f47f88ec612527ce6ec0abecb570c7ebf1cbb2aa51d85a5c",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "D5": {
+      "title": "Dataset quality/context",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.pdf",
+      "png": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.png",
+      "sha256_png": "ce6221c289a67d000827f292686e77cf5f08ff1eb825e4d491e5bca0ae1e3288",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "R3": {
+      "title": "Synchronized itineraries",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/results/R-Figure5_casa_marrakech_operational_profile.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure5_casa_marrakech_operational_profile.png",
+      "sha256_png": "6fc89417dc55f971508f170e6790706f29a57702558f819ed8d1a31991bf38f3",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "R4": {
+      "title": "Payload/SOC envelopes",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.png",
+      "sha256_png": "5f12ba62465aeb4ecf9e9be2577c5766e977eef5c8e3ab0d5efde0027d36c165",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "R6": {
+      "title": "Terrain mechanisms",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/results/R-Figure9b_casa_marrakech_terrain_triptych.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure9b_casa_marrakech_terrain_triptych.png",
+      "sha256_png": "7169cdfa81a844d2a3f58775dde542099b277f79dfaa4db6942517c7bbf69523",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "R7": {
+      "title": "Numerical verification",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/results/R-Figure10b_corrected_hos_segment_screen.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure10b_corrected_hos_segment_screen.png",
+      "sha256_png": "b8705824d5706398da694230abea0ef013f61e20bf2d54d528cf585740fee999",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    },
+    "R8": {
+      "title": "Physical sensitivities",
+      "status": "reused_existing",
+      "pdf": "results/final_evidence/figures/results/R-Figure12_charging_constant_vs_taper.pdf",
+      "png": "results/final_evidence/figures/results/R-Figure12_charging_constant_vs_taper.png",
+      "sha256_png": "680354bda8b21b2ad1f141cff4df36a7aa4d609c203f704ffbb54113cef752c0",
+      "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
+    }
+  },
+  "protocol": "corrected_2min_R-T37_primary"
+}

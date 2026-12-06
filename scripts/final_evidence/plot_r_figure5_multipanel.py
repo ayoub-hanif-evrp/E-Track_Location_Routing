@@ -317,8 +317,9 @@ def main() -> None:
         ax.set_xlabel("Action index")
         ax.set_ylabel("Cumulative time (h)")
         ax.set_title(
-            f"(d) Journey time (drive/charge/other) | "
-            f"charge={r.charge_min_phys} min wait={r.wait_min_phys} min"
+            "(d) Journey time (drive/charge/other)\n"
+            f"charge={r.charge_min_phys} min, wait={r.wait_min_phys} min",
+            fontsize=9,
         )
         ax.grid(True, ls=":", lw=0.4)
 

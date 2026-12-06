@@ -4,8 +4,8 @@ STEP-02,HOS reference-state equivalence + independent oracle,PASSED,reference_so
 STEP-03,Production dominance/action/HOS/LIMIT verification,PASSED,solver fixes; verification report,Step 2 fixtures + Step 3 regressions pass; exactness scoped
 STEP-04,"Numerical semantics, provenance, experiment integrity",PASSED,schema; fingerprint spec; cache tests,Status/unit corrections live; adversarial cache tests fail as expected
 STEP-05,Agadir terrain reversal diagnosis,PASSED,`AGADIR_TERRAIN_REVERSAL_REPLAY_DIAGNOSIS.json`; `AGADIR_TERRAIN_STEP5_COMPLETION_REPORT.json`; checkpoint step05,Each reversal explained or explicitly unresolved; no coverage-based terrain choice
-STEP-06,Matched terrain robustness + reserve/q-grid diagnosis,NOT_STARTED,matched panel; intersection/union bounds,Matched keys; status-aware denominators; <=96 targeted solves predeclared
-STEP-07,Physical/geographical evidence strengthening,NOT_STARTED,provenance register; sensitivity records,Effective treatments validated; conditional data tasks disposed with evidence; ~30 new cells max
-STEP-08,Reconcile authoritative numerical evidence,NOT_STARTED,final panel registry; Volvo matched comparison,Counts derived from source rows; complete matched keys or honest bounds
-STEP-09,Operating margins + final figures/tables,NOT_STARTED,D1-D5/R1-R8 figure groups; margin tables,All figures visually inspected; traceable to canonical tables
+STEP-06,Matched terrain robustness + reserve/q-grid diagnosis,PASSED,matched panel; intersection/union bounds; checkpoint step06,Matched keys; status-aware denominators; <=96 targeted solves predeclared
+STEP-07,Physical/geographical evidence strengthening,PASSED,provenance register; sensitivity records; checkpoint step07,Effective treatments validated; conditional data tasks disposed with evidence; 10/30 new cells
+STEP-08,Reconcile authoritative numerical evidence,PASSED,final panel registry; Volvo matched comparison; checkpoint step08,Counts derived from source rows; complete matched keys or honest bounds
+STEP-09,Operating margins + final figures/tables,PASSED,D1-D5/R1-R8 figure groups; margin tables; checkpoint step09,All figures visually inspected; traceable to canonical tables (D4/R3 titles fixed and re-viewed)
 STEP-10,"Reproducibility, clean release, final closure",NOT_STARTED,lockfile; required CI; final ledgers,Clean-checkout verification at exact commit; required CI green

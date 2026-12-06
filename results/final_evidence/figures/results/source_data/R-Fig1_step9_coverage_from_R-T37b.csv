@@ -1,0 +1,17 @@
+vehicle_key,soc_scenario,infra_tag,n_served,n_missions
+eactros_600,common_soc_80,I0,11,14
+eactros_600,common_soc_80,I1,12,14
+eactros_600,common_soc_80,I2,13,14
+eactros_600,common_soc_80,I3,14,14
+eactros_600,stressed_mixed,I0,9,14
+eactros_600,stressed_mixed,I1,11,14
+eactros_600,stressed_mixed,I2,12,14
+eactros_600,stressed_mixed,I3,13,14
+volvo_475,common_soc_80,I0,9,14
+volvo_475,common_soc_80,I1,10,14
+volvo_475,common_soc_80,I2,11,14
+volvo_475,common_soc_80,I3,11,14
+volvo_475,stressed_mixed,I0,7,14
+volvo_475,stressed_mixed,I1,7,14
+volvo_475,stressed_mixed,I2,8,14
+volvo_475,stressed_mixed,I3,8,14

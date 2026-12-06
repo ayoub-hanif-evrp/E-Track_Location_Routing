@@ -1,0 +1,13 @@
+{
+  "n_groups": 13,
+  "n_pass_or_notes": 13,
+  "n_fail": 0,
+  "full_visual_inspection_claim": true,
+  "visual_review_basis": "All 13 registered PNGs opened and reviewed by the assistant on 2026-12-06 (labels, titles, clipping, legends).",
+  "open_issues": [],
+  "regenerated_in_this_pass": [
+    "D4 (D-Figure5_elevation_profiles)",
+    "R3 (R-Figure5_casa_marrakech_operational_profile)"
+  ],
+  "warning": "Do NOT run phase inspect or all: it overwrites this human-review log with AUTO statuses."
+}

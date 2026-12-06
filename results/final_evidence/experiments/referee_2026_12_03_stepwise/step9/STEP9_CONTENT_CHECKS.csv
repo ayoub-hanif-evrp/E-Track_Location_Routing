@@ -1,0 +1,7 @@
+check,pass,n
+reserve_pp_equals_100x_fraction,True,166
+unique_served_count_97,True,97
+scenario_served_count_166,True,166
+no_zero_placeholder_for_unserved_margins,True,58
+panel_rows_224,True,224
+volvo_I3_exclusions_not_energy_only,True,3

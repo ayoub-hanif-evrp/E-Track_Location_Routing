@@ -36,7 +36,7 @@ def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     SRC.mkdir(parents=True, exist_ok=True)
 
-    fig, axes = plt.subplots(2, 2, figsize=(11, 7), constrained_layout=True)
+    fig, axes = plt.subplots(2, 2, figsize=(13.5, 7.6), constrained_layout=True)
     fig.patch.set_facecolor("white")
     summary_rows = []
     for ax, (od, title) in zip(axes.ravel(), CORRIDORS):
@@ -77,7 +77,8 @@ def main() -> None:
             f"{title}\n"
             f"+{short.cum_gain_m:.0f} m / −{short.cum_loss_m:.0f} m | "
             f"L={short.path_length_m/1000:.1f} km "
-            f"(Δstitch={err_km:+.2f} km) | cov={short.dem_coverage_frac:.0%}"
+            f"(Δstitch={err_km:+.2f} km) | cov={short.dem_coverage_frac:.0%}",
+            fontsize=8.5,
         )
         ax.set_xlabel("Distance along ordered route (km)")
         ax.set_ylabel("Elevation (m)")

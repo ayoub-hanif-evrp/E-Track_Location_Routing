@@ -1,0 +1,22 @@
+{
+  "n_panel_rows": 224,
+  "n_served_scenario_rows": 166,
+  "n_served_unique_physical_keys": 97,
+  "near_boundary_bins_scenario_denominator": 166,
+  "near_boundary_bins_scenario": {
+    ">=5pp": 140,
+    "2-<5pp": 15,
+    "<2pp": 11
+  },
+  "near_boundary_bins_unique_denominator": 97,
+  "near_boundary_bins_unique": {
+    ">=5pp": 76,
+    "2-<5pp": 11,
+    "<2pp": 10
+  },
+  "reference_note": "Baseline historical references 10 and 21 of 97 are not fixed final targets",
+  "artifacts": {
+    "margins_csv": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_OPERATING_MARGINS.csv",
+    "canonical": "results/final_evidence/tables/results/R-T44_operating_margins.csv"
+  }
+}
