@@ -917,7 +917,7 @@
         {
           "path": "data/metadata/multiroute_graph_archive_pin.json",
           "bytes": 1458,
-          "sha256_or_tree": "62fa9e92b065423c82d4bd7eb4dd3160f008976048074f5680bd6523f5714a38"
+          "sha256_or_tree": "9ca9f60815a14a2e47ec6087d0b3dbfd7154e236e2a48d43c2d93d6bc2097570"
         },
         {
           "path": "data/processed/multiroute/build_manifest.json",
@@ -926,8 +926,8 @@
         },
         {
           "path": "scripts/pack_multiroute_graph_artifact.py",
-          "bytes": 4487,
-          "sha256_or_tree": "27313d460faf508139743d2f344db93140edd3aea2e8e87a90a08dbe56121063"
+          "bytes": 5568,
+          "sha256_or_tree": "42ec751f070ca42ab81fc94c7ab0e9e6721e8e4ce758013444074435c8e388b5"
         },
         {
           "path": "scripts/final_evidence/restore_multiroute_graph.py",
@@ -939,7 +939,7 @@
       "source_attempt_ids": [],
       "replaces": null,
       "replaced_by": null,
-      "claim_scope": "archive SHA-256 14ab1665...; members pinned; graph CSVs not in git",
+      "claim_scope": "archive SHA-256 9c55942a...; members pinned (build_manifest packed from committed bytes); graph CSVs not in git",
       "reason": "Raw PBF absent from workspace; provenance limited to the build manifest; ODbL inherited",
       "prior_status": null
     },
