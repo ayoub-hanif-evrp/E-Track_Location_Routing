@@ -724,6 +724,8 @@ def build_physics_od_instance(
     if weather_assumed:
         ctx.weather_assumed = True
         ctx.notes.append("weather_assumed_synthetic_placeholder")
+    ctx.terrain_profile_version = str(_tpv)
+    ctx.elevation_dir = str(elevation_dir)
     return inst, ctx, station_notes
 
 

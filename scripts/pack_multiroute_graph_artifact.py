@@ -28,10 +28,10 @@ DEFAULT_BASE = ROOT / "data" / "processed" / "multiroute"
 DEFAULT_OUT = ROOT / "artifacts" / "multiroute_graph.zip"
 DEFAULT_PIN = ROOT / "data" / "metadata" / "multiroute_graph_archive_pin.json"
 MEMBERS = ("build_manifest.json", "road_edges.csv", "road_nodes.csv")  # sorted
-ARTIFACT_ID = "multiroute-graph-v1"
+ARTIFACT_ID = "multiroute-graph-v2"
 RELEASE_URL = (
     "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/"
-    "download/multiroute-graph-v1/multiroute_graph.zip"
+    "download/multiroute-graph-v2/multiroute_graph.zip"
 )
 
 

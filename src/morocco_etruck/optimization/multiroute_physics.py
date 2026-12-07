@@ -62,6 +62,11 @@ class MultirouteMissionContext:
     adapt_speed_to_continuous_power: bool = False
     min_adapt_speed_mps: float = 1.0 / 3.6
     speed_policy: dict[str, Any] | None = None
+    # Phase A3: digests resolved at preparation time (not guessed later).
+    terrain_hash: str | None = None
+    elevation_dir: str | None = None
+    terrain_profile_version: str | None = None
+    resolved_provenance: dict[str, Any] | None = None
 
 
 def _is_subsequence(sub: list[int], full: list[int]) -> bool:
@@ -623,6 +628,21 @@ def build_path_union_routing_instance(
     if weather_assumed:
         notes.append("weather_assumed_synthetic_placeholder")
     sp = speed_policy or {}
+    # Resolve terrain content digest at preparation time (Phase A3).
+    elev_s = str(Path(elevation_dir)) if elevation_dir is not None else None
+    if terrain_mode == "dem":
+        if elevation_dir is None or not Path(elevation_dir).is_dir():
+            raise ValueError(f"INPUT_FAILED: DEM elevation_dir missing: {elevation_dir}")
+        from morocco_etruck.optimization.drive_table_cache import terrain_directory_content_hash
+
+        try:
+            terrain_hash = terrain_directory_content_hash(Path(elevation_dir), require_profiles=True)
+        except FileNotFoundError as exc:
+            raise ValueError(f"INPUT_FAILED: {exc}") from exc
+    elif terrain_mode == "flat":
+        terrain_hash = "synthetic:flat"
+    else:
+        terrain_hash = None
     ctx = MultirouteMissionContext(
         od_id=od_id,
         macros_by_arc_id=macros,
@@ -645,5 +665,7 @@ def build_path_union_routing_instance(
             else float(sp.get("min_adapt_speed_mps", 1.0 / 3.6))
         ),
         speed_policy=dict(sp) if sp else None,
+        terrain_hash=terrain_hash,
+        elevation_dir=elev_s,
     )
     return inst, ctx

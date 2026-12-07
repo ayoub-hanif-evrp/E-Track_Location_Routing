@@ -28,9 +28,9 @@ VOLVO = ROOT / "configs/vehicles/volvo_fh_electric_4x2_540kwh.yaml"
 
 
 
-from tests.unit._multiroute_graph import skip_without_multiroute_graph
+from tests.unit._multiroute_graph import requires_graph, skip_without_multiroute_graph
 
-pytestmark = skip_without_multiroute_graph
+pytestmark = [requires_graph, skip_without_multiroute_graph]
 
 def test_frozen_light_heavy_independent_of_cfg_mutation():
     cfg = load_multiroute_pilot_config(

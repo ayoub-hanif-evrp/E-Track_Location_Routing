@@ -349,6 +349,7 @@ def test_split_arcs_inserts_charger_node():
     assert all(a.parent_arc_id == arc.arc_id for a in new_arcs)
 
 
+@pytest.mark.requires_graph
 def test_induce_od_from_regenerated_decision_graph():
     path = ROOT / "data/processed/multiroute/decision_graph.json"
     paths = ROOT / "data/processed/multiroute/path_alternatives.csv"
@@ -364,6 +365,7 @@ def test_induce_od_from_regenerated_decision_graph():
     assert len({a.arc_id for a in arcs}) == len(arcs)
 
 
+@pytest.mark.requires_graph
 def test_contract_od_path_union_compact():
     from morocco_etruck.optimization.multiroute_physics import contract_od_path_union
     from morocco_etruck.road_network import load_graph_from_csv

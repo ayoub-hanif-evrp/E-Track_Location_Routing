@@ -113,6 +113,7 @@ def load_weather(
         _resolve(root, cfg["weather_fixture_dir"]),
     ):
         pts: dict[str, WeatherPointDay] = {}
+        paths: list[Path] = []
         ok = True
         for pid in points_cfg:
             fpath = d / f"{pid}_{date}.json"
@@ -121,8 +122,13 @@ def load_weather(
                 break
             raw = json.loads(fpath.read_text(encoding="utf-8"))
             pts[pid] = WeatherPointDay(**raw)
+            paths.append(fpath)
         if ok and pts:
-            return CorridorWeatherDay(day_id=wid, date=date, points=pts)
+            weather = CorridorWeatherDay(day_id=wid, date=date, points=pts)
+            # Resolved at load time (Phase A3). Callers must not rediscover by glob.
+            weather.resolved_fixture_paths = list(paths)  # type: ignore[attr-defined]
+            weather.resolved_fixture_dir = d  # type: ignore[attr-defined]
+            return weather
     raise FileNotFoundError(f"No weather fixtures for {wid} date={date}")
 
 

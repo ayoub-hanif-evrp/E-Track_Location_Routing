@@ -345,7 +345,17 @@ def prepare_mission(
         if not fridge_yaml.is_absolute():
             fridge_yaml = ROOT / fridge_yaml
 
-        weather_fixture_paths: list[Path] = []
+        from resolved_input_provenance import (  # noqa: WPS433
+            ProvenanceError,
+            build_full_run_identity,
+            build_infrastructure_identity,
+            build_physical_preparation_identity,
+            graph_member_provenance,
+            synthetic_terrain_provenance,
+            terrain_directory_provenance,
+            weather_fixture_provenance,
+        )
+
         wx = getattr(ctx, "weather", None)
         wx_date = getattr(wx, "date", None) if wx is not None else None
         wx_points = (
@@ -353,21 +363,24 @@ def prepare_mission(
             if wx is not None
             else []
         )
-        # Resolve fixture files from pilot weather dirs when date is known.
-        if wx_date is not None:
-            for dname in (
-                "results/weather_cache",
-                "data/weather_fixtures",
-                "data/weather",
-                "configs/weather",
-            ):
-                d = ROOT / dname
-                if not d.is_dir():
-                    continue
-                found = [d / f"{pid}_{wx_date}.json" for pid in wx_points]
-                if found and all(p.is_file() for p in found):
-                    weather_fixture_paths = found
-                    break
+        # Prefer paths attached by the loader at resolution time (Phase A3).
+        weather_fixture_paths: list[Path] = list(
+            getattr(wx, "resolved_fixture_paths", None) or []
+        )
+        weather_assumed = bool(getattr(ctx, "weather_assumed", False))
+        try:
+            weather_prov = weather_fixture_provenance(
+                weather_fixture_paths,
+                weather_id=str(weather_id),
+                weather_date=None if wx_date is None else str(wx_date),
+                weather_points=wx_points,
+                weather_assumed=weather_assumed,
+                mode=str(weather_points_mode),
+                root=ROOT,
+                require_real=not weather_assumed,
+            )
+        except ProvenanceError as exc:
+            raise ValueError(str(exc)) from exc
 
         station_powers = {
             sid: float(st.power_kw)
@@ -380,12 +393,50 @@ def prepare_mission(
                 or frozenset(tmpl.stations.keys())
             )
         )
-        terrain_hash = None
-        for attr in ("terrain_hash", "dem_hash", "profile_hash"):
-            val = getattr(ctx, attr, None)
-            if val:
-                terrain_hash = str(val)
-                break
+        # Terrain digest must come from the prepared context / elevation directory.
+        terrain_hash = getattr(ctx, "terrain_hash", None)
+        elev_dir = getattr(ctx, "elevation_dir", None)
+        tpv = str(terrain_profile_version)
+        try:
+            if tpv in {"glo30_ma30", "glo30_ma90"} or (
+                str(getattr(ctx, "terrain_mode", "")) == "dem" and elev_dir
+            ):
+                elev_path = Path(elev_dir) if elev_dir else (
+                    ROOT / "data/processed/multiroute" / (
+                        "elevation_glo30_ma30" if "ma30" in tpv else "elevation_glo30_ma90"
+                    )
+                )
+                terrain_prov = terrain_directory_provenance(
+                    elev_path, profile_version=tpv, root=ROOT, require_profiles=True
+                )
+                terrain_hash = terrain_prov["content_digest_sha256"]
+            elif tpv == "stored":
+                elev_path = Path(elev_dir) if elev_dir else (
+                    ROOT / "data/processed/multiroute/elevation"
+                )
+                if elev_path.is_dir() and any(elev_path.glob("arc_*.json")):
+                    terrain_prov = terrain_directory_provenance(
+                        elev_path, profile_version=tpv, root=ROOT, require_profiles=True
+                    )
+                    terrain_hash = terrain_prov["content_digest_sha256"]
+                else:
+                    raise ProvenanceError(
+                        "INPUT_FAILED: stored terrain directory missing or empty; "
+                        f"elevation_dir={elev_path}"
+                    )
+            else:
+                terrain_prov = synthetic_terrain_provenance(
+                    profile_version=tpv, reason=f"explicit_non_dem:{tpv}"
+                )
+                terrain_hash = terrain_prov["content_digest_sha256"]
+        except ProvenanceError as exc:
+            raise ValueError(str(exc)) from exc
+        if not terrain_hash:
+            raise ValueError(
+                "INPUT_FAILED: terrain_hash is null after resolution "
+                f"(terrain_profile_version={tpv!r})"
+            )
+
         # Mask hash from prepared masks if present (all-arcs set).
         route_mask_hash = None
         try:
@@ -398,6 +449,66 @@ def prepare_mission(
         except Exception:  # noqa: BLE001
             route_mask_hash = None
 
+        graph_prov = graph_member_provenance(root=ROOT, require_present=True)
+        eff_vehicle_digest = effective_params_digest(getattr(ctx, "vehicle", None))
+        eff_fridge_digest = effective_params_digest(getattr(ctx, "fridge", None))
+        spd_digest = speed_policy_digest(
+            getattr(getattr(ctx, "cfg", None), "speed_policy", None)
+            if getattr(ctx, "cfg", None) is not None
+            else None
+        )
+        physical_id = build_physical_preparation_identity(
+            graph=graph_prov,
+            terrain=terrain_prov,
+            weather=weather_prov,
+            vehicle_yaml_sha256=_file_sha256(vehicle_yaml),
+            fridge_yaml_sha256=_file_sha256(fridge_yaml),
+            effective_vehicle_digest=eff_vehicle_digest,
+            effective_fridge_digest=eff_fridge_digest,
+            speed_policy_digest=spd_digest,
+            energy={
+                "E_truck_init_kwh": int(tmpl.E_truck_init),
+                "E_truck_min_kwh": int(tmpl.E_truck_min),
+                "E_truck_cap_kwh": int(tmpl.E_truck_cap),
+                "usable_kwh": float(vehicle.usable_kwh),
+            },
+            hos={
+                "hos_rest_nodes": rest_nodes,
+                "hos_max_continuous_steps": int(max_d),
+                "hos_min_break_steps": int(min_b),
+                "hos_max_daily_steps": int(max_day),
+                "deadline_steps": int(deadline),
+                "hos_rounding": "floor_drive_ceil_break",
+            },
+            grids={
+                "q": int(q),
+                "time_step_min": int(time_step_min),
+                "apply_taper": bool(apply_taper),
+            },
+            route_mask_hash=route_mask_hash,
+            od_id=str(od_id),
+            treatment_labels={
+                "vehicle_key": vehicle_key,
+                "payload": float(payload),
+                "soc": float(soc),
+                "weather_id": str(weather_id),
+                "refrigeration_on": bool(refrigeration_on),
+                "speed_patch": bool(speed_patch),
+                "terrain_profile_version": tpv,
+                "weather_points_mode": str(weather_points_mode),
+            },
+            code_identity=_module_code_identity(),
+        )
+        infra_id = build_infrastructure_identity(
+            declared_station_ids=list(station_powers.keys()),
+            effective_station_powers_kw=station_powers,
+            hos_rest_nodes=rest_nodes,
+            installation_label=None,
+        )
+        full_run_id = build_full_run_identity(
+            physical=physical_id, infrastructure=infra_id
+        )
+        # Keep legacy content_identity block for cache compatibility, with real digests.
         content_identity = build_preparation_content_identity(
             vehicle_yaml=vehicle_yaml,
             fridge_yaml=fridge_yaml,
@@ -413,22 +524,23 @@ def prepare_mission(
             hos_max_daily_steps=int(max_day),
             deadline_steps=int(deadline),
             terrain_profile_version=str(terrain_profile_version),
-            terrain_hash=terrain_hash,
+            terrain_hash=str(terrain_hash),
             route_mask_hash=route_mask_hash,
             weather_points_effective=wx_points,
-            weather_assumed=bool(getattr(ctx, "weather_assumed", False)),
-            effective_vehicle_digest=effective_params_digest(
-                getattr(ctx, "vehicle", None)
-            ),
-            effective_fridge_digest=effective_params_digest(
-                getattr(ctx, "fridge", None)
-            ),
-            speed_policy_digest=speed_policy_digest(
-                getattr(getattr(ctx, "cfg", None), "speed_policy", None)
-                if getattr(ctx, "cfg", None) is not None
-                else None
-            ),
+            weather_assumed=weather_assumed,
+            effective_vehicle_digest=eff_vehicle_digest,
+            effective_fridge_digest=eff_fridge_digest,
+            speed_policy_digest=spd_digest,
         )
+        content_identity["weather_fixture_sha256"] = weather_prov.get("fixture_sha256") or {}
+        content_identity["resolved_physical_identity_sha256"] = physical_id["identity_sha256"]
+        content_identity["resolved_run_identity_sha256"] = full_run_id["run_identity_sha256"]
+        content_identity["identity_schema_version"] = physical_id["identity_schema_version"]
+        ctx.resolved_provenance = {
+            "physical_preparation": physical_id,
+            "infrastructure_optimization": infra_id,
+            "full_run_identity": full_run_id,
+        }
         prep_fp_full = protocol_fingerprint(
             vehicle_key=vehicle_key,
             od_id=od_id,
@@ -515,6 +627,14 @@ def prepare_mission(
             "preparation_content_identity_json": json.dumps(
                 content_identity, sort_keys=True, allow_nan=False, default=str
             ),
+            "terrain_hash": str(terrain_hash),
+            "weather_fixture_paths": [
+                str(Path(p).as_posix()) for p in weather_fixture_paths
+            ],
+            "weather_fixture_sha256": weather_prov.get("fixture_sha256") or {},
+            "resolved_physical_identity_sha256": physical_id["identity_sha256"],
+            "resolved_run_identity_sha256": full_run_id["run_identity_sha256"],
+            "identity_schema_version": physical_id["identity_schema_version"],
             "E_truck_init_kwh": int(tmpl.E_truck_init),
             "E_truck_min_kwh": int(tmpl.E_truck_min),
             "E_truck_cap_kwh": int(tmpl.E_truck_cap),

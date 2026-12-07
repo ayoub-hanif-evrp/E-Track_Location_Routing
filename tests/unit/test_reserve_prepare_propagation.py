@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts"), str(ROOT / "scripts/final_evidence")]
 
 from protocol_prepare import prepare_mission  # noqa: E402
+from tests.unit._multiroute_graph import requires_graph, skip_without_multiroute_graph
+
+pytestmark = [requires_graph, skip_without_multiroute_graph]
 
 
 @pytest.mark.slow

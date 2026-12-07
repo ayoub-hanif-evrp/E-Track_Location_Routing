@@ -145,6 +145,22 @@ def terrain_sample_hash(
     )
 
 
+def terrain_directory_content_hash(elevation_dir: Path, *, require_profiles: bool = True) -> str:
+    """SHA-256 of sorted ``name:file_sha256`` lines for every ``arc_*.json`` in a DEM directory.
+
+    Resolved at preparation time so callers do not rediscover profiles by name alone.
+    """
+    d = Path(elevation_dir)
+    if not d.is_dir():
+        raise FileNotFoundError(f"elevation directory missing: {d}")
+    lines: list[str] = []
+    for p in sorted(d.glob("arc_*.json"), key=lambda x: x.name):
+        lines.append(f"{p.name}:{file_sha256(p)}")
+    if require_profiles and not lines:
+        raise FileNotFoundError(f"no arc_*.json profiles under {d}")
+    return _sha256_text("\n".join(lines))
+
+
 def load_cached_table(path: Path, expected_fp: str):
     """Return deserialized drive table dict or None if missing/stale."""
     from morocco_etruck.optimization.problem import DriveTableEntry

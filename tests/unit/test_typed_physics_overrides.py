@@ -160,9 +160,12 @@ def test_fixed_trace_negative_replay_fails():
 
 
 @pytest.mark.slow
+@pytest.mark.requires_graph
 def test_cda_override_reaches_prepared_physics():
     from protocol_prepare import prepare_mission
+    from tests.unit._multiroute_graph import require_multiroute_graph
 
+    require_multiroute_graph()
     base = prepare_mission(
         vehicle_key="eactros_600", od_id="casa_rabat", payload=5300.0, soc=0.8,
         weather_id="cool", refrigeration_on=False,

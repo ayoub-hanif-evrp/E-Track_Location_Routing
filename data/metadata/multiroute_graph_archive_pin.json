@@ -1,5 +1,5 @@
 {
-  "artifact_id": "multiroute-graph-v1",
+  "artifact_id": "multiroute-graph-v2",
   "archive_name": "multiroute_graph.zip",
   "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
   "archive_bytes": 22792404,
@@ -24,7 +24,7 @@
     }
   ],
   "member_dir": "data/processed/multiroute",
-  "release_asset_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v1/multiroute_graph.zip",
+  "release_asset_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip",
   "licence": "Derived from OpenStreetMap (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). Derived graph inherits ODbL obligations.",
   "osm_source": {
     "snapshot": "morocco-261106",

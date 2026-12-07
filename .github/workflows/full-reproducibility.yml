@@ -34,7 +34,7 @@ jobs:
 
       - name: Restore pinned graph archive (SHA-256 verified before extraction)
         env:
-          GRAPH_ARTIFACT_URL: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v1/multiroute_graph.zip
+          GRAPH_ARTIFACT_URL: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip
         run: |
           set -euo pipefail
           # Exit 0 only if all pinned members are present with pinned SHA-256, or the archive
@@ -46,8 +46,18 @@ jobs:
       - name: Verify graph members (no network)
         run: python scripts/final_evidence/restore_multiroute_graph.py --check-only
 
-      - name: Unit tests (offline)
-        run: pytest -q -m "not integration" -rs --junitxml=junit-unit.xml
+      - name: Unit tests (offline, including requires_graph after restore)
+        run: |
+          set -euo pipefail
+          pytest -q -m "not integration" -rs --junitxml=junit-unit.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("junit-unit.xml").getroot()
+          suites = root.findall("testsuite") or ([root] if root.tag == "testsuite" else [])
+          tests = sum(int(s.get("tests") or 0) for s in suites)
+          skipped = sum(int(s.get("skipped") or 0) for s in suites)
+          print(f"full_unit_collection tests={tests} skipped={skipped}")
+          PY
 
       - name: Integration tests
         run: pytest -q -m "integration" -rs --junitxml=junit-integration.xml
@@ -57,6 +67,16 @@ jobs:
           set -euo pipefail
           python scripts/final_evidence/check_test_skips.py junit-unit.xml --json skip-unit.json
           python scripts/final_evidence/check_test_skips.py junit-integration.xml --json skip-integration.json
+          # Graph-dependent skips are not allowlisted: after restore they must run.
+          python - <<'PY'
+          import json
+          for path in ("skip-unit.json", "skip-integration.json"):
+              d = json.load(open(path, encoding="utf-8"))
+              unexpected = d.get("unexpected_skips") or []
+              if unexpected:
+                  raise SystemExit(f"{path}: unexpected skips: {unexpected}")
+              print(path, "ok", "skipped=", d.get("skipped"), "allowlisted=", d.get("allowlisted_skips"))
+          PY
 
       - name: Adversarial validator and restore tests
         run: pytest -q tests/unit/test_final_validators_negative.py tests/unit/test_multiroute_graph_restore.py -p no:cacheprovider

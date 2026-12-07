@@ -1,0 +1,27 @@
+requirement_id,phase,source,requirement,mandatory,acceptance_test,status,artifact_paths,commit,blocker_or_limitation
+A1,A,prompt A1,Repair graph archive/release pin without weakening integrity,true,Linux restore from published asset; pin and members verified; negative restore tests pass,PARTIAL,data/metadata/multiroute_graph_archive_pin.json; phase_a/archive/ARCHIVE_VERIFICATION.json,a198f0e,v2 pin ready; release asset unpublished; no Linux URL restore
+A2,A,prompt A2,Repair both CI modes and environment portability,true,Lightweight CI green without graph; full CI restores graph; graph-dependent tests marked,PASSED,tests/unit/_multiroute_graph.py; .github/workflows/tests.yml; full-reproducibility.yml,a198f0e,local lightweight sim 426/7/28 exit 0; remote CI pending push
+A3,A,prompt A3,Replace incomplete fingerprint discovery with actual resolved-input provenance,true,New preparations record non-null terrain/weather digests for real inputs; fail closed on missing,PASSED,scripts/final_evidence/resolved_input_provenance.py; protocol_prepare.py; multiroute_physics.py,a198f0e,new prepare_mission records non-null terrain/weather digests; fail-closed
+A4,A,prompt A4,Safe cache/reuse/resume and retrospective evidence migration,true,Reuse only when full identity matches; LIMIT not treated as certificate,PARTIAL,scripts/final_evidence/evidence_reuse.py,a198f0e,contract implemented+tested; historical done={case_id} runners not all rewritten
+A5,A,prompt A5,Adversarial acceptance tests and initial CI checkpoint,true,Positive/negative provenance and restore tests pass,PASSED,tests/unit/test_resolved_provenance_negative.py,a198f0e,19 provenance+restore tests passed
+B1,B,prompt B1,Guard corrected production solver and retain benchmark history,true,Unsafe compare_energy only in diagnostic mode,NOT_STARTED,,,
+B2,B,prompt B2,Extend independent small-state oracle to nonlinear/state-dependent transitions,true,Independent enumerator matches solvers on fixtures,NOT_STARTED,,,
+B3,B,prompt B3,Recertify 97 served baseline keys using independently authorized infrastructure,true,Verifier uses declared infra not trace; 97 revalidated,NOT_STARTED,,,
+B4,B,prompt B4,Certificate semantics and method-impact decision,true,Independent certificate fields; no stale optimality,NOT_STARTED,,,
+C1,C,prompt C1,Reproduce and localize the exact failing segments,true,Chainage-aligned first-failure segment table,NOT_STARTED,,,
+C2,C,prompt C2,Targeted independent elevation and road-context investigation,true,Search log and conditional classification,NOT_STARTED,,,
+C3,C,prompt C3,Physically justified speed and motor-power investigation,true,Predeclared adaptive climbing diagnostic,NOT_STARTED,,,
+C4,C,prompt C4,Correct both terrain robustness comparisons using common keys,true,MA30/MA90 and stored/MA30/MA90 matched tables,NOT_STARTED,,,
+C5,C,prompt C5,Complete only material exposure expansion and maintain a bounded budget,true,Budgeted expansion or key-level exclusion reasons,NOT_STARTED,,,
+D1,D,prompt D1,Conservative initial-energy rounding: affected Volvo 50% cases,true,legacy vs conservative_floor_q compared,NOT_STARTED,,,
+D2,D,prompt D2,Equal-dispatchable-energy battery control,true,Equal effective dispatchable energy pair documented,NOT_STARTED,,,
+D3,D,prompt D3,Cost objective and infrastructure preference evidence,true,Cost claims proportional to certificates,NOT_STARTED,,,
+D4,D,prompt D4,Physical/geographical credibility and prior open conditional items,true,Provenance audit and conditional limitations,NOT_STARTED,,,
+E1,E,prompt E1,Authoritative tables and semantic reconciliation,true,Canonical registry and recomputed counts,NOT_STARTED,,,
+E2,E,prompt E2,Required principal figures and tables,true,All required figure groups present and traceable,NOT_STARTED,,,
+E3,E,prompt E3,Figure regeneration visual quality and independent validation,true,Actual visual inspection recorded,NOT_STARTED,,,
+F1,F,prompt F1,Final comprehensive validation,true,Full suites validators negatives smoke pass,NOT_STARTED,,,
+F2,F,prompt F2,Release integrity and environment,true,Manifest and clean Linux checkout,NOT_STARTED,,,
+F3,F,prompt F3,Exact public commit GitHub Actions,true,Both workflows green on exact final SHA,NOT_STARTED,,,
+F4,F,prompt F4,Final claim-to-evidence ledger and referee resolution,true,Current ledger and resolution matrix,NOT_STARTED,,,
+F5,F,prompt F5,Final researcher handover and stopping criteria,true,Handover with CI links and limitations,NOT_STARTED,,,

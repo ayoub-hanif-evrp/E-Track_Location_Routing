@@ -1,4 +1,8 @@
-"""Shared guard: skip multiroute physics tests when processed graph CSVs are absent."""
+"""Shared guard: skip or mark tests that need the pinned multiroute graph CSVs.
+
+Lightweight CI (tests.yml) excludes ``requires_graph``. Full reproducibility CI
+restores the pinned archive before running those tests.
+"""
 
 from __future__ import annotations
 
@@ -23,11 +27,18 @@ def require_multiroute_graph() -> Path:
         return BASE
     pytest.skip(
         "multiroute graph CSVs missing (nodes/edges or road_nodes/road_edges); "
-        "restore from build_multiroute_pilot / local processed data for full nesting tests"
+        "restore via scripts/final_evidence/restore_multiroute_graph.py for graph tests"
     )
 
 
+# Marker used by lightweight CI: ``pytest -m "not requires_graph"``.
+requires_graph = pytest.mark.requires_graph
+
+# Skip when the graph is absent (full suite with graph restored should not skip).
 skip_without_multiroute_graph = pytest.mark.skipif(
     not multiroute_graph_available(),
     reason="multiroute graph CSVs missing in checkout",
 )
+
+# Apply both: excluded from lightweight CI, and skipped if graph still missing.
+requires_multiroute_graph_marks = [requires_graph, skip_without_multiroute_graph]

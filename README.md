@@ -1,4 +1,4 @@
-﻿# E-Track_Location_Routing
+# E-Track_Location_Routing
 
 **Path A (approved research direction):** operational feasibility and charging-infrastructure assessment for refrigerated eHDT on Moroccan motorways.  
 **Authoritative Path A evidence:** `results/validation/path_a/` (observed infra ladder, cold-chain, physics, HOS policy).  
@@ -17,7 +17,7 @@ Historical screened E (Benguerir alone) remains 11/14. Report I2 separately.
 
 ## Start here: final revision evidence (Step 10)
 
-**Status: PARTIAL.** Revision Steps 1-9 passed. Step 10 is partial: the required remote CI has not run; the existing release asset `multiroute-graph-v1` is a different archive from the pinned one (see Graph recovery), so the pinned archive is not yet published; and the clean-checkout check ran on Windows, not Linux. Details: [`results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md`](results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md).
+**Status: PARTIAL.** Revision Steps 1-9 passed. Step 10 / closeout Phase A is partial: the pin and workflows now target release tag `multiroute-graph-v2` (exact pinned archive SHA-256 `9c55942a…`), but that asset is not published yet; historical `multiroute-graph-v1` remains a different archive. Lightweight CI excludes `requires_graph` tests. Linux clean-checkout restore from the published asset is still pending. Details: [`results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md`](results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md) and `results/final_evidence/experiments/referee_2026_12_07_closeout/`.
 
 The manuscript in `paper/` is **not current evidence**. It was left untouched and may be stale.
 
@@ -132,15 +132,7 @@ python scripts/run_validation_consistency_report.py
 python scripts/path_a/escalate_settat_casa_agadir.py
 ```
 
-Graph CSVs (`nodes.csv`/`edges.csv`) are not in git (~45 MB zip). CI downloads `multiroute-graph-v1`:
-
-```bash
-python scripts/pack_multiroute_graph_artifact.py
-# Create GitHub Release tag multiroute-graph-v1 and upload artifacts/multiroute_graph.zip
-# Optional: set repository secret GRAPH_ARTIFACT_URL to the asset URL
-```
-
-CI falls back to `.../releases/download/multiroute-graph-v1/multiroute_graph.zip`.
+Graph CSVs (`road_nodes.csv`/`road_edges.csv`) are not in git. Full CI downloads the pinned archive from tag `multiroute-graph-v2` (see `scripts/publish_multiroute_graph_release.md`). Historical tag `multiroute-graph-v1` is retained and must not be overwritten.
 
 Campaign outputs are mirrored under `results/paper_campaign/{enum,post,frozen}/` so frozen rescore cannot silently replace enum tables.
 
