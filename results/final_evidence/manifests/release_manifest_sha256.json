@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "00f85f64f1ac2affaba204ec0981c687ef48481d",
+  "generated_from_commit": "810d0587976ec518d3d614294416be3ec94e38a3",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2300,
+  "n_artifacts": 2303,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -7810,23 +7810,28 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/CLOSEOUT_CHECKLIST.csv",
-      "bytes": 4486,
-      "sha256": "0d1ab44f960539c5b4fc1f350e9ccf38421d855713cbcd407b71b64df75f66ef"
+      "bytes": 4785,
+      "sha256": "99c070c0febff8e21ac06cce3b51549b8c3b21217da605aa224fbed50d77029d"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_a_checkpoint.md",
-      "bytes": 5983,
-      "sha256": "4a8f3f1c22e35b64775abc0addb3a87eb285d0d553373f6319ce9c555abbccde"
+      "bytes": 3400,
+      "sha256": "f2db8215d1a9eee03f14c88a4afe7c66893f90283b8aa8b07b9ff1862e52ccd7"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
-      "bytes": 1465,
-      "sha256": "5ca8bd5882534594699d72ef97b9e42caaf34a92af117c4396438cf44f069548"
+      "bytes": 2312,
+      "sha256": "bfddc14119fc9fd811b22878d49842fcc0d5eb577111f564cd78dcabeace7e74"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/RUNNER_RESUME_CLASSIFICATION.csv",
+      "bytes": 3625,
+      "sha256": "ae32a09860e3abe2be8431a893acfb233460f282226c5cb2b637ce0877420650"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_a/archive/ARCHIVE_VERIFICATION.json",
-      "bytes": 3405,
-      "sha256": "eab7065dd51c7a02feeea4b4b9f2444edb83035860e914df850e796e1ed18873"
+      "bytes": 2244,
+      "sha256": "36359b6265b716fa71a5e2245ec9080c4fce8aa3cb7ab5db6459064b9d5ff952"
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_notes.md",
@@ -10215,8 +10220,8 @@
     },
     {
       "path": "scripts/final_evidence/evidence_reuse.py",
-      "bytes": 6592,
-      "sha256": "c98e1fb14049a517063b2605d8133fc7b069f22aece92adc980b1a63d4b43345"
+      "bytes": 7336,
+      "sha256": "ab18d6aee8549bb66c2a48e8b07aa09098e10b7a759d6920afa9403a32c80f93"
     },
     {
       "path": "scripts/final_evidence/executable_validation.py",
@@ -10242,6 +10247,11 @@
       "path": "scripts/final_evidence/gis_map_utils.py",
       "bytes": 5273,
       "sha256": "145b3616a5ba58f6981bf46fa64344ce3cc8b0bd01ae0eabcd36ca488df2114f"
+    },
+    {
+      "path": "scripts/final_evidence/historical_runner_policy.py",
+      "bytes": 6016,
+      "sha256": "924b74a4374e3febd8ccbea1b64105697807a1d31b040d6aae9925d715f21279"
     },
     {
       "path": "scripts/final_evidence/investigate_elevation_continuity.py",
@@ -10400,8 +10410,8 @@
     },
     {
       "path": "scripts/final_evidence/run_closure_2026_11_28_campaign.py",
-      "bytes": 21093,
-      "sha256": "ddfb5ec56166aebaa3a365c6237a7a676ca97b11a450118f503e91e77ea9b868"
+      "bytes": 21445,
+      "sha256": "d532eaceca6790c5874c263e5f1219e64cb6935b0b7ddd72308303b592c099ec"
     },
     {
       "path": "scripts/final_evidence/run_dem_vs_flat.py",
@@ -10430,13 +10440,13 @@
     },
     {
       "path": "scripts/final_evidence/run_p2_od_worker.py",
-      "bytes": 2518,
-      "sha256": "8c08efcf48a96e1c85c49dab27c3b585d9b4b10f06b10eeff55cadfdc70acf7d"
+      "bytes": 2811,
+      "sha256": "5015f5820baabe60f17207a2bac613fde2cb2bbfb5b1758753059659b3b23b41"
     },
     {
       "path": "scripts/final_evidence/run_p2_p4_journal_campaign.py",
-      "bytes": 19848,
-      "sha256": "2a578245a5d0f1f273cb539837157a0ef2748c6fc2912a27f343abafdd5f9f95"
+      "bytes": 20181,
+      "sha256": "f19e18f811e9aaacc38c9b3a961dffbb3c2cbf036a642300c8b8e9626a21e8b2"
     },
     {
       "path": "scripts/final_evidence/run_primary_comparison.py",
@@ -10465,8 +10475,8 @@
     },
     {
       "path": "scripts/final_evidence/run_referee_2026_11_29_mandatory.py",
-      "bytes": 10670,
-      "sha256": "37ed05b55a51c308199d37cb63680f30f43242698afc6de3e7f283ab1c651d44"
+      "bytes": 10963,
+      "sha256": "fbfebfd632816928535dc4e4d41e17d5de0748f7a0aa35bff2882eda0e430fde"
     },
     {
       "path": "scripts/final_evidence/run_referee_2026_11_29_p0_weather_diagnosis.py",
@@ -10475,13 +10485,13 @@
     },
     {
       "path": "scripts/final_evidence/run_referee_2026_11_29_p14_combined.py",
-      "bytes": 4687,
-      "sha256": "78f71d18bcec230d70f1ff39631fe3905ac7ad85db585f325ae975d68dc8a765"
+      "bytes": 4990,
+      "sha256": "13b2c91f5eae20fe91457cd85f8547449cd1060b1be6fc2e18f7ab7d8953850c"
     },
     {
       "path": "scripts/final_evidence/run_referee_2026_11_29_p1_families.py",
-      "bytes": 10486,
-      "sha256": "06569cbb8603b22b64b2c099d9b26559423808673539969ae9d182973d6827bd"
+      "bytes": 10809,
+      "sha256": "264453ff3bda00b2ec3dbaeeff096e452495e2bc09529bde7617d9d61a306a94"
     },
     {
       "path": "scripts/final_evidence/run_referee_2026_11_29_p2_weather_acquire.py",
@@ -10490,28 +10500,28 @@
     },
     {
       "path": "scripts/final_evidence/run_referee_2026_11_29_p3_authoritative_registry.py",
-      "bytes": 11482,
-      "sha256": "ac2db9f0c6ba40b4f17f14cb6247daa161bc398dd65b83ccd79e2ac5e92dd84b"
+      "bytes": 11795,
+      "sha256": "c979ae545a7f966a37c87145fed7fa55e3b7db9d600853908f712a76483ff5a4"
     },
     {
       "path": "scripts/final_evidence/run_referee_2026_11_29_p3_corrected_224.py",
-      "bytes": 8916,
-      "sha256": "001ac1de90fc74e22f450c189f979885de4c1f87970bfb6e5be310edaf5115ad"
+      "bytes": 9219,
+      "sha256": "c9830bc11807a663922ffbedc9501795646fe3c14faac19c0b0edd2c77c350a2"
     },
     {
       "path": "scripts/final_evidence/run_referee_p0_direction_blind.py",
-      "bytes": 10521,
-      "sha256": "43ee33f5ca0708c2a14e1aeb2927c3143337bb2f687eb913e2e7ef13a2289ae2"
+      "bytes": 10880,
+      "sha256": "ffff01bcb796a131aaa292e4f5aa3dd45f510a7590fe78706ce8b934fa812579"
     },
     {
       "path": "scripts/final_evidence/run_referee_p0_limit_witness.py",
-      "bytes": 5653,
-      "sha256": "08ea14dc622d4ab27093260e219e6129cbf6b3c6508cdf627869dbae7e9f21b2"
+      "bytes": 5964,
+      "sha256": "c20a1fb3b9a9998d13bf52e532f894f83153ad296d03f5c28863da7d07c2afad"
     },
     {
       "path": "scripts/final_evidence/run_referee_p0_refrigeration.py",
-      "bytes": 6776,
-      "sha256": "dd6eacc32be41c7a41e1773a74339c6b3fc81c2cdf585d71c8d05198295facf1"
+      "bytes": 7079,
+      "sha256": "844dcf3705a424911a6aa84bd8bcc49621adbad8ea6d741db018c6e3234aad67"
     },
     {
       "path": "scripts/final_evidence/run_referee_p1_hgv_access_audit.py",
@@ -10530,23 +10540,23 @@
     },
     {
       "path": "scripts/final_evidence/run_referee_p2_refrigeration_family.py",
-      "bytes": 3020,
-      "sha256": "b3ac4965d35976e81bec534971ba9643eafa94ce28a0ced46d3918c3a853db23"
+      "bytes": 3323,
+      "sha256": "86a8479b7136972734ba3433695fbd822673f9748d75db7f8cec5c1410e0cc60"
     },
     {
       "path": "scripts/final_evidence/run_referee_p3_matched_subset.py",
-      "bytes": 4746,
-      "sha256": "a63549fa166c3e7e94be7496ba0cbb8c1dbc58cc300917dcd433657e1046445c"
+      "bytes": 5049,
+      "sha256": "6e62e38246b08bf23189761d71f70f274caa346629b2c3bc1f2d23b7bb1062b1"
     },
     {
       "path": "scripts/final_evidence/run_remaining_p2_p3.py",
-      "bytes": 18346,
-      "sha256": "c4ce7342638d2515305b2b19cbc14ad1d343c1ab74221858661363ada88677e7"
+      "bytes": 18639,
+      "sha256": "b73c0aae16a60d6494d0220577e74022f53549fe8b6ced5f784fd54a0a43d229"
     },
     {
       "path": "scripts/final_evidence/run_scientific_closure_campaign.py",
-      "bytes": 28308,
-      "sha256": "f1e8d943165eb39380410a8f8dda9026f7da667a9a3242b9da7b22802746e0d6"
+      "bytes": 28651,
+      "sha256": "8a56b0c3aaf5e41cb29d85bfc3f17289dbd619c5d66c6520b61a185049c96315"
     },
     {
       "path": "scripts/final_evidence/run_settat_benguerir_compare.py",
@@ -10640,18 +10650,18 @@
     },
     {
       "path": "scripts/final_evidence/stepwise_step6_matched_terrain_and_reserve.py",
-      "bytes": 34491,
-      "sha256": "7eb031b02609f7bba119a789a2a26f9b431e23641e51f4939e698a97edf259d8"
+      "bytes": 36865,
+      "sha256": "857f12651696d96ee4cf536d43cb8b23e8caa0d703d4e228c468e8cc73ece036"
     },
     {
       "path": "scripts/final_evidence/stepwise_step7_physical_geo.py",
-      "bytes": 49327,
-      "sha256": "8195436e7b9576a9478d5daa9f3104b2b601938dfb0f132cc5ff9979bd36fe83"
+      "bytes": 51435,
+      "sha256": "3a094bc43c18e686e24b28fe5ef8d1014c0e4e1a7b45ae075e3e393b7ce82002"
     },
     {
       "path": "scripts/final_evidence/stepwise_step8_reconcile_evidence.py",
-      "bytes": 35353,
-      "sha256": "9148e669704c281ddba5d5e402042c95f984e08c6c61b8895b7086d17c20133a"
+      "bytes": 40833,
+      "sha256": "34ef4c702c34360a2f10d4057c76e77ee243ad78024467fddcb3e5ffee75e9b9"
     },
     {
       "path": "scripts/final_evidence/stepwise_step9_margins_and_figures.py",
@@ -10660,8 +10670,8 @@
     },
     {
       "path": "scripts/final_evidence/validate_final_evidence.py",
-      "bytes": 10974,
-      "sha256": "27c1906076dd2c7ea1f336e6e9fc6b060a75caadb3465f2d2df9f4cba7c9bf9a"
+      "bytes": 12674,
+      "sha256": "e71305e46122ed8cf8daba9d16500963ef25f4ad90b93087f6b5ec0121df1fec"
     },
     {
       "path": "scripts/final_evidence/verify_release_manifest.py",
@@ -10765,8 +10775,8 @@
     },
     {
       "path": "scripts/run_paper_scientific_results_campaign.py",
-      "bytes": 94348,
-      "sha256": "6494fda5230fad1358a0a17b83c3f059edddda44d931daa8618c3f2d60a60d92"
+      "bytes": 94528,
+      "sha256": "b4c50b874d8fd3fe7880b6bef4937a5d7a4277483f7509c00aa8f7fe9b6b7ea2"
     },
     {
       "path": "scripts/run_priority1_nesting_diagnosis.py",
@@ -11232,6 +11242,11 @@
       "path": "tests/unit/test_charging_taper_and_hos.py",
       "bytes": 4173,
       "sha256": "1ea6d657bfeff2ffee4716caa4667f9e4fda6158db1ed716a031b680d47bf662"
+    },
+    {
+      "path": "tests/unit/test_closeout_a4_a5_cache_and_reuse.py",
+      "bytes": 6929,
+      "sha256": "87e82445ceade840c8f52af5dc8900ad5180c29d0d2b33030b7b7fd05d2dd210"
     },
     {
       "path": "tests/unit/test_direction_blind_access.py",
