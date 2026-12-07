@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "810d0587976ec518d3d614294416be3ec94e38a3",
+  "generated_from_commit": "f0c204dc67f0cb4a6df6376ccd4941d9f23c01bb",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2303,
+  "n_artifacts": 2304,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -7810,18 +7810,18 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/CLOSEOUT_CHECKLIST.csv",
-      "bytes": 4785,
-      "sha256": "99c070c0febff8e21ac06cce3b51549b8c3b21217da605aa224fbed50d77029d"
+      "bytes": 4350,
+      "sha256": "85a3733a9e2c18d1230ebed30b07b3d1462d5bb7d975f66e9e07e20a1dba80cb"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_a_checkpoint.md",
-      "bytes": 3400,
-      "sha256": "f2db8215d1a9eee03f14c88a4afe7c66893f90283b8aa8b07b9ff1862e52ccd7"
+      "bytes": 4021,
+      "sha256": "b037ce29a6c4fff1ba82b5dd9706ef1918fb13ed73070fa5fb28f82653e5c4d0"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
-      "bytes": 2312,
-      "sha256": "bfddc14119fc9fd811b22878d49842fcc0d5eb577111f564cd78dcabeace7e74"
+      "bytes": 2554,
+      "sha256": "472975670aa76fe7dbbc594d3b54ca10462d8e521ebd145052160d34ff951c73"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/RUNNER_RESUME_CLASSIFICATION.csv",
@@ -7832,6 +7832,11 @@
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_a/archive/ARCHIVE_VERIFICATION.json",
       "bytes": 2244,
       "sha256": "36359b6265b716fa71a5e2245ec9080c4fce8aa3cb7ab5db6459064b9d5ff952"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/validation/phase_a_ci_validation.json",
+      "bytes": 1785,
+      "sha256": "20ec03ad6381b3bea9b9c608066dea9505bc386dbd52bc2b05b0d51c701ccb7a"
     },
     {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_notes.md",
