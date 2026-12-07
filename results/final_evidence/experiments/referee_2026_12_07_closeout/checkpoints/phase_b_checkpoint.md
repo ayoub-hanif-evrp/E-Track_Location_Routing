@@ -1,6 +1,7 @@
 # Phase B checkpoint — Mathematical verification and witness certification
 
 State: **PASSED** (pending exact-commit CI fill-in after push)  
+Phase B content commit: `50bf294b1d69ac32020e260bee773e0f72f6e041`  
 Parent Phase A HEAD: `e70998418c752d652fd4e0223ebdd67fc6fdfb87`
 
 ## B1 Production solver safety — PASSED
