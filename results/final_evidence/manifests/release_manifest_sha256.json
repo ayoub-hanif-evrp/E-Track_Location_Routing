@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "79000bb0d4663dff7b3c0356f321ccdaf6f8ec73",
+  "generated_from_commit": "01f7a974088e99f5d57ccbbc8a3bcadb1125c71a",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2292,
+  "n_artifacts": 2300,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -25,13 +25,13 @@
     },
     {
       "path": ".github/workflows/full-reproducibility.yml",
-      "bytes": 3073,
-      "sha256": "aefe9e345bf1456dc8476af347466c175993fd88f4376af50c8744460847fd26"
+      "bytes": 4130,
+      "sha256": "86ec43377c977912c93ea9aaf85130439e724ecee49319d535dd9314ae0b3efc"
     },
     {
       "path": ".github/workflows/tests.yml",
-      "bytes": 984,
-      "sha256": "70a1ead084ed9f1ea8f2da9fa9a52017bf1a7d448c50031be568bbbcfb8aa1e6"
+      "bytes": 1956,
+      "sha256": "b1b30f6efbd5070bf9d08d48ddd98b149cf389888f7114ab8af99d9aaaa790c5"
     },
     {
       "path": ".gitignore",
@@ -40,8 +40,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 37983,
-      "sha256": "8693754511b9cb710d55a7bf1a1eec135d12a8ff1b28164e9d6e077dfc2477a4"
+      "bytes": 38005,
+      "sha256": "ef6efdcb984f82a9ad03cdf52e1b602fab7ac1bc75512485a1b0b4503693f378"
     },
     {
       "path": "REPOSITORY_CLEANUP_REPORT.md",
@@ -251,7 +251,7 @@
     {
       "path": "data/metadata/multiroute_graph_archive_pin.json",
       "bytes": 1458,
-      "sha256": "9ca9f60815a14a2e47ec6087d0b3dbfd7154e236e2a48d43c2d93d6bc2097570"
+      "sha256": "64e180a231df7403390c1ce7b81fe8db3e327e0eb05483c0fdb4e5b3b4e0c468"
     },
     {
       "path": "data/metadata/sources.csv",
@@ -4104,9 +4104,14 @@
       "sha256": "80a94d40449c8819833d0ebeffa571613eb140f4c7a2769583055701bb49e402"
     },
     {
+      "path": "prompts/2026-12-07_final_referee_closeout_stepwise.md",
+      "bytes": 71361,
+      "sha256": "6045ff616ac096d77681ea608dba82daa1113904fa38b163a6088dc1e7964ba9"
+    },
+    {
       "path": "pyproject.toml",
-      "bytes": 1187,
-      "sha256": "e111044912dd913d5d69d9f23238af2663650db9ebc6f8528cf37caa8a6e9831"
+      "bytes": 1323,
+      "sha256": "da3c4f0c8c46bf943fceea14d5c9886ca6f6b10aa06c7dbffe365bc184e9e63b"
     },
     {
       "path": "reports/site_access_audit.csv",
@@ -7804,6 +7809,26 @@
       "sha256": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/CLOSEOUT_CHECKLIST.csv",
+      "bytes": 4486,
+      "sha256": "0d1ab44f960539c5b4fc1f350e9ccf38421d855713cbcd407b71b64df75f66ef"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_a_checkpoint.md",
+      "bytes": 5840,
+      "sha256": "f09a2283a7e7f1fd2ec0475b7747d30d05504d09d3fadc26180d9a97f674b2ad"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
+      "bytes": 1465,
+      "sha256": "5ca8bd5882534594699d72ef97b9e42caaf34a92af117c4396438cf44f069548"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_a/archive/ARCHIVE_VERIFICATION.json",
+      "bytes": 3405,
+      "sha256": "eab7065dd51c7a02feeea4b4b9f2444edb83035860e914df850e796e1ed18873"
+    },
+    {
       "path": "results/final_evidence/experiments/refrigeration/path_a_historical_coldchain_notes.md",
       "bytes": 371,
       "sha256": "dc286baf5d3fab70fd33aac88ef5e63f0fb604c401c50f52c1f50eeb46b9010c"
@@ -10189,6 +10214,11 @@
       "sha256": "c17df112bc9d47ff45c786d6f9352a58c3b8b276f1f9c7a0d3ee5a6550e92f60"
     },
     {
+      "path": "scripts/final_evidence/evidence_reuse.py",
+      "bytes": 6592,
+      "sha256": "c98e1fb14049a517063b2605d8133fc7b069f22aece92adc980b1a63d4b43345"
+    },
+    {
       "path": "scripts/final_evidence/executable_validation.py",
       "bytes": 26432,
       "sha256": "01f3c075eef450a9c090702e5fe85d1dbe477c8de15f65523a798a7e59628229"
@@ -10305,8 +10335,8 @@
     },
     {
       "path": "scripts/final_evidence/protocol_prepare.py",
-      "bytes": 24020,
-      "sha256": "1187e2126c357793ee6226d78df2ab9913ab36111e4131087312c9aca82c434d"
+      "bytes": 29899,
+      "sha256": "a7820115cdd4ee91ddc652c076e50f9ab94efdf0dd438e8d0bd69cdb30aaedef"
     },
     {
       "path": "scripts/final_evidence/rebuild_dem_vs_flat_tables.py",
@@ -10352,6 +10382,11 @@
       "path": "scripts/final_evidence/rescreen_hos_segments_corrected.py",
       "bytes": 4790,
       "sha256": "9d025b276a2e62f2aa4b8d87aa916366a74d9be3398009247fd823640311e35a"
+    },
+    {
+      "path": "scripts/final_evidence/resolved_input_provenance.py",
+      "bytes": 10848,
+      "sha256": "30811a0479fec8391880c9d255df0025beace6a04357e31377bbd3f12502dfac"
     },
     {
       "path": "scripts/final_evidence/restore_multiroute_graph.py",
@@ -10636,7 +10671,7 @@
     {
       "path": "scripts/pack_multiroute_graph_artifact.py",
       "bytes": 5568,
-      "sha256": "42ec751f070ca42ab81fc94c7ab0e9e6721e8e4ce758013444074435c8e388b5"
+      "sha256": "a72a210a0d0aa26d99d14bd4dbcff4dee47e941d00ce748fad4b05f9db01daf8"
     },
     {
       "path": "scripts/path_a/build_coldchain_comparison.py",
@@ -10675,8 +10710,8 @@
     },
     {
       "path": "scripts/publish_multiroute_graph_release.md",
-      "bytes": 616,
-      "sha256": "5a788e2301897a740214d8e9f627eb205734fbe21a758bf3ca0acbc3649a6407"
+      "bytes": 1003,
+      "sha256": "70be0f43454c06f98a4b7862ed252fc6f565ab49ca86ba6086d350ff34125e4b"
     },
     {
       "path": "scripts/regenerate_multiroute_decision_graph.py",
@@ -10905,8 +10940,8 @@
     },
     {
       "path": "src/morocco_etruck/optimization/drive_table_cache.py",
-      "bytes": 6093,
-      "sha256": "b25ffc4242c7820034e06425f0509149b77fc660cb2f016c266a452f657c9568"
+      "bytes": 6797,
+      "sha256": "ff14bd9a7387b8c81a23b36d77befe838ca24c528fb28a916cb322594d56a174"
     },
     {
       "path": "src/morocco_etruck/optimization/hos_adjustment.py",
@@ -10930,13 +10965,13 @@
     },
     {
       "path": "src/morocco_etruck/optimization/morocco_adapter.py",
-      "bytes": 20337,
-      "sha256": "8fe0e04b3b2e65e90cff78bfa3cac7d119b5054d9ea90e00944d45dc80193ceb"
+      "bytes": 20677,
+      "sha256": "f87356b2f85e0411211fd6a7f99658460549f94edd845c7484380720782cde80"
     },
     {
       "path": "src/morocco_etruck/optimization/multiroute_adapter.py",
-      "bytes": 29567,
-      "sha256": "89e7d1fc96a1b3707899509ee7b3042b11130aadbfde8564dc1790a38772af5b"
+      "bytes": 29654,
+      "sha256": "409ef67a867fcd133348f0f848f2bee958ad11c816302a115a96e611d4699629"
     },
     {
       "path": "src/morocco_etruck/optimization/multiroute_charging.py",
@@ -10945,8 +10980,8 @@
     },
     {
       "path": "src/morocco_etruck/optimization/multiroute_physics.py",
-      "bytes": 22502,
-      "sha256": "b677b66faf711a014c2d3aac3cf4d2de16b237abb36315e67e68c69e989206db"
+      "bytes": 23578,
+      "sha256": "006d719e5ffa24003b58e25bd47005937fe52fe35226b6e028e6e35ce4d4f49d"
     },
     {
       "path": "src/morocco_etruck/optimization/multiroute_placement.py",
@@ -11175,8 +11210,8 @@
     },
     {
       "path": "tests/unit/_multiroute_graph.py",
-      "bytes": 972,
-      "sha256": "1a2c062915719d24a624dea7038350d91b120ee1e37504288f40dd995e8a4398"
+      "bytes": 1461,
+      "sha256": "bfa87e05f1b3a0c51f3f1b521617fa4c96a0eeaede38d1a46c05e2ae8f1a1070"
     },
     {
       "path": "tests/unit/test_action_rounding_and_min_soc.py",
@@ -11285,8 +11320,8 @@
     },
     {
       "path": "tests/unit/test_multiroute_physics.py",
-      "bytes": 15622,
-      "sha256": "bf63f144182b88112bdc24c8e0a0fa2c99916eca4cc9d7efea68d700058d2345"
+      "bytes": 15678,
+      "sha256": "bc2036d8dbdb3ae79a84f0cd1e439fc5e9ac36b7edcbdcc63182578d9f8c8217"
     },
     {
       "path": "tests/unit/test_multiroute_placement.py",
@@ -11295,8 +11330,8 @@
     },
     {
       "path": "tests/unit/test_multiroute_speed_and_grid.py",
-      "bytes": 7884,
-      "sha256": "cc839a1f2be5308c0217744626cf20aaade72437677b0fa779aaf282b4aafce1"
+      "bytes": 7918,
+      "sha256": "275ada3f122d5da9b5b02f5acd282f91298ad045fddc234fb97ebcf5fd8e5187"
     },
     {
       "path": "tests/unit/test_multiroute_station_direction.py",
@@ -11375,8 +11410,13 @@
     },
     {
       "path": "tests/unit/test_reserve_prepare_propagation.py",
-      "bytes": 1979,
-      "sha256": "5b40c250b0cab8d301d61e02768070f24bad89d86dc969a2a239fec3d5215a37"
+      "bytes": 2128,
+      "sha256": "59e3de3144fec962374aff97a17c49fcfb4912ce2120f8e05b57be2d4a28ed0a"
+    },
+    {
+      "path": "tests/unit/test_resolved_provenance_negative.py",
+      "bytes": 7984,
+      "sha256": "605c79772052a9bb951ac8f2009c99663e48472f5452fc6cc9e2921a077cbae8"
     },
     {
       "path": "tests/unit/test_resource_transitions.py",
@@ -11420,8 +11460,8 @@
     },
     {
       "path": "tests/unit/test_task06d_gcm_integrity.py",
-      "bytes": 4750,
-      "sha256": "504c936478673be93ff088947048a780c97dd303b6fddb06c22c82fd1d74276f"
+      "bytes": 4784,
+      "sha256": "1e923392c467f955bb2ad7c02207632f27b9a6ece22f6395bd822816406c98cf"
     },
     {
       "path": "tests/unit/test_task07a_demand_integrity.py",
@@ -11435,13 +11475,13 @@
     },
     {
       "path": "tests/unit/test_task07c_route_nesting.py",
-      "bytes": 6736,
-      "sha256": "44b5cd4c32b33c8bb75382c1bf03746955845bfd8327e3b2d348e28039a24a80"
+      "bytes": 6770,
+      "sha256": "8020ae161596de4c0aaddc967ca13cfc38b12eb018956d5e07a0f89bd2de6dd5"
     },
     {
       "path": "tests/unit/test_task08_nesting_and_realism.py",
-      "bytes": 5816,
-      "sha256": "2bed19e1130d27794877ff76d3611b17cde2a1117925a989735582367430bd21"
+      "bytes": 5850,
+      "sha256": "d2be0663dc8002676491a486afd1c9cf0726c201dfcb4cdb56e78a01f39692a7"
     },
     {
       "path": "tests/unit/test_terminal_energy_cost.py",
@@ -11460,8 +11500,8 @@
     },
     {
       "path": "tests/unit/test_typed_physics_overrides.py",
-      "bytes": 6936,
-      "sha256": "731c8eb8067bbf397e474f590442df90284e22b99fbd6658a45e60ee0243fee8"
+      "bytes": 7065,
+      "sha256": "f5711ebaa8006f6ed6292af7b824a27fc2c4f110eff0f1546b1c381f73e5e6d7"
     },
     {
       "path": "tests/unit/test_validation.py",
