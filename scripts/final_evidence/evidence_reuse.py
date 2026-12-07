@@ -170,3 +170,28 @@ def atomic_write_json(path: Path, obj: Any) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj, indent=2, allow_nan=False, default=str) + "\n", encoding="utf-8")
     tmp.replace(path)
+
+
+def load_resume_index(
+    rows: Sequence[Mapping[str, Any]],
+    *,
+    key_fields: Sequence[str],
+) -> dict[tuple, dict]:
+    """Index prior rows by key fields; identity checks happen at resume time."""
+    return index_by_case_id(rows, key_fields)
+
+
+def decide_resume(
+    previous: Mapping[str, Any] | None,
+    *,
+    required_run_identity_sha256: str | None,
+    required_certificate_types: Sequence[str] = (),
+) -> str:
+    """``reuse`` | ``rerun`` | ``quarantine_incomplete_provenance``."""
+    from historical_runner_policy import resume_action
+
+    return resume_action(
+        previous,
+        required_run_identity_sha256=required_run_identity_sha256,
+        required_certificate_types=tuple(required_certificate_types),
+    )

@@ -49,6 +49,16 @@ INFRA_HIST = {
 }
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _save_trace(row: dict, stem: str) -> str:
     TRACES.mkdir(parents=True, exist_ok=True)
     blob = {k: row.get(k) for k in (
@@ -212,7 +222,7 @@ def main() -> int:
     df = pd.DataFrame(scenario_rows)
     out_path = OUT / "matched_corrected_224_authoritative.csv"
     df.to_csv(out_path, index=False, lineterminator="\n")
-    df.to_csv(TAB / "R-T37_matched_corrected_224_panel.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T37_matched_corrected_224_panel.csv", index=False, lineterminator="\n")
 
     # Coverage by vehicle x scenario x infra (scenario rows, historical denominators)
     def served(s):
@@ -222,7 +232,7 @@ def main() -> int:
              .agg(["sum", "count"]).reset_index()
              .rename(columns={"sum": "n_served", "count": "n_missions"}))
     cov.to_csv(OUT / "P3_corrected_224_coverage.csv", index=False, lineterminator="\n")
-    cov.to_csv(TAB / "R-T37b_corrected_224_coverage.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(cov, TAB / "R-T37b_corrected_224_coverage.csv", index=False, lineterminator="\n")
 
     bounds = {
         "n_scenario_rows": int(len(df)),

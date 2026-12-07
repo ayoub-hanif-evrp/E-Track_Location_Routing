@@ -31,6 +31,16 @@ CENTRAL = [
 ]
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def inventory_limits() -> pd.DataFrame:
     rows = []
     for name, rel in [
@@ -117,7 +127,8 @@ def escalate_central() -> Path:
         rows.append(final)
         done.add(key)
         pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
-    pd.DataFrame(rows).to_csv(
+    _guarded_to_csv(
+        pd.DataFrame(rows),
         TAB / "R-T29_limit_witness_escalation.csv", index=False, lineterminator="\n"
     )
     return path

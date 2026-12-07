@@ -74,6 +74,16 @@ ROUTINE_S = 300.0
 ROUTINE_EXP = 1_000_000
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _save_trace(row: dict, stem: str) -> str:
     TRACES.mkdir(parents=True, exist_ok=True)
     blob = {
@@ -220,7 +230,7 @@ def main() -> int:
         break
 
     df = pd.DataFrame(rows)
-    df.to_csv(TAB / "R-T37_matched_corrected_224_panel.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T37_matched_corrected_224_panel.csv", index=False, lineterminator="\n")
     n = len(df)
     n_feas = int(df.get("operationally_served", pd.Series(dtype=bool)).fillna(False).astype(bool).sum()) if n else 0
     n_lim = int((df["status"] == "LIMIT_REACHED").sum()) if n and "status" in df.columns else 0

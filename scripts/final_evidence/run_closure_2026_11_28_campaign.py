@@ -45,6 +45,16 @@ SURROGATE_PAIR = {
 _DROP_ON_WRITE = {"action_trace_json"}
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _status(msg: str) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "CAMPAIGN_STATUS.md"
@@ -62,6 +72,7 @@ def _slim(row: dict) -> dict:
 
 
 def _append(path: Path, row: dict) -> None:
+    guard_authoritative_write(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame([_slim(row)])
     if path.exists():
@@ -342,13 +353,13 @@ def run_p2_direction_blind(cache: PrepCache) -> Path:
                     done.add(key)
     if path.exists():
         df = pd.read_csv(path)
-        df.to_csv(TAB / "R-T27_direction_blind_missions.csv", index=False, lineterminator="\n")
+        _guarded_to_csv(df, TAB / "R-T27_direction_blind_missions.csv", index=False, lineterminator="\n")
         cov = (
             df.groupby(["vehicle_key", "infra_tag", "access_model"])["operationally_served"]
             .sum()
             .reset_index()
         )
-        cov.to_csv(TAB / "R-T27b_direction_blind_coverage.csv", index=False, lineterminator="\n")
+        _guarded_to_csv(cov, TAB / "R-T27b_direction_blind_coverage.csv", index=False, lineterminator="\n")
         # Paired unlock diagnostics
         wide = df.pivot_table(
             index=["od_id", "vehicle_key", "infra_tag"],
@@ -360,8 +371,7 @@ def run_p2_direction_blind(cache: PrepCache) -> Path:
             wide["unlocked_by_blind"] = (~wide["direction_aware"].astype(bool)) & (
                 wide["direction_blind"].astype(bool)
             )
-            wide.to_csv(
-                TAB / "R-T27c_direction_blind_paired.csv", index=False, lineterminator="\n"
+            _guarded_to_csv(wide, TAB / "R-T27c_direction_blind_paired.csv", index=False, lineterminator="\n"
             )
     return path
 
@@ -412,7 +422,7 @@ def run_p3_payload_envelope(cache: PrepCache) -> Path:
         done.add(key)
     if path.exists():
         df = pd.read_csv(path)
-        df.to_csv(TAB / "R-T28_payload_envelope.csv", index=False, lineterminator="\n")
+        _guarded_to_csv(df, TAB / "R-T28_payload_envelope.csv", index=False, lineterminator="\n")
         # Intervention / decision table (feasibility substitution only)
         rows = []
         for (od, vk, payload), g in df.groupby(["od_id", "vehicle_key", "payload_kg"]):

@@ -41,6 +41,16 @@ CASES = [
 RESP = respiration_heat_w(rate_ml_co2_per_kg_h=7.5, payload_t=5.3)
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _save(row, stem):
     TRACES.mkdir(parents=True, exist_ok=True)
     blob = {k: row.get(k) for k in (
@@ -94,7 +104,7 @@ def main() -> int:
             pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
 
     df = pd.DataFrame(rows)
-    df.to_csv(TAB / "R-T38_combined_adverse.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T38_combined_adverse.csv", index=False, lineterminator="\n")
     (OUT / "P1_4_combined_predeclaration.md").write_text(
         "\n".join(
             [

@@ -31,6 +31,14 @@ from morocco_etruck.optimization.multiroute_adapter import (  # noqa: E402
 from morocco_etruck.optimization.multiroute_replay import (  # noqa: E402
     continuous_replay_multiroute,
 )
+from evidence_reuse import attach_reuse_metadata, decide_resume  # noqa: E402
+from historical_runner_policy import (  # noqa: E402
+    CLASS_AUTHORITATIVE_FINGERPRINT,
+    declare_runner,
+    stamp_quarantine,
+)
+
+declare_runner(__file__, classification=CLASS_AUTHORITATIVE_FINGERPRINT)
 
 OUT = ROOT / "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6"
 TRACES = OUT / "traces"
@@ -452,11 +460,11 @@ def phase_reserve() -> pd.DataFrame:
     inv = json.loads((OUT / "STEP6_RESERVE_DIAGNOSIS_INVENTORY.json").read_text(encoding="utf-8"))
     out_path = OUT / "STEP6_RESERVE_FIRST_FAILURE.csv"
     rows: list[dict[str, Any]] = []
-    done = set()
+    prev_by_id: dict[str, dict[str, Any]] = {}
     if out_path.exists():
         old = pd.read_csv(out_path)
         rows = old.to_dict(orient="records")
-        done = {str(r.get("case_id")) for r in rows}
+        prev_by_id = {str(r.get("case_id")): r for r in rows}
 
     # Find stored OPTIMAL traces for fixed-itinerary 15% replay
     panel = pd.read_csv(PANEL)
@@ -469,9 +477,6 @@ def phase_reserve() -> pd.DataFrame:
                     f"{key['vehicle_key']}|{key['od_id']}|{key['soc_frac']}|"
                     f"{key['installed'] or 'none'}|q{q}|{mode}"
                 )
-                if case_id in done:
-                    print(f"[reserve] skip {case_id}", flush=True)
-                    continue
                 print(f"[reserve] {case_id}", flush=True)
                 installed = _installed_set(key.get("installed"))
                 pack = prepare_mission(
@@ -489,6 +494,39 @@ def phase_reserve() -> pd.DataFrame:
                     terrain_profile_version="stored",
                     weather_points_mode="pilot",
                 )
+                run_identity = {
+                    "identity_schema_version": "closeout-a3-v1",
+                    "run_identity_sha256": pack["meta"].get("preparation_fingerprint_sha256"),
+                    "physical_preparation": {
+                        "identity_sha256": pack["meta"].get("preparation_fingerprint_sha256")
+                    },
+                    "infrastructure_optimization": {
+                        "identity_sha256": hashlib.sha256(
+                            json.dumps(sorted(installed), sort_keys=True).encode("utf-8")
+                        ).hexdigest()
+                    },
+                }
+                prev = prev_by_id.get(case_id)
+                action = decide_resume(
+                    prev,
+                    required_run_identity_sha256=run_identity["run_identity_sha256"],
+                )
+                if action == "reuse":
+                    print(f"[reserve] fingerprint-reuse {case_id}", flush=True)
+                    continue
+                if action == "quarantine_incomplete_provenance" and prev is not None:
+                    qrow = stamp_quarantine(
+                        dict(prev),
+                        reason="missing_or_mismatched_run_identity_for_case_id_resume",
+                    )
+                    for i, r in enumerate(rows):
+                        if str(r.get("case_id")) == case_id:
+                            rows[i] = qrow
+                            break
+                    prev_by_id[case_id] = qrow
+                    pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
+                    print(f"[reserve] quarantine {case_id}", flush=True)
+                    continue
                 if mode == "reopt_15pct":
                     row = evaluate_prepared(
                         pack,
@@ -514,6 +552,9 @@ def phase_reserve() -> pd.DataFrame:
                             "why": key.get("why"),
                         }
                     )
+                    row = attach_reuse_metadata(row, run_identity=run_identity)
+                    row["authoritative_admission"] = True
+                    row["provenance_status"] = "resolved"
                 else:
                     # Fixed itinerary from baseline 10% OPTIMAL if available
                     match = panel[
@@ -578,13 +619,17 @@ def phase_reserve() -> pd.DataFrame:
                             "arrival_soc": extras.arrival_soc,
                             "first_violation": json.dumps(first, allow_nan=False) if first else None,
                         }
+                    row = attach_reuse_metadata(row, run_identity=run_identity)
+                    row["authoritative_admission"] = True
+                    row["provenance_status"] = "resolved"
                 print(
                     f"  -> mode={mode} q={q} status={row.get('status') or row.get('replay_reason')} "
                     f"served={row.get('operationally_served')} replay_ok={row.get('replay_ok')}",
                     flush=True,
                 )
+                rows = [r for r in rows if str(r.get("case_id")) != case_id]
                 rows.append(row)
-                done.add(case_id)
+                prev_by_id[case_id] = row
                 pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
     return pd.DataFrame(rows)
 

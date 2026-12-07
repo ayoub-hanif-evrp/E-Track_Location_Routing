@@ -1,79 +1,57 @@
 {
   "record": "phase_a_archive_verification",
+  "published": true,
+  "release_tag": "multiroute-graph-v2",
+  "release_id": 472892891,
+  "asset_id": 847384821,
+  "release_asset_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip",
   "local_archive_path": "artifacts/multiroute_graph.zip",
   "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
   "archive_bytes": 22792404,
   "matches_pin": true,
+  "published_download_verified": {
+    "sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
+    "bytes": 22792404,
+    "pin_match": true,
+    "members": [
+      {
+        "name": "build_manifest.json",
+        "bytes": 4540,
+        "sha256": "92a1d72d7ade76763857217fca64d775d5f9f3fc94589e6d986325520211c797",
+        "data_rows": null,
+        "matches_pin": true
+      },
+      {
+        "name": "road_edges.csv",
+        "bytes": 74899010,
+        "sha256": "ef59dab966bc1f4751bddb8d972c2ec795d6425123d89a4144ab97f3218b17f9",
+        "data_rows": 397255,
+        "matches_pin": true
+      },
+      {
+        "name": "road_nodes.csv",
+        "bytes": 19528005,
+        "sha256": "daa1b99a3564f4402d7f720ff23eca1bd165197d4ab0b0ec17596a5ab8498ec6",
+        "data_rows": 391653,
+        "matches_pin": true
+      }
+    ],
+    "restore_exit_code": 0
+  },
   "pin": {
     "artifact_id": "multiroute-graph-v2",
     "archive_name": "multiroute_graph.zip",
     "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
     "archive_bytes": 22792404,
-    "members": [
-      {
-        "name": "build_manifest.json",
-        "sha256": "92a1d72d7ade76763857217fca64d775d5f9f3fc94589e6d986325520211c797",
-        "bytes": 4540,
-        "data_rows": null
-      },
-      {
-        "name": "road_edges.csv",
-        "sha256": "ef59dab966bc1f4751bddb8d972c2ec795d6425123d89a4144ab97f3218b17f9",
-        "bytes": 74899010,
-        "data_rows": 397255
-      },
-      {
-        "name": "road_nodes.csv",
-        "sha256": "daa1b99a3564f4402d7f720ff23eca1bd165197d4ab0b0ec17596a5ab8498ec6",
-        "bytes": 19528005,
-        "data_rows": 391653
-      }
-    ],
-    "member_dir": "data/processed/multiroute",
-    "release_asset_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip",
-    "licence": "Derived from OpenStreetMap (c) OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright). Derived graph inherits ODbL obligations.",
-    "osm_source": {
-      "snapshot": "morocco-261106",
-      "raw_pbf_present_in_workspace": false,
-      "source_build_manifest": "data/processed/multiroute/build_manifest.json"
-    },
-    "restore_command": "python scripts/final_evidence/restore_multiroute_graph.py --pin data/metadata/multiroute_graph_archive_pin.json --url <release-asset-url>"
+    "release_asset_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip"
   },
-  "members_verified": [
-    {
-      "name": "build_manifest.json",
-      "bytes": 4540,
-      "sha256": "92a1d72d7ade76763857217fca64d775d5f9f3fc94589e6d986325520211c797",
-      "data_rows": null,
-      "matches_pin": true
-    },
-    {
-      "name": "road_edges.csv",
-      "bytes": 74899010,
-      "sha256": "ef59dab966bc1f4751bddb8d972c2ec795d6425123d89a4144ab97f3218b17f9",
-      "data_rows": 397255,
-      "matches_pin": true
-    },
-    {
-      "name": "road_nodes.csv",
-      "bytes": 19528005,
-      "sha256": "daa1b99a3564f4402d7f720ff23eca1bd165197d4ab0b0ec17596a5ab8498ec6",
-      "data_rows": 391653,
-      "matches_pin": true
-    }
-  ],
   "historical_v1_asset": {
+    "retained": true,
+    "release_id": 454653118,
     "url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v1/multiroute_graph.zip",
     "sha256": "8fd9bd0cd1671a2b10e623846269c24cf4bf4e6e14ab97648860594907bc2598",
     "bytes": 45583144,
-    "note": "Retained. Different archive packaging; road_* member hashes match but archive SHA does not. Do not point CI at v1."
-  },
-  "proposed_release": {
-    "tag": "multiroute-graph-v2",
-    "asset_name": "multiroute_graph.zip",
-    "url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip",
-    "title": "Multiroute graph CSVs (pinned scientific members)",
-    "notes": "Exact pinned members build_manifest.json, road_edges.csv (397255 rows), road_nodes.csv (391653 rows). ODbL 1.0 derived from OSM morocco-261106. Retains historical multiroute-graph-v1."
+    "note": "Retained and not overwritten. Different archive packaging; do not point CI at v1."
   },
   "odbl": "Derived from OpenStreetMap, ODbL 1.0. No raw PBF included."
 }

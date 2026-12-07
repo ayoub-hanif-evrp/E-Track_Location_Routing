@@ -28,6 +28,16 @@ I3 = {"y_benguerir_ca", "y_larache_rt", "y_benguerir_ac"}
 RESP_W = respiration_heat_w(rate_ml_co2_per_kg_h=7.5, payload_t=5.3)
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _save_trace(row: dict, stem: str) -> str | None:
     TRACES.mkdir(parents=True, exist_ok=True)
     blob = {

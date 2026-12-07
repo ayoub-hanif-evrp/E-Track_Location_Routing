@@ -32,6 +32,16 @@ TREATMENTS = [
 ]
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "refrigeration_replacement_family.csv"
@@ -79,7 +89,7 @@ def main() -> int:
             done.add(key)
             pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
     df = pd.DataFrame(rows)
-    df.to_csv(TAB / "R-T35_refrigeration_replacement_family.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T35_refrigeration_replacement_family.csv", index=False, lineterminator="\n")
     print("Wrote", len(df), "rows")
     return 0
 

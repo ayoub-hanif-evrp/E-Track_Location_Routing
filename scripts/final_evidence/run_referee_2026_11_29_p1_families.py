@@ -27,6 +27,16 @@ RESP_RATE = 7.5  # mL CO2/(kg·h)
 PAYLOAD_T = 5.3
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _save_trace(row: dict, stem: str) -> str | None:
     TRACES.mkdir(parents=True, exist_ok=True)
     blob = {
@@ -121,7 +131,7 @@ def run_p11_reserve() -> pd.DataFrame:
             done.add(key)
             pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
     df = pd.DataFrame(rows)
-    df.to_csv(TAB / "R-T34_reserve_sensitivity.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T34_reserve_sensitivity.csv", index=False, lineterminator="\n")
     return df
 
 
@@ -179,7 +189,7 @@ def run_p12_hot_thermal() -> pd.DataFrame:
             done.add(key)
             pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
     df = pd.DataFrame(rows)
-    df.to_csv(TAB / "R-T35_hot_thermal_family.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T35_hot_thermal_family.csv", index=False, lineterminator="\n")
     # Withdrawal note for old warm rows already exists; update R-T17 pointer
     return df
 
@@ -232,7 +242,7 @@ def run_p13_charge_derate() -> pd.DataFrame:
             done.add(key)
             pd.DataFrame(rows).to_csv(path, index=False, lineterminator="\n")
     df = pd.DataFrame(rows)
-    df.to_csv(TAB / "R-T36_charge_envelope_derate.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T36_charge_envelope_derate.csv", index=False, lineterminator="\n")
     return df
 
 

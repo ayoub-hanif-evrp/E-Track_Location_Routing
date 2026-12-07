@@ -218,6 +218,44 @@ def run_checks(root: Path) -> list[dict]:
         not stale and not missing_f,
         f"entries={len(cat)} missing={missing_f} stale={stale}",
     )
+
+    # V16: incomplete-provenance rows must not be marked authoritative when
+    # those columns exist on stepwise certification/resume artifacts.
+    quarantine_violations: list[str] = []
+    for name, rel in (
+        (
+            "STEP8_SERVED_KEY_CERTIFICATION",
+            "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_SERVED_KEY_CERTIFICATION.csv",
+        ),
+        (
+            "STEP6_RESERVE_FIRST_FAILURE",
+            "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_RESERVE_FIRST_FAILURE.csv",
+        ),
+    ):
+        fp = ctx.root / rel
+        if not fp.exists():
+            continue
+        df = pd.read_csv(fp)
+        if "authoritative_admission" not in df.columns and "provenance_status" not in df.columns:
+            continue
+        for _, row in df.iterrows():
+            admitted = row.get("authoritative_admission")
+            status = str(row.get("provenance_status") or "")
+            is_admitted = admitted is True or str(admitted).lower() == "true"
+            if is_admitted and status.startswith("incomplete"):
+                quarantine_violations.append(f"{name}:{row.get('case_id')}")
+            rid = row.get("run_identity_sha256")
+            missing_id = rid is None or (isinstance(rid, float) and rid != rid) or str(rid) in {
+                "",
+                "nan",
+            }
+            if is_admitted and missing_id:
+                quarantine_violations.append(f"{name}:missing_identity:{row.get('case_id')}")
+    ctx.record(
+        "V16_incomplete_provenance_not_authoritatively_admitted",
+        not quarantine_violations,
+        f"violations={quarantine_violations[:20]}",
+    )
     return ctx.results
 
 

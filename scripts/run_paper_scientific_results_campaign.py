@@ -31,6 +31,9 @@ import yaml  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts" / "final_evidence"))
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
 
 from run_final_operational_correction import (  # noqa: E402
     _score,
@@ -167,6 +170,7 @@ INFRA_LADDERS = {
         ("opt1_larache", frozenset(["y_larache_rt"])),
     ],
 }
+
 
 
 def _git_sha() -> str:

@@ -38,6 +38,14 @@ from morocco_etruck.energy.refrigeration import (  # noqa: E402
 import run_stage_c_hos_national as stage_c  # noqa: E402
 from protocol_prepare import evaluate_prepared, prepare_mission  # noqa: E402
 from run_paper_scientific_results_campaign import VEHICLES  # noqa: E402
+from evidence_reuse import attach_reuse_metadata, decide_resume  # noqa: E402
+from historical_runner_policy import (  # noqa: E402
+    CLASS_AUTHORITATIVE_FINGERPRINT,
+    declare_runner,
+    stamp_quarantine,
+)
+
+declare_runner(__file__, classification=CLASS_AUTHORITATIVE_FINGERPRINT)
 
 # Register non-OEM CF pack for prepare_mission lookups.
 VEHICLES["volvo_usable600_cf"] = ROOT / "configs/vehicles/_counterfactual_volvo_usable600.yaml"
@@ -1006,19 +1014,16 @@ def _run_opt_inventory(family: str, *, force: bool = False) -> pd.DataFrame:
         out_path = OUT / "STEP7_SPEED_POLICY.csv"
 
     rows: list[dict[str, Any]] = []
-    done: set[str] = set()
+    prev_by_id: dict[str, dict[str, Any]] = {}
     if out_path.exists() and not force:
         old = pd.read_csv(out_path)
         rows = old.to_dict(orient="records")
-        done = {str(r.get("case_id")) for r in rows}
+        prev_by_id = {str(r.get("case_id")): r for r in rows}
     elif force and out_path.exists():
         out_path.unlink()
 
     for r in inv.itertuples():
         cid = str(r.case_id)
-        if cid in done:
-            print(f"[{family}] skip {cid}", flush=True)
-            continue
         print(f"[{family}] {cid}", flush=True)
         cruise_kmh = None
         cruise = None
@@ -1047,9 +1052,43 @@ def _run_opt_inventory(family: str, *, force: bool = False) -> pd.DataFrame:
                 weather_points_mode="pilot",
                 cruise_mps_override=cruise,
             )
+            installed = _installed_set(getattr(r, "installed", ""))
+            run_identity = {
+                "identity_schema_version": "closeout-a3-v1",
+                "run_identity_sha256": hashlib.sha256(
+                    f"{pack['meta'].get('preparation_fingerprint_sha256')}|{sorted(installed)}|{family}|{cruise_kmh}".encode(
+                        "utf-8"
+                    )
+                ).hexdigest(),
+                "physical_preparation": {
+                    "identity_sha256": pack["meta"].get("preparation_fingerprint_sha256")
+                },
+                "infrastructure_optimization": {
+                    "identity_sha256": hashlib.sha256(
+                        json.dumps(sorted(installed), sort_keys=True).encode("utf-8")
+                    ).hexdigest()
+                },
+            }
+            prev = prev_by_id.get(cid)
+            action = decide_resume(
+                prev, required_run_identity_sha256=run_identity["run_identity_sha256"]
+            )
+            if action == "reuse":
+                print(f"[{family}] fingerprint-reuse {cid}", flush=True)
+                continue
+            if action == "quarantine_incomplete_provenance" and prev is not None:
+                qrow = stamp_quarantine(
+                    dict(prev),
+                    reason="missing_or_mismatched_run_identity_for_case_id_resume",
+                )
+                rows = [x for x in rows if str(x.get("case_id")) != cid] + [qrow]
+                prev_by_id[cid] = qrow
+                pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
+                print(f"[{family}] quarantine {cid}", flush=True)
+                continue
             row = evaluate_prepared(
                 pack,
-                installed=_installed_set(getattr(r, "installed", "")),
+                installed=installed,
                 max_seconds=300.0,
                 max_expansions=1_000_000,
                 include_energy_only=False,
@@ -1090,14 +1129,18 @@ def _run_opt_inventory(family: str, *, force: bool = False) -> pd.DataFrame:
         row["trace_path"] = _save_trace(row, stem)
         for k in ("action_trace_json", "solver_action_trace_json", "energy_action_trace_json"):
             row.pop(k, None)
+        row = attach_reuse_metadata(row, run_identity=run_identity)
+        row["authoritative_admission"] = True
+        row["provenance_status"] = "resolved"
         print(
             f"  -> status={row.get('status')} served={row.get('operationally_served')} "
             f"min_soc={row.get('min_soc')} drive_min={row.get('drive_min_phys')} "
             f"obj={row.get('objective')} init={init:.1f}",
             flush=True,
         )
+        rows = [x for x in rows if str(x.get("case_id")) != cid]
         rows.append(row)
-        done.add(cid)
+        prev_by_id[cid] = row
         pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
     return pd.DataFrame(rows)
 

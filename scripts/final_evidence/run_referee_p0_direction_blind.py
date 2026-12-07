@@ -25,7 +25,18 @@ INFRA = {
 }
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _append(path: Path, row: dict) -> None:
+    guard_authoritative_write(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     slim = {k: v for k, v in row.items() if k != "action_trace_json"}
     # Keep hash-linked traces separately when present
@@ -216,13 +227,13 @@ def run_family() -> Path:
 
 def write_tables(path: Path) -> None:
     df = pd.read_csv(path)
-    df.to_csv(TAB / "R-T27_direction_blind_missions.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T27_direction_blind_missions.csv", index=False, lineterminator="\n")
     cov = (
         df.groupby(["vehicle_key", "infra_tag", "access_model"])["operationally_served"]
         .sum()
         .reset_index()
     )
-    cov.to_csv(TAB / "R-T27b_direction_blind_coverage.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(cov, TAB / "R-T27b_direction_blind_coverage.csv", index=False, lineterminator="\n")
     wide = df.pivot_table(
         index=["od_id", "vehicle_key", "infra_tag"],
         columns="access_model",
@@ -238,7 +249,7 @@ def write_tables(path: Path) -> None:
         ].max().reindex(
             pd.MultiIndex.from_frame(wide[["od_id", "vehicle_key", "infra_tag"]])
         ).to_numpy()
-        wide.to_csv(TAB / "R-T27c_direction_blind_paired.csv", index=False, lineterminator="\n")
+        _guarded_to_csv(wide, TAB / "R-T27c_direction_blind_paired.csv", index=False, lineterminator="\n")
     # Exposure summary
     n_exposed = int(df[df.access_model == "direction_blind"]["treatment_changed"].sum())
     summary = {

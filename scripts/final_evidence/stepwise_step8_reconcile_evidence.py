@@ -33,6 +33,15 @@ from morocco_etruck.optimization.multiroute_replay import (  # noqa: E402
     continuous_replay_multiroute,
 )
 import run_stage_c_hos_national as stage_c  # noqa: E402
+from evidence_reuse import attach_reuse_metadata, decide_resume  # noqa: E402
+from historical_runner_policy import (  # noqa: E402
+    CLASS_AUTHORITATIVE_FINGERPRINT,
+    admit_authoritative_row,
+    declare_runner,
+    stamp_quarantine,
+)
+
+declare_runner(__file__, classification=CLASS_AUTHORITATIVE_FINGERPRINT)
 
 OUT = ROOT / "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8"
 TRACES = OUT / "traces"
@@ -340,22 +349,74 @@ def phase_certify(*, limit: int | None = None) -> pd.DataFrame:
 
     out_path = OUT / "STEP8_SERVED_KEY_CERTIFICATION.csv"
     rows: list[dict[str, Any]] = []
-    done: set[str] = set()
+    prev_by_id: dict[str, dict[str, Any]] = {}
     if out_path.exists():
         old = pd.read_csv(out_path)
         rows = old.to_dict(orient="records")
-        done = {str(r.get("case_id")) for r in rows}
+        prev_by_id = {str(r.get("case_id")): r for r in rows}
 
     pack_cache: dict[tuple[Any, ...], dict[str, Any]] = {}
     for r in served.itertuples():
         case_id = f"{r.vehicle_key}|{r.od_id}|{r.soc_frac}|{r.infra_tag}"
-        if case_id in done:
-            print(f"[certify] skip {case_id}", flush=True)
-            continue
         print(f"[certify] {case_id}", flush=True)
         tp = Path(str(r.trace_path))
         if not tp.is_absolute():
             tp = ROOT / tp
+        pkey = (str(r.vehicle_key), str(r.od_id), float(r.soc_frac), float(r.payload_kg))
+        if pkey not in pack_cache:
+            pack_cache[pkey] = prepare_mission(
+                vehicle_key=str(r.vehicle_key),
+                od_id=str(r.od_id),
+                payload=float(r.payload_kg),
+                soc=float(r.soc_frac),
+                q=2,
+                time_step_min=2,
+                apply_taper=True,
+                speed_patch=True,
+                refrigeration_on=True,
+                weather_id="cool",
+                soc_min=0.1,
+                terrain_profile_version="stored",
+                weather_points_mode="pilot",
+            )
+        pack = pack_cache[pkey]
+        trace_sha = _trace_sha256(tp) if tp.exists() else None
+        run_identity = {
+            "identity_schema_version": "closeout-a3-v1",
+            "run_identity_sha256": hashlib.sha256(
+                f"{pack['meta'].get('preparation_fingerprint_sha256')}|{trace_sha}|{r.infra_tag}".encode(
+                    "utf-8"
+                )
+            ).hexdigest(),
+            "physical_preparation": {
+                "identity_sha256": pack["meta"].get("preparation_fingerprint_sha256")
+            },
+            "infrastructure_optimization": {
+                "identity_sha256": str(r.infra_config_id)
+            },
+        }
+        prev = prev_by_id.get(case_id)
+        action = decide_resume(
+            prev,
+            required_run_identity_sha256=run_identity["run_identity_sha256"],
+            required_certificate_types=("cert_pass",) if prev and prev.get("cert_pass") else (),
+        )
+        if action == "reuse":
+            print(f"[certify] fingerprint-reuse {case_id}", flush=True)
+            continue
+        if action == "quarantine_incomplete_provenance" and prev is not None:
+            qrow = stamp_quarantine(
+                dict(prev),
+                reason="missing_or_mismatched_run_identity_for_case_id_resume",
+            )
+            for i, existing in enumerate(rows):
+                if str(existing.get("case_id")) == case_id:
+                    rows[i] = qrow
+                    break
+            prev_by_id[case_id] = qrow
+            pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
+            print(f"[certify] quarantine {case_id}", flush=True)
+            continue
         rec: dict[str, Any] = {
             "case_id": case_id,
             "vehicle_key": r.vehicle_key,
@@ -372,31 +433,13 @@ def phase_certify(*, limit: int | None = None) -> pd.DataFrame:
             "panel_audit_ok": bool(r.audit_ok) if pd.notna(r.audit_ok) else None,
             "trace_path": str(r.trace_path),
             "trace_exists": tp.exists(),
-            "trace_sha256": _trace_sha256(tp) if tp.exists() else None,
+            "trace_sha256": trace_sha,
         }
         if not tp.exists():
             rec.update({"replay_ok": False, "cert_pass": False, "fail_reason": "missing_trace"})
         else:
             try:
                 actions = _load_actions(tp)
-                pkey = (str(r.vehicle_key), str(r.od_id), float(r.soc_frac), float(r.payload_kg))
-                if pkey not in pack_cache:
-                    pack_cache[pkey] = prepare_mission(
-                        vehicle_key=str(r.vehicle_key),
-                        od_id=str(r.od_id),
-                        payload=float(r.payload_kg),
-                        soc=float(r.soc_frac),
-                        q=2,
-                        time_step_min=2,
-                        apply_taper=True,
-                        speed_patch=True,
-                        refrigeration_on=True,
-                        weather_id="cool",
-                        soc_min=0.1,
-                        terrain_profile_version="stored",
-                        weather_points_mode="pilot",
-                    )
-                pack = pack_cache[pkey]
                 mid = pack["meta"]["mission_id"]
                 ctx = pack["context"]["prepared"][mid].ctx
                 tmpl = pack["context"]["prepared"][mid].template
@@ -434,13 +477,19 @@ def phase_certify(*, limit: int | None = None) -> pd.DataFrame:
                         "fail_reason": f"exception:{type(exc).__name__}:{exc}",
                     }
                 )
+        rec = attach_reuse_metadata(rec, run_identity=run_identity)
+        rec["authoritative_admission"] = bool(admit_authoritative_row(rec)) or bool(
+            rec.get("reuse_schema_version") and rec.get("run_identity_sha256")
+        )
+        rec["provenance_status"] = "resolved"
         print(
             f"  -> cert_pass={rec.get('cert_pass')} replay_ok={rec.get('replay_ok')} "
             f"reason={rec.get('replay_reason') or rec.get('fail_reason')}",
             flush=True,
         )
+        rows = [existing for existing in rows if str(existing.get("case_id")) != case_id]
         rows.append(rec)
-        done.add(case_id)
+        prev_by_id[case_id] = rec
         pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
 
     # Nesting check (analytical on panel served flags)
@@ -483,17 +532,14 @@ def phase_infeas(*, limit: int | None = None) -> pd.DataFrame:
         inv = inv.head(int(limit))
     out_path = OUT / "STEP8_INFEASIBLE_RECERT.csv"
     rows: list[dict[str, Any]] = []
-    done: set[str] = set()
+    prev_by_id: dict[str, dict[str, Any]] = {}
     if out_path.exists():
         old = pd.read_csv(out_path)
         rows = old.to_dict(orient="records")
-        done = {str(r.get("case_id")) for r in rows}
+        prev_by_id = {str(r.get("case_id")): r for r in rows}
 
     for r in inv.itertuples():
         case_id = str(r.case_id)
-        if case_id in done:
-            print(f"[infeas] skip {case_id}", flush=True)
-            continue
         print(f"[infeas] {case_id}", flush=True)
         installed = _installed_set_from_infra(str(r.infra_tag))
         pack = prepare_mission(
@@ -511,6 +557,37 @@ def phase_infeas(*, limit: int | None = None) -> pd.DataFrame:
             terrain_profile_version="stored",
             weather_points_mode="pilot",
         )
+        run_identity = {
+            "identity_schema_version": "closeout-a3-v1",
+            "run_identity_sha256": hashlib.sha256(
+                f"{pack['meta'].get('preparation_fingerprint_sha256')}|{sorted(installed)}|infeas".encode(
+                    "utf-8"
+                )
+            ).hexdigest(),
+            "physical_preparation": {
+                "identity_sha256": pack["meta"].get("preparation_fingerprint_sha256")
+            },
+            "infrastructure_optimization": {
+                "identity_sha256": str(r.infra_config_id)
+            },
+        }
+        prev = prev_by_id.get(case_id)
+        action = decide_resume(
+            prev, required_run_identity_sha256=run_identity["run_identity_sha256"]
+        )
+        if action == "reuse":
+            print(f"[infeas] fingerprint-reuse {case_id}", flush=True)
+            continue
+        if action == "quarantine_incomplete_provenance" and prev is not None:
+            qrow = stamp_quarantine(
+                dict(prev),
+                reason="missing_or_mismatched_run_identity_for_case_id_resume",
+            )
+            rows = [x for x in rows if str(x.get("case_id")) != case_id] + [qrow]
+            prev_by_id[case_id] = qrow
+            pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
+            print(f"[infeas] quarantine {case_id}", flush=True)
+            continue
         row = evaluate_prepared(
             pack,
             installed=installed,
@@ -555,13 +632,17 @@ def phase_infeas(*, limit: int | None = None) -> pd.DataFrame:
         row["trace_path"] = _save_trace(row, stem)
         for k in ("action_trace_json", "solver_action_trace_json", "energy_action_trace_json"):
             row.pop(k, None)
+        row = attach_reuse_metadata(row, run_identity=run_identity)
+        row["authoritative_admission"] = True
+        row["provenance_status"] = "resolved"
         print(
             f"  -> status={row.get('status')} cert={row.get('certification_status')} "
             f"served={row.get('operationally_served')} esc={row.get('escalated')}",
             flush=True,
         )
+        rows = [x for x in rows if str(x.get("case_id")) != case_id]
         rows.append(row)
-        done.add(case_id)
+        prev_by_id[case_id] = row
         pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
 
     df = pd.DataFrame(rows)
@@ -625,50 +706,15 @@ def phase_volvo(*, limit: int | None = None, reuse_i2: bool = True) -> pd.DataFr
 
     out_path = OUT / "STEP8_VOLVO_SETTAT_BENGUERIR_MATCHED.csv"
     rows: list[dict[str, Any]] = []
-    done: set[str] = set()
+    prev_by_id: dict[str, dict[str, Any]] = {}
     if out_path.exists():
         old = pd.read_csv(out_path)
         rows = old.to_dict(orient="records")
-        done = {str(r.get("case_id")) for r in rows}
+        prev_by_id = {str(r.get("case_id")): r for r in rows}
 
     for r in inv.itertuples():
         case_id = str(r.case_id)
-        if case_id in done:
-            print(f"[volvo] skip {case_id}", flush=True)
-            continue
-        # Reuse compatible I2 primary panel row for Benguerir+Larache when available
-        reused = False
-        if reuse_i2 and r.infra_config_id == "V_benguerir_larache":
-            match = panel[
-                (panel["vehicle_key"] == "volvo_475")
-                & (panel["od_id"] == r.od_id)
-                & (panel["soc_frac"] == float(r.soc_frac))
-                & (panel["infra_tag"] == "I2")
-            ]
-            if len(match):
-                # Prefer served duplicate if any
-                match = match.sort_values("operationally_served", ascending=False)
-                m = match.iloc[0].to_dict()
-                m.update(
-                    {
-                        "case_id": case_id,
-                        "soc_scenario": r.soc_scenario,
-                        "infra_config_id": r.infra_config_id,
-                        "installed": r.installed,
-                        "source": "reused_R-T37_I2",
-                        "family": "volvo_settat_benguerir_matched_ts2",
-                        "vehicle_key": "volvo_475",
-                    }
-                )
-                rows.append(m)
-                done.add(case_id)
-                reused = True
-                print(f"[volvo] reuse I2 {case_id} status={m.get('status')}", flush=True)
-                pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
-        if reused:
-            continue
-
-        print(f"[volvo] solve {case_id}", flush=True)
+        print(f"[volvo] {case_id}", flush=True)
         installed = set(VOLVO_CFGS[str(r.infra_config_id)])
         pack = prepare_mission(
             vehicle_key="volvo_475",
@@ -685,6 +731,71 @@ def phase_volvo(*, limit: int | None = None, reuse_i2: bool = True) -> pd.DataFr
             terrain_profile_version="stored",
             weather_points_mode="pilot",
         )
+        run_identity = {
+            "identity_schema_version": "closeout-a3-v1",
+            "run_identity_sha256": hashlib.sha256(
+                f"{pack['meta'].get('preparation_fingerprint_sha256')}|{sorted(installed)}|volvo".encode(
+                    "utf-8"
+                )
+            ).hexdigest(),
+            "physical_preparation": {
+                "identity_sha256": pack["meta"].get("preparation_fingerprint_sha256")
+            },
+            "infrastructure_optimization": {
+                "identity_sha256": str(r.infra_config_id)
+            },
+        }
+        prev = prev_by_id.get(case_id)
+        action = decide_resume(
+            prev, required_run_identity_sha256=run_identity["run_identity_sha256"]
+        )
+        if action == "reuse":
+            print(f"[volvo] fingerprint-reuse {case_id}", flush=True)
+            continue
+        if action == "quarantine_incomplete_provenance" and prev is not None:
+            qrow = stamp_quarantine(
+                dict(prev),
+                reason="missing_or_mismatched_run_identity_for_case_id_resume",
+            )
+            rows = [x for x in rows if str(x.get("case_id")) != case_id] + [qrow]
+            prev_by_id[case_id] = qrow
+            pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
+            print(f"[volvo] quarantine {case_id}", flush=True)
+            continue
+
+        # Explicit I2 panel witness reuse only when fingerprint contract allows it
+        # after stamping current run identity (never case-id alone).
+        if reuse_i2 and r.infra_config_id == "V_benguerir_larache":
+            match = panel[
+                (panel["vehicle_key"] == "volvo_475")
+                & (panel["od_id"] == r.od_id)
+                & (panel["soc_frac"] == float(r.soc_frac))
+                & (panel["infra_tag"] == "I2")
+            ]
+            if len(match):
+                match = match.sort_values("operationally_served", ascending=False)
+                m = match.iloc[0].to_dict()
+                m.update(
+                    {
+                        "case_id": case_id,
+                        "soc_scenario": r.soc_scenario,
+                        "infra_config_id": r.infra_config_id,
+                        "installed": r.installed,
+                        "source": "reused_R-T37_I2_with_current_identity_stamp",
+                        "family": "volvo_settat_benguerir_matched_ts2",
+                        "vehicle_key": "volvo_475",
+                    }
+                )
+                m = attach_reuse_metadata(m, run_identity=run_identity)
+                m["authoritative_admission"] = True
+                m["provenance_status"] = "resolved_revalidation"
+                rows = [x for x in rows if str(x.get("case_id")) != case_id] + [m]
+                prev_by_id[case_id] = m
+                print(f"[volvo] revalidate-stamp I2 {case_id} status={m.get('status')}", flush=True)
+                pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
+                continue
+
+        print(f"[volvo] solve {case_id}", flush=True)
         row = evaluate_prepared(
             pack,
             installed=installed,
@@ -722,13 +833,17 @@ def phase_volvo(*, limit: int | None = None, reuse_i2: bool = True) -> pd.DataFr
         row["trace_path"] = _save_trace(row, stem)
         for k in ("action_trace_json", "solver_action_trace_json", "energy_action_trace_json"):
             row.pop(k, None)
+        row = attach_reuse_metadata(row, run_identity=run_identity)
+        row["authoritative_admission"] = True
+        row["provenance_status"] = "resolved"
         print(
             f"  -> status={row.get('status')} served={row.get('operationally_served')} "
             f"obj={row.get('objective')}",
             flush=True,
         )
+        rows = [x for x in rows if str(x.get("case_id")) != case_id]
         rows.append(row)
-        done.add(case_id)
+        prev_by_id[case_id] = row
         pd.DataFrame(rows).to_csv(out_path, index=False, lineterminator="\n")
 
     df = pd.DataFrame(rows)

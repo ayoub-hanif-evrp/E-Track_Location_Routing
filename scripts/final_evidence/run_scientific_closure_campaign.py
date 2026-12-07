@@ -35,6 +35,16 @@ FIG = FE / "figures/results"
 SRC = FIG / "source_data"
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _sha() -> str:
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
@@ -184,7 +194,7 @@ def regenerate_heavier_payload() -> Path:
         row["authoritative"] = True
         rows.append(row)
         pd.DataFrame(rows).to_csv(path, index=False)
-    pd.DataFrame(rows).to_csv(TAB / "R-T18_heavier_payload_infra.csv", index=False)
+    _guarded_to_csv(pd.DataFrame(rows), TAB / "R-T18_heavier_payload_infra.csv", index=False)
     # Mark invalid journal rows
     (OUT_PAY / "P0_invalid_journal_payload_note.md").write_text(
         "Journal `heavier_payload_infra_missions.csv` rows generated without "
@@ -391,7 +401,7 @@ def extend_hos_screen() -> Path:
                 )
     out = pd.DataFrame(rows)
     out.to_csv(OUT_TIME / "affected_case_inventory_224plus.csv", index=False)
-    out.to_csv(TAB / "R-T14b_hos_segment_screen_224plus.csv", index=False)
+    _guarded_to_csv(out, TAB / "R-T14b_hos_segment_screen_224plus.csv", index=False)
     aff = out[out.affected_candidate == True]  # noqa: E712
     aff.to_csv(OUT_TIME / "affected_cases_near_270.csv", index=False)
     print(f"[P1] segment rows={len(out)} affected={len(aff)}")
@@ -500,7 +510,7 @@ def reevaluate_time_affected() -> Path:
             row["charge_min_from_trace"] = charge
             rows.append(row)
             pd.DataFrame(rows).to_csv(path, index=False)
-    pd.DataFrame(rows).to_csv(TAB / "R-T14c_refined_time_matched_reevals.csv", index=False)
+    _guarded_to_csv(pd.DataFrame(rows), TAB / "R-T14c_refined_time_matched_reevals.csv", index=False)
     return path
 
 
@@ -572,7 +582,7 @@ def charging_comparison(*, force: bool = True) -> Path:
 
     df = pd.DataFrame(rows)
     df.to_csv(path, index=False)
-    df.to_csv(TAB / "R-T23_constant_vs_taper_charging.csv", index=False)
+    _guarded_to_csv(df, TAB / "R-T23_constant_vs_taper_charging.csv", index=False)
 
     # Identical start/target SOC continuous duration table (comparison 1)
     offline_rows = []
@@ -725,7 +735,7 @@ def update_payload_soc_tables() -> None:
     allp = allp.drop_duplicates(
         subset=["od_id", "payload_kg", "soc_frac", "installed"], keep="first"
     )
-    allp.to_csv(TAB / "R-T05_payload_soc_feasibility.csv", index=False)
+    _guarded_to_csv(allp, TAB / "R-T05_payload_soc_feasibility.csv", index=False)
     SRC.mkdir(parents=True, exist_ok=True)
     allp.to_csv(SRC / "R-Fig4_payload_soc.csv", index=False)
     print(f"[P0/P6] updated R-T05 n={len(allp)}")

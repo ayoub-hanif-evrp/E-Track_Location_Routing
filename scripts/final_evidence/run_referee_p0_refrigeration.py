@@ -18,6 +18,16 @@ TAB = ROOT / "results/final_evidence/tables/results"
 HIST = ROOT / "results/final_evidence/experiments/closure_2026_11_28"
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def withdraw_invalid() -> None:
     note = OUT / "P0_2_refrigeration_withdrawal.md"
     note.write_text(
@@ -162,7 +172,7 @@ def run_family() -> Path:
             )
     df = pd.DataFrame(rows)
     df.to_csv(path, index=False, lineterminator="\n")
-    df.to_csv(TAB / "R-T17_refrigeration_controlled.csv", index=False, lineterminator="\n")
+    _guarded_to_csv(df, TAB / "R-T17_refrigeration_controlled.csv", index=False, lineterminator="\n")
     # Pair check: fingerprints must differ off/on
     for (od, vk), g in df.groupby(["od_id", "vehicle_key"]):
         fps = set(g["protocol_fp"].astype(str))

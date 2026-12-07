@@ -69,6 +69,16 @@ PAYLOAD = [
 ]
 
 
+
+from historical_runner_policy import declare_runner, guard_authoritative_write  # noqa: E402
+declare_runner(__file__)
+
+def _guarded_to_csv(df, path, **kwargs):
+    guard_authoritative_write(path)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    return df.to_csv(path, **kwargs)
+
+
 def _sha() -> str:
     try:
         return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
@@ -177,7 +187,7 @@ def _write_provenance() -> None:
             }
         )
     pd.DataFrame(rows).to_csv(PHYS / "parameter_provenance_matrix.csv", index=False)
-    pd.DataFrame(rows).to_csv(TAB / "R-T15_parameter_provenance.csv", index=False)
+    _guarded_to_csv(pd.DataFrame(rows), TAB / "R-T15_parameter_provenance.csv", index=False)
     bench = [
         {
             "benchmark_id": "eactros600_europe_testing_tour_2024",
@@ -193,7 +203,7 @@ def _write_provenance() -> None:
         }
     ]
     pd.DataFrame(bench).to_csv(PHYS / "external_consumption_benchmarks.csv", index=False)
-    pd.DataFrame(bench).to_csv(TAB / "R-T16_external_benchmarks.csv", index=False)
+    _guarded_to_csv(pd.DataFrame(bench), TAB / "R-T16_external_benchmarks.csv", index=False)
     (PHYS / "P2_physical_model_credibility.md").write_text(
         """# P2 — Physical-model provenance and credibility
 
@@ -398,9 +408,9 @@ Headline Path A uses the controlled **cool** ambient. Hot/warm sensitivity uses 
         pd.DataFrame(payload_rows).to_csv(payload_path, index=False)
 
     if refrig_rows:
-        pd.DataFrame(refrig_rows).to_csv(TAB / "R-T17_refrigeration_controlled.csv", index=False)
+        _guarded_to_csv(pd.DataFrame(refrig_rows), TAB / "R-T17_refrigeration_controlled.csv", index=False)
     if payload_rows:
-        pd.DataFrame(payload_rows).to_csv(TAB / "R-T18_heavier_payload_infra.csv", index=False)
+        _guarded_to_csv(pd.DataFrame(payload_rows), TAB / "R-T18_heavier_payload_infra.csv", index=False)
 
     # Steep-grade note (P1.3)
     steep = FE / "experiments/executed_route_geometry/P1_steep_gradient_343a5225681579e5.md"
