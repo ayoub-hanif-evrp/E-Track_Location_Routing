@@ -1,0 +1,44 @@
+{
+  "record": "phase_a_ci_validation",
+  "exact_commit": "ad5ee0d2e75564f777ba3eacb6919ffdb3852bfe",
+  "phase_status": "PASSED",
+  "release": {
+    "tag": "multiroute-graph-v2",
+    "release_id": 472892891,
+    "asset_id": 847384821,
+    "url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip",
+    "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
+    "archive_bytes": 22792404,
+    "v1_retained": true
+  },
+  "workflows": {
+    "full_reproducibility": {
+      "run_id": 47924002466,
+      "url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47924002466",
+      "conclusion": "success",
+      "graph_url_used": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/releases/download/multiroute-graph-v2/multiroute_graph.zip",
+      "restore": "OK restored and verified 3 members; check-only OK",
+      "unit_tests": "458 passed, 7 skipped, 3 deselected",
+      "integration_tests": "3 passed, 465 deselected",
+      "skip_policy": {
+        "unit_unexpected_skips": [],
+        "unit_allowlisted": 7,
+        "integration_unexpected_skips": [],
+        "integration_skipped": 0
+      },
+      "adversarial_tests": "23 passed",
+      "scientific_validators_n_failed": 0,
+      "v16_passed": true,
+      "smoke_passed": true,
+      "manifest_verify": "VERIFIED ok n=2303"
+    },
+    "lightweight": {
+      "run_id": 47924002477,
+      "url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47924002477",
+      "conclusion": "success",
+      "pytest": "433 passed, 7 skipped, 28 deselected",
+      "collection": "tests=440 skipped=7 failures=0 errors=0",
+      "manifest_verify": "VERIFIED ok n=2303"
+    }
+  }
+}
