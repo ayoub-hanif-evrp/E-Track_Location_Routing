@@ -65,3 +65,31 @@ def test_can_charge_resource():
     b = _L(E=50, cost=10, can_charge=False)
     assert dominates(a, b)
     assert not dominates(b, a)
+
+
+def test_solve_mrls_rejects_unsafe_compare_energy_without_diagnostic_mode():
+    """Production/certification path must not enable energy-monotone dominance."""
+    import pytest
+    from morocco_etruck.optimization.label_setting import solve_mrls
+    from morocco_etruck.optimization.problem import ArcData, RoutingInstance
+
+    inst = RoutingInstance(
+        name="tiny",
+        nodes=["O", "D"],
+        arcs=[ArcData("O", "D", dt_steps=1, dE_truck_kwh=1, dE_trailer_kwh=0, road_cost=1)],
+        origin="O",
+        destination="D",
+        deadline_steps=10,
+        E_truck_cap=100,
+        E_truck_min=0,
+        E_truck_init=50,
+        E_trailer_cap=None,
+        E_trailer_min=None,
+        E_trailer_init=None,
+        stations={},
+        active_stations=set(),
+        power_source="A",
+        refrigeration_on=False,
+    )
+    with pytest.raises(ValueError, match="diagnostic_mode"):
+        solve_mrls(inst, compare_energy=True, diagnostic_mode=False, max_expansions=10)

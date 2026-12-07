@@ -124,6 +124,7 @@ def solve_mrls(
     *,
     use_dominance: bool = True,
     compare_energy: bool = False,
+    diagnostic_mode: bool = False,
     max_expansions: int | None = 200_000,
     max_seconds: float | None = 30.0,
 ) -> SolveResult:
@@ -134,8 +135,10 @@ def solve_mrls(
 
     Dominance (default): conservative same-(node,time) rule that requires energy
     equality (``compare_energy=False``). Energy-monotone pruning is available only
-    under an explicit opt-in and is known to be unsound with charge quanta /
-    headroom and SOC taper — see Step 3 verification report.
+    under ``diagnostic_mode=True`` with ``compare_energy=True`` and is known to be
+    unsound with charge quanta / headroom and SOC taper — see Step 3 verification
+    report. Production and certification callers must leave ``diagnostic_mode``
+    false.
 
     ``enroute_incremental_cost``: first destination label popped is optimal.
     ``energy_replenishment_cost``: continue while unfinished labels can beat the
@@ -143,6 +146,12 @@ def solve_mrls(
     ``lab.cost > incumbent_total`` (strict). Equal-cost unfinished labels are kept
     so an equal-total earlier arrival is not discarded.
     """
+    if compare_energy and not diagnostic_mode:
+        raise ValueError(
+            "unsafe energy-monotone dominance (compare_energy=True) requires "
+            "diagnostic_mode=True; production/certification must use the "
+            "conservative equal-energy default"
+        )
     validate_routing_instance(inst)
     t0 = time.perf_counter()
     store = DominanceStore(enabled=use_dominance, compare_energy=compare_energy)

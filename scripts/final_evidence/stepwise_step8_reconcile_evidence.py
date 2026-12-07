@@ -40,6 +40,7 @@ from historical_runner_policy import (  # noqa: E402
     declare_runner,
     stamp_quarantine,
 )
+from witness_certify_declared_infra import certify_witness  # noqa: E402
 
 declare_runner(__file__, classification=CLASS_AUTHORITATIVE_FINGERPRINT)
 
@@ -440,33 +441,32 @@ def phase_certify(*, limit: int | None = None) -> pd.DataFrame:
         else:
             try:
                 actions = _load_actions(tp)
-                mid = pack["meta"]["mission_id"]
-                ctx = pack["context"]["prepared"][mid].ctx
-                tmpl = pack["context"]["prepared"][mid].template
-                active = _charge_nodes(actions) or _installed_set_from_infra(str(r.infra_tag))
-                inst = clone_physics_instance_for_subset(
-                    tmpl, active_stations=active, name=f"s8_cert_{case_id}"
+                cert = certify_witness(
+                    pack=pack,
+                    infra_tag=str(r.infra_tag),
+                    actions=actions,
+                    case_id=case_id,
+                    panel_row={
+                        "status": r.status,
+                        "solver_status": getattr(r, "solver_status", None),
+                        "objective": getattr(r, "objective", None),
+                        "discrete_replay_valid": r.discrete_replay_valid,
+                        "physical_replay_valid": r.physical_replay_valid,
+                        "audit_ok": r.audit_ok if pd.notna(r.audit_ok) else None,
+                    },
                 )
-                crep, extras = continuous_replay_multiroute(ctx, inst, actions, emit_trace=True)
-                init_soc = float(r.soc_frac)
-                arrival = getattr(extras, "arrival_soc", None)
-                min_soc = getattr(extras, "min_soc", None)
+                rec.update(cert)
                 rec.update(
                     {
-                        "replay_ok": bool(crep.ok),
-                        "replay_reason": crep.reason,
-                        "replay_min_soc": min_soc,
-                        "replay_arrival_soc": arrival,
-                        "charge_nodes_in_trace": ",".join(sorted(active)),
+                        "replay_ok": bool(cert["continuous_replay_ok"]),
+                        "replay_reason": cert.get("continuous_replay_reason"),
+                        "charge_nodes_in_trace": cert.get("charged_at_nodes"),
                         "n_actions": len(actions),
                         "energy_conservation_note": (
-                            "Independent continuous replay under current physics; "
-                            "panel witness retained if replay_ok"
+                            "Declared-infra continuous replay; panel flags not inherited"
                         ),
-                        "init_soc_frac": init_soc,
-                        "cert_pass": bool(crep.ok)
-                        and bool(r.physical_replay_valid)
-                        and bool(r.discrete_replay_valid),
+                        "init_soc_frac": float(r.soc_frac),
+                        "cert_pass": bool(cert["verified_feasible_witness"]),
                     }
                 )
             except Exception as exc:  # noqa: BLE001

@@ -1,0 +1,7 @@
+claim_id,previous_source,defect_or_change,affected_keys,verification_method,new_source,claim_disposition
+B1_UNSAFE_DOMINANCE_GATE,solve_mrls compare_energy public kwarg,require diagnostic_mode=True for energy-monotone dominance,all MRLS production/certification callers,unit tests + headroom counterexample,label_setting.py; B1_DOMINANCE_SCOPE.md,corrected
+B2_NONLINEAR_ORACLE,independent_oracle fixed-effect only,added independent drive-table/taper oracle; 36/36 agree; T12 unsafe differs,36 B2 fixtures,B2_BENCHMARK_SUMMARY.json,independent_oracle_nonlinear.py,corrected
+B3_CIRCULAR_STATION_AUTH,step8 phase_certify _charge_nodes or I_MAP,verifier uses declared infra via active_keys_for_installed; 97/97 auth+replay,97 served keys,B3_CERTIFICATION_SUMMARY.json,witness_certify_declared_infra.py,corrected
+B3_INHERITED_PANEL_FLAGS,cert_pass AND panel physical/discrete flags,current flags only; panel flags observational,97 served keys,B3_SERVED_KEY_CERTIFICATION.csv,phase_certify + B3 runner,corrected
+B4_NO_STALE_OPTIMALITY,historical OPTIMAL labels,optimality_proven_current=0 for all 97; witness_objective retained,97 served + 39 infeas,B4_CERTIFICATE_DECISION.json,phase_b/certification,corrected
+B3_INFEAS_39_PRESERVED,STEP8_INFEASIBLE_RECERT 39 restricted_discrete_infeasible,reviewed; preserved under conservative dominance; energy SKIPPED,39 infeasible keys,B3_CERTIFICATION_SUMMARY.json infeasible_review,STEP8_INFEASIBLE_RECERT.csv,retained

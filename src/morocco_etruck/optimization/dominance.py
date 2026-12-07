@@ -29,8 +29,9 @@ def dominates(a: Label, b: Label, *, compare_energy: bool = False) -> bool:
     not the higher-energy one (headroom / energy-quantum interaction), and also
     under SOC-dependent charge taper (higher SOC can make the same ΔE slower).
     Default ``compare_energy=False`` therefore requires energy equality and only
-    dominates on cost / charge-opportunity / HOS clocks. Exactness claims are
-    scoped to this conservative rule.
+    dominates on cost / charge-opportunity / HOS clocks / stationary accumulation.
+    Exactness claims are scoped to this conservative rule. Callers that enable
+    ``compare_energy`` must do so only through ``solve_mrls(..., diagnostic_mode=True)``.
     """
     if a.node != b.node or a.t != b.t:
         return False

@@ -83,7 +83,13 @@ def test_energy_monotone_dominance_unsound_on_headroom_quantum():
     assert dominates(hi, lo, compare_energy=True)
     assert not dominates(hi, lo, compare_energy=False)
 
-    unsafe = solve_mrls(inst, use_dominance=True, compare_energy=True, max_expansions=50_000)
+    unsafe = solve_mrls(
+        inst,
+        use_dominance=True,
+        compare_energy=True,
+        diagnostic_mode=True,
+        max_expansions=50_000,
+    )
     safe = solve_mrls(inst, use_dominance=True, compare_energy=False, max_expansions=50_000)
     ref = solve_reference(inst, max_expansions=200_000, max_seconds=30.0)
     oracle = solve_oracle(spec_from_instance(inst), wait_policy="restricted")

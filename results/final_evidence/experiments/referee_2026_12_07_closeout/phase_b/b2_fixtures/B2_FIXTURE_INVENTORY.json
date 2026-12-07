@@ -1,0 +1,425 @@
+{
+  "n": 36,
+  "cases": [
+    {
+      "case_id": "T01",
+      "family": "targeted",
+      "property": "drive_table_soc",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 5,
+        "arrival_t": 5,
+        "property": "drive_table_soc"
+      }
+    },
+    {
+      "case_id": "T02",
+      "family": "targeted",
+      "property": "drive_table_block",
+      "expected": {
+        "status": "INFEASIBLE",
+        "objective": null,
+        "arrival_t": null,
+        "property": "drive_table_block"
+      }
+    },
+    {
+      "case_id": "T03",
+      "family": "targeted",
+      "property": "regen_clamp",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 2,
+        "property": "regen_clamp"
+      }
+    },
+    {
+      "case_id": "T04",
+      "family": "targeted",
+      "property": "charge_headroom",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 7,
+        "property": "charge_headroom"
+      }
+    },
+    {
+      "case_id": "T05",
+      "family": "targeted",
+      "property": "taper_charge",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 2,
+        "property": "taper_charge"
+      }
+    },
+    {
+      "case_id": "T06",
+      "family": "targeted",
+      "property": "constant_charge",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 2,
+        "property": "constant_charge"
+      }
+    },
+    {
+      "case_id": "T07",
+      "family": "targeted",
+      "property": "hos_break",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 19,
+        "property": "hos_break"
+      }
+    },
+    {
+      "case_id": "T08",
+      "family": "targeted",
+      "property": "noncharge_rest",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 19,
+        "property": "noncharge_rest"
+      }
+    },
+    {
+      "case_id": "T09",
+      "family": "targeted",
+      "property": "one_burst",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 5,
+        "property": "one_burst"
+      }
+    },
+    {
+      "case_id": "T10",
+      "family": "targeted",
+      "property": "earlier_arrival",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 5,
+        "arrival_t": 5,
+        "property": "earlier_arrival"
+      }
+    },
+    {
+      "case_id": "T11",
+      "family": "targeted",
+      "property": "wait_restricted",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 17,
+        "property": "wait_restricted"
+      }
+    },
+    {
+      "case_id": "T12",
+      "family": "targeted",
+      "property": "headroom_counterexample",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 6,
+        "arrival_t": 10,
+        "property": "headroom_counterexample"
+      }
+    },
+    {
+      "case_id": "S01",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S02",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 4,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S03",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S04",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S05",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 2,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S06",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 6,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S07",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S08",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 5,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S09",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 6,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S10",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 4,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S11",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 2,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S12",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 4,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S13",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S14",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 2,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S15",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S16",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 5,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S17",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 4,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S18",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 6,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S19",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 2,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S20",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S21",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S22",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 2,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S23",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 1,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    },
+    {
+      "case_id": "S24",
+      "family": "seeded",
+      "property": "tiny_table",
+      "seed": 20261207,
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": 2,
+        "arrival_t": 3,
+        "property": "tiny_table"
+      }
+    }
+  ]
+}

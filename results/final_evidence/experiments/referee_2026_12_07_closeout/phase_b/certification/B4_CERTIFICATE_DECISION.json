@@ -1,0 +1,18 @@
+{
+  "record": "phase_b4_certificate_decision",
+  "baseline_panel": "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv",
+  "successor_of": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_CERTIFICATE_DECISION.json",
+  "full_136_rerun": false,
+  "served_keys_policy": "REVALIDATE_TRACES_DECLARED_INFRA",
+  "infeasible_keys_policy": "PRESERVE_RESTRICTED_DISCRETE_INFEASIBLE_UNDER_CONSERVATIVE_DOMINANCE",
+  "semantics": {
+    "verified_feasible_witness": "Current continuous physical replay OK under independently authorized stations; not an optimality certificate.",
+    "verified_discrete_feasible": "Current discrete replay OK under independently authorized stations.",
+    "optimality_proven_current": "True only after a fresh solve under identical effective inputs with corrected method; never inherited from historical OPTIMAL labels.",
+    "restricted_discrete_infeasible": "Finite restricted-model exclusion under conservative dominance; not physical impossibility.",
+    "unavailable_booleans": "Encoded as JSON/CSV null, never False."
+  },
+  "station_authorization": "I_MAP install IDs mapped via active_keys_for_installed; trace CHARGE nodes observational only.",
+  "dominance": "Production compare_energy requires diagnostic_mode=True; default equal-energy conservative rule.",
+  "note": "Do not mark all 97 served keys as newly optimized. Historical costs remain witness_objective unless freshly solved and certified."
+}

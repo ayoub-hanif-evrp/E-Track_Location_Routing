@@ -50,9 +50,8 @@ def oracle_step() -> dict:
 
 def representative_case() -> dict:
     from protocol_prepare import prepare_mission  # noqa: WPS433
-    from morocco_etruck.optimization.multiroute_adapter import clone_physics_instance_for_subset
-    from morocco_etruck.optimization.multiroute_replay import continuous_replay_multiroute
-    from stepwise_step8_reconcile_evidence import _charge_nodes, _installed_set_from_infra, _load_actions
+    from stepwise_step8_reconcile_evidence import _load_actions
+    from witness_certify_declared_infra import certify_witness
 
     t0 = time.time()
     cert = pd.read_csv(CERT)
@@ -69,17 +68,19 @@ def representative_case() -> dict:
         q=2, time_step_min=2, apply_taper=True, speed_patch=True, refrigeration_on=True,
         weather_id="cool", soc_min=0.1, terrain_profile_version="stored", weather_points_mode="pilot",
     )
-    mid = pack["meta"]["mission_id"]
-    ctx = pack["context"]["prepared"][mid].ctx
-    tmpl = pack["context"]["prepared"][mid].template
-    active = _charge_nodes(actions) or _installed_set_from_infra(str(r.infra_tag))
-    inst = clone_physics_instance_for_subset(tmpl, active_stations=active, name="smoke_repro")
-    crep, extras = continuous_replay_multiroute(ctx, inst, actions, emit_trace=True)
-    min_soc = float(getattr(extras, "min_soc"))
+    cert_row = certify_witness(
+        pack=pack,
+        infra_tag=str(r.infra_tag),
+        actions=actions,
+        case_id=str(r.case_id),
+        panel_row=r.to_dict(),
+    )
+    min_soc = float(cert_row["replay_min_soc"]) if cert_row.get("replay_min_soc") is not None else float("nan")
     panel_min = float(r.panel_min_soc)
     checks = {
         "trace_digest_matches_certification": trace_digest_ok,
-        "replay_ok": bool(crep.ok),
+        "replay_ok": bool(cert_row["continuous_replay_ok"]),
+        "station_authorization_ok": bool(cert_row["station_authorization_ok"]),
         "replay_min_soc_matches_panel": abs(min_soc - panel_min) <= TOL,
     }
     return {

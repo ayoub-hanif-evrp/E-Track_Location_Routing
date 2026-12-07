@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    "O",
+    "S",
+    "D"
+  ],
+  "origin": "O",
+  "destination": "D",
+  "deadline": 60,
+  "E_truck_cap": 100,
+  "E_truck_min": 0,
+  "E_truck_init": 40,
+  "E_trailer_cap": null,
+  "E_trailer_min": null,
+  "E_trailer_init": null,
+  "stations": {},
+  "active_stations": [],
+  "power_source": "A",
+  "refrigeration_on": false,
+  "aux_kwh_per_step": 0,
+  "tru_kwh_per_step": 0,
+  "aux_w": 0.0,
+  "tru_mean_w": 0.0,
+  "wait_max_steps": 0,
+  "time_step_min": 5,
+  "energy_quantum_kwh": 10,
+  "apply_charge_taper": false,
+  "usable_kwh": 100,
+  "hos": {
+    "enabled": false,
+    "max_cont_steps": 99,
+    "min_break_steps": 9,
+    "max_daily_steps": 99,
+    "rest_nodes": [
+      "S"
+    ]
+  },
+  "name": "S04",
+  "arcs": [
+    {
+      "u": "O",
+      "v": "D",
+      "dt": 3,
+      "dE_truck": 15,
+      "dE_trailer": 0,
+      "cost": 1,
+      "power_ok": true,
+      "drive_table": {
+        "40,None": {
+          "feasible": true,
+          "dt": 3,
+          "E_end_truck": 25,
+          "E_end_trailer": null
+        }
+      }
+    }
+  ]
+}

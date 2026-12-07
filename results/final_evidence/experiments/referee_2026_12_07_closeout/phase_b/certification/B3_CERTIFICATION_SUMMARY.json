@@ -1,0 +1,21 @@
+{
+  "n_keys": 97,
+  "n_station_authorization_ok": 97,
+  "n_continuous_replay_ok": 97,
+  "n_discrete_replay_ok_current": 97,
+  "n_verified_feasible_witness": 97,
+  "n_optimality_proven_current": 0,
+  "infeasible_review": {
+    "n": 39,
+    "still_restricted_discrete_infeasible": 39,
+    "notes": [
+      "Preserved: 39 keys remain restricted_discrete_infeasible under prior conservative-dominance reopt; no full 136-key campaign. Phase A identities required for any future authoritative reuse."
+    ],
+    "all_infeasible_status": {
+      "INFEASIBLE": 39
+    },
+    "energy_status_counts": {
+      "SKIPPED": 39
+    }
+  }
+}
