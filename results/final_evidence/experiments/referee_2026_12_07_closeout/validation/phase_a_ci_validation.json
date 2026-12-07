@@ -1,6 +1,7 @@
 {
   "record": "phase_a_ci_validation",
-  "exact_commit": "ad5ee0d2e75564f777ba3eacb6919ffdb3852bfe",
+  "exact_commit": "2d1ae3f695bd0050615c343e2f1e4eee17391ae1",
+  "implementation_commit_also_green": "ad5ee0d2e75564f777ba3eacb6919ffdb3852bfe",
   "phase_status": "PASSED",
   "release": {
     "tag": "multiroute-graph-v2",
@@ -39,6 +40,16 @@
       "pytest": "433 passed, 7 skipped, 28 deselected",
       "collection": "tests=440 skipped=7 failures=0 errors=0",
       "manifest_verify": "VERIFIED ok n=2303"
+    },
+    "full_reproducibility_on_2d1ae3f": {
+      "run_id": 47927988110,
+      "url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47927988110",
+      "conclusion": "success"
+    },
+    "lightweight_on_2d1ae3f": {
+      "run_id": 47927988116,
+      "url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47927988116",
+      "conclusion": "success"
     }
   }
 }

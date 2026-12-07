@@ -2,7 +2,8 @@
 
 State: **PASSED**  
 Reviewed baseline: `a198f0e87f5e613e612de17729864fd3242107e8`  
-Exact Phase A completion commit inspected by CI: `ad5ee0d2e75564f777ba3eacb6919ffdb3852bfe`  
+Implementation+manifest SHA first fully inspected green: `ad5ee0d2e75564f777ba3eacb6919ffdb3852bfe`  
+PASSED checkpoint+manifest SHA also green: `2d1ae3f695bd0050615c343e2f1e4eee17391ae1`  
 Implementation commit (pre-manifest): `810d0587976ec518d3d614294416be3ec94e38a3`
 
 ## A1 Graph archive / pin — PASSED
@@ -21,17 +22,19 @@ Implementation commit (pre-manifest): `810d0587976ec518d3d614294416be3ec94e38a3`
 
 ## A2 CI modes — PASSED on exact commit
 
-| Workflow | Run ID | Conclusion | URL |
-|---|---|---|---|
-| Full reproducibility (required) | `47924002466` | **success** | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47924002466 |
-| Lightweight offline unit tests | `47924002477` | **success** | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47924002477 |
+| Workflow | Commit | Run ID | Conclusion | URL |
+|---|---|---|---|---|
+| Full reproducibility | `ad5ee0d` | `47924002466` | **success** | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47924002466 |
+| Lightweight | `ad5ee0d` | `47924002477` | **success** | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47924002477 |
+| Full reproducibility | `2d1ae3f` | `47927988110` | **success** | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47927988110 |
+| Lightweight | `2d1ae3f` | `47927988116` | **success** | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47927988116 |
 
-### Lightweight (`ad5ee0d`)
+### Lightweight (`ad5ee0d`; confirmed again on `2d1ae3f`)
 - Pytest job: **433 passed, 7 skipped, 28 deselected**
 - Collection log: `tests=440 skipped=7 failures=0 errors=0`
-- Manifest job: `VERIFIED ok n=2303`
+- Manifest job: `VERIFIED ok n=2303` (n=2304 after PASSED checkpoint entry)
 
-### Full reproducibility (`ad5ee0d`) — all steps success
+### Full reproducibility (`ad5ee0d`; confirmed again on `2d1ae3f`) — all steps success
 1. Restore pinned graph from **v2** URL (SHA verified before extraction)
 2. Verify graph members (`--check-only`)
 3. Unit tests: **458 passed, 7 skipped, 3 deselected** (`full_unit_collection tests=465 skipped=7`)
@@ -40,7 +43,7 @@ Implementation commit (pre-manifest): `810d0587976ec518d3d614294416be3ec94e38a3`
 6. Adversarial validator/restore tests: **23 passed**
 7. Scientific validators: **`n_failed=0`** including **V16**
 8. Smoke reproduction: passed (`46 passed` in smoke unit slice)
-9. Release manifest verification: `VERIFIED ok n=2303`
+9. Release manifest verification: `VERIFIED ok`
 
 ## A3 Resolved-input provenance — PASSED
 
