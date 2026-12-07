@@ -1,6 +1,6 @@
 # Phase A checkpoint — Restore reproducibility and bind actual inputs
 
-State: **PARTIAL** (not CLOSED). Reviewed baseline and starting HEAD: `a198f0e87f5e613e612de17729864fd3242107e8` (= `origin/main` at session start).
+State: **PARTIAL** (not CLOSED). Reviewed baseline and starting HEAD: `a198f0e87f5e613e612de17729864fd3242107e8` (= `origin/main` at session start). Phase A commits: `01f7a97` (implementation), `4c95d5b`/`6fa99d7` (release manifest). Current HEAD: `6fa99d71fa1ff7fc75d9f4f0f7ddb8ac65c02c57`.
 
 ## What was executed (not documentation-only)
 
