@@ -1,0 +1,44 @@
+{
+  "quantum_kwh": 2,
+  "reserve_frac": 0.1,
+  "volvo_475": {
+    "usable_kwh": 475.0,
+    "soc_frac": 0.8,
+    "E_init_discrete": 380,
+    "E_min_discrete": 48,
+    "E_cap_discrete": 474,
+    "dispatchable_discrete": 332,
+    "nominal_init_kwh": 380.0,
+    "nominal_reserve_kwh": 47.5,
+    "nominal_dispatchable_kwh": 332.50000000000006
+  },
+  "volvo_usable600_cf": {
+    "usable_kwh": 600.0,
+    "soc_frac": 0.6541666666666667,
+    "E_init_discrete": 392,
+    "E_min_discrete": 60,
+    "E_cap_discrete": 600,
+    "dispatchable_discrete": 332,
+    "nominal_init_kwh": 392.5,
+    "nominal_reserve_kwh": 60.0,
+    "nominal_dispatchable_kwh": 332.5
+  },
+  "target_dispatchable_discrete": 332,
+  "analytic_cf_soc": 0.6541666666666667,
+  "cf_soc_used": 0.6541666666666667,
+  "cf_soc_floor_window": [
+    0.6533333333333333,
+    0.6566666666666666
+  ],
+  "equality_kind": "discrete",
+  "nominal_vs_discrete": {
+    "volvo_nominal_disp": 332.50000000000006,
+    "volvo_discrete_disp": 332,
+    "cf_nominal_disp": 332.5,
+    "cf_discrete_disp": 332,
+    "discrete_equal": true,
+    "note": "Equal absolute init 380 kWh (Step7) is NOT equal dispatchable (332.5 vs 320 nominal). This control equalizes discrete E_init - E_min on q=2."
+  },
+  "step7_reference": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_BATTERY_CF_EQUAL_CONTROLS.csv",
+  "charging_envelope_note": "CCS max charge power held from vehicle YAML; C-rate not retuned; mass fixed in counterfactual YAML."
+}

@@ -130,10 +130,15 @@ def prepare_multiroute_mission(
     cruise_mps_override: float | None = None,
     weather_points_mode: str = "pilot",
     terrain_profile_version: str = "stored",
+    init_energy_policy: str = "legacy_round",
 ) -> PreparedMultirouteMission:
     """Build fixed path-union graph once; template has active_stations=∅."""
     import dataclasses as _dc
 
+    from morocco_etruck.energy.battery_bounds import (
+        INIT_ENERGY_POLICY_LEGACY_ROUND,
+        declared_init_kwh_from_soc,
+    )
     from morocco_etruck.energy.vehicle import load_vehicle
 
     v_yaml = Path(vehicle_yaml) if vehicle_yaml is not None else cfg_pilot.vehicle_yaml
@@ -153,15 +158,23 @@ def prepare_multiroute_mission(
     raw_min = cfg_pilot.raw.get("E_truck_min")
     e_init = int(mission.E_truck_init if E_truck_init is None else E_truck_init)
     soc_frac = getattr(mission, "E_init_soc_frac", None)
+    policy = str(init_energy_policy or INIT_ENERGY_POLICY_LEGACY_ROUND)
     if soc_frac is not None and E_truck_init is None:
         usable = float(vehicle.usable_kwh)
-        # HISTORICAL / CURRENT production policy (optimistic): int(round(soc*usable)).
-        # Example: Volvo usable 475 × 0.50 = 237.5 → 238 kWh (+0.5 undeclared).
-        # Corrected discrete protocol (Step 4 diagnosis; Step 8 re-solve if adopted):
-        # floor_q(soc*usable, q) via battery_bounds.derive_discrete_energy_bounds.
-        # Production path left unchanged here to avoid silent mid-campaign protocol
-        # drift; prepare_mission records nominal vs corrected init for Step 8 keys.
-        e_init = int(round(float(soc_frac) * usable))
+        # Production default remains legacy_round (optimistic int(round)).
+        # conservative_floor_q floors SOC×usable onto q before the builder's
+        # second floor (idempotent); e.g. Volvo 50% → 236 at q=2.
+        q_eff = int(
+            energy_quantum_kwh
+            if energy_quantum_kwh is not None
+            else getattr(cfg_pilot, "energy_quantum_kwh", 2)
+        )
+        e_init = declared_init_kwh_from_soc(
+            float(soc_frac),
+            usable,
+            quantum_kwh=q_eff,
+            policy=policy,
+        )
     inst, ctx, notes = build_physics_od_instance(
         cfg=cfg_pilot,
         root=root,
@@ -458,6 +471,7 @@ def prepare_multiroute_placement_context(
     cruise_mps_override: float | None = None,
     weather_points_mode: str = "pilot",
     terrain_profile_version: str = "stored",
+    init_energy_policy: str = "legacy_round",
 ) -> dict[str, Any]:
     from morocco_etruck.optimization.drive_table_cache import file_sha256
     from morocco_etruck.optimization.placement_cache import build_mission_energy_fingerprint
@@ -492,6 +506,7 @@ def prepare_multiroute_placement_context(
             cruise_mps_override=cruise_mps_override,
             weather_points_mode=weather_points_mode,
             terrain_profile_version=terrain_profile_version,
+            init_energy_policy=init_energy_policy,
         )
 
     # Serviceability: probe with all sites installed (optional; Stage C rescore skips)

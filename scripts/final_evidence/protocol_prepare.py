@@ -138,6 +138,7 @@ def protocol_fingerprint(
     cruise_mps_override: float | None = None,
     weather_points_mode: str = "pilot",
     terrain_profile_version: str = "stored",
+    init_energy_policy: str = "legacy_round",
     content_identity: dict[str, Any] | None = None,
     full_sha: bool = False,
 ) -> str:
@@ -180,6 +181,7 @@ def protocol_fingerprint(
             else float(cruise_mps_override),
             "weather_points_mode": str(weather_points_mode),
             "terrain_profile_version": str(terrain_profile_version),
+            "init_energy_policy": str(init_energy_policy or "legacy_round"),
             "hos_rounding": "floor_drive_ceil_break",
             "content_identity": content_identity,
         },
@@ -214,6 +216,7 @@ def prepare_mission(
     cruise_mps_override: float | None = None,
     weather_points_mode: str = "pilot",
     terrain_profile_version: str = "stored",
+    init_energy_policy: str = "legacy_round",
 ) -> dict[str, Any]:
     """Prepare one OD mission under the authoritative closure protocol.
 
@@ -224,6 +227,7 @@ def prepare_mission(
         raise ValueError(
             "INPUT_FAILED: weather_id='warm' is not configured; use 'hot' or 'cool'"
         )
+    policy = str(init_energy_policy or "legacy_round")
     true_loader = mpe.load_multiroute_pilot_config
     speed_orig = None
     if speed_patch:
@@ -277,6 +281,7 @@ def prepare_mission(
             else float(cruise_mps_override),
             weather_points_mode=str(weather_points_mode),
             terrain_profile_version=str(terrain_profile_version),
+            init_energy_policy=policy,
         )
         mid = context["missions"][0].id
         tmpl = context["prepared"][mid].template
@@ -496,6 +501,7 @@ def prepare_mission(
                 "speed_patch": bool(speed_patch),
                 "terrain_profile_version": tpv,
                 "weather_points_mode": str(weather_points_mode),
+                "init_energy_policy": policy,
             },
             code_identity=_module_code_identity(),
         )
@@ -573,6 +579,7 @@ def prepare_mission(
             else float(cruise_mps_override),
             weather_points_mode=str(weather_points_mode),
             terrain_profile_version=str(terrain_profile_version),
+            init_energy_policy=policy,
             content_identity=content_identity,
             full_sha=True,
         )
@@ -595,6 +602,7 @@ def prepare_mission(
             "apply_taper": bool(apply_taper),
             "refrigeration_on": bool(refrigeration_on),
             "weather_id": str(weather_id),
+            "init_energy_policy": policy,
             "soc_min": effective_soc_min,
             "charge_power_derate": None
             if charge_power_derate is None

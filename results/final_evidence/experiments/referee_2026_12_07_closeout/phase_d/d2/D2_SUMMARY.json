@@ -1,0 +1,23 @@
+{
+  "n_cells": 4,
+  "infra": "I2",
+  "installed": [
+    "y_benguerir_ca",
+    "y_larache_rt"
+  ],
+  "equality_kind": "discrete",
+  "dispatchable_discrete_target": 332,
+  "dispatchable_observed": [
+    332
+  ],
+  "n_served": 4,
+  "step7_reference": {
+    "n_step7_cells": 6,
+    "controls": [
+      "baseline_equal_payload_gross",
+      "equal_absolute_init_kwh",
+      "equal_soc_frac_non_oem"
+    ]
+  },
+  "interpretation": "Any difference is conditional on capacity/headroom/taper/regeneration dynamics under equal discrete dispatchable energy; not brand superiority or commercial availability of the 600 kWh CF pack."
+}

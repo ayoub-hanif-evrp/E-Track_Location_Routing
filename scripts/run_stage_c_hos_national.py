@@ -138,6 +138,7 @@ def _prepare_one(
     cruise_mps_override: float | None = None,
     weather_points_mode: str = "pilot",
     terrain_profile_version: str = "stored",
+    init_energy_policy: str = "legacy_round",
 ):
     """Single-OD prep (fast path used by smoke / frontier). Cached in-process."""
     key = (
@@ -159,6 +160,7 @@ def _prepare_one(
         None if cruise_mps_override is None else float(cruise_mps_override),
         str(weather_points_mode),
         str(terrain_profile_version),
+        str(init_energy_policy or "legacy_round"),
     )
     if key in _PREP_CACHE:
         return _PREP_CACHE[key]
@@ -206,6 +208,7 @@ def _prepare_one(
         else float(cruise_mps_override),
         weather_points_mode=str(weather_points_mode),
         terrain_profile_version=str(terrain_profile_version),
+        init_energy_policy=str(init_energy_policy or "legacy_round"),
     )
     pilot = load_multiroute_pilot_config(cfg.multiroute_pilot_path, root=ROOT)
     path_rows = pd.read_csv(pilot.path_alternatives_csv).to_dict(orient="records")

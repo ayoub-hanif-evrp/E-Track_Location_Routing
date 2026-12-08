@@ -1,0 +1,63 @@
+{
+  "schema": "closeout-d4-conditional-limitations-v1",
+  "n_new_solves": 0,
+  "items": [
+    {
+      "id": "L-REF-COP",
+      "domain": "refrigeration",
+      "limitation": "Thermal W from respiration is not electrical W; COP assumed; no ATP/quality certification."
+    },
+    {
+      "id": "L-CHG-OEM",
+      "domain": "charging",
+      "limitation": "85% derate and reference-time envelopes are assumptions, not measured OEM curves."
+    },
+    {
+      "id": "L-WX-SEASON",
+      "domain": "weather",
+      "limitation": "Two selected dates / pilot points do not support annual or seasonal reliability claims; no time-dependent routing solver."
+    },
+    {
+      "id": "L-HOS-LEGAL",
+      "domain": "speed_hos",
+      "limitation": "Simplified qualifying-break/driver-rest policy; not universal legal compliance; physical vs discrete clocks differ."
+    },
+    {
+      "id": "L-GEO-ACCESS",
+      "domain": "geography_access",
+      "limitation": "HGV unknown tags \u2260 allowed; no field confirmation of electrical capacity, maneuvering, parking, or queuing; hypothetical installs."
+    },
+    {
+      "id": "L-FLEET-40T",
+      "domain": "freight",
+      "limitation": "No national demand coverage or representative 40 t fleet claim; 40 t tour is plausibility only."
+    },
+    {
+      "id": "L-UNAVAILABLE",
+      "domain": "empirical",
+      "limitation": "Any missing open measured TRU/electric-truck operational data remains unavailable \u2014 not fabricated."
+    }
+  ],
+  "step7_artifacts_present": [
+    "STEP7_PARAMETER_PROVENANCE.csv",
+    "STEP7_RESPIRATION_RECHECK.csv",
+    "STEP7_THERMAL_REPORT.json",
+    "STEP7_THERMAL_ISOLATION.csv",
+    "STEP7_CHARGING_DERATE_PRESERVED.csv",
+    "STEP7_CHARGING_RECONCILIATION.csv",
+    "STEP7_CHARGING_REPORT.json",
+    "STEP7_WEATHER_RAW_HASHES.csv",
+    "STEP7_WEATHER_ASSIGNMENT_AUDIT.csv",
+    "STEP7_WEATHER_REPORT.json",
+    "STEP7_HOURLY_WEATHER_INPUT_SENSITIVITY.csv",
+    "STEP7_SPEED_POLICY.csv",
+    "STEP7_DATASET_STAGE_COUNTS.csv",
+    "STEP7_DATASET_QUALITY_REPORT.json",
+    "STEP7_OD_CARGO_CONTEXT.csv",
+    "STEP7_BENCHMARK_PLAUSIBILITY.csv",
+    "STEP7_EXTERNAL_SEARCH_LOG.csv",
+    "STEP7_BATTERY_CF_EQUAL_CONTROLS.csv",
+    "STEP7_REUSE_LEDGER.json"
+  ],
+  "step7_artifacts_missing": []
+}

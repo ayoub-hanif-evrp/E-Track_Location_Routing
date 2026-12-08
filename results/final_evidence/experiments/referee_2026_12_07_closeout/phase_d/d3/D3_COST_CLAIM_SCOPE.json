@@ -1,0 +1,46 @@
+{
+  "schema": "closeout-d3-cost-claim-scope-v1",
+  "init_energy_policy": "conservative_floor_q",
+  "do_not_mix_with_legacy_238": true,
+  "material_claims_frozen": [
+    {
+      "claim_id": "C05",
+      "disposition": "conditional_feasibility_preference_only",
+      "text": "Volvo Settat vs Benguerir under conservative_floor_q (E_init=236) is reported as unlock/loss and jointly-served witness deltas only; not minimum-cost superiority."
+    },
+    {
+      "claim_id": "C19",
+      "disposition": "withdrawn",
+      "text": "Global best-at-cardinality / cost-effective investment selection remain withdrawn; 512-subset campaign not launched."
+    },
+    {
+      "claim_id": "C26",
+      "disposition": "unsupported_out_of_scope",
+      "text": "Queues, fleet coupling, depot scheduling, grid constraints and global optimal placement are not modelled."
+    }
+  ],
+  "withdrawn_claims": [
+    "minimum_cost_superiority_settat_vs_benguerir",
+    "optimum_duration_superiority_without_finite_model_proof",
+    "CAPEX_ranking_from_per_trip_witness_cost",
+    "economic_recommendation_from_witness_objective"
+  ],
+  "retained_cost_role": "feasible_witness_value_only",
+  "optimality_reopts_launched": 0,
+  "optimality_reopts_budget_available": 12,
+  "optimality_reopts_rationale": "No scientific need for cost-optimality proof within Phase D; prefer withdraw minimum-cost superiority over spending reopt budget.",
+  "eactros_settat_singleton_kept_separate": true,
+  "pair_summary": {
+    "n_od_pairs": 3,
+    "n_jointly_served": 0,
+    "unlocked_by_settat": [
+      "casa_marrakech"
+    ],
+    "lost_by_settat": [],
+    "paired_deltas_only_on_jointly_served": true
+  },
+  "sources": {
+    "d1_conservative": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_CONSERVATIVE_SOLVES.csv",
+    "d1_legacy_historical": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_LEGACY_REFERENCE.csv"
+  }
+}

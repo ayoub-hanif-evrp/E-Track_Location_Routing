@@ -1,0 +1,182 @@
+{
+  "n_keys": 18,
+  "budget_max": 24,
+  "ods": [
+    "casa_marrakech",
+    "casa_agadir",
+    "marrakech_agadir"
+  ],
+  "infra_tags": [
+    "I0",
+    "I1",
+    "I2",
+    "I3",
+    "V_settat_larache",
+    "V_benguerir_larache"
+  ],
+  "keys": [
+    {
+      "case_id": "volvo_475|s50|casa_marrakech|I0",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I0",
+      "installed": ""
+    },
+    {
+      "case_id": "volvo_475|s50|casa_marrakech|I1",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I1",
+      "installed": "y_benguerir_ca"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_marrakech|I2",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I2",
+      "installed": "y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_marrakech|I3",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I3",
+      "installed": "y_benguerir_ac,y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_marrakech|V_settat_larache",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "V_settat_larache",
+      "installed": "y_larache_rt,y_settat_ca"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_marrakech|V_benguerir_larache",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_marrakech",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "V_benguerir_larache",
+      "installed": "y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_agadir|I0",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I0",
+      "installed": ""
+    },
+    {
+      "case_id": "volvo_475|s50|casa_agadir|I1",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I1",
+      "installed": "y_benguerir_ca"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_agadir|I2",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I2",
+      "installed": "y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_agadir|I3",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I3",
+      "installed": "y_benguerir_ac,y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_agadir|V_settat_larache",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "V_settat_larache",
+      "installed": "y_larache_rt,y_settat_ca"
+    },
+    {
+      "case_id": "volvo_475|s50|casa_agadir|V_benguerir_larache",
+      "vehicle_key": "volvo_475",
+      "od_id": "casa_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "V_benguerir_larache",
+      "installed": "y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|marrakech_agadir|I0",
+      "vehicle_key": "volvo_475",
+      "od_id": "marrakech_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I0",
+      "installed": ""
+    },
+    {
+      "case_id": "volvo_475|s50|marrakech_agadir|I1",
+      "vehicle_key": "volvo_475",
+      "od_id": "marrakech_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I1",
+      "installed": "y_benguerir_ca"
+    },
+    {
+      "case_id": "volvo_475|s50|marrakech_agadir|I2",
+      "vehicle_key": "volvo_475",
+      "od_id": "marrakech_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I2",
+      "installed": "y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|marrakech_agadir|I3",
+      "vehicle_key": "volvo_475",
+      "od_id": "marrakech_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "I3",
+      "installed": "y_benguerir_ac,y_benguerir_ca,y_larache_rt"
+    },
+    {
+      "case_id": "volvo_475|s50|marrakech_agadir|V_settat_larache",
+      "vehicle_key": "volvo_475",
+      "od_id": "marrakech_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "V_settat_larache",
+      "installed": "y_larache_rt,y_settat_ca"
+    },
+    {
+      "case_id": "volvo_475|s50|marrakech_agadir|V_benguerir_larache",
+      "vehicle_key": "volvo_475",
+      "od_id": "marrakech_agadir",
+      "soc_frac": 0.5,
+      "payload_kg": 5300.0,
+      "infra_tag": "V_benguerir_larache",
+      "installed": "y_benguerir_ca,y_larache_rt"
+    }
+  ],
+  "note": "Prioritize Settat+Larache casa_marrakech unlock and Benguerir counterpart; I0\u2013I3 for all three affected Volvo 50% ODs."
+}

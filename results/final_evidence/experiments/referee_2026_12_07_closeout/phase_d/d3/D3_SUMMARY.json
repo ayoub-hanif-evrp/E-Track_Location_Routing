@@ -1,0 +1,23 @@
+{
+  "n_d1_rows_reused": 6,
+  "pair_summary": {
+    "n_od_pairs": 3,
+    "n_jointly_served": 0,
+    "unlocked_by_settat": [
+      "casa_marrakech"
+    ],
+    "lost_by_settat": [],
+    "paired_deltas_only_on_jointly_served": true
+  },
+  "optimality_reopts_launched": 0,
+  "ledger_updates": [
+    "C05_updated",
+    "C19_updated",
+    "C26_updated"
+  ],
+  "artifacts": [
+    "D3_VOLVO50_PAIRED_REUSED_D1.csv",
+    "D3_PAIRED_DELTAS.csv",
+    "D3_COST_CLAIM_SCOPE.json"
+  ]
+}

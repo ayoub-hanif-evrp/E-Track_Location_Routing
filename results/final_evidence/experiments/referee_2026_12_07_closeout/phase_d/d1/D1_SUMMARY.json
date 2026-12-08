@@ -1,0 +1,29 @@
+{
+  "n_predeclared": 18,
+  "n_conservative_solved": 18,
+  "n_legacy_references": 6,
+  "conservative_E_init_unique": [
+    236
+  ],
+  "n_conservative_served": 1,
+  "compare_fields": [
+    "E_truck_init_kwh",
+    "status",
+    "solver_status",
+    "certification_status",
+    "operationally_served",
+    "charge_min_phys",
+    "wait_min_phys",
+    "min_soc",
+    "objective",
+    "optimality_proven",
+    "feasible_incumbent_verified"
+  ],
+  "production_default_remains": "legacy_round",
+  "artifacts": {
+    "predeclared": "D1_PREDECLARED_KEYS.json",
+    "legacy": "D1_LEGACY_REFERENCE.csv",
+    "conservative": "D1_CONSERVATIVE_SOLVES.csv",
+    "comparison": "D1_LEGACY_VS_CONSERVATIVE.csv"
+  }
+}

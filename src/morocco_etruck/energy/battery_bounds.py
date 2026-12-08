@@ -6,6 +6,15 @@ import math
 
 from morocco_etruck.energy.vehicle import VehicleParams
 
+INIT_ENERGY_POLICY_LEGACY_ROUND = "legacy_round"
+INIT_ENERGY_POLICY_CONSERVATIVE_FLOOR_Q = "conservative_floor_q"
+INIT_ENERGY_POLICIES = frozenset(
+    {
+        INIT_ENERGY_POLICY_LEGACY_ROUND,
+        INIT_ENERGY_POLICY_CONSERVATIVE_FLOOR_Q,
+    }
+)
+
 
 def floor_q(x: float, quantum: int) -> int:
     q = max(1, int(quantum))
@@ -15,6 +24,31 @@ def floor_q(x: float, quantum: int) -> int:
 def ceil_q(x: float, quantum: int) -> int:
     q = max(1, int(quantum))
     return int(math.ceil(float(x) / q) * q)
+
+
+def declared_init_kwh_from_soc(
+    soc_frac: float,
+    usable_kwh: float,
+    *,
+    quantum_kwh: int = 2,
+    policy: str = INIT_ENERGY_POLICY_LEGACY_ROUND,
+) -> int:
+    """Map SOC×usable to declared init kWh under an explicit init policy.
+
+    ``legacy_round`` (production default): ``int(round(soc*usable))``.
+    ``conservative_floor_q``: ``floor_q(soc*usable, q)`` so no undeclared
+    energy is granted before the builder's second floor (idempotent on-grid).
+    """
+    pol = str(policy or INIT_ENERGY_POLICY_LEGACY_ROUND)
+    if pol not in INIT_ENERGY_POLICIES:
+        raise ValueError(
+            f"Unknown init_energy_policy={policy!r}; "
+            f"expected one of {sorted(INIT_ENERGY_POLICIES)}"
+        )
+    nominal = float(soc_frac) * float(usable_kwh)
+    if pol == INIT_ENERGY_POLICY_CONSERVATIVE_FLOOR_Q:
+        return floor_q(nominal, int(quantum_kwh))
+    return int(round(nominal))
 
 
 def derive_discrete_energy_bounds(
