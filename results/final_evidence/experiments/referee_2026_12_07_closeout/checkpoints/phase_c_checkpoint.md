@@ -2,6 +2,8 @@
 
 State: **PASSED**  
 Phase C content commit: `14784a0d311db30bb503633e768d9dcf7227f113`  
+Checklist/manifest annotation commit: `a178db46459f08756dd161def97904ed2beb6f78`  
+Release-manifest commit with green CI: `ec8eb09459b8a4eece102fc8eed7df88f72b6a9e`  
 Parent Phase B HEAD: `81ff69e305bb4d7dd6d3e4d774cb281692970e66`
 
 ## C1 First-failure segment localization — PASSED
@@ -44,9 +46,16 @@ Parent Phase B HEAD: `81ff69e305bb4d7dd6d3e4d774cb281692970e66`
 
 - `inventories/PHASE_C_IMPACT_LEDGER.csv`
 
-## Remote CI
+## Remote CI (inspected logs, not badge-only)
 
-Pending after release-manifest regeneration. Exact SHA and run links to be annotated when both workflows succeed.
+Exact SHA verified: `ec8eb09459b8a4eece102fc8eed7df88f72b6a9e`
+
+| Workflow | Run | Conclusion | Notes |
+|----------|-----|------------|-------|
+| Full reproducibility (required) | [48164017012](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48164017012) | success | Graph restore+verify; unit/integration/adversarial/validators/smoke; release-manifest-verify |
+| Lightweight offline unit tests | [48164017117](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48164017117) | success | pytest + release-manifest-verify |
+
+No unexpected mandatory skips; all inspected job steps succeeded.
 
 ## Phase D
 
