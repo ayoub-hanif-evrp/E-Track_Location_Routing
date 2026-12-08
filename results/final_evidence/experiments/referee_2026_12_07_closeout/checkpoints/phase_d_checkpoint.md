@@ -2,7 +2,7 @@
 
 State: **PASSED**  
 Phase D content commit: `d52d5cd2ab097e050e0c8eebf97fe4a0fed1e52a`  
-Checklist/manifest annotation commit: *(filled after annotation)*  
+Checklist/manifest annotation commit: `d7196a6aa430c745d4f184197e20fa40bf5b263f`  
 Release-manifest commit with green CI: *(filled after CI)*  
 Parent Phase C HEAD: `56f5b1d50a723eaf6aee15a018b758879f3d305d`
 
