@@ -3,7 +3,7 @@
 State: **PASSED**  
 Phase D content commit: `d52d5cd2ab097e050e0c8eebf97fe4a0fed1e52a`  
 Checklist/manifest annotation commit: `d7196a6aa430c745d4f184197e20fa40bf5b263f`  
-Release-manifest commit with green CI: *(filled after CI)*  
+Release-manifest commit with green CI: `b052b1b809a1544b56333717d71403664431d5d2`  
 Parent Phase C HEAD: `56f5b1d50a723eaf6aee15a018b758879f3d305d`
 
 ## D1 Conservative init policy — PASSED
@@ -36,6 +36,17 @@ Parent Phase C HEAD: `56f5b1d50a723eaf6aee15a018b758879f3d305d`
 ## Impact ledger
 
 - `inventories/PHASE_D_IMPACT_LEDGER.csv`
+
+## Remote CI (inspected logs, not badge-only)
+
+Exact SHA verified: `b052b1b809a1544b56333717d71403664431d5d2`
+
+| Workflow | Run | Conclusion | Notes |
+|----------|-----|------------|-------|
+| Full reproducibility (required) | [48185131120](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48185131120) | success | Graph restore+verify; unit/integration/adversarial/validators/smoke; release-manifest-verify |
+| Lightweight offline unit tests | [48185130919](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48185130919) | success | pytest + release-manifest-verify |
+
+No unexpected mandatory skips; all inspected job steps succeeded.
 
 ## Phase E
 
