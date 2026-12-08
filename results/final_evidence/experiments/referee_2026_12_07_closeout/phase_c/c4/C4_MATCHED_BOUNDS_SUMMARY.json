@@ -1,0 +1,64 @@
+{
+  "protocol": "closeout_c4_matched_terrain_bounds",
+  "matching_identity": "vehicle_key|od_id|soc_frac|canonical_sorted_installed_ids; terrain excluded; literal I3 triples quarantined from M2 merge",
+  "m2_dem_processed_policy": "quarantined_from_bounds_merge_literal_string_mismatch",
+  "product_a_ma30_vs_ma90": {
+    "denominator_physical_keys": 20,
+    "inventory_cells": 40,
+    "counts": {
+      "neither": 15,
+      "both_served": 3,
+      "ma90_only": 2
+    },
+    "per_od": {
+      "both_served": {
+        "agadir_casa": 0,
+        "casa_agadir": 0,
+        "casa_marrakech": 3
+      },
+      "ma90_only": {
+        "agadir_casa": 0,
+        "casa_agadir": 0,
+        "casa_marrakech": 2
+      },
+      "neither": {
+        "agadir_casa": 4,
+        "casa_agadir": 8,
+        "casa_marrakech": 3
+      }
+    },
+    "table": "C4_MA30_VS_MA90_MATCHED.csv",
+    "semantics": "reoptimization_robustness_any_feasible_itinerary_per_profile"
+  },
+  "product_b_stored_ma30_ma90": {
+    "universe_physical_keys": 20,
+    "n_fully_matched_three_profile": 20,
+    "n_robust_intersection_verified_three_profile": 3,
+    "n_stored_missing": 0,
+    "table": "C4_STORED_MA30_MA90_MATCHED.csv",
+    "lower_bound_intersection": 3,
+    "upper_bound_note": "Unresolved/missing stored profiles are not counted as infeasible; possible intersection excludes only certified exclusions."
+  },
+  "fixed_itinerary_replay": {
+    "n": 18,
+    "n_ok": 8,
+    "n_fail": 10,
+    "semantics": "same_action_plan_must_pass_all_tested_profile_replays"
+  },
+  "claim_c08_correction": {
+    "previous": "23 keys / 1 both-MA30-MA90 intersection (definition mismatched code requiring stored+MA30+MA90)",
+    "corrected_ma30_ma90": {
+      "denominator": 20,
+      "both_served": 3,
+      "ma30_only": 0,
+      "ma90_only": 2,
+      "neither": 15,
+      "unresolved_missing": 0,
+      "union_at_least_one": 5
+    },
+    "corrected_three_profile": {
+      "fully_matched_denominator": 20,
+      "intersection_verified": 3
+    }
+  }
+}

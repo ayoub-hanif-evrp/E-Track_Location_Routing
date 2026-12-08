@@ -1,0 +1,16 @@
+{
+  "decision": "execute_12_expansion_cells",
+  "rationale": "Expansion ODs marrakech_agadir/agadir_marrakech were triggered by Step-5 failing-arc exposure and are material to Agadir corridor terrain interpretation and primary robustness claims.",
+  "budget": {
+    "max_stored_profile_evals": 20,
+    "max_expansion_cells": 12,
+    "max_adaptive_external_reopts": 12,
+    "standard_time_s": 300,
+    "standard_expansions": 1000000,
+    "escalation_time_s": 600,
+    "escalation_expansions": 5000000
+  },
+  "n_infra_tagged_keys_screened": 136,
+  "n_exposed_via_trace": 22,
+  "n_od_on_agadir_corridor": 48
+}

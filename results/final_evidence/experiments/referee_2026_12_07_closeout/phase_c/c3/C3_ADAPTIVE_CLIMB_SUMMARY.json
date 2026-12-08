@@ -1,0 +1,95 @@
+{
+  "protocol": "closeout_c3_adaptive_climb_diagnostic",
+  "protocol_doc": "C3_ADAPTIVE_CLIMB_PROTOCOL.md",
+  "n_cells": 18,
+  "n_ok": 8,
+  "production_adapt_flag": false,
+  "step7_70_90_reference": {
+    "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_SPEED_POLICY.csv",
+    "n": 4,
+    "note": "Stored-terrain 70/90 + peak_adapt cells; not MA30/MA90 power cures"
+  },
+  "failure_mode_transitions": [
+    {
+      "od_id": "agadir_casa",
+      "terrain": "glo30_ma30",
+      "no_adapt_violation": "peak_motor_power_exceeded",
+      "adapt_violation": "peak_motor_power_exceeded",
+      "no_adapt_ok": false,
+      "adapt_ok": false,
+      "mode_shift": false
+    },
+    {
+      "od_id": "agadir_casa",
+      "terrain": "glo30_ma90",
+      "no_adapt_violation": "peak_motor_power_exceeded",
+      "adapt_violation": "peak_motor_power_exceeded",
+      "no_adapt_ok": false,
+      "adapt_ok": false,
+      "mode_shift": false
+    },
+    {
+      "od_id": "agadir_casa",
+      "terrain": "stored",
+      "no_adapt_violation": "peak_motor_power_exceeded",
+      "adapt_violation": null,
+      "no_adapt_ok": false,
+      "adapt_ok": true,
+      "mode_shift": true
+    },
+    {
+      "od_id": "casa_agadir",
+      "terrain": "glo30_ma30",
+      "no_adapt_violation": "peak_motor_power_exceeded",
+      "adapt_violation": "peak_motor_power_exceeded",
+      "no_adapt_ok": false,
+      "adapt_ok": false,
+      "mode_shift": false
+    },
+    {
+      "od_id": "casa_agadir",
+      "terrain": "glo30_ma90",
+      "no_adapt_violation": "peak_motor_power_exceeded",
+      "adapt_violation": "peak_motor_power_exceeded",
+      "no_adapt_ok": false,
+      "adapt_ok": false,
+      "mode_shift": false
+    },
+    {
+      "od_id": "casa_agadir",
+      "terrain": "stored",
+      "no_adapt_violation": null,
+      "adapt_violation": null,
+      "no_adapt_ok": true,
+      "adapt_ok": true,
+      "mode_shift": false
+    },
+    {
+      "od_id": "casa_marrakech",
+      "terrain": "glo30_ma30",
+      "no_adapt_violation": "peak_motor_power_exceeded",
+      "adapt_violation": null,
+      "no_adapt_ok": false,
+      "adapt_ok": true,
+      "mode_shift": true
+    },
+    {
+      "od_id": "casa_marrakech",
+      "terrain": "glo30_ma90",
+      "no_adapt_violation": null,
+      "adapt_violation": null,
+      "no_adapt_ok": true,
+      "adapt_ok": true,
+      "mode_shift": false
+    },
+    {
+      "od_id": "casa_marrakech",
+      "terrain": "stored",
+      "no_adapt_violation": null,
+      "adapt_violation": null,
+      "no_adapt_ok": true,
+      "adapt_ok": true,
+      "mode_shift": false
+    }
+  ]
+}

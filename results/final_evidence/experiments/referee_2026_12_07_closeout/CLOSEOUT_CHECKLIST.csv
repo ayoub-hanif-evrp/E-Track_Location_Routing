@@ -8,11 +8,12 @@ B1,B,prompt B1,Guard corrected production solver and retain benchmark history,tr
 B2,B,prompt B2,Extend independent small-state oracle to nonlinear/state-dependent transitions,true,Independent enumerator matches solvers on fixtures,PASSED,independent_oracle_nonlinear.py; phase_b/b2_fixtures; phase_b/oracle/B2_BENCHMARK_SUMMARY.json,50bf294,
 B3,B,prompt B3,Recertify 97 served baseline keys using independently authorized infrastructure,true,Verifier uses declared infra not trace; 97 revalidated,PASSED,witness_certify_declared_infra.py; B3_SERVED_KEY_CERTIFICATION.csv; B3_CERTIFICATION_SUMMARY.json,50bf294,
 B4,B,prompt B4,Certificate semantics and method-impact decision,true,Independent certificate fields; no stale optimality,PASSED,B4_CERTIFICATE_DECISION.json; PHASE_B_IMPACT_LEDGER.csv,50bf294,
-C1,C,prompt C1,Reproduce and localize the exact failing segments,true,Chainage-aligned first-failure segment table,NOT_STARTED,,,
-C2,C,prompt C2,Targeted independent elevation and road-context investigation,true,Search log and conditional classification,NOT_STARTED,,,
-C3,C,prompt C3,Physically justified speed and motor-power investigation,true,Predeclared adaptive climbing diagnostic,NOT_STARTED,,,
-C4,C,prompt C4,Correct both terrain robustness comparisons using common keys,true,MA30/MA90 and stored/MA30/MA90 matched tables,NOT_STARTED,,,
-C5,C,prompt C5,Complete only material exposure expansion and maintain a bounded budget,true,Budgeted expansion or key-level exclusion reasons,NOT_STARTED,,,
+C1,C,prompt C1,Reproduce and localize the exact failing segments,true,Chainage-aligned first-failure segment table,PASSED,phase_c/c1/C1_FIRST_FAILURE_SEGMENTS.csv; C1_GRADE_SUMMARY.json; C1_ARC_ID_VERIFICATION.json,,
+C2,C,prompt C2,Targeted independent elevation and road-context investigation,true,Search log and conditional classification,PASSED,phase_c/c2/C2_ELEVATION_SEARCH_LOG.csv; C2_CLASSIFICATION.json,,unresolved_real_road_grade_modeled_terrain_sensitivity
+C3,C,prompt C3,Physically justified speed and motor-power investigation,true,Predeclared adaptive climbing diagnostic,PASSED,phase_c/c3/C3_ADAPTIVE_CLIMB_PROTOCOL.md; C3_ADAPTIVE_CLIMB_RESULTS.csv; C3_ADAPTIVE_CLIMB_SUMMARY.json,,diagnostic_non_production
+C4,C,prompt C4,Correct both terrain robustness comparisons using common keys,true,MA30/MA90 and stored/MA30/MA90 matched tables,PASSED,phase_c/c4/C4_MA30_VS_MA90_MATCHED.csv; C4_STORED_MA30_MA90_MATCHED.csv; C4_MATCHED_BOUNDS_SUMMARY.json; FINAL_CLAIM C08,,
+C5,C,prompt C5,Complete only material exposure expansion and maintain a bounded budget,true,Budgeted expansion or key-level exclusion reasons,PASSED,phase_c/c5/C5_EXPOSURE_SCREEN.csv; C5_EXPANSION_REOPT.csv; C5_SUMMARY.json; PHASE_C_IMPACT_LEDGER.csv,,
+
 D1,D,prompt D1,Conservative initial-energy rounding: affected Volvo 50% cases,true,legacy vs conservative_floor_q compared,NOT_STARTED,,,
 D2,D,prompt D2,Equal-dispatchable-energy battery control,true,Equal effective dispatchable energy pair documented,NOT_STARTED,,,
 D3,D,prompt D3,Cost objective and infrastructure preference evidence,true,Cost claims proportional to certificates,NOT_STARTED,,,

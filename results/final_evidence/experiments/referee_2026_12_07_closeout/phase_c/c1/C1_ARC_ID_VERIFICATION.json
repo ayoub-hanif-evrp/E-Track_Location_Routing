@@ -1,0 +1,50 @@
+{
+  "southbound_first_failure_arc": "4cdd8ccfa29a6839",
+  "southbound_parent_arc": "f3860037def5a311",
+  "northbound_first_failure_arc": "de460fd517a844be",
+  "anchor_not_first_failure": "64f3faedd8750af7",
+  "verified_against_diagnosis": true,
+  "by_od": {
+    "casa_agadir": [
+      {
+        "terrain": "glo30_ma30",
+        "arc_id": "4cdd8ccfa29a6839",
+        "u": "J697375281",
+        "v": "amskroud_ca",
+        "length_m": 175568.55980666113,
+        "violation": "peak_motor_power_exceeded",
+        "replay_ok": false
+      },
+      {
+        "terrain": "glo30_ma90",
+        "arc_id": "4cdd8ccfa29a6839",
+        "u": "J697375281",
+        "v": "amskroud_ca",
+        "length_m": 175568.55980666113,
+        "violation": "peak_motor_power_exceeded",
+        "replay_ok": false
+      }
+    ],
+    "agadir_casa": [
+      {
+        "terrain": "glo30_ma30",
+        "arc_id": "de460fd517a844be",
+        "u": "O",
+        "v": "J6676159324",
+        "length_m": 220791.24423545774,
+        "violation": "peak_motor_power_exceeded",
+        "replay_ok": false
+      },
+      {
+        "terrain": "glo30_ma90",
+        "arc_id": "de460fd517a844be",
+        "u": "O",
+        "v": "J6676159324",
+        "length_m": 220791.24423545774,
+        "violation": "peak_motor_power_exceeded",
+        "replay_ok": false
+      }
+    ]
+  },
+  "note": "64f3faedd8750af7 is a diagnostic grade-spike anchor earlier on the route; it is not the first failing arc under MA30/MA90 fixed-itinerary replay."
+}

@@ -1,0 +1,26 @@
+{
+  "access_date": "2026-12-08",
+  "classification": "unresolved_real_road_grade_modeled_terrain_sensitivity",
+  "arcs": {
+    "southbound_first_failure": "4cdd8ccfa29a6839",
+    "southbound_parent": "f3860037def5a311",
+    "northbound_first_failure": "de460fd517a844be"
+  },
+  "independent_pavement_reference": null,
+  "rationale": [
+    "ADM public pages and AfDB/PIARC project documents describe the Marrakech–Agadir motorway layout and terrain classes but do not publish a chainage-aligned surveyed longitudinal grade profile for the failing arcs.",
+    "Third-party web elevation tools are not map-matched road surveys and self-disclaim accuracy.",
+    "Copernicus GLO-30 already used in-repo is a DSM and is retained only as modeled terrain sensitivity, not road-level ground truth.",
+    "No openly licensed GNSS/barometric pavement traces were obtained; no imagery was acquired (imagery cannot establish grade alone)."
+  ],
+  "allowed_claims": [
+    "Modeled terrain sensitivity of stored vs MA30 vs MA90 under the project DEM pipeline",
+    "Power-limited first-failure localization under those modeled profiles"
+  ],
+  "disallowed_claims": [
+    "Field-validated pavement grade on the failing arcs",
+    "Statistically independent DEM confirmation of road surface elevation"
+  ],
+  "search_log": "C2_ELEVATION_SEARCH_LOG.csv",
+  "figures_note": "Diagnostic plots show available GLO-30/stored/MA profiles only; external pavement reference marked unavailable."
+}
