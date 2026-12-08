@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "92611e893bdd243dbba848e073ee04c4e40b741e",
+  "generated_from_commit": "59c6484dd439aeab93e2afd9be5c9d0aed5e4fe0",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2390,
+  "n_artifacts": 2438,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -4135,8 +4135,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv",
-      "bytes": 15269,
-      "sha256": "c9c0f5fbe09a7ee7658bff5c4ecfc177b69969e19764748aba3286f9f3f1e81b"
+      "bytes": 15492,
+      "sha256": "e1f928c0d6051969890c289486f8580246e66a990db8bb2f539cf98f4bf546b6"
     },
     {
       "path": "results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv",
@@ -7870,8 +7870,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/CLOSEOUT_CHECKLIST.csv",
-      "bytes": 5244,
-      "sha256": "21e24808ff6ab4b6b37d6fce6ef7c03c90d903bc752798604f3757ae52451824"
+      "bytes": 5797,
+      "sha256": "b473d6bf3340a56b9b25a213ce0ee24f568962538d826f44cd8efcfe67f1fdf8"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_a_checkpoint.md",
@@ -7889,6 +7889,11 @@
       "sha256": "9cfda40913521bc7aab1482edc6a560a196a4d957f357a1ca4917ee201cc33b9"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_d_checkpoint.md",
+      "bytes": 2133,
+      "sha256": "fff65294d1aac3e2e003b48a094a174056c129dbcae0b17fdc0571e51fa686b1"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
       "bytes": 2554,
       "sha256": "472975670aa76fe7dbbc594d3b54ca10462d8e521ebd145052160d34ff951c73"
@@ -7902,6 +7907,11 @@
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_C_IMPACT_LEDGER.csv",
       "bytes": 1718,
       "sha256": "7edd2724fce79e40690a920362df5c82615abe599ddf0d42a2f8f6586a0582a7"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_D_IMPACT_LEDGER.csv",
+      "bytes": 1499,
+      "sha256": "2407d08de107080a182caa13f671bf97a6b48b44b9a2e5026f4833a7c89b98ba"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/RUNNER_RESUME_CLASSIFICATION.csv",
@@ -8207,6 +8217,211 @@
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c5/C5_SUMMARY.json",
       "bytes": 781,
       "sha256": "810af432e2071882eade72906aa34dfd67b4b75f84f013cfbdeb9cedabd6d5cb"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_AFFECTED_KEYS_SOURCE.csv",
+      "bytes": 345,
+      "sha256": "73b05b8685de90bb91d8c2adef24e41cc24104b0c1eee704b22f96e74549ca77"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_CONSERVATIVE_SOLVES.csv",
+      "bytes": 105884,
+      "sha256": "33c3e864ae62ae6186b41b03907c760873e64cdbfd3a1e7440168d80f324d0d3"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_LEGACY_REFERENCE.csv",
+      "bytes": 2573,
+      "sha256": "09d268644241be7a0d6f99b5299361806be35a176505a1699088939b78f406bc"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_LEGACY_VS_CONSERVATIVE.csv",
+      "bytes": 3376,
+      "sha256": "823444261f5eb4ee1a65b8c177e37d4f46ef101bcdd084056aa35d99ca3269b7"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_PREDECLARED_KEYS.json",
+      "bytes": 5101,
+      "sha256": "b055615e26cfe11c04167c20a406441b9f326d548c1f2b0255337555aec4ff18"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_SUMMARY.json",
+      "bytes": 697,
+      "sha256": "d8dc08780750a123ba547aa4b72d2cfa21fc1cfd0d51206b5df603e63e01be6a"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_agadir_I0_cons236.json",
+      "bytes": 7085,
+      "sha256": "f242910954f8a3ea4f75565299d02cfdeae7fb9ceb57b4c3e213bcb117c0124f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_agadir_I1_cons236.json",
+      "bytes": 7101,
+      "sha256": "02bb705507bc4b8a5537aa5a952c407fb9d12f21a7d049b0a1048156e240ab07"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_agadir_I2_cons236.json",
+      "bytes": 7113,
+      "sha256": "7558c3b670a769efcd4b17a093ebe1db25453b775b43123a1bb93c7cc2a2a504"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_agadir_I3_cons236.json",
+      "bytes": 7128,
+      "sha256": "02a996d76bd4d400a1cb21d91a1eb4b1df592455d86cbf01f37a616f6614ce90"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_agadir_V_benguerir_larache_cons236.json",
+      "bytes": 7148,
+      "sha256": "71e4de98fe6a44a7943016a59b411a1d1a5d22aaf7a14bb6153427902bfedf0e"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_agadir_V_settat_larache_cons236.json",
+      "bytes": 7132,
+      "sha256": "0aa389710614490097a68ad779e6d17015578edee6fe95cd30fe155a5966331a"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_marrakech_I0_cons236.json",
+      "bytes": 7055,
+      "sha256": "f8362f1fc58c5186121db93aa3a8e862a272155df9a0d1a298d3a790d77aa3d9"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_marrakech_I1_cons236.json",
+      "bytes": 7069,
+      "sha256": "a010b80ad160bd5bf920e8ed999a761a2950f5d8053019b2f07cd4ee8bf24ff3"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_marrakech_I2_cons236.json",
+      "bytes": 7081,
+      "sha256": "2c8b9952be0e1e199df5399ddc99d4481c5d735f5a61f2ee097ea205ac1d8f77"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_marrakech_I3_cons236.json",
+      "bytes": 7098,
+      "sha256": "31ec93c69a142f1516a9e11b68fdd3085be3af6f7b262c0288e54380821ac2e1"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_marrakech_V_benguerir_larache_cons236.json",
+      "bytes": 7115,
+      "sha256": "516efb5d5be89e9c3da1391edd421ac5722a8613f79d5cfb2b5f32d52e91d743"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_casa_marrakech_V_settat_larache_cons236.json",
+      "bytes": 13095,
+      "sha256": "41c3e6442cf63676175fe819e643438bf7b742ac0c53bb2a46d30ded3cef0627"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_marrakech_agadir_I0_cons236.json",
+      "bytes": 7022,
+      "sha256": "2153ef3d649a8a4aadad6ef16c0cd793e3e7bbe285496fccbfa3448ec2fc4676"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_marrakech_agadir_I1_cons236.json",
+      "bytes": 7036,
+      "sha256": "c4002090f3130f3adc4a5ac18750d47547f4be354a45341e6754c09820694068"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_marrakech_agadir_I2_cons236.json",
+      "bytes": 7049,
+      "sha256": "01bdd0b95ffe5bf0943a0a3d38f472a22da3c0ba6e39d561ad89b62828d7800f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_marrakech_agadir_I3_cons236.json",
+      "bytes": 7064,
+      "sha256": "311595fdc9bbbbaf5d82bb58726ea9a8c137292d7597bf9e0222169f8f72a804"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_marrakech_agadir_V_benguerir_larache_cons236.json",
+      "bytes": 7082,
+      "sha256": "0e5afa7f852bf5cbcfd9446817d028965adb12bac5c1bf8fd3545e652babdabf"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/traces/d1_marrakech_agadir_V_settat_larache_cons236.json",
+      "bytes": 7075,
+      "sha256": "656de6b695caa304f6de5656cb446b12619f5b583e1661ac6d595c5f8ec50719"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_EQUAL_DISPATCHABLE_DESIGN.json",
+      "bytes": 1492,
+      "sha256": "445db50e7646af843a8f3b885f5d3641490417f94d452b03b6ff6f47386d6b55"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_EQUAL_DISPATCHABLE_SOLVES.csv",
+      "bytes": 21771,
+      "sha256": "a446e5d5065071598f577f6aca9514928fa3e9c746d857285ad636b46c4fa7ab"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_STEP7_EQUAL_CONTROLS_REFERENCE.csv",
+      "bytes": 20393,
+      "sha256": "19a73634604f7b4b2bb44b41915bb6677ebf0476cd1f4a3d00b4a6f978f52246"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_SUMMARY.json",
+      "bytes": 623,
+      "sha256": "51ab143bc675ccbc640d3e48751116a8e5ba60dde8182f2aa76a42ab21ac2568"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/traces/d2_volvo_475_casa_agadir_disp332.json",
+      "bytes": 15281,
+      "sha256": "98cfc082a276fa3aeb1cab0c87e42dd46359f30aa2c860d9fa9eeb5c24efebe9"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/traces/d2_volvo_475_casa_marrakech_disp332.json",
+      "bytes": 10962,
+      "sha256": "b9043d746a8fc682ee8262b1f9c0d25cfed6b1d5585ab7e6be1ed9e430196cbb"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/traces/d2_volvo_usable600_cf_casa_agadir_disp332.json",
+      "bytes": 15324,
+      "sha256": "5e2003b9905cf6d6bb6afde2db0b257888184ceb112011a41387f675016fe5d2"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/traces/d2_volvo_usable600_cf_casa_marrakech_disp332.json",
+      "bytes": 11007,
+      "sha256": "cf414c8488088d3900712196fda7d2c6a070f794d3b6cb5713b7658bf68b5d3e"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_COST_CLAIM_SCOPE.json",
+      "bytes": 1941,
+      "sha256": "8a87493bbee4f6ca57541f53827d8d712c9e4efe9000a2c3f063bb2fe5ed58e5"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_PAIRED_DELTAS.csv",
+      "bytes": 930,
+      "sha256": "ac14186c7d1d128bcfdc7189b7602466ec613d1145de16f19934107c728a2cf5"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_SUMMARY.json",
+      "bytes": 472,
+      "sha256": "d65ba16e6c7c57b669e10bbbfebb3a3ea4f6284f912af1ed804c72f96f6ea9ad"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_VOLVO50_PAIRED_REUSED_D1.csv",
+      "bytes": 32107,
+      "sha256": "113940c905769f351a076d37c8de25fa325c2b1ca024108b358d922ecc3eaa83"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_CONDITIONAL_LIMITATIONS.json",
+      "bytes": 2269,
+      "sha256": "c96db55838c3d6628e0856e038557901dcc88cd1d08c4bf41ffa60bb23aea4be"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_PROVENANCE_AUDIT.md",
+      "bytes": 1675,
+      "sha256": "ac15afbcf2c89c962e16f86826376a7414706e595d20695c1a63de73b9d6e4c3"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_SOURCE_LEDGER.csv",
+      "bytes": 3724,
+      "sha256": "34ca004637bf6b6e5bce497f7686758031e247ef54aa9281b413d91eb641b3c3"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_STEP7_ARTIFACT_INVENTORY.csv",
+      "bytes": 3839,
+      "sha256": "01b7c10a7858c20eb7f48b3034ffe728bdad091af4aed14cb53bee9479552bba"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_SUMMARY.json",
+      "bytes": 125,
+      "sha256": "fe8ec66e66e01258b3d0fb9a39e90b8c33dc40d8e040c355df67afec4702a1b7"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/validation/phase_a_ci_validation.json",
@@ -10725,8 +10940,8 @@
     },
     {
       "path": "scripts/final_evidence/protocol_prepare.py",
-      "bytes": 29899,
-      "sha256": "a7820115cdd4ee91ddc652c076e50f9ab94efdf0dd438e8d0bd69cdb30aaedef"
+      "bytes": 30289,
+      "sha256": "121ecfaa4e300dd0027f9cab4fa1b9e22c7e641e7b02050cb4ca0cf97b90a2c3"
     },
     {
       "path": "scripts/final_evidence/rebuild_dem_vs_flat_tables.py",
@@ -10817,6 +11032,26 @@
       "path": "scripts/final_evidence/run_closeout_c5_exposure_expansion.py",
       "bytes": 9010,
       "sha256": "8a068f0d9895d9d401ded919c31f639427a4f67c40037c865ea757681d5d7dca"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_d1_conservative_init.py",
+      "bytes": 13666,
+      "sha256": "ba943e87245dec96823181444fbc087e7c83b008f02e1413baf045c62deadcc5"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_d2_equal_dispatchable.py",
+      "bytes": 10307,
+      "sha256": "d88aa670cc698c1ee99bb749cf6a06c639e16694ec352ab3f8ad7285bb6ab89a"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_d3_cost_preference.py",
+      "bytes": 11027,
+      "sha256": "13661f0f0b9600cd868ac781c27f0e3ebf11287cdd78e1ca6dcfe8cf61966558"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_d4_physical_audit.py",
+      "bytes": 15886,
+      "sha256": "1ecae324af8642d570477e9719708e711537b0270b6d652dfb53bcda163bd885"
     },
     {
       "path": "scripts/final_evidence/run_closure_2026_11_28_campaign.py",
@@ -11250,8 +11485,8 @@
     },
     {
       "path": "scripts/run_stage_c_hos_national.py",
-      "bytes": 67768,
-      "sha256": "d5b4409acc100a8f2c80c7d8ac327ea706734131bdb4d95cc433d8a4a653bcd4"
+      "bytes": 67935,
+      "sha256": "42e0de35e553847b02bee5e7e48c5f879665932853e471c7fcaf07a6dc6f542a"
     },
     {
       "path": "scripts/run_stage_d_release_package.py",
@@ -11300,8 +11535,8 @@
     },
     {
       "path": "src/morocco_etruck/energy/battery_bounds.py",
-      "bytes": 2631,
-      "sha256": "04b0f044ee94eb186201058a7e9a789390d23e09cd02891995defc1131ba65fc"
+      "bytes": 3799,
+      "sha256": "37ab09ff980203126c40669897b83a4e2459e5cf26eb165c513d62d2550b2f55"
     },
     {
       "path": "src/morocco_etruck/energy/refrigeration.py",
@@ -11420,8 +11655,8 @@
     },
     {
       "path": "src/morocco_etruck/optimization/multiroute_placement_evaluation.py",
-      "bytes": 28775,
-      "sha256": "b0e28374807f748ddc486c19de9ed977ad0199d2319f8b1adcce0a4d89c1cfb8"
+      "bytes": 29119,
+      "sha256": "13445db2becb30f48489921022f452cbcd01330279cfb768d07cf9879c31bb24"
     },
     {
       "path": "src/morocco_etruck/optimization/multiroute_replay.py",
@@ -11682,6 +11917,11 @@
       "path": "tests/unit/test_closeout_b3_station_authorization.py",
       "bytes": 3564,
       "sha256": "6ed58d62519c53ef39295056232d805469c617fbe43140fd326c8bcba5348f3d"
+    },
+    {
+      "path": "tests/unit/test_closeout_d1_init_energy_policy.py",
+      "bytes": 4538,
+      "sha256": "c894b94e354242732c02f3abb48f8578833adebcae66b54dda011661d93ee60e"
     },
     {
       "path": "tests/unit/test_direction_blind_access.py",
