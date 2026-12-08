@@ -1,6 +1,7 @@
 # Phase C checkpoint — Terrain first-failure diagnosis and matched robustness
 
-State: **PASSED** (content complete; CI annotation pending)  
+State: **PASSED**  
+Phase C content commit: `14784a0d311db30bb503633e768d9dcf7227f113`  
 Parent Phase B HEAD: `81ff69e305bb4d7dd6d3e4d774cb281692970e66`
 
 ## C1 First-failure segment localization — PASSED
@@ -45,7 +46,7 @@ Parent Phase B HEAD: `81ff69e305bb4d7dd6d3e4d774cb281692970e66`
 
 ## Remote CI
 
-Pending after content commit + release-manifest regeneration. Exact SHA and run links to be annotated when both workflows succeed.
+Pending after release-manifest regeneration. Exact SHA and run links to be annotated when both workflows succeed.
 
 ## Phase D
 
