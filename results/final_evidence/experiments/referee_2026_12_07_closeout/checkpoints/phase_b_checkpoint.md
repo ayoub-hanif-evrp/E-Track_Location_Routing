@@ -1,7 +1,9 @@
 # Phase B checkpoint — Mathematical verification and witness certification
 
-State: **PASSED** (pending exact-commit CI fill-in after push)  
+State: **PASSED**  
 Phase B content commit: `50bf294b1d69ac32020e260bee773e0f72f6e041`  
+Checklist/manifest annotation commit: `3c2de6af661e68050cfd80069c60a417ee3e47e3`  
+Release-manifest commit with green CI: `7ad0efc2e5f8e553ed077d0cb1fddef2a2dd671c`  
 Parent Phase A HEAD: `e70998418c752d652fd4e0223ebdd67fc6fdfb87`
 
 ## B1 Production solver safety — PASSED
@@ -37,11 +39,16 @@ Parent Phase A HEAD: `e70998418c752d652fd4e0223ebdd67fc6fdfb87`
 - Decision ledger: `phase_b/certification/B4_CERTIFICATE_DECISION.json`.
 - Impact ledger: `inventories/PHASE_B_IMPACT_LEDGER.csv`.
 
-## Remote CI
+## Remote CI (inspected logs, not badge-only)
 
-- Exact commit SHA: _filled after push_
-- Full reproducibility URL: _pending_
-- Lightweight URL: _pending_
+Exact SHA verified: `7ad0efc2e5f8e553ed077d0cb1fddef2a2dd671c`
+
+| Workflow | Run | Conclusion | Notes |
+|----------|-----|------------|-------|
+| Full reproducibility (required) | [47944387606](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47944387606) | success | Restored `multiroute-graph-v2`; unit 471 passed / 7 skipped (allowlisted) / 3 deselected; integration 3 passed; skip policy ok; adversarial 23 passed; validators `n_failed=0`; smoke passed; manifest `VERIFIED ok n=2356` |
+| Lightweight offline unit tests | [47944387997](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/47944387997) | success | pytest 446 passed / 7 skipped / 28 deselected (`requires_graph`+integration); release-manifest-verify `VERIFIED ok n=2356` |
+
+No unexpected mandatory skips in the full workflow.
 
 ## Phase C
 
