@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "c8bbb5515dcc1ebe85fdae0d91ad702f35b1610b",
+  "generated_from_commit": "afc13e127d0ca375dd89bd066ec5b64f3797f582",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
