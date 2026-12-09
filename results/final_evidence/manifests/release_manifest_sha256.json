@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "1d503d06ff3788809baaf6444bb803c6763ceeee",
+  "generated_from_commit": "a46ae3db3d3e43c7f9da6248e0024bf4b2b6578e",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -7900,8 +7900,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_f_checkpoint.md",
-      "bytes": 1977,
-      "sha256": "567b2e61ca6cf000cbf36f799356086248a3b1025c3255ad290a312a383d4528"
+      "bytes": 2386,
+      "sha256": "b7afe05f739135a9b01eed72d5d53734b89a2f5ad0eaaa79b2198f534c44abd6"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
@@ -7930,8 +7930,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_F_IMPACT_LEDGER.csv",
-      "bytes": 3462,
-      "sha256": "f06f95bba35c318085962d4cb1002929dd291f94449d4091c4b0c6314a22740e"
+      "bytes": 3449,
+      "sha256": "61564da0ddee4d76eaa1f1f1f3ee77df8fc2d20f4683abc4797150ee2437c5be"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/RUNNER_RESUME_CLASSIFICATION.csv",
@@ -8625,8 +8625,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f3/F3_CI_RECEIPTS.md",
-      "bytes": 435,
-      "sha256": "842a50dd710cffab1a4144db9c6066881db469f7fa9d10f3f8170dde5983b692"
+      "bytes": 770,
+      "sha256": "3125090e8b881429e02b88f9c7bc032f7a77078f3f438d9d3aa9d5093eb68871"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_SCOPE_DISTINCTIONS.md",
@@ -8650,8 +8650,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/RESEARCHER_HANDOVER.md",
-      "bytes": 4795,
-      "sha256": "79e891672846e50129c64190d2d0edb823be8ab86478ef2bc7cf474c9af60b71"
+      "bytes": 5027,
+      "sha256": "82dfac1b2393811a3c5d721b0c6839cc9dfeb16f9834cb7b6763caf4b9b91dce"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/paper_diff_vs_a198f0e.txt",
