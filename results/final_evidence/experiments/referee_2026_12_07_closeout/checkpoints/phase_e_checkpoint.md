@@ -38,14 +38,17 @@ Parent Phase D HEAD: `f8cfbb27f9a94b894cd8f0984222fdfde9fc122c`
 
 ## Remote CI (inspected logs, not badge-only)
 
-Exact SHA verified: `f920a50efc8f8d139e7e7e97a2c11c536eb61fc4`
+Packaging SHA verified: `f920a50efc8f8d139e7e7e97a2c11c536eb61fc4`  
+Final HEAD (post CI-annotation remanifest): `e8582fcf6f68db3bde36eecd6e0a6618f3a38749`
 
 | Workflow | Run | Conclusion | Notes |
 |----------|-----|------------|-------|
-| Full reproducibility (required) | [48359401875](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48359401875) | success | Graph restore+verify; unit/integration/adversarial/validators/smoke; release-manifest-verify |
-| Lightweight offline unit tests | [48359401868](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48359401868) | success | pytest + release-manifest-verify |
+| Full reproducibility (required) @ f920a50 | [48359401875](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48359401875) | success | Graph restore+verify; unit/integration/adversarial/validators/smoke; release-manifest-verify |
+| Lightweight offline unit tests @ f920a50 | [48359401868](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48359401868) | success | pytest + release-manifest-verify |
+| Full reproducibility (required) @ e8582fc | [48363284850](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48363284850) | success | Final HEAD |
+| Lightweight offline unit tests @ e8582fc | [48363284920](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48363284920) | success | Final HEAD |
 
-No unexpected mandatory skips; both workflows completed successfully.
+No unexpected mandatory skips; both workflows completed successfully on packaging and final HEAD.
 
 ## Phase F
 
