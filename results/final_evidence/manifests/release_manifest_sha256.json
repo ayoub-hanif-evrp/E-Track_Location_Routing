@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "43c0643da9f95b573335f5dc9280a5b82796acf8",
+  "generated_from_commit": "33b85f5eea0e8ac6529a11b9bc3f41f671a4eb82",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2438,
+  "n_artifacts": 2476,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -4130,8 +4130,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json",
-      "bytes": 48562,
-      "sha256": "1c3e05b98a8f51b3efab18097c10e6e15627e884f2bebcfb91f686e039088c11"
+      "bytes": 60409,
+      "sha256": "693456116aa2b027a3f026ca4372e289e71ad58141f5525e60082d9782059649"
     },
     {
       "path": "results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv",
@@ -4145,8 +4145,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md",
-      "bytes": 5113,
-      "sha256": "4be67bf3a3eaebb6a2826e74d48df8898ad1b3bd3767f8c2420bd97a81378244"
+      "bytes": 5865,
+      "sha256": "753dcf2497a4d4a07c01bf96b3e6a933563c9bf9dd05892cb72f49a975d5bcbf"
     },
     {
       "path": "results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md",
@@ -7846,7 +7846,7 @@
     {
       "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_FIGURE_REGISTRY.json",
       "bytes": 6404,
-      "sha256": "3b01cba463fa580b5a9d820d36e27e439aee1f4e69bda73ba90a413e0c1bb817"
+      "sha256": "07e9f8ac417a0eb757f4015d53463f95e1ecd5131ed01cde2ad435efdcfba118"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_FIGURE_TABLE_CATALOG.csv",
@@ -7870,8 +7870,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/CLOSEOUT_CHECKLIST.csv",
-      "bytes": 5797,
-      "sha256": "b473d6bf3340a56b9b25a213ce0ee24f568962538d826f44cd8efcfe67f1fdf8"
+      "bytes": 6423,
+      "sha256": "54a61c1bcddf05803df6e2533430571e67f6510db9854ae46132f25325173265"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_a_checkpoint.md",
@@ -7894,6 +7894,11 @@
       "sha256": "c3e441cfd2b04cc713e7ab4aaf041712e7e55d1c8c9531d746274bba8daa13e7"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_e_checkpoint.md",
+      "bytes": 2241,
+      "sha256": "754bd00aede49c476dfc249b16f483909930af9fc281cacc87131de1c8c78ea0"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
       "bytes": 2554,
       "sha256": "472975670aa76fe7dbbc594d3b54ca10462d8e521ebd145052160d34ff951c73"
@@ -7912,6 +7917,11 @@
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_D_IMPACT_LEDGER.csv",
       "bytes": 1499,
       "sha256": "2407d08de107080a182caa13f671bf97a6b48b44b9a2e5026f4833a7c89b98ba"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_E_IMPACT_LEDGER.csv",
+      "bytes": 1714,
+      "sha256": "305409d67a9bb9b660ec3b851aa595679d3211cd8b94ae48a348f50291a88ea7"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/RUNNER_RESUME_CLASSIFICATION.csv",
@@ -8424,6 +8434,106 @@
       "sha256": "fe8ec66e66e01258b3d0fb9a39e90b8c33dc40d8e040c355df67afec4702a1b7"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/E1_COVERAGE_RECOUNTS.json",
+      "bytes": 7002,
+      "sha256": "f0aa5e48e45728c3d099d391598866f2f8f87c3c0131dec2c660cd457a367ba1"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/E1_SEMANTIC_RECONCILIATION.md",
+      "bytes": 2541,
+      "sha256": "bf9cf4eac6724970f0d4809b563304e7b5282bc2a6fe83f0e4cd7e2fd6e6f121"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/E1_TABLE_SUCCESSOR_MAP.json",
+      "bytes": 9938,
+      "sha256": "5fc797d67d57eea140a32191893914d17ca6fe55c97b773f3bebcb37e116a323"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/R-T02b_volvo_conservative_floor_pointer.csv",
+      "bytes": 791,
+      "sha256": "a553f878f0da04d501d411fad65d8a4e41df37acf2c2b180ceb4de684263fbf4"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/R-T44_margins_reuse_note.csv",
+      "bytes": 307,
+      "sha256": "5a7df62d9d69bee1df0448a796792524c0eaf2c32f856e6b40318e274d7aaeca"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/E2_DATA_DICTIONARY.md",
+      "bytes": 3939,
+      "sha256": "963fd51f080e43785192008b3d3c7bdcaa025bfdde20ce12c497d17b7b4461d8"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/E2_FIGURE_GROUP_STATUS.csv",
+      "bytes": 5096,
+      "sha256": "646bec08ca5db5b9d61a6b124eefc012622692fabcbec7195d792d485227c5a9"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/E2_SOURCE_HASHES.json",
+      "bytes": 6456,
+      "sha256": "f701e5868d31cdedb9ac5426aee28a825d0a6a165f1e202a7f9419377c0ff8b4"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/R9_PHYSICAL_SENSITIVITY_NOTE.md",
+      "bytes": 318,
+      "sha256": "cdef84be126f878089c92862c741dc32d448dfdd6fffd5cb001d14641181414b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_R6_agadir_mechanism_compact.csv",
+      "bytes": 404,
+      "sha256": "a9c6c161bf61c1b3c7fa17317fc1099e98b61b1fa0c20cfab546fff66151fd7a"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_R7_ma30_ma90_matched.csv",
+      "bytes": 8425,
+      "sha256": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_R7_matched_terrain_compact.csv",
+      "bytes": 240,
+      "sha256": "d2c713fdb10acb55b5fe9a59860d32d82892b5b439a6fd7c5561e14b4104a564"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_R7_stored_ma30_ma90_matched.csv",
+      "bytes": 4075,
+      "sha256": "af738eeed927df3978bfb9c59f065299ed487b92467b4b027962122228b86f27"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_R8_b2_benchmark_records.csv",
+      "bytes": 4858,
+      "sha256": "11339e496cc377cbb69997652d0c96b81074380cd5697498ed50750aa636fa0f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_R8_math_verification_compact.csv",
+      "bytes": 119,
+      "sha256": "13cae2996f3113bf3f35e6fac1760ac2fa2dbe487e78a8f2ac61459448ee933b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_coverage_compact.csv",
+      "bytes": 201,
+      "sha256": "b5f22e2d0739fd490804c53da7f87befcf735c4c0a71e8e946bc011321983cb4"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/tables/E2_provenance_panel.csv",
+      "bytes": 118,
+      "sha256": "d36bbae7762a77a3be07275e5f14c280b2ecdd11c89fc55bd721c4eb9f42fb92"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_AGENT_VISUAL_OBSERVATIONS.json",
+      "bytes": 2255,
+      "sha256": "a75612428d44394f24fbe5f25f7bda65803d33eb429b91f250ddd8450d0d4ced"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_INSPECTION_REPORT.json",
+      "bytes": 735,
+      "sha256": "8bcfafa5b623e6d010a6ef750b9261275121a6440da505323e6969112b425e6f"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_VISUAL_INSPECTION_LOG.csv",
+      "bytes": 6998,
+      "sha256": "a1ed83f15fcd1e2371a667d7888b6b9f24d3072d1f5baad3d3d5abd9400bbe7e"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/validation/phase_a_ci_validation.json",
       "bytes": 2276,
       "sha256": "9639c1b185fab7fd63ad85bf66455e682d8d9b5af167e24b1058ccb1e0714c7b"
@@ -8721,7 +8831,7 @@
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.pdf",
       "bytes": 73563,
-      "sha256": "0c8e4f7e0eb17d21ea4b7fb081800c416dd45041fcbf3a76cab54805a59b3f3b"
+      "sha256": "b4cbd06f45819728c22da7b6d4cbfffa0ec111aa91937b6f1cdca1b1dc40fc14"
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.png",
@@ -8731,12 +8841,12 @@
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.svg",
       "bytes": 232044,
-      "sha256": "d587697ce19e0305bd2cbb3fc6d974fc52aadc60a705efbe43ffda13b6d57bb0"
+      "sha256": "2f2c7b3bd0a74bea47d3961eb3ea7f8cfd215f9b5a63056a9bc89687bda1b77f"
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5b_gradient_distribution.pdf",
       "bytes": 13882,
-      "sha256": "d4e5423b7ade6702fde49bb864323c8e9ad5dce6b70f31fb93da391de7ad340a"
+      "sha256": "c65743dd0863dde1a398aec2a07cab047d1380f2f3d591e32a8b90314863d92b"
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure5b_gradient_distribution.png",
@@ -8745,18 +8855,18 @@
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.pdf",
-      "bytes": 23441,
-      "sha256": "215d30b3cfce21c97a0fc55b51ce9807ef921f3b50786a9045254eba0228e6a5"
+      "bytes": 22624,
+      "sha256": "6f2587126acde41a820538148ca3ef593fbac4f81812fd86fae0fc3a23c4b1fd"
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.png",
-      "bytes": 525859,
-      "sha256": "ce6221c289a67d000827f292686e77cf5f08ff1eb825e4d491e5bca0ae1e3288"
+      "bytes": 545814,
+      "sha256": "13a26f036939d3ab35f434b9a7e1c1d2c933ae8f9b412b0b152e9d8a2b5e5beb"
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.svg",
-      "bytes": 123560,
-      "sha256": "e33f4a4b78e56f368cb2fccfef9a136cbfd765c3c21acc6ec0b1fe0d7e377a63"
+      "bytes": 110271,
+      "sha256": "b97f0909f1b1421beb6e3128f696f2def4e070e98c6453086816e58bbb6b1b36"
     },
     {
       "path": "results/final_evidence/figures/dataset/D-Figure6_description.md",
@@ -9091,7 +9201,7 @@
     {
       "path": "results/final_evidence/figures/results/R-Figure1_infrastructure_coverage_step9.pdf",
       "bytes": 17622,
-      "sha256": "ac5338cdd246768783a3401aba2358682532ecded20e0f206ac6b83c770bceca"
+      "sha256": "cd74b5e6a342c107f9ec51fffb2f77efa34d5b573a451344423fcb8a0804d61a"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure1_infrastructure_coverage_step9.png",
@@ -9171,7 +9281,7 @@
     {
       "path": "results/final_evidence/figures/results/R-Figure2_volvo_settat_benguerir_matched_step9.pdf",
       "bytes": 17654,
-      "sha256": "7d345003b31f3a73465d9f062aace9847eb92f61374e48daa403a2b86137e332"
+      "sha256": "5f35ce523ab3c5ea9e61854b77ff95dca905b611cf710d94e548608552f49cc6"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure2_volvo_settat_benguerir_matched_step9.png",
@@ -9251,7 +9361,7 @@
     {
       "path": "results/final_evidence/figures/results/R-Figure5_operating_margins_step9.pdf",
       "bytes": 20325,
-      "sha256": "94680b76e4c03ee512116c6deeab28c3bd130aaf7e785152aeb8c1de33042a5a"
+      "sha256": "0514e347e88df2ababc9705091759ea7719d64f88aea15314a50b9360ca21d71"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure5_operating_margins_step9.png",
@@ -9272,6 +9382,16 @@
       "path": "results/final_evidence/figures/results/R-Figure5_operational_route_profiles.svg",
       "bytes": 59629,
       "sha256": "1d65ba60529992120c2185b85a1c01b9bf65fd431c1afa92b19c2de4e527a73a"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure6_agadir_terrain_mechanism_closeout.pdf",
+      "bytes": 62265,
+      "sha256": "092d73e98e94c4af84502741edfa39ef4ad4a239fbe2e8f8c91ca657c13bd516"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure6_agadir_terrain_mechanism_closeout.png",
+      "bytes": 385042,
+      "sha256": "28f63f6b0b21d7931ec471a0e93fad87e89e7f5c2f9a4b22da3d5039310b66b9"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure6_description.md",
@@ -9299,6 +9419,16 @@
       "sha256": "2231991471b68100997d11fa44ed19636e1d138d70b8a4cfe251f12f82f19806"
     },
     {
+      "path": "results/final_evidence/figures/results/R-Figure7_matched_terrain_robustness_closeout.pdf",
+      "bytes": 19421,
+      "sha256": "855db2c02663e5ca6c0b8588ccff76476a02fc0f6439d802ab8c339d45172235"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure7_matched_terrain_robustness_closeout.png",
+      "bytes": 108114,
+      "sha256": "8ed74f1b59d4e59b3965f46b975c16d90ee942aa871138c26773a751de074fc8"
+    },
+    {
       "path": "results/final_evidence/figures/results/R-Figure7_settat_vs_benguerir.pdf",
       "bytes": 21494,
       "sha256": "cd4ca05ef4870d2d4315c1a31c9abe58382b7b1faa4a2b955e8e656f478dfd49"
@@ -9317,6 +9447,16 @@
       "path": "results/final_evidence/figures/results/R-Figure8_description.md",
       "bytes": 66,
       "sha256": "ed97e36f78a73df9d7baa2db4ddd2788e3f8dfa05bdb85d7e69d4f8df3894f61"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure8_mathematical_verification_closeout.pdf",
+      "bytes": 35651,
+      "sha256": "ebefb2fd97729e6d450cc50f3189fe94aae224ff5566c0d77a8e7af0df539e7c"
+    },
+    {
+      "path": "results/final_evidence/figures/results/R-Figure8_mathematical_verification_closeout.png",
+      "bytes": 142809,
+      "sha256": "59f28efc2761ffbf8fefcfa7a0fd2af989c9dcf565301c73f0c6f64a6b61c933"
     },
     {
       "path": "results/final_evidence/figures/results/R-Figure8_sensitivity_adverse.pdf",
@@ -9484,14 +9624,29 @@
       "sha256": "f19b87e674503e2092e0f943bf3f46b9da9a8653832cb49d77d6983747702344"
     },
     {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig6_closeout_agadir_mechanism.csv",
+      "bytes": 404,
+      "sha256": "a9c6c161bf61c1b3c7fa17317fc1099e98b61b1fa0c20cfab546fff66151fd7a"
+    },
+    {
       "path": "results/final_evidence/figures/results/source_data/R-Fig6_energy_decomposition.csv",
       "bytes": 999,
       "sha256": "5ffaad68c329ab6cd365527925f1f5b857f2853ad49be8365b81a29dca418a3a"
     },
     {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig7_closeout_matched_terrain.csv",
+      "bytes": 240,
+      "sha256": "d2c713fdb10acb55b5fe9a59860d32d82892b5b439a6fd7c5561e14b4104a564"
+    },
+    {
       "path": "results/final_evidence/figures/results/source_data/R-Fig7_settat_benguerir.csv",
       "bytes": 428,
       "sha256": "101b85a21f70f4d9e68db15723d7433218b65bda58c8c76169a2e5f0d8f53cdb"
+    },
+    {
+      "path": "results/final_evidence/figures/results/source_data/R-Fig8_closeout_math_verification.csv",
+      "bytes": 119,
+      "sha256": "13cae2996f3113bf3f35e6fac1760ac2fa2dbe487e78a8f2ac61459448ee933b"
     },
     {
       "path": "results/final_evidence/figures/results/source_data/R-Fig8_sensitivity_deltas.csv",
@@ -9737,6 +9892,11 @@
       "path": "results/final_evidence/tables/results/R-T02_volvo_targeted_infra_matrix.csv",
       "bytes": 550,
       "sha256": "843ceae219f1c3fafadb7f62b8f8cc1bba5138297d371f64476bf10dd2bfd3f6"
+    },
+    {
+      "path": "results/final_evidence/tables/results/R-T02b_volvo_conservative_floor_pointer.csv",
+      "bytes": 791,
+      "sha256": "a553f878f0da04d501d411fad65d8a4e41df37acf2c2b180ceb4de684263fbf4"
     },
     {
       "path": "results/final_evidence/tables/results/R-T02b_volvo_settat_vs_benguerir_matched_step8.csv",
@@ -10869,6 +11029,21 @@
       "sha256": "cd9e7aaba68f8156a72b1beb9ee11e2347a926441eb7ffcce92a98160dd3d023"
     },
     {
+      "path": "scripts/final_evidence/plot_closeout_r6_agadir_terrain_mechanism.py",
+      "bytes": 6918,
+      "sha256": "51b8dfa83cb4dbd8b72492304138053e6de94ad16d4bf975d930ec3f36f6e940"
+    },
+    {
+      "path": "scripts/final_evidence/plot_closeout_r7_matched_terrain_robustness.py",
+      "bytes": 5903,
+      "sha256": "a6870903c08ba805ece0080fc39292f33b64636e9eb32136af8cc4cdc6815e7d"
+    },
+    {
+      "path": "scripts/final_evidence/plot_closeout_r8_mathematical_verification.py",
+      "bytes": 5748,
+      "sha256": "775df4ee6b14f31cb8cb9a52f37fc492c32ffc13732d88d968b035dfdf4e0287"
+    },
+    {
       "path": "scripts/final_evidence/plot_closure_p2_p3_panels.py",
       "bytes": 3521,
       "sha256": "c96730f76ed50ecea835e56806f94a3c53a03990d57799e954ad6aa8a0da200b"
@@ -11052,6 +11227,21 @@
       "path": "scripts/final_evidence/run_closeout_d4_physical_audit.py",
       "bytes": 15886,
       "sha256": "1ecae324af8642d570477e9719708e711537b0270b6d652dfb53bcda163bd885"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_e1_table_reconciliation.py",
+      "bytes": 33172,
+      "sha256": "b3a7b1ad523f347249947fd9764f3998692bc9af1cffd14af9182ab1bafb6902"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_e2_principal_figures.py",
+      "bytes": 18487,
+      "sha256": "d66fb8f9bc2ef0a1a7e10d276904be48431bc4b3e85eaabd4ee2444297fddfe6"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_e3_visual_validation.py",
+      "bytes": 8964,
+      "sha256": "6717bc5ed3d34f7223deae769805f636093f43492d11ea869eaca76701c6ae34"
     },
     {
       "path": "scripts/final_evidence/run_closure_2026_11_28_campaign.py",
