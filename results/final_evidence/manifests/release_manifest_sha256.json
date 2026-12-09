@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "33b85f5eea0e8ac6529a11b9bc3f41f671a4eb82",
+  "generated_from_commit": "edda7b249eb8e399930ae7980241acf1256e5068",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -9850,8 +9850,8 @@
     },
     {
       "path": "results/final_evidence/tables/results/R-T00_figure_table_catalog_step9.csv",
-      "bytes": 3500,
-      "sha256": "6d308d19e128b25484c818145fcdc66f196b3e267a3e9a74a21727706b31bdda"
+      "bytes": 4347,
+      "sha256": "9f1ba9797f00054a6add9241aff21aecbbac1cf07bf329705fed2d4e5e515e08"
     },
     {
       "path": "results/final_evidence/tables/results/R-T01_experimental_design.csv",
