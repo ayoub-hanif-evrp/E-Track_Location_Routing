@@ -1,6 +1,7 @@
 # Phase F checkpoint — Exact-commit verification and final evidence freeze
 
 State: **PASSED** (content complete; CI annotation pending on packaging SHA)  
+Phase F content commit: `04e1d3c68bd3307fbbf04c6c455e63dd9390ef3f`  
 Parent Phase E HEAD: `8fe26b6b58fbfe36f947660a039d1f939e9fd8e5`
 
 ## F1 Final comprehensive validation — PASSED
