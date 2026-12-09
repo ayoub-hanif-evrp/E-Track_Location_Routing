@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "scripts" / "final_evidence")]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts" / "final_evidence")]
 
 from witness_certify_declared_infra import (  # noqa: E402
     charged_at_nodes,
@@ -104,3 +104,35 @@ def test_tampered_break_and_destination_are_structural_rejects():
     after = effective_permitted_stations(pack, installed_ids_for_infra("I1"))
     assert before == after == {"benguerir_ca"}
     assert not station_authorization_ok(charged_at_nodes(injected), after)
+
+
+def test_hos_ok_not_defaulted_from_replay_report_getattr():
+    """ReplayReport has no hos_ok; certify must not treat missing attr as True."""
+    import inspect
+
+    import witness_certify_declared_infra as w
+
+    src = inspect.getsource(w.certify_witness)
+    assert 'getattr(drep, "hos_ok", True)' not in src
+    assert "propose_chronological_hos_plan" in src
+    assert "validate_schedule_from_replay_trace" in src
+    assert "hos_continuous_drive_max_min" in src
+    assert "hos_daily_driving_min" in src
+
+
+def test_adversarial_hos_trace_rejects_excessive_continuous_drive():
+    """End-to-end schedule audit must reject a continuous-drive clock breach."""
+    from morocco_etruck.optimization.operational_schedule import (  # noqa: E402
+        validate_schedule_from_replay_trace,
+    )
+
+    # Two long DRIVE blocks without a qualifying break — continuous clock must fail.
+    # Physical times use dt_s (authoritative continuous-replay field).
+    bad_trace = [
+        {"type": "DRIVE", "u": "A", "v": "B", "dt_s": 280.0 * 60.0},
+        {"type": "DRIVE", "u": "B", "v": "C", "dt_s": 200.0 * 60.0},
+    ]
+    sched = validate_schedule_from_replay_trace(bad_trace)
+    assert sched.ok is False
+    assert float(sched.continuous_driving_max_min) > 270.0
+

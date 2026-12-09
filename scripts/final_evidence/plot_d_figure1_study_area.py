@@ -48,14 +48,24 @@ def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     SRC.mkdir(parents=True, exist_ok=True)
 
-    road_nodes = pd.read_csv(ROOT / "data/processed/road_nodes.csv")
-    road_edges = pd.read_csv(ROOT / "data/processed/road_edges.csv")
+    # Prefer pinned multiroute members (CI restore); fall back to legacy processed copies.
+    mr_dir = ROOT / "data/processed/multiroute"
+    road_nodes_path = mr_dir / "road_nodes.csv"
+    road_edges_path = mr_dir / "road_edges.csv"
+    if not road_nodes_path.is_file():
+        road_nodes_path = ROOT / "data/processed/road_nodes.csv"
+    if not road_edges_path.is_file():
+        road_edges_path = ROOT / "data/processed/road_edges.csv"
+    road_nodes = pd.read_csv(road_nodes_path)
+    road_edges = pd.read_csv(road_edges_path)
     # Motorway geometry (full) — denser than needed; sample lightly for PNG size
-    mw = _edges_to_gdf(road_nodes, road_edges, sample_every=3)
+    mw_edges = road_edges[road_edges.highway.isin(["motorway", "motorway_link"])]
+    mw = _edges_to_gdf(road_nodes, mw_edges, sample_every=3)
 
     # Expanded classes for context near Atlantic corridor: sample trunk/primary
-    mr_nodes = pd.read_csv(ROOT / "data/processed/multiroute/nodes.csv")
-    mr_edges = pd.read_csv(ROOT / "data/processed/multiroute/edges.csv")
+    # (same pinned tables — there is no separate multiroute/nodes.csv in the v2 pin)
+    mr_nodes = road_nodes
+    mr_edges = road_edges
     trunk = mr_edges[mr_edges.highway.isin(["trunk", "trunk_link"])]
     primary = mr_edges[mr_edges.highway.isin(["primary", "primary_link"])]
     # Heavy subsample for background

@@ -1,6 +1,6 @@
 # E2 data dictionary (principal figures and compact tables)
 
-Generated: 2026-12-09T14:46:52Z
+Generated: 2026-12-09T23:03:58Z
 
 ## Figure group remap (closeout)
 
@@ -40,22 +40,15 @@ Old Step9 assignments of R6=triptych / R7=HOS / R8=charging are **not** substitu
 
 | Group | Status | Path | Note |
 |---|---|---|---|
-| D1 | reused | `figures/dataset/D-Figure1_study_area.png` | regen_failed_keep_existing:script_failed:1:ams\Python\Python312\Lib\site-packages\pandas\io\parsers\readers.py", line 1907, in _make_engine
-    self.handles = get_handle(
-                   ^^^^^^^^^^^
-  File "C:\Users\AYOUB\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\io\common.py", line 930, in get_handle
-    handle = open(
-             ^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\E-Track_Location_Routing\\data\\processed\\multiroute\\nodes.csv'
- |
-| D2 | reused | `figures/dataset/D-Figure2_graph_reduction.png` | source_newer_than_png; existing figure retained (no safe regenerator) |
-| D3 | reused | `figures/dataset/D-Figure4_directional_candidates.png` | source_newer_than_png; existing figure retained (no safe regenerator) |
+| D1 | regenerated | `figures/dataset/D-Figure1_study_area.png` | regenerated |
+| D2 | regenerated | `figures/dataset/D-Figure2_graph_reduction.png` | regenerated |
+| D3 | regenerated | `figures/dataset/D-Figure4_directional_candidates.png` | regenerated |
 | D4 | regenerated | `figures/dataset/D-Figure5_elevation_profiles.png` | regenerated |
 | D5 | reused | `figures/dataset/D-Figure6_dataset_descriptive_stats.png` | reused_current |
 | R1 | reused | `figures/results/R-Figure1_infrastructure_coverage_step9.png` | reused_current |
 | R2 | reused | `figures/results/R-Figure2_volvo_settat_benguerir_matched_step9.png` | reused_current |
 | R3 | reused | `figures/results/R-Figure5_casa_marrakech_operational_profile.png` | reused_current |
-| R4 | reused | `figures/results/R-Figure14_payload_envelope_heatmap.png` | source_newer_than_png; existing figure retained (no safe regenerator) |
+| R4 | regenerated | `figures/results/R-Figure14_payload_envelope_heatmap.png` | regenerated |
 | R5 | reused | `figures/results/R-Figure5_operating_margins_step9.png` | reused_current |
 | R6 | regenerated | `figures/results/R-Figure6_agadir_terrain_mechanism_closeout.png` | regenerated |
 | R7 | regenerated | `figures/results/R-Figure7_matched_terrain_robustness_closeout.png` | regenerated |

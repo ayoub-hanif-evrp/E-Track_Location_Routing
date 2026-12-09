@@ -143,25 +143,37 @@ def main() -> int:
             & (panel["od_id"] == r.od_id)
             & (panel["soc_frac"] == float(r.soc_frac))
         ]
-        if "infra_tag" in cand.columns and r.infra_tag_representative:
-            cand2 = cand[cand["infra_tag"].astype(str) == str(r.infra_tag_representative)]
-            if not cand2.empty:
-                cand = cand2
-        if r.installed_canon and "installed" in panel.columns:
-            cand3 = cand[cand["installed"].map(_canon_installed) == r.installed_canon]
-            if not cand3.empty:
-                cand = cand3
         stored_served = None
         stored_status = None
         stored_missing = True
-        if not cand.empty:
+        identity_ok = True
+        # Fail closed: require exact infra_tag and/or installed_canon; never fall back
+        # to broader vehicle/od/soc-only matches.
+        if r.infra_tag_representative and "infra_tag" in cand.columns:
+            cand2 = cand[cand["infra_tag"].astype(str) == str(r.infra_tag_representative)]
+            if cand2.empty:
+                identity_ok = False
+            else:
+                cand = cand2
+        elif r.infra_tag_representative:
+            identity_ok = False
+        if identity_ok and r.installed_canon and "installed" in panel.columns:
+            cand3 = cand[cand["installed"].map(_canon_installed) == r.installed_canon]
+            if cand3.empty:
+                identity_ok = False
+            else:
+                cand = cand3
+        if identity_ok and not cand.empty and len(cand) == 1:
             stored_missing = False
-            # Any served row among matches
             if "operationally_served" in cand.columns:
-                stored_served = bool(cand["operationally_served"].fillna(False).astype(bool).any())
+                stored_served = bool(cand["operationally_served"].fillna(False).astype(bool).iloc[0])
             elif "status" in cand.columns:
-                stored_served = bool((cand["status"] == "OPTIMAL").any())
+                stored_served = bool(cand.iloc[0]["status"] == "OPTIMAL")
             stored_status = str(cand.iloc[0].get("status", ""))
+        elif identity_ok and len(cand) > 1:
+            # Ambiguous identity → unresolved, not .any() across infra
+            stored_missing = True
+            stored_status = "ambiguous_identity"
 
         g = reopt[
             (reopt["vehicle_key"] == r.vehicle_key)

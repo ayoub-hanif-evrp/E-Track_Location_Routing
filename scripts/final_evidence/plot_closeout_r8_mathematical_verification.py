@@ -53,16 +53,26 @@ def main() -> int:
         ax.text(b.get_x() + b.get_width() / 2, v + 0.15, str(v), ha="center", fontsize=9)
     ax.set_ylim(0, max(vals + [1]) + max(2, int(0.15 * max(vals + [1]))))
     ax.set_ylabel("Fixture cases")
-    ax.set_title(f"A — Nonlinear oracle (B2)\nn_cases={b2.get('n_cases')}; T12 unsafe differs={b2.get('t12_unsafe_differs')}")
+    bind = b2.get("t13_binding_taper") or {}
+    bind_note = ""
+    if bind:
+        bind_note = (
+            f"\nT13 taper {bind.get('t13_arrival')} vs T13b const {bind.get('t13b_arrival')}"
+        )
+    ax.set_title(
+        f"A — Nonlinear oracle (B2)\nn_cases={b2.get('n_cases')}; "
+        f"T12 unsafe differs={b2.get('t12_unsafe_differs')}{bind_note}"
+    )
 
     # Panel B — B3 certification gates
     ax = axes[1]
     b3_labels = [
         "keys",
-        "station\nauth OK",
-        "cont.\nreplay OK",
-        "disc.\nreplay OK",
-        "verified\nwitness",
+        "station\nauth",
+        "cont.\nreplay",
+        "disc.\nreplay",
+        "HOS\nclocks",
+        "verified",
         "opt.\nproven",
     ]
     b3_vals = [
@@ -70,6 +80,7 @@ def main() -> int:
         int(b3.get("n_station_authorization_ok") or 0),
         int(b3.get("n_continuous_replay_ok") or 0),
         int(b3.get("n_discrete_replay_ok_current") or 0),
+        int(b3.get("n_hos_audit_ok_current") or 0),
         int(b3.get("n_verified_feasible_witness") or 0),
         int(b3.get("n_optimality_proven_current") or 0),
     ]
@@ -78,8 +89,10 @@ def main() -> int:
         ax.text(b.get_x() + b.get_width() / 2, v + 0.5, str(v), ha="center", fontsize=8)
     ax.set_ylim(0, max(b3_vals + [1]) + 8)
     ax.set_ylabel("Count")
-    ax.set_title("B — Declared-infra certification (B3)\n(station auth not circular from trace)")
-
+    ax.set_title(
+        "B — Declared-infra + independent HOS clocks (B3)\n"
+        "(no ReplayReport hos_ok default)"
+    )
     # Panel C — B1 / B4 scope text as structured bullets
     ax = axes[2]
     ax.axis("off")

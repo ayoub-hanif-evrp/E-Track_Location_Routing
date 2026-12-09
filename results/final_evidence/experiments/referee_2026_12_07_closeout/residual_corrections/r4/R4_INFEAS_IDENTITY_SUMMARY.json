@@ -1,0 +1,8 @@
+{
+  "n": 39,
+  "n_preserve": 39,
+  "n_rerun_or_quarantine": 0,
+  "n_unprovable": 0,
+  "n_code_identity_drift": 39,
+  "policy": "Preserve physical-identity-compatible restricted_discrete_infeasible records; code-hash drift alone does not reopen coverage; quarantine physical mismatches"
+}

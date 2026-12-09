@@ -103,25 +103,35 @@ def run_case(case_id: str, *, freeze_only: bool = False) -> dict:
     else:
         row["mrls_on_replay_ok"] = None
 
-    agree = (
-        row["oracle_status"] == row["ref_status"] == row["mrls_off_status"] == row["mrls_on_status"]
-        and (
-            row["oracle_status"] != "OPTIMAL"
-            or (
-                row["oracle_objective"] == row["ref_objective"] == row["mrls_off_objective"] == row["mrls_on_objective"]
-            )
-        )
-    )
-    # LIMIT is never agreement
-    if any(
-        str(row.get(k)) in {"LIMIT_REACHED", "UNRESOLVED_LIMIT"}
+    # LIMIT is never agreement. OPTIMAL agreement requires status, objective,
+    # arrival-time, and successful MRLS witness replay.
+    statuses = [
+        row.get(k)
         for k in ("oracle_status", "ref_status", "mrls_off_status", "mrls_on_status")
-    ):
+    ]
+    if any(str(s) in {"LIMIT_REACHED", "UNRESOLVED_LIMIT"} for s in statuses):
         row["classification"] = "LIMIT_NOT_AGREEMENT"
-    elif agree:
-        row["classification"] = "AGREE"
-    else:
-        row["classification"] = "MISMATCH"
+        return row
+    status_eq = len({str(s) for s in statuses}) == 1
+    opt = str(row["oracle_status"]) == "OPTIMAL"
+    obj_eq = (not opt) or (
+        row["oracle_objective"]
+        == row["ref_objective"]
+        == row["mrls_off_objective"]
+        == row["mrls_on_objective"]
+    )
+    arr_eq = (not opt) or (
+        row["oracle_arrival_t"]
+        == row["ref_arrival_t"]
+        == row["mrls_off_arrival_t"]
+        == row["mrls_on_arrival_t"]
+    )
+    replay_eq = (not opt) or (row.get("mrls_on_replay_ok") is True)
+    row["classification"] = (
+        "AGREE" if (status_eq and obj_eq and arr_eq and replay_eq) else "MISMATCH"
+    )
+    if opt and row.get("mrls_on_replay_ok") is False:
+        row["replay_discrepancy"] = True
     return row
 
 
@@ -164,6 +174,20 @@ def main() -> int:
     n_agree = int((df["classification"] == "AGREE").sum())
     n_mis = int((df["classification"] == "MISMATCH").sum())
     n_lim = int((df["classification"] == "LIMIT_NOT_AGREEMENT").sum())
+    t13_bind = None
+    if (df["case_id"] == "T13").any() and (df["case_id"] == "T13b").any():
+        a13 = float(df.loc[df["case_id"] == "T13", "oracle_arrival_t"].iloc[0])
+        a13b = float(df.loc[df["case_id"] == "T13b", "oracle_arrival_t"].iloc[0])
+        t13_bind = {
+            "t13_arrival": a13,
+            "t13b_arrival": a13b,
+            "taper_slower_than_constant": bool(a13 > a13b),
+            "both_optimal": bool(
+                str(df.loc[df["case_id"] == "T13", "oracle_status"].iloc[0]) == "OPTIMAL"
+                and str(df.loc[df["case_id"] == "T13b", "oracle_status"].iloc[0])
+                == "OPTIMAL"
+            ),
+        }
     summary = {
         "n_cases": int(len(df)),
         "n_agree": n_agree,
@@ -175,6 +199,7 @@ def main() -> int:
             if (df["case_id"] == "T12").any()
             else None
         ),
+        "t13_binding_taper": t13_bind,
     }
     (OUT / "B2_BENCHMARK_SUMMARY.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2), flush=True)

@@ -1,10 +1,10 @@
-# Final research evidence index (Step 10 + closeout 2026-12-07)
+# Final research evidence index (Step 10 + closeout 2026-12-07 + residual corrections)
 
-Status: **CLOSEOUT DRAFT (Phases A–E PASSED; F4/F5 drafted; F1–F3 pending final SHA).**  
-Step 10 PARTIAL CI/pin blockers were addressed in Phase A–E (v2 graph pin; remote full+light
-CI on ubuntu). Campaign `COMPLETE` still requires F1–F3 on the exact final freeze SHA.
-See `experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md`
-and `phase_f/f5/F5_STOPPING_CRITERIA.md`.
+Status: **RESIDUAL CORRECTIONS COMPLETE — awaiting exact final SHA CI confirmation.**  
+Phases A–F closeout retained. Post-audit residual R1–R8 executed (T11/T13 B2,
+B3 independent HOS clocks, R4 identity audit, C4 fail-closed match, validators
+V17–V21, figure regeneration). See
+`experiments/referee_2026_12_07_closeout/residual_corrections/R_RESIDUAL_RESULTS.md`.
 
 The manuscript in `paper/` is **not current evidence**. It was deliberately left
 untouched, its conclusions may be stale, and it is not authoritative for any numerical
@@ -23,6 +23,7 @@ claim in this index.
 | `results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/RESEARCHER_HANDOVER.md` | Researcher handover (no manuscript text) |
 | `results/final_evidence/manifests/release_manifest_sha256.json` | Release manifest (committed bytes; verified read-only) |
 | `results/final_evidence/experiments/referee_2026_12_03_stepwise/` | Step-by-step evidence, checkpoints (`checkpoints/`), trackers and Step-10 run logs (`step10/`) |
+| `results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/` | Post-635c08c residual verification corrections |
 
 Registry status vocabulary: `active`, `historical`, `withdrawn`, `superseded`,
 `conditional`, `unresolved`, `diagnostic`. Ledger claim dispositions (F4):
@@ -37,7 +38,9 @@ Registry status vocabulary: `active`, `historical`, `withdrawn`, `superseded`,
   5.3 t, cool weather, stored terrain, 10% reserve). Recount: 166 served rows / 97 served keys,
   58 infeasible rows / 39 infeasible keys (`experiments/referee_2026_12_03_stepwise/BASELINE_RECOUNT.json`).
 - Energy semantics (Step 4, no overwrite of the frozen panel): `experiments/referee_2026_12_03_stepwise/step4/R-T37_energy_semantics_migrated.csv`.
-- Served-key certification (Step 8): `experiments/referee_2026_12_03_stepwise/step8/STEP8_SERVED_KEY_CERTIFICATION.csv` (97/97 `cert_pass`).
+- **Authoritative served-key certification (Phase B3):** `experiments/referee_2026_12_07_closeout/phase_b/certification/B3_SERVED_KEY_CERTIFICATION.csv`
+  (97/97 verified feasible witnesses; declared-infra authorization + independent HOS clocks).
+  Step 8 `STEP8_SERVED_KEY_CERTIFICATION.csv` is historical only.
 - Operating margins (Step 9): `tables/results/R-T44_operating_margins.csv`.
 - Figure and table catalog (Step 9): `tables/results/R-T00_figure_table_catalog_step9.csv`.
 
@@ -74,17 +77,16 @@ confirmed. No DOI, Zenodo deposit or legal clearance is claimed. Third-party dat
 (OSM ODbL, Copernicus, ERA5/Open-Meteo, ADM, operator and OEM data) apply separately from
 any code licence.
 
-## 6. Referee closeout 2026-12-07 (Phases A–E; F4/F5 draft)
+## 6. Referee closeout 2026-12-07 + residual corrections
 
 Closeout root: `results/final_evidence/experiments/referee_2026_12_07_closeout/`.
 
 - Phase A–E checkpoints: `checkpoints/phase_a_checkpoint.md` … `phase_e_checkpoint.md`.
 - Phase E1 table reconciliation: `phase_e/e1/` (`E1_TABLE_SUCCESSOR_MAP.json`, `E1_COVERAGE_RECOUNTS.json`, `E1_SEMANTIC_RECONCILIATION.md`).
-- Phase E2 figures: `phase_e/e2/` (R6 Agadir terrain, R7 matched terrain, R8 math verification).
+- Phase E2 figures: `phase_e/e2/` (R6 Agadir terrain both directions, R7 matched terrain, R8 math verification with T13 binding + HOS clocks).
 - Phase E3 visual inspection: `phase_e/e3/`.
-- Current witness station-auth: Phase B3 declared-infra certification (Step8 cert historical for circular station-auth).
+- Current witness station-auth + HOS: Phase B3 declared-infra certification (Step8 cert historical).
 - R-T37 remains the frozen stored baseline under `legacy_round`; conservative_floor_q Volvo 50% evidence is Phase D1/D3.
 - Phase F4: `phase_f/f4/` (current technical closeout, scope distinctions, summary); claim ledger + referee matrix updated.
 - Phase F5: `phase_f/f5/` (researcher handover, paper diff vs `a198f0e`, Acceptance F checklist).
-- Impact ledger skeleton: `inventories/PHASE_F_IMPACT_LEDGER.csv`.
-- F1–F3 (final validation / release / exact-SHA CI) remain to be completed before `COMPLETE`.
+- Residual corrections: `residual_corrections/` (R1–R8; B2 38/38 AGREE; B3 97/97 with HOS clocks; R4 39/39 preserve).

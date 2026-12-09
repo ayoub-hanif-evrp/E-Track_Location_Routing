@@ -32,9 +32,9 @@
   },
   "product_b_stored_ma30_ma90": {
     "universe_physical_keys": 20,
-    "n_fully_matched_three_profile": 20,
+    "n_fully_matched_three_profile": 16,
     "n_robust_intersection_verified_three_profile": 3,
-    "n_stored_missing": 0,
+    "n_stored_missing": 4,
     "table": "C4_STORED_MA30_MA90_MATCHED.csv",
     "lower_bound_intersection": 3,
     "upper_bound_note": "Unresolved/missing stored profiles are not counted as infeasible; possible intersection excludes only certified exclusions."
@@ -57,7 +57,7 @@
       "union_at_least_one": 5
     },
     "corrected_three_profile": {
-      "fully_matched_denominator": 20,
+      "fully_matched_denominator": 16,
       "intersection_verified": 3
     }
   }

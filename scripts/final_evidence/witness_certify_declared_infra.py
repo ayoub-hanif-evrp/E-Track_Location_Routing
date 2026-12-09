@@ -97,31 +97,63 @@ def certify_witness(
 
     discrete_ok = None
     discrete_reason = None
-    hos_ok = None
     try:
         # Prefer solver-style discrete actions when present in the action dicts.
         drep = replay_solution(inst, list(actions))
         discrete_ok = bool(drep.ok)
         discrete_reason = getattr(drep, "reason", None)
-        hos_ok = bool(getattr(drep, "hos_ok", True)) if discrete_ok else False
     except Exception as exc:  # noqa: BLE001
         discrete_ok = False
         discrete_reason = f"exception:{type(exc).__name__}:{exc}"
-        hos_ok = False
 
     cont_ok = False
     cont_reason = None
     min_soc = None
     arrival_soc = None
+    action_trace: list[dict[str, Any]] = []
     try:
         crep, extras = continuous_replay_multiroute(ctx, inst, list(actions), emit_trace=True)
         cont_ok = bool(crep.ok)
         cont_reason = crep.reason
         min_soc = getattr(extras, "min_soc", None)
         arrival_soc = getattr(extras, "arrival_soc", None)
+        raw_trace = getattr(extras, "action_trace", None) or []
+        action_trace = list(raw_trace) if isinstance(raw_trace, list) else []
     except Exception as exc:  # noqa: BLE001
         cont_ok = False
         cont_reason = f"exception:{type(exc).__name__}:{exc}"
+
+    # Independent physical HOS clocks — never default True from ReplayReport.
+    from morocco_etruck.optimization.hos_adjustment import propose_chronological_hos_plan
+    from morocco_etruck.optimization.operational_schedule import (
+        validate_schedule_from_replay_trace,
+    )
+
+    hos_ok = False
+    hos_cont_max = None
+    hos_daily_min = None
+    hos_daily_ok = None
+    hos_violation = None
+    if action_trace:
+        try:
+            sched = validate_schedule_from_replay_trace(action_trace)
+            hos = propose_chronological_hos_plan(
+                action_trace,
+                refrigeration_on=False,
+                verified_rest_nodes=set(permitted),
+            )
+            hos_cont_max = float(sched.continuous_driving_max_min)
+            hos_daily_min = float(hos.daily_driving_min)
+            hos_daily_ok = bool(hos.daily_driving_ok)
+            hos_violation = getattr(sched, "violation", None)
+            hos_ok = bool(sched.ok and hos.ok and hos.daily_driving_ok)
+        except Exception as exc:  # noqa: BLE001
+            hos_ok = False
+            hos_violation = f"exception:{type(exc).__name__}:{exc}"
+    elif discrete_ok:
+        # No continuous trace → cannot certify independent HOS clocks.
+        hos_ok = False
+        hos_violation = "missing_action_trace_for_hos_audit"
 
     # Unauthorized charge must fail closed even if a looser replay somehow passed.
     if not auth_ok:
@@ -131,8 +163,9 @@ def certify_witness(
         discrete_ok = False
         if discrete_reason in (None, "ok", ""):
             discrete_reason = "unauthorized_station"
+        hos_ok = False
 
-    verified_feasible = bool(cont_ok and auth_ok)
+    verified_feasible = bool(cont_ok and auth_ok and hos_ok)
     verified_discrete = bool(discrete_ok and auth_ok)
     prep_fp = (pack.get("meta") or {}).get("preparation_fingerprint_sha256")
     run_id = hashlib.sha256(
@@ -153,6 +186,10 @@ def certify_witness(
         "discrete_replay_ok_current": discrete_ok,
         "discrete_replay_reason": discrete_reason,
         "hos_audit_ok_current": hos_ok,
+        "hos_continuous_drive_max_min": hos_cont_max,
+        "hos_daily_driving_min": hos_daily_min,
+        "hos_daily_driving_ok": hos_daily_ok,
+        "hos_schedule_violation": hos_violation,
         "replay_min_soc": min_soc,
         "replay_arrival_soc": arrival_soc,
         "verified_feasible_witness": verified_feasible,

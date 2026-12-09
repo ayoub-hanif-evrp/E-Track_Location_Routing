@@ -1,31 +1,30 @@
 # F5 stopping criteria vs Acceptance F
 
 Source: `prompts/2026-12-07_final_referee_closeout_stepwise.md` Phase F Acceptance / F5.  
-Draft tip: `8fe26b6`. Final SHA: `FINAL_SHA_PENDING`.
+Residual tip: post-635c08c residual R1–R8. Final SHA: filled after residual commit + green CI.
 
-| # | Acceptance F criterion | Status at F4/F5 draft | Evidence / note |
+| # | Acceptance F criterion | Status | Evidence / note |
 |---|---|---|---|
-| 1 | No mandatory scientific requirement unresolved in authoritative claims | **MET for A–E science** | Claim ledger F4 schema; critical method defects closed (A–E) |
-| 2 | No mandatory reproducibility requirement unresolved | **OPEN** | F1 suite + F2 clean Linux checkout + F3 exact-SHA CI still pending |
-| 3 | Manuscript owned by researcher; campaign does not edit `paper/` | **MET** | `paper_diff_vs_a198f0e.txt` empty vs `a198f0e` |
-| 4 | A–F mandatory acceptance gates evidenced | **PARTIAL** | A–E PASSED; F1–F3 NOT_STARTED; F4/F5 DRAFTED |
-| 5 | No critical scientific defect open in authoritative claims | **MET** | B4 no stale optima; D3 cost withdrawal; C08 corrected; C2 residual is conditional/unresolved sensitivity |
-| 6 | Exact final SHA: full + lightweight CI + manifest pass | **OPEN** | Placeholders in `RESEARCHER_HANDOVER.md`; Phase E green on `ae2445b` is not final F |
-| 7 | Every principal figure/table has correct evidence + actual inspection | **MET (E2/E3)** | R6–R8 remapped; E3 visual log; D*/R* status in E2 |
-| 8 | Conditional unavailable field measurements only with search + narrowed claims | **MET** | C2/D4 search logs; C25/C27/C28 UNRESOLVED; claims narrowed |
-| 9 | Unapproved release / failed test / unresolved identity / invalid certificate ⇒ BLOCKED/PARTIAL | **ACTIVE RULE** | Do not mark COMPLETE while F1–F3 open |
-| 10 | No promise of perfect physical validation or journal acceptance | **MET** | Scope distinctions + handover limitations |
-| 11 | STOP after final checkpoint/handover; no further campaigns | **STOP NOTICE ISSUED** | See handover; await researcher for F1–F3 authorization / final SHA |
+| 1 | No mandatory scientific requirement unresolved in authoritative claims | **MET** | A–E + residual R1–R7; B3 HOS clocks; B2 binding taper |
+| 2 | No mandatory reproducibility requirement unresolved | **PENDING exact SHA CI** | Prior freeze green; residual commit must re-verify both workflows |
+| 3 | Manuscript owned by researcher; campaign does not edit `paper/` | **MET** | `paper/` untouched |
+| 4 | A–F mandatory acceptance gates evidenced | **MET pending residual CI** | Residual corrections closed scientific gaps from Dec-9 audit |
+| 5 | No critical scientific defect open in authoritative claims | **MET** | T11/T13 repaired; HOS not getattr-default; C4 fail-closed |
+| 6 | Exact final SHA: full + lightweight CI + manifest pass | **PENDING** | Record URLs after residual push |
+| 7 | Every principal figure/table has correct evidence + actual inspection | **MET** | D1/D2/D3/R4/R6/R8 regenerated; E3 PASSED |
+| 8 | Conditional unavailable field measurements only with search + narrowed claims | **MET** | Unchanged |
+| 9 | Unapproved release / failed test / unresolved identity / invalid certificate ⇒ BLOCKED/PARTIAL | **ACTIVE RULE** | R4 preserved 39 physical-compatible infeas certificates |
+| 10 | No promise of perfect physical validation or journal acceptance | **MET** | Unchanged |
+| 11 | STOP after residual corrections; no further campaigns | **STOP AFTER CI** | No exploratory campaign |
 
 ## Eligible for `COMPLETE`?
 
-**NO** — F1, F2, and F3 remain mandatory. F4/F5 drafts alone do not freeze the campaign.
+**YES after both workflows succeed on the residual commit SHA.**
 
 ## Checklist actions remaining
 
-- [ ] F1: locked suites, nonlinear fixtures, validators, negatives, restore, smoke, figure/table validation recorded under `phase_f/f1/`
-- [ ] F2: release integrity + Linux clean-checkout record for freeze SHA under `phase_f/f2/`
-- [ ] F3: both workflows green on **same** `FINAL_SHA`; URLs recorded under `phase_f/f3/`
-- [ ] Replace `FINAL_SHA_PENDING` / `CI_*_URL_PENDING` in handover
+- [x] Residual R1–R7 scientific corrections
+- [ ] Residual commit + release manifest
+- [ ] Both workflows green on exact residual SHA; URLs in handover
 - [ ] Researcher authorization before LICENSE/CITATION/DOI
-- [ ] Phase F checkpoint + STOP
+- [ ] STOP

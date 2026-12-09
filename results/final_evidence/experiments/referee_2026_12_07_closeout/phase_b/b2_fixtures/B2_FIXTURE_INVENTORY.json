@@ -1,5 +1,5 @@
 {
-  "n": 36,
+  "n": 38,
   "cases": [
     {
       "case_id": "T01",
@@ -131,6 +131,30 @@
         "objective": 6,
         "arrival_t": 10,
         "property": "headroom_counterexample"
+      }
+    },
+    {
+      "case_id": "T13",
+      "family": "targeted",
+      "property": "binding_taper_charge_required",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": null,
+        "arrival_t": null,
+        "property": "binding_taper_charge_required",
+        "note": "Must CHARGE; taper changes duration vs constant-power twin"
+      }
+    },
+    {
+      "case_id": "T13b",
+      "family": "targeted",
+      "property": "constant_charge_twin",
+      "expected": {
+        "status": "OPTIMAL",
+        "objective": null,
+        "arrival_t": null,
+        "property": "constant_charge_twin",
+        "note": "Constant-power twin of T13"
       }
     },
     {

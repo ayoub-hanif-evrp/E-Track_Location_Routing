@@ -126,6 +126,22 @@ def main() -> int:
         "n_optimality_proven_current": int(
             df["optimality_proven_current"].fillna(False).astype(bool).sum()
         ),
+        "n_hos_audit_ok_current": int(
+            df["hos_audit_ok_current"].fillna(False).astype(bool).sum()
+        )
+        if "hos_audit_ok_current" in df.columns
+        else None,
+        "hos_continuous_drive_max_min_max": (
+            float(df["hos_continuous_drive_max_min"].max())
+            if "hos_continuous_drive_max_min" in df.columns
+            and df["hos_continuous_drive_max_min"].notna().any()
+            else None
+        ),
+        "hos_daily_driving_min_max": (
+            float(df["hos_daily_driving_min"].max())
+            if "hos_daily_driving_min" in df.columns and df["hos_daily_driving_min"].notna().any()
+            else None
+        ),
     }
 
     # Review 39 infeasible recerts (identity + conservative certificate)

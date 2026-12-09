@@ -1,13 +1,21 @@
 # Researcher handover (Phase F5)
 
-**Campaign tip at draft:** `8fe26b6b58fbfe36f947660a039d1f939e9fd8e5` (Phase E complete).  
-**Final freeze commit:** `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608` (fill after F1–F3 land and both workflows succeed on that SHA).  
+**Prior closeout tip (audit):** `635c08c9319b976473edea566596f8c742aea4c3`.  
+**Residual corrections tip:** filled after residual commit (R1–R8).  
+**Prior freeze with green CI:** `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608`.  
 **Reviewed baseline:** `a198f0e87f5e613e612de17729864fd3242107e8`.  
-**Manuscript:** not authored here; `paper/` untouched by this campaign (see `paper_diff_vs_a198f0e.txt`).
+**Manuscript:** not authored here; `paper/` untouched (see `paper_diff_vs_a198f0e.txt`).
 
-## CI links (placeholders / Phase E evidence)
+## CI links
 
-Exact final SHA receipts (required for COMPLETE):
+Exact residual SHA receipts (required for COMPLETE) — fill after push:
+
+| Workflow | Run URL | Status |
+|---|---|---|
+| Full reproducibility @ residual SHA | `CI_FULL_URL_PENDING` | pending |
+| Lightweight offline tests @ residual SHA | `CI_LIGHT_URL_PENDING` | pending |
+
+Prior freeze receipts:
 
 | Workflow | Run URL | Status |
 |---|---|---|
@@ -28,7 +36,8 @@ Phase A first green (`ad5ee0d`): full `47924002466`, light `47924002477`.
 | Phase | Change |
 |---|---|
 | A | Published `multiroute-graph-v2` matching pin; both CI modes; fail-closed terrain/weather provenance; safe reuse; V16 + adversarial cache tests |
-| B | `compare_energy` diagnostic-only (B1); nonlinear independent oracle 36/36 (B2); declared-infra recert of 97 served keys (B3); `optimality_proven_current=0` (B4) |
+| B | `compare_energy` diagnostic-only (B1); nonlinear oracle 38/38 with T13 binding taper (B2 residual); declared-infra + independent HOS clocks 97/97 (B3 residual); `optimality_proven_current=0` (B4) |
+| Residual | T11 replay fixed; AGREE requires arrival+replay; C4 fail-closed; R4 39/39 physical-identity preserve; validators V17–V21; figures D1/D2/D3/R4/R6/R8 regenerated |
 | C | Agadir first-failure localization (C1); pavement grade unresolved (C2); adaptive-climb diagnostic only (C3); matched terrain bounds corrected (C4); bounded exposure expansion (C5) |
 | D | Conservative init `E_init=236` vs legacy 238 (D1); equal-dispatchable battery control (D2); cost superiority WITHDRAWN (D3); provenance/limitations audit (D4) |
 | E | Table successor map + dynamic recount (E1); principal figures R6–R8 remapped (E2); actual visual inspection (E3) |

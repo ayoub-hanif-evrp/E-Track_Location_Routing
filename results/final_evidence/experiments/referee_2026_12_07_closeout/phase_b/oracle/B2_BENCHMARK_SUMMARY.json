@@ -1,8 +1,14 @@
 {
-  "n_cases": 36,
-  "n_agree": 36,
+  "n_cases": 38,
+  "n_agree": 38,
   "n_mismatch": 0,
   "n_limit": 0,
   "mismatches": [],
-  "t12_unsafe_differs": true
+  "t12_unsafe_differs": true,
+  "t13_binding_taper": {
+    "t13_arrival": 11.0,
+    "t13b_arrival": 7.0,
+    "taper_slower_than_constant": true,
+    "both_optimal": true
+  }
 }

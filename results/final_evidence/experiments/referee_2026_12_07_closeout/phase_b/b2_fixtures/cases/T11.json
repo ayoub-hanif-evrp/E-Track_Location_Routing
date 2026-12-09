@@ -49,7 +49,7 @@
       "u": "O",
       "v": "S",
       "dt": 4,
-      "dE_truck": 5,
+      "dE_truck": 10,
       "dE_trailer": 0,
       "cost": 1,
       "power_ok": true
@@ -58,7 +58,7 @@
       "u": "S",
       "v": "D",
       "dt": 4,
-      "dE_truck": 5,
+      "dE_truck": 10,
       "dE_trailer": 0,
       "cost": 1,
       "power_ok": true

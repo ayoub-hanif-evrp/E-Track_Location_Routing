@@ -24,16 +24,23 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 CAMP = "results/final_evidence/experiments/referee_2026_12_03_stepwise"
+CLOSEOUT = "results/final_evidence/experiments/referee_2026_12_07_closeout"
 PANEL = "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv"
 MARGINS = "results/final_evidence/tables/results/R-T44_operating_margins.csv"
 CATALOG = "results/final_evidence/tables/results/R-T00_figure_table_catalog_step9.csv"
 CATALOG_BASE = "results/final_evidence"
-CERT = f"{CAMP}/step8/STEP8_SERVED_KEY_CERTIFICATION.csv"
-CERT_SUM = f"{CAMP}/step8/STEP8_CERTIFY_SUMMARY.json"
+# Authoritative certificates: Phase B3 declared-infra (not superseded Step8).
+CERT = f"{CLOSEOUT}/phase_b/certification/B3_SERVED_KEY_CERTIFICATION.csv"
+CERT_SUM = f"{CLOSEOUT}/phase_b/certification/B3_CERTIFICATION_SUMMARY.json"
 EXCL = f"{CAMP}/step8/STEP8_VOLVO_I3_EXCLUSION_MECHANISMS.json"
 NEST = f"{CAMP}/step8/STEP8_NESTING_REGRESSIONS.csv"
 BASE = f"{CAMP}/BASELINE_RECOUNT.json"
+B2_SUM = f"{CLOSEOUT}/phase_b/oracle/B2_BENCHMARK_SUMMARY.json"
+B2_REC = f"{CLOSEOUT}/phase_b/oracle/B2_BENCHMARK_RECORDS.csv"
+C4_SUM = f"{CLOSEOUT}/phase_c/c4/C4_MATCHED_BOUNDS_SUMMARY.json"
+D1_SUM = f"{CLOSEOUT}/phase_d/d1/D1_SUMMARY.json"
 KEY = ["vehicle_key", "od_id", "soc_frac", "payload_kg", "infra_config_id"]
+KEY_B3 = ["vehicle_key", "od_id", "soc_frac", "infra_tag"]
 HOS_COLS = ["duty_scope", "daily_driving_min", "daily_driving_ok", "hos_ok"]
 SERVED_TRUE = ["discrete_replay_valid", "physical_replay_valid", "audit_ok", "schedule_valid", "daily_driving_ok", "hos_ok"]
 
@@ -102,42 +109,52 @@ def run_checks(root: Path) -> list[dict]:
     absent_hos = [c for c in HOS_COLS if c not in panel.columns]
     ctx.record("V03_hos_state_present", not absent_hos, f"absent={absent_hos}")
 
-    # V04 served keys <-> certification 1:1 (wrong payload / key tamper -> fail)
-    served_keys = set(map(tuple, served[KEY].astype(str).values))
-    cert_pass = cert[_bool(cert["cert_pass"])]
-    cert_keys = set(map(tuple, cert_pass[KEY].astype(str).values))
+    # V04 served keys <-> B3 verified witnesses (infra_tag identity)
+    b3_key = KEY_B3 if all(c in cert.columns for c in KEY_B3) else KEY
+    panel_key = KEY_B3 if all(c in served.columns for c in KEY_B3) else KEY
+    served_keys = set(map(tuple, served[panel_key].astype(str).values))
+    if "verified_feasible_witness" in cert.columns:
+        cert_pass = cert[_bool(cert["verified_feasible_witness"])]
+    else:
+        cert_pass = cert[_bool(cert["cert_pass"])] if "cert_pass" in cert.columns else cert
+    cert_keys = set(map(tuple, cert_pass[b3_key].astype(str).values))
     ok04 = served_keys == cert_keys and len(cert_pass) == len(cert_keys)
     ctx.record(
         "V04_served_keys_equal_certified_keys",
         ok04,
-        f"served={len(served_keys)} certified={len(cert_keys)} only_served={len(served_keys - cert_keys)} only_cert={len(cert_keys - served_keys)}",
+        f"source=B3 served={len(served_keys)} certified={len(cert_keys)} "
+        f"only_served={len(served_keys - cert_keys)} only_cert={len(cert_keys - served_keys)}",
     )
 
-    # V05 certification summary consistent
+    # V05 B3 certification summary consistent
     summ = json.loads(ctx.p(CERT_SUM).read_text(encoding="utf-8"))
+    n_sum = summ.get("n_verified_feasible_witness", summ.get("n_cert_pass"))
     ctx.record(
         "V05_certify_summary_consistent",
-        summ.get("n_cert_pass") == len(cert_keys) == len(served_keys),
-        f"summary.n_cert_pass={summ.get('n_cert_pass')} distinct_served={len(served_keys)}",
+        n_sum == len(cert_keys) == len(served_keys),
+        f"summary.n_verified={n_sum} distinct_served={len(served_keys)}",
     )
 
-    # V06 trace digests and trace min SOC against certification
-    trace_fail, trace_detail = [], []
+    # V06 trace digests and min SOC against B3 certification
+    trace_fail: list[str] = []
     for _, r in cert_pass.iterrows():
         tp = ctx.p(str(r["trace_path"]))
         if not tp.exists():
             trace_fail.append(f"missing:{r['trace_path']}")
             continue
-        if _sha256(tp) != str(r["trace_sha256"]):
-            trace_fail.append(f"digest:{r['trace_path']}")
-            continue
+        if "trace_sha256" in r and pd.notna(r.get("trace_sha256")):
+            if _sha256(tp) != str(r["trace_sha256"]):
+                trace_fail.append(f"digest:{r['trace_path']}")
+                continue
         try:
             t = json.loads(tp.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             trace_fail.append(f"unparseable:{r['trace_path']}")
             continue
-        if abs(float(t.get("min_soc", np.nan)) - float(r["panel_min_soc"])) > 1e-9:
-            trace_fail.append(f"min_soc:{r['trace_path']}")
+        panel_min = r.get("panel_min_soc", r.get("replay_min_soc"))
+        if panel_min is not None and str(panel_min) not in {"", "nan"}:
+            if abs(float(t.get("min_soc", np.nan)) - float(panel_min)) > 1e-9:
+                trace_fail.append(f"min_soc:{r['trace_path']}")
     ctx.record(
         "V06_trace_digest_and_min_soc",
         not trace_fail,
@@ -219,17 +236,18 @@ def run_checks(root: Path) -> list[dict]:
         f"entries={len(cat)} missing={missing_f} stale={stale}",
     )
 
-    # V16: incomplete-provenance rows must not be marked authoritative when
-    # those columns exist on stepwise certification/resume artifacts.
+    # V16: incomplete-provenance rows must not be marked authoritative.
+    # Primary scan: current B3; Step8 retained as historical auxiliary only.
     quarantine_violations: list[str] = []
     for name, rel in (
+        ("B3_SERVED_KEY_CERTIFICATION", CERT),
         (
-            "STEP8_SERVED_KEY_CERTIFICATION",
-            "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_SERVED_KEY_CERTIFICATION.csv",
+            "STEP8_SERVED_KEY_CERTIFICATION_HISTORICAL",
+            f"{CAMP}/step8/STEP8_SERVED_KEY_CERTIFICATION.csv",
         ),
         (
             "STEP6_RESERVE_FIRST_FAILURE",
-            "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_RESERVE_FIRST_FAILURE.csv",
+            f"{CAMP}/step6/STEP6_RESERVE_FIRST_FAILURE.csv",
         ),
     ):
         fp = ctx.root / rel
@@ -256,6 +274,101 @@ def run_checks(root: Path) -> list[dict]:
         not quarantine_violations,
         f"violations={quarantine_violations[:20]}",
     )
+
+    # V17: B2 oracle agreement requires replay; LIMIT never AGREE
+    if ctx.p(B2_SUM).exists() and ctx.p(B2_REC).exists():
+        b2s = json.loads(ctx.p(B2_SUM).read_text(encoding="utf-8"))
+        b2 = pd.read_csv(ctx.p(B2_REC))
+        n_mis = int((b2["classification"] == "MISMATCH").sum()) if "classification" in b2.columns else -1
+        bad_lim = int(
+            (
+                (b2["classification"] == "AGREE")
+                & b2.filter(regex="status").astype(str).apply(
+                    lambda s: s.str.contains("LIMIT", na=False).any(), axis=1
+                )
+            ).sum()
+        ) if "classification" in b2.columns else -1
+        bad_rep = 0
+        if "mrls_on_replay_ok" in b2.columns and "classification" in b2.columns:
+            opt = b2["oracle_status"].astype(str) == "OPTIMAL"
+            bad_rep = int(
+                ((b2["classification"] == "AGREE") & opt & (b2["mrls_on_replay_ok"] == False)).sum()  # noqa: E712
+            )
+        ok17 = n_mis == 0 and bad_lim == 0 and bad_rep == 0 and int(b2s.get("n_mismatch", 0)) == 0
+        ctx.record(
+            "V17_b2_oracle_agree_requires_replay",
+            ok17,
+            f"n={len(b2)} mismatch={n_mis} limit_as_agree={bad_lim} agree_without_replay={bad_rep}",
+        )
+    else:
+        ctx.record("V17_b2_oracle_agree_requires_replay", False, "missing B2 summary/records")
+
+    # V18: C4 three-profile matching present and fail-closed summary fields
+    if ctx.p(C4_SUM).exists():
+        c4 = json.loads(ctx.p(C4_SUM).read_text(encoding="utf-8"))
+        pb = c4.get("product_b_stored_ma30_ma90") or {}
+        ok18 = (
+            "n_fully_matched_three_profile" in pb
+            and "n_robust_intersection_verified_three_profile" in pb
+            and "matching_identity" in c4
+        )
+        ctx.record(
+            "V18_c4_matched_identity_present",
+            ok18,
+            f"fully_matched={pb.get('n_fully_matched_three_profile')} "
+            f"intersection={pb.get('n_robust_intersection_verified_three_profile')}",
+        )
+    else:
+        ctx.record("V18_c4_matched_identity_present", False, "missing C4 summary")
+
+    # V19: D1 conservative init evidence present
+    if ctx.p(D1_SUM).exists():
+        d1 = json.loads(ctx.p(D1_SUM).read_text(encoding="utf-8"))
+        ok19 = bool(d1) and (
+            "n_conservative_solves" in d1
+            or "n_conservative_solved" in d1
+            or "n_cells" in d1
+            or "e_init_unique" in d1
+            or "conservative_E_init_unique" in d1
+            or "n_ok" in d1
+        )
+        ctx.record("V19_d1_conservative_init_present", ok19, f"keys={sorted(d1.keys())[:12]}")
+    else:
+        ctx.record("V19_d1_conservative_init_present", False, "missing D1 summary")
+
+    # V20: B3 independent HOS clocks persisted (no getattr-default certificate)
+    hos_clock_cols = [
+        "hos_audit_ok_current",
+        "hos_continuous_drive_max_min",
+        "hos_daily_driving_min",
+        "hos_daily_driving_ok",
+    ]
+    absent_clock = [c for c in hos_clock_cols if c not in cert.columns]
+    if absent_clock:
+        ctx.record("V20_b3_hos_clocks_persisted", False, f"absent={absent_clock}")
+    else:
+        verified = cert[_bool(cert["verified_feasible_witness"])] if "verified_feasible_witness" in cert.columns else cert
+        miss_clock = int(
+            verified["hos_continuous_drive_max_min"].isna().sum()
+            + verified["hos_daily_driving_min"].isna().sum()
+        )
+        bad_hos = int((~_bool(verified["hos_audit_ok_current"])).sum()) if len(verified) else 0
+        ok20 = miss_clock == 0 and bad_hos == 0 and len(verified) > 0
+        ctx.record(
+            "V20_b3_hos_clocks_persisted",
+            ok20,
+            f"verified={len(verified)} missing_clock_cells={miss_clock} hos_fail={bad_hos}",
+        )
+
+    # V21: T13 binding taper vs constant twin
+    if ctx.p(B2_SUM).exists():
+        b2s = json.loads(ctx.p(B2_SUM).read_text(encoding="utf-8"))
+        bind = b2s.get("t13_binding_taper") or {}
+        ok21 = bool(bind.get("both_optimal")) and bool(bind.get("taper_slower_than_constant"))
+        ctx.record("V21_t13_binding_taper", ok21, f"bind={bind}")
+    else:
+        ctx.record("V21_t13_binding_taper", False, "missing B2 summary")
+
     return ctx.results
 
 

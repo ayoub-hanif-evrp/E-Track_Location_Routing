@@ -17,5 +17,9 @@
     "energy_status_counts": {
       "SKIPPED": 39
     }
-  }
+  },
+  "n_hos_audit_ok_current": 97,
+  "hos_continuous_drive_max_min_max": 265.61577918136186,
+  "hos_daily_driving_min_max": 339.8764918817344,
+  "r4_infeas_identity": "residual_corrections/r4/R4_INFEAS_IDENTITY_SUMMARY.json"
 }

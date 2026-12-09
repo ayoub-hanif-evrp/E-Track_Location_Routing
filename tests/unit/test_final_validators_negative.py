@@ -40,7 +40,20 @@ def _copy(rel: str, dst_root: Path) -> None:
 @pytest.fixture()
 def pristine(tmp_path: Path) -> Path:
     root = tmp_path / "evidence_copy"
-    for rel in [V.PANEL, V.MARGINS, V.CATALOG, V.CERT, V.CERT_SUM, V.EXCL, V.NEST, V.BASE]:
+    for rel in [
+        V.PANEL,
+        V.MARGINS,
+        V.CATALOG,
+        V.CERT,
+        V.CERT_SUM,
+        V.EXCL,
+        V.NEST,
+        V.BASE,
+        V.B2_SUM,
+        V.B2_REC,
+        V.C4_SUM,
+        V.D1_SUM,
+    ]:
         _copy(rel, root)
     cert = pd.read_csv(ROOT / V.CERT)
     for tp in cert["trace_path"].astype(str):
@@ -68,9 +81,18 @@ def test_dropped_served_row_fails_recount(pristine):
 
 
 def test_wrong_payload_in_certification_fails(pristine):
+    """Tamper a B3 identity key field (infra_tag), not payload alone.
+
+    V04 matches served keys on vehicle/od/soc/infra_tag for B3 certificates.
+    """
     p = pristine / V.CERT
     df = pd.read_csv(p)
-    df.loc[df.index[0], "payload_kg"] = float(df.loc[df.index[0], "payload_kg"]) + 1.0
+    if "infra_tag" in df.columns:
+        df.loc[df.index[0], "infra_tag"] = "I_TAMPERED"
+    elif "od_id" in df.columns:
+        df.loc[df.index[0], "od_id"] = "tampered_od"
+    else:
+        df.loc[df.index[0], "payload_kg"] = float(df.loc[df.index[0], "payload_kg"]) + 1.0
     df.to_csv(p, index=False, lineterminator="\n")
     assert "V04_served_keys_equal_certified_keys" in _failed(pristine)
 
