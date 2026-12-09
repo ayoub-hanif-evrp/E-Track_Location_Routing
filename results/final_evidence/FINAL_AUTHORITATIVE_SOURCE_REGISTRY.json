@@ -1,5 +1,5 @@
 {
-  "registry_version": "2026-12-09+phase_e",
+  "registry_version": "2026-12-09+phase_f4_draft",
   "supersedes": "2026-12-09+phase_e",
   "hash_basis": "SHA-256 of the committed blob at HEAD at build time (tree hash for directories)",
   "status_vocabulary": [
@@ -11,7 +11,15 @@
     "unresolved",
     "diagnostic"
   ],
-  "release_status": "conditional: Phase E closeout tables/figures in progress; remote CI and Phase F freeze still required",
+  "claim_disposition_vocabulary_f4": [
+    "SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "VERIFIED_PHYSICAL_WITNESS",
+    "CURRENT_FINITE_MODEL_OPTIMUM",
+    "CONDITIONAL_SENSITIVITY",
+    "WITHDRAWN",
+    "UNRESOLVED"
+  ],
+  "release_status": "conditional: Phase E PASSED; F4/F5 drafted; F1-F3 exact-final SHA freeze still required; current tech report phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md",
   "entries": [
     {
       "id": "primary_panel_224",

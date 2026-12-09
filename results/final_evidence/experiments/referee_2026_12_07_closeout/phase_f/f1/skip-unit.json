@@ -1,0 +1,10 @@
+{
+  "junit": "results\\final_evidence\\experiments\\referee_2026_12_07_closeout\\phase_f\\f1\\junit-unit.xml",
+  "policy": "tests/skip_policy.json",
+  "total_tests": 484,
+  "skipped": 7,
+  "allowlisted_skips": 7,
+  "unexpected_skips": [],
+  "allowlisted_not_occurring": [],
+  "passed": true
+}

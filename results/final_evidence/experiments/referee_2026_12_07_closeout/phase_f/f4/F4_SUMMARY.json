@@ -1,0 +1,87 @@
+{
+  "record": "phase_f4_claim_ledger_and_referee_resolution",
+  "drafted_at_utc": "2026-12-09T19:15:00Z",
+  "tip_sha_at_draft": "8fe26b6b58fbfe36f947660a039d1f939e9fd8e5",
+  "phase_e_exact_head": "ae2445b5a8d5f36596460d168c0c886e8a0471f9",
+  "status": "DRAFTED_PENDING_F1_F3",
+  "current_technical_report": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md",
+  "historical_step10_report": "results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md",
+  "classification_schema": [
+    "SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "VERIFIED_PHYSICAL_WITNESS",
+    "CURRENT_FINITE_MODEL_OPTIMUM",
+    "CONDITIONAL_SENSITIVITY",
+    "WITHDRAWN",
+    "UNRESOLVED"
+  ],
+  "current_finite_model_optimum_rows": 0,
+  "optimality_proven_current_served_keys": 0,
+  "disposition_counts": {
+    "SUPPORTED_WITHIN_RESTRICTED_MODEL": 9,
+    "VERIFIED_PHYSICAL_WITNESS": 1,
+    "CURRENT_FINITE_MODEL_OPTIMUM": 0,
+    "CONDITIONAL_SENSITIVITY": 9,
+    "WITHDRAWN": 5,
+    "UNRESOLVED": 4
+  },
+  "claim_ids_by_disposition": {
+    "SUPPORTED_WITHIN_RESTRICTED_MODEL": ["C01", "C03", "C09", "C10", "C16", "C17", "C22", "C23", "C24"],
+    "VERIFIED_PHYSICAL_WITNESS": ["C02"],
+    "CURRENT_FINITE_MODEL_OPTIMUM": [],
+    "CONDITIONAL_SENSITIVITY": ["C04", "C05", "C06", "C07", "C08", "C11", "C12", "C13", "C14"],
+    "WITHDRAWN": ["C18", "C19", "C20", "C21", "C26"],
+    "UNRESOLVED": ["C15", "C25", "C27", "C28"]
+  },
+  "prior_to_f4_classification_changes": {
+    "C01": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C02": "supported_within_model -> VERIFIED_PHYSICAL_WITNESS",
+    "C03": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C04": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C05": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C06": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C07": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C08": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C09": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C10": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C11": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C12": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C13": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C14": "conditional -> CONDITIONAL_SENSITIVITY",
+    "C15": "unresolved -> UNRESOLVED",
+    "C16": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C17": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C18": "withdrawn -> WITHDRAWN",
+    "C19": "withdrawn -> WITHDRAWN",
+    "C20": "withdrawn -> WITHDRAWN",
+    "C21": "superseded -> WITHDRAWN",
+    "C22": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C23": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C24": "supported_within_model -> SUPPORTED_WITHIN_RESTRICTED_MODEL",
+    "C25": "unsupported -> UNRESOLVED",
+    "C26": "unsupported -> WITHDRAWN",
+    "C27": "unresolved -> UNRESOLVED",
+    "C28": "unresolved -> UNRESOLVED"
+  },
+  "step10_partial_updates": {
+    "S10-01": "SUPERSEDED_CLOSEOUT_PASSED",
+    "S10-02": "SUPERSEDED_CLOSEOUT_PASSED",
+    "S10-03": "SUPERSEDED_CLOSEOUT_PASSED",
+    "S10-04": "PASSED_CLOSEOUT_UPDATED",
+    "S10-05": "SUPERSEDED_CLOSEOUT_PARTIAL",
+    "S10-06": "PASSED_CLOSEOUT_UPDATED"
+  },
+  "artifacts_written": [
+    "phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md",
+    "phase_f/f4/F4_SCOPE_DISTINCTIONS.md",
+    "phase_f/f4/F4_SUMMARY.json",
+    "FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv",
+    "FINAL_REFEREE_RESOLUTION_MATRIX.csv",
+    "FINAL_RESEARCH_EVIDENCE_INDEX.md"
+  ],
+  "blockers_remaining": [
+    "F1 comprehensive validation on freeze tree",
+    "F2 release integrity / Linux clean-checkout record for FINAL_SHA",
+    "F3 both workflows green on exact FINAL_SHA",
+    "LICENSE/CITATION/DOI require researcher authorization"
+  ]
+}

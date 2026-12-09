@@ -1,7 +1,16 @@
 # Final technical validation report (Step 10)
 
+> **HISTORICAL / SUPERSEDED (2026-12-09, Phase F4).**  
+> This Step-10 report is retained for audit trail only. The **current** technical validation
+> closeout is  
+> `experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md`.  
+> Claim dispositions now use the F4 explicit schema in `FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv`.  
+> Step-10 PARTIAL CI/pin items were updated with Phase A–E evidence in
+> `FINAL_REFEREE_RESOLUTION_MATRIX.csv` (final F1–F3 SHA still pending).
+
 Scope: the referee-revision evidence for the constructed Morocco refrigerated e-truck
-charging and routing scenarios. Status: **PARTIAL** (see section 6). This report does not
+charging and routing scenarios. Status at Step 10: **PARTIAL** (see section 6; largely
+superseded by closeout Phases A–E — see F4 report). This report does not
 edit or rely on the manuscript in `paper/`, which is not current evidence.
 
 Companion files: `FINAL_RESEARCH_EVIDENCE_INDEX.md`, `FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json`,

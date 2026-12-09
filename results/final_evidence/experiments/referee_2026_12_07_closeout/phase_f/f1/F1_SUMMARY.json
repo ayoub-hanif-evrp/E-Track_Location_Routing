@@ -1,0 +1,17 @@
+{
+  "schema": "closeout-f1-summary-v1",
+  "local_mirror": {
+    "unit": {"passed": 477, "skipped": 7, "deselected": 3, "skip_policy_ok": true},
+    "integration": {"passed": 3, "skipped": 0, "skip_policy_ok": true},
+    "adversarial_closeout": {"passed": 48},
+    "validators": {"n_failed": 0, "report": "validator-report.json", "note": "V01-V16 including V14 figure hashes and V16 provenance"},
+    "smoke": {
+      "passed": true,
+      "hos_oracle_step2": "46 passed",
+      "representative_feasible": "eactros_600|casa_marrakech|0.5|I1 replay_ok+station_auth_ok",
+      "restricted_infeasible_evidence": "phase_b/certification B3 infeasible review 39/39 retained restricted_discrete_infeasible (energy SKIPPED); not re-solved in F1 smoke"
+    }
+  },
+  "authoritative_linux": "Deferred to F3 GHA full-reproducibility on exact final SHA",
+  "did_not_run": ["stepwise_step9 inspect", "stepwise_step9 all"]
+}

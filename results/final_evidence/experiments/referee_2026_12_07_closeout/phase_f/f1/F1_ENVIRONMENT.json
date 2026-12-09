@@ -1,0 +1,18 @@
+{
+  "host_os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "role": "local_mirror_not_authoritative_linux",
+  "authoritative_linux": "GitHub Actions ubuntu-latest full-reproducibility workflow",
+  "graph_restore": {
+    "pin": "data/metadata/multiroute_graph_archive_pin.json",
+    "archive": "artifacts/multiroute_graph.zip",
+    "check_only": "OK"
+  },
+  "local_results": {
+    "unit": "477 passed, 7 skipped (allowlisted), 3 deselected",
+    "integration": "3 passed",
+    "adversarial_closeout": "48 passed",
+    "skip_policy_unit": true,
+    "skip_policy_integration": true
+  }
+}

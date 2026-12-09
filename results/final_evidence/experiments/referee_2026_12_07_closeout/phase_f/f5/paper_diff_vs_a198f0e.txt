@@ -1,0 +1,23 @@
+﻿# paper/ diff vs reviewed baseline
+baseline: a198f0e87f5e613e612de17729864fd3242107e8
+HEAD: 8fe26b6b58fbfe36f947660a039d1f939e9fd8e5
+command: git diff a198f0e87f5e613e612de17729864fd3242107e8 HEAD -- paper/
+generated_utc: 2026-12-09T19:19:55Z
+
+## Summary
+paper/ tree content at HEAD is identical to baseline a198f0e87f5e613e612de17729864fd3242107e8.
+No campaign modifications to manuscript paths under paper/.
+(If the researcher independently edited paper/ outside this tip comparison, that would appear here; none detected.)
+
+## git diff --name-status
+(empty — no path changes)
+
+## git diff --stat
+(empty)
+
+## git diff (unified)
+(empty)
+
+## Notes
+- Other manuscript-like paths were not found outside paper/ for this campaign scope.
+- Commits that historically touched paper/ prior to the baseline are out of scope for this empty tip-vs-baseline check.

@@ -1,10 +1,10 @@
-# Final research evidence index (Step 10, referee revision of 3 December 2026)
+# Final research evidence index (Step 10 + closeout 2026-12-07)
 
-Status: **PARTIAL**. Revision Steps 1-9 are PASSED. Step 10 is PARTIAL because the
-required remote CI has not run, the release `multiroute-graph-v1` serves a different archive
-from the pinned one, and the clean-checkout check ran on Windows, not Linux. See
-`FINAL_TECHNICAL_VALIDATION_REPORT.md` section 6 and the release verification record
-`validation/clean_checkout_verification.md` (outside the hashed manifest).
+Status: **CLOSEOUT DRAFT (Phases A–E PASSED; F4/F5 drafted; F1–F3 pending final SHA).**  
+Step 10 PARTIAL CI/pin blockers were addressed in Phase A–E (v2 graph pin; remote full+light
+CI on ubuntu). Campaign `COMPLETE` still requires F1–F3 on the exact final freeze SHA.
+See `experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md`
+and `phase_f/f5/F5_STOPPING_CRITERIA.md`.
 
 The manuscript in `paper/` is **not current evidence**. It was deliberately left
 untouched, its conclusions may be stale, and it is not authoritative for any numerical
@@ -15,15 +15,20 @@ claim in this index.
 | File | Purpose |
 |---|---|
 | `results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json` | Canonical registry: status, exact paths, SHA-256 of committed blobs, protocol, source attempt IDs, replacement links, claim scope and reason for every family |
-| `results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv` | 28 central findings, each with denominator, classification, evidence path, mechanism, protocol, verification and limitations |
-| `results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv` | Requirement-level disposition of the review (from `REVIEW_REQUIREMENTS_MATRIX.csv`) |
-| `results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md` | Technical validation report: layers of verification, results, terrain sensitivity, limitations |
+| `results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv` | 28 central findings with F4 dispositions (`SUPPORTED_WITHIN_RESTRICTED_MODEL`, `VERIFIED_PHYSICAL_WITNESS`, `CONDITIONAL_SENSITIVITY`, `WITHDRAWN`, `UNRESOLVED`; no `CURRENT_FINITE_MODEL_OPTIMUM`) |
+| `results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv` | Requirement-level disposition (ten-step + closeout F4/F5 rows); Step10 PARTIALs updated |
+| `results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md` | **Current** technical validation closeout (Phase F4) |
+| `results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md` | **Historical / superseded** Step-10 technical validation report |
+| `results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_SCOPE_DISTINCTIONS.md` | Mandatory F4 scientific scope distinctions |
+| `results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/RESEARCHER_HANDOVER.md` | Researcher handover (no manuscript text) |
 | `results/final_evidence/manifests/release_manifest_sha256.json` | Release manifest (committed bytes; verified read-only) |
 | `results/final_evidence/experiments/referee_2026_12_03_stepwise/` | Step-by-step evidence, checkpoints (`checkpoints/`), trackers and Step-10 run logs (`step10/`) |
 
-Classification vocabulary for every claim and registry entry: `active`, `historical`,
-`withdrawn`, `superseded`, `conditional`, `unresolved`, `diagnostic` (ledger uses
-`supported_within_model`, `conditional`, `unresolved`, `withdrawn`, `unsupported`, `superseded`).
+Registry status vocabulary: `active`, `historical`, `withdrawn`, `superseded`,
+`conditional`, `unresolved`, `diagnostic`. Ledger claim dispositions (F4):
+`SUPPORTED_WITHIN_RESTRICTED_MODEL`, `VERIFIED_PHYSICAL_WITNESS`,
+`CURRENT_FINITE_MODEL_OPTIMUM` (unused; B4 `optimality_proven_current=0`),
+`CONDITIONAL_SENSITIVITY`, `WITHDRAWN`, `UNRESOLVED`.
 
 ## 2. Canonical numerical basis
 
@@ -69,13 +74,17 @@ confirmed. No DOI, Zenodo deposit or legal clearance is claimed. Third-party dat
 (OSM ODbL, Copernicus, ERA5/Open-Meteo, ADM, operator and OEM data) apply separately from
 any code licence.
 
-## 6. Referee closeout 2026-12-07 (Phases A–E)
+## 6. Referee closeout 2026-12-07 (Phases A–E; F4/F5 draft)
 
 Closeout root: `results/final_evidence/experiments/referee_2026_12_07_closeout/`.
 
-- Phase A–D checkpoints: `checkpoints/phase_a_checkpoint.md` … `phase_d_checkpoint.md`.
+- Phase A–E checkpoints: `checkpoints/phase_a_checkpoint.md` … `phase_e_checkpoint.md`.
 - Phase E1 table reconciliation: `phase_e/e1/` (`E1_TABLE_SUCCESSOR_MAP.json`, `E1_COVERAGE_RECOUNTS.json`, `E1_SEMANTIC_RECONCILIATION.md`).
 - Phase E2 figures: `phase_e/e2/` (R6 Agadir terrain, R7 matched terrain, R8 math verification).
 - Phase E3 visual inspection: `phase_e/e3/`.
 - Current witness station-auth: Phase B3 declared-infra certification (Step8 cert historical for circular station-auth).
 - R-T37 remains the frozen stored baseline under `legacy_round`; conservative_floor_q Volvo 50% evidence is Phase D1/D3.
+- Phase F4: `phase_f/f4/` (current technical closeout, scope distinctions, summary); claim ledger + referee matrix updated.
+- Phase F5: `phase_f/f5/` (researcher handover, paper diff vs `a198f0e`, Acceptance F checklist).
+- Impact ledger skeleton: `inventories/PHASE_F_IMPACT_LEDGER.csv`.
+- F1–F3 (final validation / release / exact-SHA CI) remain to be completed before `COMPLETE`.
