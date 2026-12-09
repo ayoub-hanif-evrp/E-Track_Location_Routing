@@ -2,6 +2,9 @@
 
 State: **PASSED**  
 Phase E content commit: `3ee8780739d330457dc12ebaee9356485f878360`  
+Checklist annotation commit: `33b85f5eea0e8ac6529a11b9bc3f41f671a4eb82`  
+Content packaging remanifest: `b10ca15c69f649d7a1157ac4deb6cfcd24a90797`  
+Catalog V14 fix + remanifest SHA with green CI: `f920a50efc8f8d139e7e7e97a2c11c536eb61fc4`  
 Parent Phase D HEAD: `f8cfbb27f9a94b894cd8f0984222fdfde9fc122c`
 
 ## E1 Tables & semantic reconciliation — PASSED
@@ -33,10 +36,18 @@ Parent Phase D HEAD: `f8cfbb27f9a94b894cd8f0984222fdfde9fc122c`
 
 - `inventories/PHASE_E_IMPACT_LEDGER.csv`
 
-## Remote CI
+## Remote CI (inspected logs, not badge-only)
 
-Pending annotation after packaging SHA workflows complete.
+Exact SHA verified: `f920a50efc8f8d139e7e7e97a2c11c536eb61fc4`
 
-## STOP
+| Workflow | Run | Conclusion | Notes |
+|----------|-----|------------|-------|
+| Full reproducibility (required) | [48359401875](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48359401875) | success | Graph restore+verify; unit/integration/adversarial/validators/smoke; release-manifest-verify |
+| Lightweight offline unit tests | [48359401868](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48359401868) | success | pytest + release-manifest-verify |
 
-Phase F not started.
+No unexpected mandatory skips; both workflows completed successfully.
+
+## Phase F
+
+Not started. Waiting for researcher authorization.
+
