@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "939cea10f76aed4fbf46e5c1b58e52eb048a1cc9",
+  "generated_from_commit": "6480864b7ee475c8ec5a1c4c3303feeac56e4f06",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -7895,8 +7895,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_e_checkpoint.md",
-      "bytes": 3133,
-      "sha256": "b7473edf548c7e2dcdd5fb0f976849b765e540b8a379aba40bfcb089ab096902"
+      "bytes": 3617,
+      "sha256": "3d060bac8b341544772a7fb58c4b1885b02a6bdf525f46dbafa93115b401d5fb"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
