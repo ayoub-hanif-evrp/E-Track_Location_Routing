@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "afc13e127d0ca375dd89bd066ec5b64f3797f582",
+  "generated_from_commit": "2aca08c98b9cad63000cb029db7a54b99e04d39d",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2476,
+  "n_artifacts": 2501,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -4130,28 +4130,28 @@
     },
     {
       "path": "results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json",
-      "bytes": 60409,
-      "sha256": "693456116aa2b027a3f026ca4372e289e71ad58141f5525e60082d9782059649"
+      "bytes": 60689,
+      "sha256": "0016b409562f176a626828e0d6a5780c2404ad03a7da630fa44a88506424cff5"
     },
     {
       "path": "results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv",
-      "bytes": 15492,
-      "sha256": "e1f928c0d6051969890c289486f8580246e66a990db8bb2f539cf98f4bf546b6"
+      "bytes": 19435,
+      "sha256": "91ab7920f321cf2ce8e3c04bdb8eba8c614d5b39819d1bd6c1ed17efd53d28d4"
     },
     {
       "path": "results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv",
-      "bytes": 21862,
-      "sha256": "afb1274fc4162ea802c9ff4bd5fd22666e42f92ca65b6214083642a8510937a0"
+      "bytes": 22880,
+      "sha256": "587381dc5820bf8c9e15332896ac2fef5501a07e6dae0692eb565b76e5739019"
     },
     {
       "path": "results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md",
-      "bytes": 5865,
-      "sha256": "753dcf2497a4d4a07c01bf96b3e6a933563c9bf9dd05892cb72f49a975d5bcbf"
+      "bytes": 6839,
+      "sha256": "c1ae91e4214ffc1c6864ec465670dea9f249a3220edea2c5304601b0fb9b634a"
     },
     {
       "path": "results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md",
-      "bytes": 10398,
-      "sha256": "56ab629c0b29ecd4d405df354efef85be7876ecdee1d43730013f5fa8921a1e8"
+      "bytes": 10975,
+      "sha256": "c695755e70fc70e8e42f382010e1ebcae2fa4b93f93cec814cc3adcac41a2a2c"
     },
     {
       "path": "results/final_evidence/dataset/data_dictionary.csv",
@@ -7870,8 +7870,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/CLOSEOUT_CHECKLIST.csv",
-      "bytes": 6423,
-      "sha256": "54a61c1bcddf05803df6e2533430571e67f6510db9854ae46132f25325173265"
+      "bytes": 6982,
+      "sha256": "8659c6177e146d434159b469d7a4c762eef50d78232cf4763e630a6742dd20a2"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_a_checkpoint.md",
@@ -7899,6 +7899,11 @@
       "sha256": "b962f1a93817359fd8f5d7b2d8d99183119aa7cb50e2072d56859e1cc70fa11e"
     },
     {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/checkpoints/phase_f_checkpoint.md",
+      "bytes": 1977,
+      "sha256": "567b2e61ca6cf000cbf36f799356086248a3b1025c3255ad290a312a383d4528"
+    },
+    {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_A_IMPACT_LEDGER.csv",
       "bytes": 2554,
       "sha256": "472975670aa76fe7dbbc594d3b54ca10462d8e521ebd145052160d34ff951c73"
@@ -7922,6 +7927,11 @@
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_E_IMPACT_LEDGER.csv",
       "bytes": 1714,
       "sha256": "305409d67a9bb9b660ec3b851aa595679d3211cd8b94ae48a348f50291a88ea7"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/PHASE_F_IMPACT_LEDGER.csv",
+      "bytes": 3462,
+      "sha256": "f06f95bba35c318085962d4cb1002929dd291f94449d4091c4b0c6314a22740e"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/inventories/RUNNER_RESUME_CLASSIFICATION.csv",
@@ -8532,6 +8542,121 @@
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_VISUAL_INSPECTION_LOG.csv",
       "bytes": 6998,
       "sha256": "a1ed83f15fcd1e2371a667d7888b6b9f24d3072d1f5baad3d3d5abd9400bbe7e"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/F1_ENVIRONMENT.json",
+      "bytes": 594,
+      "sha256": "e5653d1a5448c2c6b7c9b6a90600a23a0cc49ed718ea516b60958a982f1403bf"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/F1_SUMMARY.json",
+      "bytes": 909,
+      "sha256": "f321939312a278dfb2a2b54db928e6dfd3524a20ed9901578a8623c878d9627e"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/F1_VALIDATION_COMMANDS.md",
+      "bytes": 2013,
+      "sha256": "72b62766581602f75932f70a49a6148098b05c0b05135c4244b2d9f7d25840c2"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/adversarial_stdout.txt",
+      "bytes": 1930,
+      "sha256": "94cac74b2eb59a80b5079c9e0b133aed5ce6ec4952adaf0736f3efd98f514d8e"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/integration_stdout.txt",
+      "bytes": 3120,
+      "sha256": "0528891912d0e7d5c3500b8a3a22b766effa306da42e6b1e022a00b604d36a36"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/junit-adversarial-closeout.xml",
+      "bytes": 6475,
+      "sha256": "906ec9491777e31690d0f4c03fe60ade97c7e15d1ec2f1a6a2e2fce03c45bc48"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/junit-integration.xml",
+      "bytes": 640,
+      "sha256": "68c72f6d116bf9037a20b537805542ddab00bec30b3c8065198755b503c4dfbc"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/junit-unit.xml",
+      "bytes": 64053,
+      "sha256": "6f6b120fddd6ff11519e5c8a27d4ecc0261f3350a4a088b3055a3dccc9b49b50"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/skip-integration.json",
+      "bytes": 1100,
+      "sha256": "ba07497e1329eddea3e74e5415240874ff5a233b0e8043d5bad5734c435ce4bf"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/skip-unit.json",
+      "bytes": 293,
+      "sha256": "b45bd5e01e7115db6c6cad937ad574405ddc359c5cf54626b8478fd1945d96c1"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/smoke_stdout.txt",
+      "bytes": 4342,
+      "sha256": "4bb3540e136d978b35fcdb7c3ad76e6cd131f93404e7e2e9cf97fff62b2559fa"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/unit_stdout.txt",
+      "bytes": 5116,
+      "sha256": "86fbec07cfd2899748bfb60ff6ec0c6cc0f7ff42efa3dccaa859c4403bc349f7"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/validator-report.json",
+      "bytes": 2625,
+      "sha256": "74cc37a3352737e89678e62ece1f63e70f12545cf884a77cd95fa37232096a48"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f1/validator_stdout.txt",
+      "bytes": 5426,
+      "sha256": "8efcd46dab85156b2296cd909f77c07ad4a8667b688ce8147e60ac109894ad19"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f2/F2_AVAILABILITY_INDEX.md",
+      "bytes": 1533,
+      "sha256": "ecbadc0ef9c6c1826faac87d9f124c1ea4c523fea362b2e3a977e5d29a65921b"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f2/F2_RELEASE_INTEGRITY.md",
+      "bytes": 1935,
+      "sha256": "f40e836c8e3d1fb00b2381d598a4683528a4e5175ed8d123d2a0b52f7c105173"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f3/F3_CI_RECEIPTS.md",
+      "bytes": 435,
+      "sha256": "842a50dd710cffab1a4144db9c6066881db469f7fa9d10f3f8170dde5983b692"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_SCOPE_DISTINCTIONS.md",
+      "bytes": 2489,
+      "sha256": "07c98c05e21bb0f0c1cd08d2ed681f44cd9316c3b057c7673ed47346e109bc91"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_SUMMARY.json",
+      "bytes": 3898,
+      "sha256": "7da73951bef6f285e4b1f4503e316262a2cc4bdde86626c35e3d41d0cdca2cc3"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md",
+      "bytes": 5948,
+      "sha256": "673f665144936733aef10b2c42721693563a611b4e278d8138550c4d13b42bda"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/F5_STOPPING_CRITERIA.md",
+      "bytes": 2575,
+      "sha256": "8ff7a6a80eac2672356bc16907769248510bcf2a0947be5b8ccc97a7296bf867"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/RESEARCHER_HANDOVER.md",
+      "bytes": 4795,
+      "sha256": "79e891672846e50129c64190d2d0edb823be8ab86478ef2bc7cf474c9af60b71"
+    },
+    {
+      "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/paper_diff_vs_a198f0e.txt",
+      "bytes": 858,
+      "sha256": "50bcb7c44f4719c25430b0899c769d2830ecfe5f8af528b15ca095711527f11b"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/validation/phase_a_ci_validation.json",
