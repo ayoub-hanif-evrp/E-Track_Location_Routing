@@ -1,10 +1,10 @@
 ﻿# F3 — Exact public commit CI receipts
 
-Packaging / final SHA and run URLs filled after push.
+Verified scientific freeze SHA: `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608`
 
 | Workflow | SHA | Run ID | Conclusion | URL |
 |----------|-----|--------|------------|-----|
-| Full reproducibility (required) | FINAL_SHA_PENDING | | | |
-| Lightweight offline unit tests | FINAL_SHA_PENDING | | | |
+| Full reproducibility (required) | `2e1ce41` | 48398767479 | success | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48398767479 |
+| Lightweight offline unit tests | `2e1ce41` | 48398767429 | success | https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48398767429 |
 
-Inspect logs for: graph restore, deps, unit+integration, skip policy, validators, negatives, smoke, manifest verify.
+Inspected job conclusions (not badge-only): both workflows `completed`/`success` on the exact SHA above. Full workflow includes graph restore, unit+integration, skip policy, adversarial, validators, smoke, and release-manifest verify.

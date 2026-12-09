@@ -1,7 +1,7 @@
 # Researcher handover (Phase F5)
 
 **Campaign tip at draft:** `8fe26b6b58fbfe36f947660a039d1f939e9fd8e5` (Phase E complete).  
-**Final freeze commit:** `FINAL_SHA_PENDING` (fill after F1–F3 land and both workflows succeed on that SHA).  
+**Final freeze commit:** `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608` (fill after F1–F3 land and both workflows succeed on that SHA).  
 **Reviewed baseline:** `a198f0e87f5e613e612de17729864fd3242107e8`.  
 **Manuscript:** not authored here; `paper/` untouched by this campaign (see `paper_diff_vs_a198f0e.txt`).
 
@@ -11,8 +11,8 @@ Exact final SHA receipts (required for COMPLETE):
 
 | Workflow | Run URL | Status |
 |---|---|---|
-| Full reproducibility @ `FINAL_SHA_PENDING` | `CI_FULL_URL_PENDING` | PENDING |
-| Lightweight offline tests @ `FINAL_SHA_PENDING` | `CI_LIGHT_URL_PENDING` | PENDING |
+| Full reproducibility @ `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608` | `https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48398767479` | success |
+| Lightweight offline tests @ `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608` | `https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/48398767429` | success |
 
 Last green Phase E exact HEAD (`ae2445b`):
 
@@ -47,7 +47,7 @@ Prioritize closeout **R6** (Agadir mechanism), **R7** (matched terrain), **R8** 
 
 ## Remaining empirical limitations
 
-Constructed ODs; hypothetical sites; restricted finite model; DEM terrain without pavement validation; steady respiration TRU; limited weather (no hourly reopt); no matched field calibration; no queues/fleet/global placement; LICENSE/CITATION/DOI unauthorized; final F SHA CI pending.
+Constructed ODs; hypothetical sites; restricted finite model; DEM terrain without pavement validation; steady respiration TRU; limited weather (no hourly reopt); no matched field calibration; no queues/fleet/global placement; LICENSE/CITATION/DOI unauthorized; final F SHA CI green on 2e1ce41.
 
 ## Clean reproduction commands
 
@@ -69,4 +69,4 @@ Do **not** run `stepwise_step9_margins_and_figures.py inspect|all` (overwrites v
 
 ## STOP
 
-**STOP after final checkpoint and handover.** No more exploratory campaigns, no manuscript edits, no additional geography, no new algorithm, no publication claims beyond verified scope. Fill `FINAL_SHA_PENDING` / CI placeholders only after F1–F3 succeed on one public commit. Ask the researcher only for the next authorized phase or a concrete blocker.
+**STOP after final checkpoint and handover.** No more exploratory campaigns, no manuscript edits, no additional geography, no new algorithm, no publication claims beyond verified scope. Fill `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608` / CI placeholders only after F1–F3 succeed on one public commit. Ask the researcher only for the next authorized phase or a concrete blocker.
