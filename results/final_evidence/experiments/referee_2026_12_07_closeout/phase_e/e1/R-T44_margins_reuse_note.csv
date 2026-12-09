@@ -1,0 +1,2 @@
+table,path,status,panel,init_energy_policy,note
+R-T44_operating_margins.csv,results/final_evidence/tables/results/R-T44_operating_margins.csv,reused_valid,R-T37_matched_corrected_224_panel.csv,legacy_round (panel historical),Step9 margins still valid for frozen R-T37; no material recomputation in Phase E.

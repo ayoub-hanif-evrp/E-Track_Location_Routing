@@ -1,0 +1,21 @@
+{
+  "schema": "closeout-e3-inspection-report-v1",
+  "generated_at_utc": "2026-12-09T14:47:39Z",
+  "inspector": "closeout_agent",
+  "n_selected": 15,
+  "n_pass": 15,
+  "n_pending_researcher": 0,
+  "n_missing": 0,
+  "pending_groups": [],
+  "missing_paths": [],
+  "negative_control": {
+    "test": "missing_registry_path_fails_closed",
+    "bogus_path": "results/final_evidence/tables/results/__MISSING_E3_NEGATIVE_CONTROL__.csv",
+    "bogus_exists": false,
+    "registry_readable": true,
+    "b3_missing_refs": [],
+    "pass": true
+  },
+  "note": "Automated hash/PIL is not visual inspection. Never call stepwise_step9 inspect/all. pass_visual requires concrete observations after reading rendered PNGs.",
+  "overall_status": "PASSED"
+}

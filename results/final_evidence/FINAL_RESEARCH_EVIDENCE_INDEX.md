@@ -68,3 +68,14 @@ No LICENSE or CITATION.cff was created: author and institution rights and approv
 confirmed. No DOI, Zenodo deposit or legal clearance is claimed. Third-party data terms
 (OSM ODbL, Copernicus, ERA5/Open-Meteo, ADM, operator and OEM data) apply separately from
 any code licence.
+
+## 6. Referee closeout 2026-12-07 (Phases A–E)
+
+Closeout root: `results/final_evidence/experiments/referee_2026_12_07_closeout/`.
+
+- Phase A–D checkpoints: `checkpoints/phase_a_checkpoint.md` … `phase_d_checkpoint.md`.
+- Phase E1 table reconciliation: `phase_e/e1/` (`E1_TABLE_SUCCESSOR_MAP.json`, `E1_COVERAGE_RECOUNTS.json`, `E1_SEMANTIC_RECONCILIATION.md`).
+- Phase E2 figures: `phase_e/e2/` (R6 Agadir terrain, R7 matched terrain, R8 math verification).
+- Phase E3 visual inspection: `phase_e/e3/`.
+- Current witness station-auth: Phase B3 declared-infra certification (Step8 cert historical for circular station-auth).
+- R-T37 remains the frozen stored baseline under `legacy_round`; conservative_floor_q Volvo 50% evidence is Phase D1/D3.

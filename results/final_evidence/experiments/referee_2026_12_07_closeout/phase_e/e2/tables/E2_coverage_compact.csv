@@ -1,0 +1,9 @@
+metric,value
+n_rows,224
+n_distinct_physical_keys,136
+n_served_rows,166
+n_distinct_served_keys,97
+n_restricted_infeasible_rows,58
+n_distinct_infeasible_keys,39
+n_distinct_ods,14
+n_nesting_regressions,0

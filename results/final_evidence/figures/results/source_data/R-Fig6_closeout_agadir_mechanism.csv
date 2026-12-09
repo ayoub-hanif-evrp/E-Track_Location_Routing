@@ -1,0 +1,4 @@
+od_id,terrain_profile_version,first_violation_chainage_km,violation_type,required_motor_power_kw,available_power_kw,grade_percent,n_segments_source
+casa_agadir,stored,,,,,,1171
+casa_agadir,glo30_ma90,76.75755719359742,peak_motor_power_exceeded,998.426996497166,600.0,33.51894420441355,5854
+casa_agadir,glo30_ma30,76.75755719359742,peak_motor_power_exceeded,1088.980235414503,600.0,63.68905330292984,5854

@@ -1,0 +1,248 @@
+{
+  "schema": "closeout-e1-table-successor-map-v1",
+  "generated_at_utc": "2026-12-09T14:40:57Z",
+  "note": "Paths inspected on disk; aliases not invented. R-T37 frozen panel remains historical stored baseline.",
+  "roles": {
+    "panel_R_T37": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv",
+          "exists": true,
+          "bytes": 205703,
+          "sha256": "fcfb1a6725b6ae48fc583d582e3d2afd1d6838fd1a5f12cf6341d99a643a9f86"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T37b_corrected_224_coverage.csv",
+          "exists": true,
+          "bytes": 601,
+          "sha256": "8a4720a3d9bf92f57124c58e7eec4c35d42c19b7ef3d253fe090f1a2d9e16332"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step4/R-T37_energy_semantics_migrated.csv",
+          "exists": true,
+          "bytes": 216961,
+          "sha256": "02d1c7a5bf471b1ea0392cf1064fb6bd98de3ce3fd5258e68078c50963d8a082"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "B3_declared_infra_certification": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B3_SERVED_KEY_CERTIFICATION.csv",
+          "exists": true,
+          "bytes": 71318,
+          "sha256": "1a2beac69a44cd8b88ba06861da2d3a3166a464f2a87d26c0e9a728835405f48"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B3_CERTIFICATION_SUMMARY.json",
+          "exists": true,
+          "bytes": 625,
+          "sha256": "17a644c4e8710aede9386e91d6586a8e43eb3a73696bc201962b10cb4c3608c9"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B4_CERTIFICATE_DECISION.json",
+          "exists": true,
+          "bytes": 1484,
+          "sha256": "a970adb06c0388bf82e87dd778d765165db47b1705af9d575c35dcb16378e0a0"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "Step8_served_certification_historical": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_SERVED_KEY_CERTIFICATION.csv",
+          "exists": true,
+          "bytes": 49015,
+          "sha256": "1e4c4d806911e861f65a1d6eea051ec161cf6404644cdfd07600cfdf939b1cf0"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_CERTIFY_SUMMARY.json",
+          "exists": true,
+          "bytes": 96,
+          "sha256": "35f3be423117bdd1581ffc6de0cdcec67948a4d910225fab09098451c3ec1a21"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "C4_matched_terrain": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MA30_VS_MA90_MATCHED.csv",
+          "exists": true,
+          "bytes": 8425,
+          "sha256": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_STORED_MA30_MA90_MATCHED.csv",
+          "exists": true,
+          "bytes": 4075,
+          "sha256": "af738eeed927df3978bfb9c59f065299ed487b92467b4b027962122228b86f27"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MATCHED_BOUNDS_SUMMARY.json",
+          "exists": true,
+          "bytes": 2006,
+          "sha256": "f5077f1141a096605fb2e1ddeab0619b8fbc39ad1bdf43350f0b8e774c852913"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "D1_conservative_init": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_CONSERVATIVE_SOLVES.csv",
+          "exists": true,
+          "bytes": 105884,
+          "sha256": "33c3e864ae62ae6186b41b03907c760873e64cdbfd3a1e7440168d80f324d0d3"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_LEGACY_VS_CONSERVATIVE.csv",
+          "exists": true,
+          "bytes": 3376,
+          "sha256": "823444261f5eb4ee1a65b8c177e37d4f46ef101bcdd084056aa35d99ca3269b7"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_LEGACY_REFERENCE.csv",
+          "exists": true,
+          "bytes": 2573,
+          "sha256": "09d268644241be7a0d6f99b5299361806be35a176505a1699088939b78f406bc"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_SUMMARY.json",
+          "exists": true,
+          "bytes": 697,
+          "sha256": "d8dc08780750a123ba547aa4b72d2cfa21fc1cfd0d51206b5df603e63e01be6a"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_PREDECLARED_KEYS.json",
+          "exists": true,
+          "bytes": 5101,
+          "sha256": "b055615e26cfe11c04167c20a406441b9f326d548c1f2b0255337555aec4ff18"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "D2_equal_dispatchable": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_EQUAL_DISPATCHABLE_SOLVES.csv",
+          "exists": true,
+          "bytes": 21771,
+          "sha256": "a446e5d5065071598f577f6aca9514928fa3e9c746d857285ad636b46c4fa7ab"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_EQUAL_DISPATCHABLE_DESIGN.json",
+          "exists": true,
+          "bytes": 1492,
+          "sha256": "445db50e7646af843a8f3b885f5d3641490417f94d452b03b6ff6f47386d6b55"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_SUMMARY.json",
+          "exists": true,
+          "bytes": 623,
+          "sha256": "51ab143bc675ccbc640d3e48751116a8e5ba60dde8182f2aa76a42ab21ac2568"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "D3_cost_claim_scope": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_COST_CLAIM_SCOPE.json",
+          "exists": true,
+          "bytes": 1941,
+          "sha256": "8a87493bbee4f6ca57541f53827d8d712c9e4efe9000a2c3f063bb2fe5ed58e5"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_PAIRED_DELTAS.csv",
+          "exists": true,
+          "bytes": 930,
+          "sha256": "ac14186c7d1d128bcfdc7189b7602466ec613d1145de16f19934107c728a2cf5"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_SUMMARY.json",
+          "exists": true,
+          "bytes": 472,
+          "sha256": "d65ba16e6c7c57b669e10bbbfebb3a3ea4f6284f912af1ed804c72f96f6ea9ad"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_VOLVO50_PAIRED_REUSED_D1.csv",
+          "exists": true,
+          "bytes": 32107,
+          "sha256": "113940c905769f351a076d37c8de25fa325c2b1ca024108b358d922ecc3eaa83"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "D4_physical_audit": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_SOURCE_LEDGER.csv",
+          "exists": true,
+          "bytes": 3724,
+          "sha256": "34ca004637bf6b6e5bce497f7686758031e247ef54aa9281b413d91eb641b3c3"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_CONDITIONAL_LIMITATIONS.json",
+          "exists": true,
+          "bytes": 2269,
+          "sha256": "c96db55838c3d6628e0856e038557901dcc88cd1d08c4bf41ffa60bb23aea4be"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_PROVENANCE_AUDIT.md",
+          "exists": true,
+          "bytes": 1675,
+          "sha256": "ac15afbcf2c89c962e16f86826376a7414706e595d20695c1a63de73b9d6e4c3"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_SUMMARY.json",
+          "exists": true,
+          "bytes": 125,
+          "sha256": "fe8ec66e66e01258b3d0fb9a39e90b8c33dc40d8e040c355df67afec4702a1b7"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "claim_ledger": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv",
+          "exists": true,
+          "bytes": 15492,
+          "sha256": "e1f928c0d6051969890c289486f8580246e66a990db8bb2f539cf98f4bf546b6"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "operating_margins_R_T44": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T44_operating_margins.csv",
+          "exists": true,
+          "bytes": 141774,
+          "sha256": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c"
+        }
+      ],
+      "missing_candidates": []
+    },
+    "volvo_matched_R_T02b_step8": {
+      "current_paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T02b_volvo_settat_vs_benguerir_matched_step8.csv",
+          "exists": true,
+          "bytes": 116108,
+          "sha256": "c8118baa4505f2c2080669b2711f464a2e45d3248903acc430eb705a2c23023f"
+        },
+        {
+          "path": "results/final_evidence/tables/results/R-T02b_volvo_settat_vs_benguerir_paired_deltas_step8.csv",
+          "exists": true,
+          "bytes": 2899,
+          "sha256": "da0fd2f571f85f075a9f7ef91b1b645e4bc1aaca1f4587825b381d499ab2fcec"
+        }
+      ],
+      "missing_candidates": []
+    }
+  }
+}

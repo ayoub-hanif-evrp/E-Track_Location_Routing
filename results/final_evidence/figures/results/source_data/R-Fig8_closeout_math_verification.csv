@@ -1,0 +1,3 @@
+component,n_cases,n_agree,n_mismatch,n_limit,t12_unsafe_differs
+B2_oracle,36,36,0.0,0,True
+B3_certification,97,97,,39,

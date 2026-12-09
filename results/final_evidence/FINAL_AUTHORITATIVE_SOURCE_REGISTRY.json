@@ -1,6 +1,6 @@
 {
-  "registry_version": "2026-12-06+step10",
-  "supersedes": "2026-11-29+mandatory-2026-12-02 (results/final_evidence/experiments/referee_2026_11_29/AUTHORITATIVE_SOURCE_REGISTRY.json)",
+  "registry_version": "2026-12-09+phase_e",
+  "supersedes": "2026-12-09+phase_e",
   "hash_basis": "SHA-256 of the committed blob at HEAD at build time (tree hash for directories)",
   "status_vocabulary": [
     "active",
@@ -11,7 +11,7 @@
     "unresolved",
     "diagnostic"
   ],
-  "release_status": "conditional: local verification only; no remote CI run; no Linux checkout (see step10 validation record)",
+  "release_status": "conditional: Phase E closeout tables/figures in progress; remote CI and Phase F freeze still required",
   "entries": [
     {
       "id": "primary_panel_224",
@@ -37,13 +37,13 @@
       "replaces": "matched_corrected_224 (authoritative_pending, 2026-11-29 registry)",
       "replaced_by": null,
       "claim_scope": "14 constructed equally weighted OD scenarios x 2 vehicles x 2 SOC scenarios x I0-I3 infrastructure ladder; not representative freight flows; hypothetical sites",
-      "reason": "Recount reproduces 224/136/166/97/58/39 (V01); served flags, traces and nesting verified (V02-V07, V12); Step-8 certification 97/97; energy semantics migration in step4 overlay. Release status conditional: no remote CI and no Linux checkout run (see S10-05).",
+      "reason": "Recount reproduces 224/136/166/97/58/39 (V01); served flags, traces and nesting verified (V02-V07, V12); Step-8 certification 97/97; energy semantics migration in step4 overlay. Release status conditional: no remote CI and no Linux checkout run (see S10-05). | Frozen historical stored baseline (legacy_round init). Volvo 50% conservative_floor_q (E_init=236) is Phase D1 sensitivity \u2014 not mixed into this denominator.",
       "prior_status": "authoritative_pending -> resolved to active (scientific gates) with release_conditional"
     },
     {
       "id": "served_certification_step8",
-      "role": "primary",
-      "status": "active",
+      "role": "historical_station_auth",
+      "status": "historical",
       "paths": [
         {
           "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step8/STEP8_SERVED_KEY_CERTIFICATION.csv",
@@ -66,10 +66,10 @@
         "EXP-S8-02"
       ],
       "replaces": null,
-      "replaced_by": null,
+      "replaced_by": "served_certification_b3_declared_infra",
       "claim_scope": "97 distinct served physical keys",
-      "reason": "97/97 cert_pass; 0 nesting regressions",
-      "prior_status": null
+      "reason": "Superseded for station-authorization witness authority by B3 declared-infra certification. Retained as historical Step8 artifact; circular trace-derived station auth not current.",
+      "prior_status": "active -> historical -> historical/superseded_station_auth"
     },
     {
       "id": "infeasible_recert_step8",
@@ -1225,6 +1225,283 @@
       "replaced_by": null,
       "claim_scope": "none",
       "reason": "Stale; deliberately untouched; not authoritative for numerical claims",
+      "prior_status": null
+    },
+    {
+      "id": "served_certification_b3_declared_infra",
+      "role": "primary",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B3_SERVED_KEY_CERTIFICATION.csv",
+          "bytes": 71318,
+          "sha256_or_tree": "1a2beac69a44cd8b88ba06861da2d3a3166a464f2a87d26c0e9a728835405f48"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B3_CERTIFICATION_SUMMARY.json",
+          "bytes": 625,
+          "sha256_or_tree": "17a644c4e8710aede9386e91d6586a8e43eb3a73696bc201962b10cb4c3608c9"
+        }
+      ],
+      "protocol": "closeout Phase B3; declared infrastructure authorization; continuous+discrete replay",
+      "source_attempt_ids": [
+        "CLOSEOUT-B3"
+      ],
+      "replaces": "served_certification_step8",
+      "replaced_by": null,
+      "claim_scope": "Current witness authority for served-key station authorization (declared infra)",
+      "reason": "B3 verifier uses declared infrastructure set, not stations parsed from the witness trace.",
+      "prior_status": null
+    },
+    {
+      "id": "closeout_phase_b",
+      "role": "closeout",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/B1_DOMINANCE_SCOPE.md",
+          "bytes": 926,
+          "sha256_or_tree": "febf9f2327ada5679b725f31630c59de3b3401781265d06ec698d8eb39103391"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/oracle/B2_BENCHMARK_SUMMARY.json",
+          "bytes": 122,
+          "sha256_or_tree": "0397fa3ce9ffaf3b3c709a384dcf3f6c564f0cd8f4f607118f05c0c1b15c747d"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B4_CERTIFICATE_DECISION.json",
+          "bytes": 1484,
+          "sha256_or_tree": "a970adb06c0388bf82e87dd778d765165db47b1705af9d575c35dcb16378e0a0"
+        }
+      ],
+      "protocol": "referee closeout 2026-12-07 Phase B",
+      "source_attempt_ids": [
+        "CLOSEOUT-B"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "Dominance scope, nonlinear oracle, certificate semantics",
+      "reason": "Phase B closeout artifacts",
+      "prior_status": null
+    },
+    {
+      "id": "closeout_phase_c_matched_terrain",
+      "role": "closeout",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MA30_VS_MA90_MATCHED.csv",
+          "bytes": 8425,
+          "sha256_or_tree": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_STORED_MA30_MA90_MATCHED.csv",
+          "bytes": 4075,
+          "sha256_or_tree": "af738eeed927df3978bfb9c59f065299ed487b92467b4b027962122228b86f27"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MATCHED_BOUNDS_SUMMARY.json",
+          "bytes": 2006,
+          "sha256_or_tree": "f5077f1141a096605fb2e1ddeab0619b8fbc39ad1bdf43350f0b8e774c852913"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c1/C1_GRADE_SUMMARY.json",
+          "bytes": 20928,
+          "sha256_or_tree": "5305377e011245a09b4ff65d545b7cb3e28f07d65a88ab737dde0e9c9fb3bc92"
+        }
+      ],
+      "protocol": "closeout Phase C matched terrain / first-failure",
+      "source_attempt_ids": [
+        "CLOSEOUT-C"
+      ],
+      "replaces": "matched_terrain_reopt_step6",
+      "replaced_by": null,
+      "claim_scope": "C08 matched MA30/MA90 and Agadir first-failure mechanism",
+      "reason": "Corrected matched denominators; C1 segment diagnosis for R6",
+      "prior_status": null
+    },
+    {
+      "id": "closeout_phase_d_init_cost_audit",
+      "role": "closeout",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d1/D1_SUMMARY.json",
+          "bytes": 697,
+          "sha256_or_tree": "d8dc08780750a123ba547aa4b72d2cfa21fc1cfd0d51206b5df603e63e01be6a"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d2/D2_SUMMARY.json",
+          "bytes": 623,
+          "sha256_or_tree": "51ab143bc675ccbc640d3e48751116a8e5ba60dde8182f2aa76a42ab21ac2568"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d3/D3_COST_CLAIM_SCOPE.json",
+          "bytes": 1941,
+          "sha256_or_tree": "8a87493bbee4f6ca57541f53827d8d712c9e4efe9000a2c3f063bb2fe5ed58e5"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_d/d4/D4_PROVENANCE_AUDIT.md",
+          "bytes": 1675,
+          "sha256_or_tree": "ac15afbcf2c89c962e16f86826376a7414706e595d20695c1a63de73b9d6e4c3"
+        }
+      ],
+      "protocol": "closeout Phase D; conservative_floor_q optional; legacy_round production default",
+      "source_attempt_ids": [
+        "CLOSEOUT-D"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "Init policy, equal-dispatchable control, cost withdrawal, provenance limitations",
+      "reason": "D1\u2013D4 closeout artifacts; do not mix floor-236 with legacy-238 panel claims",
+      "prior_status": null
+    },
+    {
+      "id": "closeout_phase_e_tables",
+      "role": "closeout",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/E1_TABLE_SUCCESSOR_MAP.json",
+          "bytes": 9938,
+          "sha256_or_tree": "5fc797d67d57eea140a32191893914d17ca6fe55c97b773f3bebcb37e116a323"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/E1_COVERAGE_RECOUNTS.json",
+          "bytes": 7002,
+          "sha256_or_tree": "f0aa5e48e45728c3d099d391598866f2f8f87c3c0131dec2c660cd457a367ba1"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/E1_SEMANTIC_RECONCILIATION.md",
+          "bytes": 2541,
+          "sha256_or_tree": "bf9cf4eac6724970f0d4809b563304e7b5282bc2a6fe83f0e4cd7e2fd6e6f121"
+        }
+      ],
+      "protocol": "closeout Phase E1 table reconciliation",
+      "source_attempt_ids": [
+        "CLOSEOUT-E1"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "Successor map, dynamic coverage recount, B\u2013D semantic reconciliation",
+      "reason": "Phase E1 outputs",
+      "prior_status": null
+    },
+    {
+      "id": "volvo_matched_conservative_floor_pointer",
+      "role": "comparison",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T02b_volvo_conservative_floor_pointer.csv",
+          "bytes": 791,
+          "sha256_or_tree": "a553f878f0da04d501d411fad65d8a4e41df37acf2c2b180ceb4de684263fbf4"
+        }
+      ],
+      "protocol": "pointer to D1/D3 under conservative_floor_q; production default remains legacy_round",
+      "source_attempt_ids": [
+        "CLOSEOUT-E1",
+        "CLOSEOUT-D1",
+        "CLOSEOUT-D3"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "Volvo 50% under floor-236; not a replacement for Step8 legacy-238 R-T02b",
+      "reason": "Thin successor pointer; material paired evidence lives in Phase D",
+      "prior_status": null
+    },
+    {
+      "id": "operating_margins_step9_reuse_e1",
+      "role": "primary",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T44_operating_margins.csv",
+          "bytes": 141774,
+          "sha256_or_tree": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e1/R-T44_margins_reuse_note.csv",
+          "bytes": 307,
+          "sha256_or_tree": "5a7df62d9d69bee1df0448a796792524c0eaf2c32f856e6b40318e274d7aaeca"
+        }
+      ],
+      "protocol": "Step9 R-T44 margins reused in Phase E with explicit note",
+      "source_attempt_ids": [
+        "EXP-S9",
+        "CLOSEOUT-E1"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "Operating margins for frozen R-T37 panel (legacy_round)",
+      "reason": "No material margin recomputation required; reuse with init-policy note",
+      "prior_status": null
+    },
+    {
+      "id": "closeout_phase_e_figures",
+      "role": "closeout",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/E2_FIGURE_GROUP_STATUS.csv",
+          "bytes": 5523,
+          "sha256_or_tree": "fd833d8b3bcef89f035d12420eddf220f8a03ad0c8ad285c6e4e66737d8cddf2"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/E2_DATA_DICTIONARY.md",
+          "bytes": 3939,
+          "sha256_or_tree": "963fd51f080e43785192008b3d3c7bdcaa025bfdde20ce12c497d17b7b4461d8"
+        },
+        {
+          "path": "results/final_evidence/figures/results/R-Figure6_agadir_terrain_mechanism_closeout.png",
+          "bytes": 385042,
+          "sha256_or_tree": "28f63f6b0b21d7931ec471a0e93fad87e89e7f5c2f9a4b22da3d5039310b66b9"
+        },
+        {
+          "path": "results/final_evidence/figures/results/R-Figure7_matched_terrain_robustness_closeout.png",
+          "bytes": 108114,
+          "sha256_or_tree": "8ed74f1b59d4e59b3965f46b975c16d90ee942aa871138c26773a751de074fc8"
+        },
+        {
+          "path": "results/final_evidence/figures/results/R-Figure8_mathematical_verification_closeout.png",
+          "bytes": 142809,
+          "sha256_or_tree": "59f28efc2761ffbf8fefcfa7a0fd2af989c9dcf565301c73f0c6f64a6b61c933"
+        }
+      ],
+      "protocol": "closeout Phase E2 principal figures",
+      "source_attempt_ids": [
+        "CLOSEOUT-E2"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "D1-D5 R1-R9 with NEW R6/R7/R8 closeout meanings",
+      "reason": "Closeout figure remap; old Step9 R6/R7/R8 not substitutes",
+      "prior_status": null
+    },
+    {
+      "id": "closeout_phase_e_visual",
+      "role": "closeout",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_VISUAL_INSPECTION_LOG.csv",
+          "bytes": 6998,
+          "sha256_or_tree": "a1ed83f15fcd1e2371a667d7888b6b9f24d3072d1f5baad3d3d5abd9400bbe7e"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_INSPECTION_REPORT.json",
+          "bytes": 735,
+          "sha256_or_tree": "8bcfafa5b623e6d010a6ef750b9261275121a6440da505323e6969112b425e6f"
+        }
+      ],
+      "protocol": "closeout Phase E3 visual inspection (not stepwise inspect)",
+      "source_attempt_ids": [
+        "CLOSEOUT-E3"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "Rendered figure visual review + hashes",
+      "reason": "Agent Read observations recorded for R6/R7/R8/D3/R3/R4",
       "prior_status": null
     }
   ]

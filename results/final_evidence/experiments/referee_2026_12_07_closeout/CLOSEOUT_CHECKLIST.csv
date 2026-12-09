@@ -13,14 +13,13 @@ C2,C,prompt C2,Targeted independent elevation and road-context investigation,tru
 C3,C,prompt C3,Physically justified speed and motor-power investigation,true,Predeclared adaptive climbing diagnostic,PASSED,phase_c/c3/C3_ADAPTIVE_CLIMB_PROTOCOL.md; C3_ADAPTIVE_CLIMB_RESULTS.csv; C3_ADAPTIVE_CLIMB_SUMMARY.json,14784a0,diagnostic_non_production
 C4,C,prompt C4,Correct both terrain robustness comparisons using common keys,true,MA30/MA90 and stored/MA30/MA90 matched tables,PASSED,phase_c/c4/C4_MA30_VS_MA90_MATCHED.csv; C4_STORED_MA30_MA90_MATCHED.csv; C4_MATCHED_BOUNDS_SUMMARY.json; FINAL_CLAIM C08,14784a0,
 C5,C,prompt C5,Complete only material exposure expansion and maintain a bounded budget,true,Budgeted expansion or key-level exclusion reasons,PASSED,phase_c/c5/C5_EXPOSURE_SCREEN.csv; C5_EXPANSION_REOPT.csv; C5_SUMMARY.json; PHASE_C_IMPACT_LEDGER.csv,14784a0,
-
 D1,D,prompt D1,Conservative initial-energy rounding: affected Volvo 50% cases,true,legacy vs conservative_floor_q compared,PASSED,phase_d/d1/D1_CONSERVATIVE_SOLVES.csv; D1_LEGACY_VS_CONSERVATIVE.csv; D1_SUMMARY.json; test_closeout_d1_init_energy_policy.py,d52d5cd2ab097e050e0c8eebf97fe4a0fed1e52a,
 D2,D,prompt D2,Equal-dispatchable-energy battery control,true,Equal effective dispatchable energy pair documented,PASSED,phase_d/d2/D2_EQUAL_DISPATCHABLE_DESIGN.json; D2_EQUAL_DISPATCHABLE_SOLVES.csv; D2_SUMMARY.json,d52d5cd2ab097e050e0c8eebf97fe4a0fed1e52a,
 D3,D,prompt D3,Cost objective and infrastructure preference evidence,true,Cost claims proportional to certificates,PASSED,phase_d/d3/D3_COST_CLAIM_SCOPE.json; D3_PAIRED_DELTAS.csv; FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv C05/C19/C26,d52d5cd2ab097e050e0c8eebf97fe4a0fed1e52a,
 D4,D,prompt D4,Physical/geographical credibility and prior open conditional items,true,Provenance audit and conditional limitations,PASSED,phase_d/d4/D4_SOURCE_LEDGER.csv; D4_CONDITIONAL_LIMITATIONS.json; D4_PROVENANCE_AUDIT.md,d52d5cd2ab097e050e0c8eebf97fe4a0fed1e52a,
-E1,E,prompt E1,Authoritative tables and semantic reconciliation,true,Canonical registry and recomputed counts,NOT_STARTED,,,
-E2,E,prompt E2,Required principal figures and tables,true,All required figure groups present and traceable,NOT_STARTED,,,
-E3,E,prompt E3,Figure regeneration visual quality and independent validation,true,Actual visual inspection recorded,NOT_STARTED,,,
+E1,E,prompt E1,Authoritative tables and semantic reconciliation,true,Canonical registry and recomputed counts,PASSED,phase_e/e1/E1_TABLE_SUCCESSOR_MAP.json; E1_COVERAGE_RECOUNTS.json; E1_SEMANTIC_RECONCILIATION.md; FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json; FINAL_RESEARCH_EVIDENCE_INDEX.md,,
+E2,E,prompt E2,Required principal figures and tables,true,All required figure groups present and traceable,PASSED,phase_e/e2/E2_FIGURE_GROUP_STATUS.csv; E2_DATA_DICTIONARY.md; E2_SOURCE_HASHES.json; figures/results/R-Figure6_agadir_terrain_mechanism_closeout.png; R-Figure7_matched_terrain_robustness_closeout.png; R-Figure8_mathematical_verification_closeout.png,,
+E3,E,prompt E3,Figure regeneration visual quality and independent validation,true,Actual visual inspection recorded,PASSED,phase_e/e3/E3_VISUAL_INSPECTION_LOG.csv; E3_INSPECTION_REPORT.json; E3_AGENT_VISUAL_OBSERVATIONS.json,,
 F1,F,prompt F1,Final comprehensive validation,true,Full suites validators negatives smoke pass,NOT_STARTED,,,
 F2,F,prompt F2,Release integrity and environment,true,Manifest and clean Linux checkout,NOT_STARTED,,,
 F3,F,prompt F3,Exact public commit GitHub Actions,true,Both workflows green on exact final SHA,NOT_STARTED,,,

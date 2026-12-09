@@ -60,7 +60,7 @@
       "status": "reused_existing",
       "pdf": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.pdf",
       "png": "results/final_evidence/figures/dataset/D-Figure5_elevation_profiles.png",
-      "sha256_png": "455601f2a0426086f47f88ec612527ce6ec0abecb570c7ebf1cbb2aa51d85a5c",
+      "sha256_png": "84343c59dcd9650627180c457e4b1b9c7e33dffb0fd8eb551b21a1bc96591f25",
       "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
     },
     "D5": {
@@ -68,7 +68,7 @@
       "status": "reused_existing",
       "pdf": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.pdf",
       "png": "results/final_evidence/figures/dataset/D-Figure6_dataset_descriptive_stats.png",
-      "sha256_png": "ce6221c289a67d000827f292686e77cf5f08ff1eb825e4d491e5bca0ae1e3288",
+      "sha256_png": "13a26f036939d3ab35f434b9a7e1c1d2c933ae8f9b412b0b152e9d8a2b5e5beb",
       "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
     },
     "R3": {
@@ -76,7 +76,7 @@
       "status": "reused_existing",
       "pdf": "results/final_evidence/figures/results/R-Figure5_casa_marrakech_operational_profile.pdf",
       "png": "results/final_evidence/figures/results/R-Figure5_casa_marrakech_operational_profile.png",
-      "sha256_png": "6fc89417dc55f971508f170e6790706f29a57702558f819ed8d1a31991bf38f3",
+      "sha256_png": "32de35c9554765fff9faa6c2001f47b263a59516a41d1977a81e7405f4814518",
       "note": "Reused if still consistent with pinned R-T37 / Step7\u20138 sources; marked for inspection"
     },
     "R4": {

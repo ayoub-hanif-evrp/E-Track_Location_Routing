@@ -1,0 +1,299 @@
+{
+  "schema": "closeout-e1-coverage-recounts-v1",
+  "panel_path": "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv",
+  "panel_sha256": "fcfb1a6725b6ae48fc583d582e3d2afd1d6838fd1a5f12cf6341d99a643a9f86",
+  "generated_at_utc": "2026-12-09T14:40:57Z",
+  "method": "dynamic_row_recount; outcome counts are computed, not hard-coded expectations",
+  "n_rows": 224,
+  "n_distinct_physical_keys": 136,
+  "n_served_rows": 166,
+  "n_distinct_served_keys": 97,
+  "n_restricted_infeasible_rows": 58,
+  "n_distinct_infeasible_keys": 39,
+  "n_distinct_ods": 14,
+  "status_counts": {
+    "OPTIMAL": 166,
+    "INFEASIBLE": 58
+  },
+  "certification_status_counts": {
+    "verified_feasible": 166,
+    "restricted_discrete_infeasible": 58
+  },
+  "energy_status_counts": {
+    "SKIPPED": 224
+  },
+  "nesting_regressions": [],
+  "n_nesting_regressions": 0,
+  "per_od": {
+    "agadir_casa": {
+      "n_rows": 16,
+      "n_served_rows": 2,
+      "n_keys": 8,
+      "n_served_keys": 1,
+      "by_infra_served_rows": {
+        "I0": 0,
+        "I1": 0,
+        "I2": 0,
+        "I3": 2
+      }
+    },
+    "agadir_marrakech": {
+      "n_rows": 16,
+      "n_served_rows": 16,
+      "n_keys": 8,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 4,
+        "I1": 4,
+        "I2": 4,
+        "I3": 4
+      }
+    },
+    "casa_agadir": {
+      "n_rows": 16,
+      "n_served_rows": 9,
+      "n_keys": 16,
+      "n_served_keys": 9,
+      "by_infra_served_rows": {
+        "I0": 0,
+        "I1": 3,
+        "I2": 3,
+        "I3": 3
+      }
+    },
+    "casa_marrakech": {
+      "n_rows": 16,
+      "n_served_rows": 11,
+      "n_keys": 16,
+      "n_served_keys": 11,
+      "by_infra_served_rows": {
+        "I0": 2,
+        "I1": 3,
+        "I2": 3,
+        "I3": 3
+      }
+    },
+    "casa_rabat": {
+      "n_rows": 16,
+      "n_served_rows": 16,
+      "n_keys": 8,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 4,
+        "I1": 4,
+        "I2": 4,
+        "I3": 4
+      }
+    },
+    "casa_tangier": {
+      "n_rows": 16,
+      "n_served_rows": 4,
+      "n_keys": 8,
+      "n_served_keys": 2,
+      "by_infra_served_rows": {
+        "I0": 0,
+        "I1": 0,
+        "I2": 2,
+        "I3": 2
+      }
+    },
+    "fes_rabat": {
+      "n_rows": 16,
+      "n_served_rows": 16,
+      "n_keys": 8,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 4,
+        "I1": 4,
+        "I2": 4,
+        "I3": 4
+      }
+    },
+    "marrakech_agadir": {
+      "n_rows": 16,
+      "n_served_rows": 8,
+      "n_keys": 16,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 2,
+        "I1": 2,
+        "I2": 2,
+        "I3": 2
+      }
+    },
+    "marrakech_casa": {
+      "n_rows": 16,
+      "n_served_rows": 16,
+      "n_keys": 8,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 4,
+        "I1": 4,
+        "I2": 4,
+        "I3": 4
+      }
+    },
+    "rabat_casa": {
+      "n_rows": 16,
+      "n_served_rows": 16,
+      "n_keys": 8,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 4,
+        "I1": 4,
+        "I2": 4,
+        "I3": 4
+      }
+    },
+    "rabat_fes": {
+      "n_rows": 16,
+      "n_served_rows": 16,
+      "n_keys": 8,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 4,
+        "I1": 4,
+        "I2": 4,
+        "I3": 4
+      }
+    },
+    "rabat_tangier": {
+      "n_rows": 16,
+      "n_served_rows": 12,
+      "n_keys": 8,
+      "n_served_keys": 6,
+      "by_infra_served_rows": {
+        "I0": 2,
+        "I1": 2,
+        "I2": 4,
+        "I3": 4
+      }
+    },
+    "tangier_casa": {
+      "n_rows": 16,
+      "n_served_rows": 8,
+      "n_keys": 8,
+      "n_served_keys": 4,
+      "by_infra_served_rows": {
+        "I0": 2,
+        "I1": 2,
+        "I2": 2,
+        "I3": 2
+      }
+    },
+    "tangier_rabat": {
+      "n_rows": 16,
+      "n_served_rows": 16,
+      "n_keys": 8,
+      "n_served_keys": 8,
+      "by_infra_served_rows": {
+        "I0": 4,
+        "I1": 4,
+        "I2": 4,
+        "I3": 4
+      }
+    }
+  },
+  "coverage_served_of_od_denominator": {
+    "eactros_600|common_soc_80|I0": {
+      "n_served_ods": 11,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "eactros_600|common_soc_80|I1": {
+      "n_served_ods": 12,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "eactros_600|common_soc_80|I2": {
+      "n_served_ods": 13,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "eactros_600|common_soc_80|I3": {
+      "n_served_ods": 14,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "eactros_600|stressed_mixed|I0": {
+      "n_served_ods": 9,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "eactros_600|stressed_mixed|I1": {
+      "n_served_ods": 11,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "eactros_600|stressed_mixed|I2": {
+      "n_served_ods": 12,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "eactros_600|stressed_mixed|I3": {
+      "n_served_ods": 13,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|common_soc_80|I0": {
+      "n_served_ods": 9,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|common_soc_80|I1": {
+      "n_served_ods": 10,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|common_soc_80|I2": {
+      "n_served_ods": 11,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|common_soc_80|I3": {
+      "n_served_ods": 11,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|stressed_mixed|I0": {
+      "n_served_ods": 7,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|stressed_mixed|I1": {
+      "n_served_ods": 7,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|stressed_mixed|I2": {
+      "n_served_ods": 8,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    },
+    "volvo_475|stressed_mixed|I3": {
+      "n_served_ods": 8,
+      "n_od_denominator": 14,
+      "n_rows": 14
+    }
+  },
+  "reserve_margin": {
+    "source": "results/final_evidence/tables/results/R-T44_operating_margins.csv",
+    "bins": {
+      ">=5pp": 140,
+      "nan": 58,
+      "2-<5pp": 15,
+      "<2pp": 11
+    },
+    "notes": [
+      "pp = 100 \u00d7 (min_soc \u2212 soc_min); kWh = margin_fraction \u00d7 usable capacity; physical vs discrete distinguished in R-T44."
+    ],
+    "served_reserve_margin_pp": {
+      "n": 166,
+      "min": 1.31299305059438,
+      "median": 19.985769089971942,
+      "max": 49.31142844545388
+    }
+  },
+  "inventory_integrity_note": "Experimental inventory integrity (expected design cell count) is checked separately from these dynamic outcome recounts; do not treat computed served/infeasible counts as hard-coded acceptance constants.",
+  "init_policy_note": "R-T37 frozen panel uses historical production init (legacy_round). Volvo 50% conservative_floor_q (E_init=236) lives in Phase D1 and must not be mixed into this stored baseline denominator."
+}

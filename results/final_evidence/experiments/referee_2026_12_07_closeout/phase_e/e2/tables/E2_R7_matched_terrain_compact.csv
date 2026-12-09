@@ -1,0 +1,3 @@
+product,denominator_physical_keys,both_served,ma90_only,ma30_only,neither,semantics
+ma30_vs_ma90,20,3,2.0,0.0,15.0,reoptimization_robustness_any_feasible_itinerary_per_profile
+stored_ma30_ma90,20,3,,,,three_profile_intersection_lower_bound
