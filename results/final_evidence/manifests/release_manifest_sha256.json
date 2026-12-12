@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "b62256a83567af3d59f01ff2ec24f9b0a95be5d3",
+  "generated_from_commit": "e240056bec06ec215899134f0f67c3672984c2ac",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -8675,8 +8675,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/R_RESIDUAL_RESULTS.md",
-      "bytes": 1439,
-      "sha256": "dddf08be9a0d9e3c55f5a76a0d09819f9bbffb23b8ab9b97badfa6e766f5402a"
+      "bytes": 1515,
+      "sha256": "203a6682e299dd8afb5db65aa568ef09634652309d6f89be86fca341c9050178"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/b3_recert_stdout.txt",
