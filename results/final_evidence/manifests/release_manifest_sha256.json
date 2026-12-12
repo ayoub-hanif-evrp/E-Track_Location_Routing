@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "e240056bec06ec215899134f0f67c3672984c2ac",
+  "generated_from_commit": "c6d12647df1b8559d5d5d419afaf7f9a8944ec19",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -4145,8 +4145,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md",
-      "bytes": 7113,
-      "sha256": "34ffe05203c0ad22682a5c2e76457c14e43d79b6bed525f5dd52b507248d6b61"
+      "bytes": 7122,
+      "sha256": "db49222f0f98af719600ff908fc36e429e09513be366d45241eeede9e0b097f7"
     },
     {
       "path": "results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md",
@@ -8655,13 +8655,13 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/F5_STOPPING_CRITERIA.md",
-      "bytes": 2080,
-      "sha256": "ab4788e9513bf13827b5dfd0a4d1f5243faa0aa852463d2c393d5e01a957faea"
+      "bytes": 2050,
+      "sha256": "2132cdf5e54f6a8790f40db544d6e2d706fb1acc8ceec8e2cfc8e000459339c9"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/RESEARCHER_HANDOVER.md",
-      "bytes": 5436,
-      "sha256": "b956b0bbf9f17207ca65c8d7ff649416c1bda6a8444049fecfa9b4dfd90c3252"
+      "bytes": 5540,
+      "sha256": "6303260b361578b7148b0a22b0147c672064adcfcc181db07e3474112d759c47"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f5/paper_diff_vs_a198f0e.txt",
@@ -8675,8 +8675,8 @@
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/R_RESIDUAL_RESULTS.md",
-      "bytes": 1515,
-      "sha256": "203a6682e299dd8afb5db65aa568ef09634652309d6f89be86fca341c9050178"
+      "bytes": 1448,
+      "sha256": "36306622af79b331f35489b65cb2c2df7b3283d840a5e46e0e1a756f78201f8a"
     },
     {
       "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/b3_recert_stdout.txt",
