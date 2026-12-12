@@ -1,0 +1,27 @@
+{
+  "pin_present": true,
+  "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
+  "artifact_id": "multiroute-graph-v2",
+  "members_checked": [
+    {
+      "name": "build_manifest.json",
+      "expected": "92a1d72d7ade76763857217fca64d775d5f9f3fc94589e6d986325520211c797",
+      "actual": "92a1d72d7ade76763857217fca64d775d5f9f3fc94589e6d986325520211c797",
+      "match": true
+    },
+    {
+      "name": "road_edges.csv",
+      "expected": "ef59dab966bc1f4751bddb8d972c2ec795d6425123d89a4144ab97f3218b17f9",
+      "actual": "ef59dab966bc1f4751bddb8d972c2ec795d6425123d89a4144ab97f3218b17f9",
+      "match": true
+    },
+    {
+      "name": "road_nodes.csv",
+      "expected": "daa1b99a3564f4402d7f720ff23eca1bd165197d4ab0b0ec17596a5ab8498ec6",
+      "actual": "daa1b99a3564f4402d7f720ff23eca1bd165197d4ab0b0ec17596a5ab8498ec6",
+      "match": true
+    }
+  ],
+  "all_members_match_or_absent_local": true,
+  "note": "Local member match strengthens graph identity; pin archive_sha256 is the authoritative CI restore contract even if local members are unrestored."
+}

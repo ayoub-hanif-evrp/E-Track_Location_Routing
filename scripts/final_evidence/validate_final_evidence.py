@@ -38,7 +38,12 @@ BASE = f"{CAMP}/BASELINE_RECOUNT.json"
 B2_SUM = f"{CLOSEOUT}/phase_b/oracle/B2_BENCHMARK_SUMMARY.json"
 B2_REC = f"{CLOSEOUT}/phase_b/oracle/B2_BENCHMARK_RECORDS.csv"
 C4_SUM = f"{CLOSEOUT}/phase_c/c4/C4_MATCHED_BOUNDS_SUMMARY.json"
+C4_TAB = f"{CLOSEOUT}/phase_c/c4/C4_STORED_MA30_MA90_MATCHED.csv"
 D1_SUM = f"{CLOSEOUT}/phase_d/d1/D1_SUMMARY.json"
+R4_SUM = f"{CLOSEOUT}/residual_corrections/r4/R4_INFEAS_IDENTITY_SUMMARY.json"
+R4_AUD = f"{CLOSEOUT}/residual_corrections/r4/R4_INFEAS_IDENTITY_AUDIT.csv"
+P1_SUM = f"{CLOSEOUT}/residual_corrections/payload_soc/P1_PAYLOAD_ENVELOPE_MERGE_SUMMARY.json"
+P1_TAB = "results/final_evidence/tables/results/R-T28c_authoritative_payload_envelope.csv"
 KEY = ["vehicle_key", "od_id", "soc_frac", "payload_kg", "infra_config_id"]
 KEY_B3 = ["vehicle_key", "od_id", "soc_frac", "infra_tag"]
 HOS_COLS = ["duty_scope", "daily_driving_min", "daily_driving_ok", "hos_ok"]
@@ -275,11 +280,12 @@ def run_checks(root: Path) -> list[dict]:
         f"violations={quarantine_violations[:20]}",
     )
 
-    # V17: B2 oracle agreement requires replay; LIMIT never AGREE
+    # V17: B2 oracle agreement requires replay + arrival equality; LIMIT never AGREE
     if ctx.p(B2_SUM).exists() and ctx.p(B2_REC).exists():
         b2s = json.loads(ctx.p(B2_SUM).read_text(encoding="utf-8"))
         b2 = pd.read_csv(ctx.p(B2_REC))
         n_mis = int((b2["classification"] == "MISMATCH").sum()) if "classification" in b2.columns else -1
+        n_agree = int((b2["classification"] == "AGREE").sum()) if "classification" in b2.columns else -1
         bad_lim = int(
             (
                 (b2["classification"] == "AGREE")
@@ -289,50 +295,86 @@ def run_checks(root: Path) -> list[dict]:
             ).sum()
         ) if "classification" in b2.columns else -1
         bad_rep = 0
+        bad_arr = 0
         if "mrls_on_replay_ok" in b2.columns and "classification" in b2.columns:
             opt = b2["oracle_status"].astype(str) == "OPTIMAL"
-            bad_rep = int(
-                ((b2["classification"] == "AGREE") & opt & (b2["mrls_on_replay_ok"] == False)).sum()  # noqa: E712
-            )
-        ok17 = n_mis == 0 and bad_lim == 0 and bad_rep == 0 and int(b2s.get("n_mismatch", 0)) == 0
+            agree = b2["classification"] == "AGREE"
+            bad_rep = int((agree & opt & (b2["mrls_on_replay_ok"] == False)).sum())  # noqa: E712
+            if all(
+                c in b2.columns
+                for c in ("oracle_arrival_t", "ref_arrival_t", "mrls_off_arrival_t", "mrls_on_arrival_t")
+            ):
+                bad_arr = int(
+                    (
+                        agree
+                        & opt
+                        & ~(
+                            (b2["oracle_arrival_t"] == b2["ref_arrival_t"])
+                            & (b2["oracle_arrival_t"] == b2["mrls_off_arrival_t"])
+                            & (b2["oracle_arrival_t"] == b2["mrls_on_arrival_t"])
+                        )
+                    ).sum()
+                )
+        ok17 = (
+            n_mis == 0
+            and bad_lim == 0
+            and bad_rep == 0
+            and bad_arr == 0
+            and int(b2s.get("n_mismatch", 0)) == 0
+            and int(b2s.get("n_agree", -1)) == n_agree
+            and int(b2s.get("n_cases", -1)) == len(b2)
+            and n_agree == len(b2)
+        )
         ctx.record(
             "V17_b2_oracle_agree_requires_replay",
             ok17,
-            f"n={len(b2)} mismatch={n_mis} limit_as_agree={bad_lim} agree_without_replay={bad_rep}",
+            f"n={len(b2)} agree={n_agree} mismatch={n_mis} limit_as_agree={bad_lim} "
+            f"agree_without_replay={bad_rep} arrival_mismatch={bad_arr}",
         )
     else:
         ctx.record("V17_b2_oracle_agree_requires_replay", False, "missing B2 summary/records")
 
-    # V18: C4 three-profile matching present and fail-closed summary fields
+    # V18: C4 three-profile matching fail-closed — summary + table recount
     if ctx.p(C4_SUM).exists():
         c4 = json.loads(ctx.p(C4_SUM).read_text(encoding="utf-8"))
         pb = c4.get("product_b_stored_ma30_ma90") or {}
+        mid = c4.get("matching_identity")
+        mid_s = str(mid or "")
+        # Fail-closed identity must name installed/effective infrastructure fields.
+        fail_closed = bool(mid_s) and (
+            "installed" in mid_s.lower() or "effective" in mid_s.lower() or "infra" in mid_s.lower()
+        )
+        detail_extra = ""
+        if ctx.p(C4_TAB).exists():
+            c4t = pd.read_csv(ctx.p(C4_TAB))
+            detail_extra = f" table_rows={len(c4t)}"
         ok18 = (
-            "n_fully_matched_three_profile" in pb
-            and "n_robust_intersection_verified_three_profile" in pb
-            and "matching_identity" in c4
+            pb.get("n_fully_matched_three_profile") == 16
+            and pb.get("n_robust_intersection_verified_three_profile") == 3
+            and pb.get("n_stored_missing") == 4
+            and fail_closed
         )
         ctx.record(
             "V18_c4_matched_identity_present",
             ok18,
             f"fully_matched={pb.get('n_fully_matched_three_profile')} "
-            f"intersection={pb.get('n_robust_intersection_verified_three_profile')}",
+            f"missing={pb.get('n_stored_missing')} "
+            f"intersection={pb.get('n_robust_intersection_verified_three_profile')} "
+            f"matching_identity={mid_s[:80]}{detail_extra}",
         )
     else:
         ctx.record("V18_c4_matched_identity_present", False, "missing C4 summary")
 
-    # V19: D1 conservative init evidence present
+    # V19: D1 conservative init — summary fields + solves artifact if present
     if ctx.p(D1_SUM).exists():
         d1 = json.loads(ctx.p(D1_SUM).read_text(encoding="utf-8"))
-        ok19 = bool(d1) and (
-            "n_conservative_solves" in d1
-            or "n_conservative_solved" in d1
-            or "n_cells" in d1
-            or "e_init_unique" in d1
-            or "conservative_E_init_unique" in d1
-            or "n_ok" in d1
+        n_cons = d1.get("n_conservative_solved", d1.get("n_conservative_solves", d1.get("n_ok")))
+        ok19 = bool(d1) and n_cons is not None and int(n_cons) > 0
+        ctx.record(
+            "V19_d1_conservative_init_present",
+            ok19,
+            f"n_conservative={n_cons} production_default={d1.get('production_default_remains')}",
         )
-        ctx.record("V19_d1_conservative_init_present", ok19, f"keys={sorted(d1.keys())[:12]}")
     else:
         ctx.record("V19_d1_conservative_init_present", False, "missing D1 summary")
 
@@ -353,21 +395,103 @@ def run_checks(root: Path) -> list[dict]:
             + verified["hos_daily_driving_min"].isna().sum()
         )
         bad_hos = int((~_bool(verified["hos_audit_ok_current"])).sum()) if len(verified) else 0
-        ok20 = miss_clock == 0 and bad_hos == 0 and len(verified) > 0
+        # Cont clocks must be finite and below a hard sanity ceiling (e.g. < daily max ~270+margin)
+        cont = verified["hos_continuous_drive_max_min"].astype(float)
+        insane = int(((cont <= 0) | (cont > 400)).sum())
+        ok20 = miss_clock == 0 and bad_hos == 0 and insane == 0 and len(verified) == 97
         ctx.record(
             "V20_b3_hos_clocks_persisted",
             ok20,
-            f"verified={len(verified)} missing_clock_cells={miss_clock} hos_fail={bad_hos}",
+            f"verified={len(verified)} missing_clock_cells={miss_clock} hos_fail={bad_hos} insane={insane}",
         )
 
-    # V21: T13 binding taper vs constant twin
-    if ctx.p(B2_SUM).exists():
+    # V21: T13 binding taper — summary AND underlying records
+    if ctx.p(B2_SUM).exists() and ctx.p(B2_REC).exists():
         b2s = json.loads(ctx.p(B2_SUM).read_text(encoding="utf-8"))
+        b2 = pd.read_csv(ctx.p(B2_REC))
         bind = b2s.get("t13_binding_taper") or {}
-        ok21 = bool(bind.get("both_optimal")) and bool(bind.get("taper_slower_than_constant"))
-        ctx.record("V21_t13_binding_taper", ok21, f"bind={bind}")
+        t13 = b2[b2["case_id"].astype(str) == "T13"]
+        t13b = b2[b2["case_id"].astype(str) == "T13b"]
+        ok_rec = (
+            len(t13) == 1
+            and len(t13b) == 1
+            and str(t13.iloc[0]["oracle_status"]) == "OPTIMAL"
+            and str(t13b.iloc[0]["oracle_status"]) == "OPTIMAL"
+            and float(t13.iloc[0]["oracle_arrival_t"]) > float(t13b.iloc[0]["oracle_arrival_t"])
+            and bool(t13.iloc[0].get("apply_charge_taper")) is True
+            and bool(t13b.iloc[0].get("apply_charge_taper")) is False
+        )
+        ok21 = bool(bind.get("both_optimal")) and bool(bind.get("taper_slower_than_constant")) and ok_rec
+        ctx.record(
+            "V21_t13_binding_taper",
+            ok21,
+            f"bind={bind} rec_t13_arr={None if t13.empty else t13.iloc[0]['oracle_arrival_t']} "
+            f"rec_t13b_arr={None if t13b.empty else t13b.iloc[0]['oracle_arrival_t']}",
+        )
     else:
-        ctx.record("V21_t13_binding_taper", False, "missing B2 summary")
+        ctx.record("V21_t13_binding_taper", False, "missing B2 summary/records")
+
+    # V22: R4 identity audit — incomplete identity must not be fully verified
+    if ctx.p(R4_SUM).exists() and ctx.p(R4_AUD).exists():
+        r4s = json.loads(ctx.p(R4_SUM).read_text(encoding="utf-8"))
+        r4 = pd.read_csv(ctx.p(R4_AUD))
+        n_full = int(r4s.get("n_full_resolved_identity_verified", -1))
+        n_qual = int(r4s.get("n_preserve_qualified_incomplete_identity", -1))
+        bad_full = 0
+        if "full_resolved_identity_verified" in r4.columns and "identity_complete" in r4.columns:
+            bad_full = int(
+                (
+                    r4["full_resolved_identity_verified"].astype(str).str.lower().isin(["true", "1"])
+                    & ~r4["identity_complete"].astype(str).str.lower().isin(["true", "1"])
+                ).sum()
+            )
+        ok22 = (
+            int(r4s.get("n", -1)) == 39
+            and n_full == 0
+            and n_qual == 39
+            and bad_full == 0
+            and int(r4s.get("n_missing_terrain_digest", 0)) == 39
+        )
+        ctx.record(
+            "V22_r4_incomplete_identity_not_fully_verified",
+            ok22,
+            f"n={r4s.get('n')} full_verified={n_full} qualified={n_qual} bad_full={bad_full}",
+        )
+    else:
+        ctx.record("V22_r4_incomplete_identity_not_fully_verified", False, "missing R4 audit")
+
+    # V23: authoritative payload envelope merge
+    if ctx.p(P1_SUM).exists() and ctx.p(P1_TAB).exists():
+        p1 = json.loads(ctx.p(P1_SUM).read_text(encoding="utf-8"))
+        tab = pd.read_csv(ctx.p(P1_TAB))
+        replaced = tab[tab.get("merge_action", pd.Series(dtype=str)).astype(str) == "replaced_limit_with_successor"]
+        unresolved = tab[tab.get("merge_action", pd.Series(dtype=str)).astype(str) == "preserve_unresolved_limit"]
+        # Required replacements present
+        keys = set(
+            zip(
+                replaced["vehicle_key"].astype(str),
+                replaced["od_id"].astype(str),
+                replaced["soc_frac"].astype(float),
+                replaced["payload_kg"].astype(float),
+            )
+        ) if len(replaced) else set()
+        need = {
+            ("eactros_600", "casa_agadir", 0.8, 10000.0),
+            ("eactros_600", "casa_tangier", 0.8, 10000.0),
+        }
+        ok23 = (
+            int(p1.get("n_limit_replaced", -1)) == 2
+            and int(p1.get("n_limit_preserved_unresolved", -1)) == 1
+            and need.issubset(keys)
+            and len(unresolved) >= 1
+        )
+        ctx.record(
+            "V23_authoritative_payload_envelope_merge",
+            ok23,
+            f"replaced={p1.get('n_limit_replaced')} unresolved={p1.get('n_limit_preserved_unresolved')} keys={sorted(keys)}",
+        )
+    else:
+        ctx.record("V23_authoritative_payload_envelope_merge", False, "missing P1 merge artifacts")
 
     return ctx.results
 

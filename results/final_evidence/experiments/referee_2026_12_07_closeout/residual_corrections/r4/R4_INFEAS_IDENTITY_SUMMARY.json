@@ -1,8 +1,18 @@
 {
   "n": 39,
-  "n_preserve": 39,
+  "n_preserve_full_identity": 0,
+  "n_preserve_qualified_incomplete_identity": 39,
   "n_rerun_or_quarantine": 0,
   "n_unprovable": 0,
-  "n_code_identity_drift": 39,
-  "policy": "Preserve physical-identity-compatible restricted_discrete_infeasible records; code-hash drift alone does not reopen coverage; quarantine physical mismatches"
+  "n_full_resolved_identity_verified": 0,
+  "n_scalar_compatible": 39,
+  "n_identity_complete": 0,
+  "n_missing_terrain_digest": 39,
+  "n_missing_weather_digest": 39,
+  "graph_pin": {
+    "archive_sha256": "9c55942a9c0ae7958ab1a0df18e54acb1edcb443e3e598e42e6c318359cadc1a",
+    "artifact_id": "multiroute-graph-v2",
+    "pin_path": "data/metadata/multiroute_graph_archive_pin.json"
+  },
+  "policy": "Do not mark incomplete terrain/weather identity as fully verified. Preserve historical restricted_discrete_infeasible certificates when scalars/protocol agree, with explicit incomplete-identity qualification. Rerun only on demonstrated material incompatibility."
 }

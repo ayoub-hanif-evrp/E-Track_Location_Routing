@@ -1,0 +1,25 @@
+{
+  "n_base": 64,
+  "n_successor_optimal_keys": 5,
+  "n_limit_replaced": 2,
+  "n_limit_preserved_unresolved": 1,
+  "n_incompatible_refused": 0,
+  "replacements": [
+    {
+      "key": "eactros_600|casa_agadir|0.8|10000.0",
+      "infra_tag": "I1",
+      "base_status": "LIMIT_REACHED",
+      "successor_status": "OPTIMAL",
+      "successor_source": "STEP8_MERGED_LIMIT_PAYLOAD_SOC"
+    },
+    {
+      "key": "eactros_600|casa_tangier|0.8|10000.0",
+      "infra_tag": "I2",
+      "base_status": "LIMIT_REACHED",
+      "successor_status": "OPTIMAL",
+      "successor_source": "STEP8_MERGED_LIMIT_PAYLOAD_SOC"
+    }
+  ],
+  "output_table": "results/final_evidence/tables/results/R-T28c_authoritative_payload_envelope.csv",
+  "policy": "Exact key identity; LIMIT\u2192OPTIMAL only via approved successors; unresolved LIMIT preserved; incompatible merges refused"
+}

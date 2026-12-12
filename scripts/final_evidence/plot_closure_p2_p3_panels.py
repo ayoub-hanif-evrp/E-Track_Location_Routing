@@ -48,7 +48,10 @@ def _plot_direction_blind() -> None:
 
 
 def _plot_payload_envelope() -> None:
-    path = TAB / "R-T28_payload_envelope.csv"
+    # Prefer authoritative merged table (LIMIT replacements from approved successors).
+    auth = TAB / "R-T28c_authoritative_payload_envelope.csv"
+    hist = TAB / "R-T28_payload_envelope.csv"
+    path = auth if auth.exists() else hist
     if not path.exists():
         print("skip R-Fig14: missing", path)
         return
@@ -56,7 +59,10 @@ def _plot_payload_envelope() -> None:
     if df.empty:
         return
     # Heatmap: OD × (vehicle,payload,soc) served under corridor install
-    sub = df[df["infra_tag"] != "I0"].copy()
+    if "infra_tag" in df.columns:
+        sub = df[df["infra_tag"].astype(str) != "I0"].copy()
+    else:
+        sub = df.copy()
     if sub.empty:
         sub = df.copy()
     sub["col"] = (
@@ -68,7 +74,8 @@ def _plot_payload_envelope() -> None:
     )
     # Status codes: 1=served, 0=infeasible, 0.5=LIMIT/unresolved (never equate LIMIT with INF)
     def _code(r):
-        if bool(r.get("operationally_served")):
+        served = r.get("operationally_served")
+        if served is True or str(served).lower() in {"true", "1"}:
             return 1.0
         st = str(r.get("status") or "")
         if st == "LIMIT_REACHED":
@@ -89,7 +96,10 @@ def _plot_payload_envelope() -> None:
     ax.set_yticklabels(list(pivot.index), fontsize=8)
     ax.set_xticks(range(len(pivot.columns)))
     ax.set_xticklabels(list(pivot.columns), rotation=90, fontsize=7)
-    ax.set_title("Payload envelope — corridor install (1=served, 0.5=LIMIT, 0=infeasible)")
+    src_label = "authoritative merged" if path == auth else "historical R-T28"
+    ax.set_title(
+        f"Payload envelope — corridor install ({src_label}; 1=served, 0.5=LIMIT, 0=infeasible)"
+    )
     fig.colorbar(im, ax=ax, fraction=0.03)
     fig.tight_layout()
     FIG.mkdir(parents=True, exist_ok=True)
@@ -97,7 +107,7 @@ def _plot_payload_envelope() -> None:
     fig.savefig(out, dpi=150)
     fig.savefig(out.with_suffix(".pdf"))
     plt.close(fig)
-    print("wrote", out)
+    print("wrote", out, "from", path.name)
 
 
 def main() -> int:

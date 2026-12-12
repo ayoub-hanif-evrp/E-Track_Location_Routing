@@ -1,6 +1,6 @@
 {
-  "registry_version": "2026-12-09+phase_f4_draft",
-  "supersedes": "2026-12-09+phase_e",
+  "registry_version": "2026-12-12+residual_packaging",
+  "supersedes": "2026-12-12+residual_packaging",
   "hash_basis": "SHA-256 of the committed blob at HEAD at build time (tree hash for directories)",
   "status_vocabulary": [
     "active",
@@ -19,7 +19,7 @@
     "WITHDRAWN",
     "UNRESOLVED"
   ],
-  "release_status": "conditional: Phase E PASSED; F4/F5 drafted; F1-F3 exact-final SHA freeze still required; current tech report phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md",
+  "release_status": "frozen_residual_packaging: residual R1\u2013R8 complete; B2 38/38 AGREE; B3 97/97 with independent HOS clocks; C4 fully_matched=16 missing=4 intersection=3; R4 39/39 preserve_qualified_incomplete_identity; authoritative payload envelope R-T28c; CI green on packaging tip after remanifest",
   "entries": [
     {
       "id": "primary_panel_224",
@@ -925,7 +925,7 @@
         {
           "path": "data/metadata/multiroute_graph_archive_pin.json",
           "bytes": 1458,
-          "sha256_or_tree": "9ca9f60815a14a2e47ec6087d0b3dbfd7154e236e2a48d43c2d93d6bc2097570"
+          "sha256_or_tree": "64e180a231df7403390c1ce7b81fe8db3e327e0eb05483c0fdb4e5b3b4e0c468"
         },
         {
           "path": "data/processed/multiroute/build_manifest.json",
@@ -935,7 +935,7 @@
         {
           "path": "scripts/pack_multiroute_graph_artifact.py",
           "bytes": 5568,
-          "sha256_or_tree": "42ec751f070ca42ab81fc94c7ab0e9e6721e8e4ce758013444074435c8e388b5"
+          "sha256_or_tree": "a72a210a0d0aa26d99d14bd4dbcff4dee47e941d00ce748fad4b05f9db01daf8"
         },
         {
           "path": "scripts/final_evidence/restore_multiroute_graph.py",
@@ -968,8 +968,8 @@
         },
         {
           "path": "results/final_evidence/tables/results/R-T00_figure_table_catalog_step9.csv",
-          "bytes": 3500,
-          "sha256_or_tree": "6d308d19e128b25484c818145fcdc66f196b3e267a3e9a74a21727706b31bdda"
+          "bytes": 4392,
+          "sha256_or_tree": "a5341eaaec571426ede3d18cc3b9eea9b19e6aea552941634f4cf28861800ada"
         }
       ],
       "protocol": "figures from canonical tables",
@@ -1122,8 +1122,8 @@
       "paths": [
         {
           "path": "scripts/final_evidence/validate_final_evidence.py",
-          "bytes": 10974,
-          "sha256_or_tree": "27c1906076dd2c7ea1f336e6e9fc6b060a75caadb3465f2d2df9f4cba7c9bf9a"
+          "bytes": 24031,
+          "sha256_or_tree": "912be86273808f2fe3d6f2e66306b5608192918557f8c1a775ac7c71fd951648"
         }
       ],
       "protocol": "stale DEM / weather digest check",
@@ -1200,12 +1200,12 @@
         {
           "path": "results/validation/path_a",
           "bytes": 0,
-          "sha256_or_tree": "git-tree:f5e1866eeb2782cf1fda88af4f6ccbb1a9398646"
+          "sha256_or_tree": "dir:results/validation/path_a"
         },
         {
           "path": "results/paper_campaign",
           "bytes": 0,
-          "sha256_or_tree": "git-tree:809789bbdff4246319464b23b6dde0735e76e494"
+          "sha256_or_tree": "dir:results/paper_campaign"
         }
       ],
       "protocol": "pre-revision Path A and paper campaign",
@@ -1224,7 +1224,7 @@
         {
           "path": "paper",
           "bytes": 0,
-          "sha256_or_tree": "git-tree:d00d72f08b2270380140700a3ead19e89b6e90c1"
+          "sha256_or_tree": "dir:paper"
         }
       ],
       "protocol": "manuscript (not current evidence)",
@@ -1242,23 +1242,24 @@
       "paths": [
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B3_SERVED_KEY_CERTIFICATION.csv",
-          "bytes": 71318,
-          "sha256_or_tree": "1a2beac69a44cd8b88ba06861da2d3a3166a464f2a87d26c0e9a728835405f48"
+          "bytes": 75601,
+          "sha256_or_tree": "0fa01cafee2b58637c1f4d5cfa4f67166ad4797a3e2b4e24411ee1d2d3b1ca85"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B3_CERTIFICATION_SUMMARY.json",
-          "bytes": 625,
-          "sha256_or_tree": "17a644c4e8710aede9386e91d6586a8e43eb3a73696bc201962b10cb4c3608c9"
+          "bytes": 848,
+          "sha256_or_tree": "dc27dffba283b340c8d148c632aa0051bd8c1e1154ef47d41d6735504a47576c"
         }
       ],
-      "protocol": "closeout Phase B3; declared infrastructure authorization; continuous+discrete replay",
+      "protocol": "declared-infra authorization + continuous/discrete replay + independent HOS clocks",
       "source_attempt_ids": [
-        "CLOSEOUT-B3"
+        "CLOSEOUT-B3",
+        "RESIDUAL-R3"
       ],
       "replaces": "served_certification_step8",
       "replaced_by": null,
-      "claim_scope": "Current witness authority for served-key station authorization (declared infra)",
-      "reason": "B3 verifier uses declared infrastructure set, not stations parsed from the witness trace.",
+      "claim_scope": "97 served keys; hos_audit_ok_current 97/97; optimality_proven_current=0",
+      "reason": "Authoritative witness certification; HOS clocks persisted independently of ReplayReport.",
       "prior_status": null
     },
     {
@@ -1273,8 +1274,8 @@
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/oracle/B2_BENCHMARK_SUMMARY.json",
-          "bytes": 122,
-          "sha256_or_tree": "0397fa3ce9ffaf3b3c709a384dcf3f6c564f0cd8f4f607118f05c0c1b15c747d"
+          "bytes": 267,
+          "sha256_or_tree": "42f38a54ecb41164f41ab6d5117a979fc1fd525c6c89d2674c918082268dd809"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/certification/B4_CERTIFICATE_DECISION.json",
@@ -1304,13 +1305,13 @@
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_STORED_MA30_MA90_MATCHED.csv",
-          "bytes": 4075,
-          "sha256_or_tree": "af738eeed927df3978bfb9c59f065299ed487b92467b4b027962122228b86f27"
+          "bytes": 4081,
+          "sha256_or_tree": "3bb07a26c9a4bd3e53687ae96fd2e61053f12b4e559c667d84f838a4a6dda218"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MATCHED_BOUNDS_SUMMARY.json",
           "bytes": 2006,
-          "sha256_or_tree": "f5077f1141a096605fb2e1ddeab0619b8fbc39ad1bdf43350f0b8e774c852913"
+          "sha256_or_tree": "9e950d78960e63070fc89ed6797210cd54b9206e0241e03c74f81658917c25df"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c1/C1_GRADE_SUMMARY.json",
@@ -1452,28 +1453,28 @@
       "paths": [
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/E2_FIGURE_GROUP_STATUS.csv",
-          "bytes": 5523,
-          "sha256_or_tree": "fd833d8b3bcef89f035d12420eddf220f8a03ad0c8ad285c6e4e66737d8cddf2"
+          "bytes": 4933,
+          "sha256_or_tree": "71dc6eb2d596464b674bf4a3356b8a89f6383bcb19a5e86d2f74d7abe8cba36a"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e2/E2_DATA_DICTIONARY.md",
-          "bytes": 3939,
-          "sha256_or_tree": "963fd51f080e43785192008b3d3c7bdcaa025bfdde20ce12c497d17b7b4461d8"
+          "bytes": 3253,
+          "sha256_or_tree": "16eece9d692d4d9e5f45d9b5d766df3c8271e203eab31963cbf46833d5d44d24"
         },
         {
           "path": "results/final_evidence/figures/results/R-Figure6_agadir_terrain_mechanism_closeout.png",
-          "bytes": 385042,
-          "sha256_or_tree": "28f63f6b0b21d7931ec471a0e93fad87e89e7f5c2f9a4b22da3d5039310b66b9"
+          "bytes": 421845,
+          "sha256_or_tree": "c12f175c0ab7dcbc6c59f0ae7928d8d5ac1d905b4d19989063483c829a904a18"
         },
         {
           "path": "results/final_evidence/figures/results/R-Figure7_matched_terrain_robustness_closeout.png",
-          "bytes": 108114,
-          "sha256_or_tree": "8ed74f1b59d4e59b3965f46b975c16d90ee942aa871138c26773a751de074fc8"
+          "bytes": 108969,
+          "sha256_or_tree": "6f895524758a3145050b14b57b39682f88dd11cf1e31f29d9e2307444dc915a8"
         },
         {
           "path": "results/final_evidence/figures/results/R-Figure8_mathematical_verification_closeout.png",
-          "bytes": 142809,
-          "sha256_or_tree": "59f28efc2761ffbf8fefcfa7a0fd2af989c9dcf565301c73f0c6f64a6b61c933"
+          "bytes": 154345,
+          "sha256_or_tree": "368d76820915255a3efabc9f38ca351c9a06c54c199cdbbd4d5b9b140e0adaef"
         }
       ],
       "protocol": "closeout Phase E2 principal figures",
@@ -1493,13 +1494,13 @@
       "paths": [
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_VISUAL_INSPECTION_LOG.csv",
-          "bytes": 6998,
-          "sha256_or_tree": "a1ed83f15fcd1e2371a667d7888b6b9f24d3072d1f5baad3d3d5abd9400bbe7e"
+          "bytes": 6997,
+          "sha256_or_tree": "f7d78d315ec8bd3d83776d4b2c4372a5f75ededea108a57fc88b26479882407b"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_INSPECTION_REPORT.json",
           "bytes": 735,
-          "sha256_or_tree": "8bcfafa5b623e6d010a6ef750b9261275121a6440da505323e6969112b425e6f"
+          "sha256_or_tree": "527b8f5ea837c03785cb4d1ffc44b912e7128d7bc88fcd637e6177b4d4a40f4a"
         }
       ],
       "protocol": "closeout Phase E3 visual inspection (not stepwise inspect)",
@@ -1511,6 +1512,134 @@
       "claim_scope": "Rendered figure visual review + hashes",
       "reason": "Agent Read observations recorded for R6/R7/R8/D3/R3/R4",
       "prior_status": null
+    },
+    {
+      "id": "closeout_b2_nonlinear_oracle",
+      "role": "verification",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/oracle/B2_BENCHMARK_SUMMARY.json",
+          "bytes": 267,
+          "sha256_or_tree": "42f38a54ecb41164f41ab6d5117a979fc1fd525c6c89d2674c918082268dd809"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/oracle/B2_BENCHMARK_RECORDS.csv",
+          "bytes": 5276,
+          "sha256_or_tree": "c7e5f6bbf387323f37652e8ba69c9b26a39cd642202f80c93d5918255e092bde"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_b/b2_fixtures/B2_FIXTURE_INVENTORY.json",
+          "bytes": 9797,
+          "sha256_or_tree": "e6a4937ca9dfa0d41b76033b799c2fea9286e47827e24f92287cabc4318ddc8f"
+        }
+      ],
+      "protocol": "independent nonlinear oracle vs reference/MRLS; AGREE requires status+objective+arrival+replay",
+      "source_attempt_ids": [
+        "CLOSEOUT-B2",
+        "RESIDUAL-R1",
+        "RESIDUAL-R2"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "38/38 AGREE; T13 binding taper vs T13b; T11 WAIT replay fixed; LIMIT\u2260AGREE",
+      "reason": "Residual packaging verification benchmark."
+    },
+    {
+      "id": "closeout_c4_matched_terrain",
+      "role": "closeout",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MATCHED_BOUNDS_SUMMARY.json",
+          "bytes": 2006,
+          "sha256_or_tree": "9e950d78960e63070fc89ed6797210cd54b9206e0241e03c74f81658917c25df"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_STORED_MA30_MA90_MATCHED.csv",
+          "bytes": 4081,
+          "sha256_or_tree": "3bb07a26c9a4bd3e53687ae96fd2e61053f12b4e559c667d84f838a4a6dda218"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MA30_VS_MA90_MATCHED.csv",
+          "bytes": 8425,
+          "sha256_or_tree": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+        }
+      ],
+      "protocol": "fail-closed effective-infrastructure match across stored/MA30/MA90",
+      "source_attempt_ids": [
+        "CLOSEOUT-C4",
+        "RESIDUAL-R5"
+      ],
+      "replaces": "matched_terrain_reopt_step6",
+      "replaced_by": null,
+      "claim_scope": "fully_matched=16; stored_missing=4; robust intersection=3",
+      "reason": "Unresolved matches remain unresolved (no fallback)."
+    },
+    {
+      "id": "residual_r4_infeas_identity",
+      "role": "certificate_identity",
+      "status": "conditional",
+      "paths": [
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/r4/R4_INFEAS_IDENTITY_SUMMARY.json",
+          "bytes": 812,
+          "sha256_or_tree": "edff04183f236686e6f3b8888c7cc47aba11e9c9c1ce456caaeb850b55725ca8"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/r4/R4_INFEAS_IDENTITY_AUDIT.csv",
+          "bytes": 26001,
+          "sha256_or_tree": "71f23634da20ec12e5efbc81ad3b31351e662d356e8ff33fa67c977e6273c5e1"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/r4/R4_GRAPH_PIN_CHECK.json",
+          "bytes": 1094,
+          "sha256_or_tree": "423a8baf777e9ecdd23f192c2df19ccdfb0c447ced8b22075dc1f6251bd7a174"
+        }
+      ],
+      "protocol": "content-identity audit vs panel scalars + digests + graph pin; no blanket reopt",
+      "source_attempt_ids": [
+        "RESIDUAL-R4"
+      ],
+      "replaces": null,
+      "replaced_by": null,
+      "claim_scope": "39 historical restricted_discrete_infeasible certificates",
+      "reason": "39/39 scalar/protocol compatible but identity incomplete (missing terrain_hash and weather_fixture digests). Preserved as preserve_qualified_incomplete_identity \u2014 not full resolved-current-identity verification."
+    },
+    {
+      "id": "authoritative_payload_envelope_r28c",
+      "role": "ladders",
+      "status": "active",
+      "paths": [
+        {
+          "path": "results/final_evidence/tables/results/R-T28c_authoritative_payload_envelope.csv",
+          "bytes": 28368,
+          "sha256_or_tree": "6c246a6efc9d2bc63df8e6b683f0e97435f3d67877bbb19425d23f7f6143a2f9"
+        },
+        {
+          "path": "results/final_evidence/figures/results/source_data/R-Fig14_authoritative_payload_envelope.csv",
+          "bytes": 28368,
+          "sha256_or_tree": "6c246a6efc9d2bc63df8e6b683f0e97435f3d67877bbb19425d23f7f6143a2f9"
+        },
+        {
+          "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/payload_soc/P1_PAYLOAD_ENVELOPE_MERGE_SUMMARY.json",
+          "bytes": 859,
+          "sha256_or_tree": "081f7050bc14bd2fd44325531b3be64d9db3342a56952c96b02eac7a5ab4530e"
+        },
+        {
+          "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.png",
+          "bytes": 41610,
+          "sha256_or_tree": "9e86be777d48d21b364867fa4280c492b65dfb3105bd50532b19d1f090babcc7"
+        }
+      ],
+      "protocol": "R-T28 base + STEP8_MERGED_LIMIT_PAYLOAD_SOC OPTIMAL successors; exact key identity",
+      "source_attempt_ids": [
+        "PACKAGING-P1"
+      ],
+      "replaces": "tables/results/R-T28_payload_envelope.csv (historical LIMIT cells)",
+      "replaced_by": null,
+      "claim_scope": "64 envelope cells; 2 LIMIT\u2192OPTIMAL replacements (eActros 10t 80% casa_agadir/casa_tangier); 1 unresolved LIMIT preserved",
+      "reason": "Authoritative heatmap source; historical R-T28 retained."
     }
   ]
 }

@@ -116,10 +116,11 @@ GROUPS: list[dict[str, Any]] = [
         "pdf": "figures/results/R-Figure14_payload_envelope_heatmap.pdf",
         "script": "plot_closure_p2_p3_panels.py",
         "sources": [
+            "tables/results/R-T28c_authoritative_payload_envelope.csv",
             "tables/results/R-T28_payload_envelope.csv",
-            "tables/results/R-T43b_merged_thermal_adverse_step8.csv",
+            "experiments/referee_2026_12_03_stepwise/step8/STEP8_MERGED_LIMIT_PAYLOAD_SOC.csv",
         ],
-        "content": "Payload/SOC envelope",
+        "content": "Payload/SOC envelope (authoritative merged)",
         "force_regenerate": True,
     },
     {

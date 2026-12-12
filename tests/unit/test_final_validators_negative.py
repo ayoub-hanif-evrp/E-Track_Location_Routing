@@ -52,7 +52,12 @@ def pristine(tmp_path: Path) -> Path:
         V.B2_SUM,
         V.B2_REC,
         V.C4_SUM,
+        V.C4_TAB,
         V.D1_SUM,
+        V.R4_SUM,
+        V.R4_AUD,
+        V.P1_SUM,
+        V.P1_TAB,
     ]:
         _copy(rel, root)
     cert = pd.read_csv(ROOT / V.CERT)

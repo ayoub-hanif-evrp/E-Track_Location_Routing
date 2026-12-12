@@ -1,14 +1,27 @@
 # Researcher handover (Phase F5)
 
-**Prior closeout tip (audit):** `635c08c9319b976473edea566596f8c742aea4c3`.  
-**Residual freeze SHA (green CI):** `7b62917bdb3169f40acbbb3aacc1f5b644994ae2`.  
-**Prior freeze with green CI:** `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608`.  
+**Prior residual scientific tip (green CI):** `7b62917bdb3169f40acbbb3aacc1f5b644994ae2`.  
+**Packaging freeze tip:** filled after remanifest + green CI on this packaging commit.  
 **Reviewed baseline:** `a198f0e87f5e613e612de17729864fd3242107e8`.  
-**Manuscript:** not authored here; `paper/` untouched (see `paper_diff_vs_a198f0e.txt`).
+**Manuscript:** not authored here; `paper/` untouched.
+
+### Packaging corrections (post-review)
+
+- Authoritative payload envelope `R-T28c` (2 LIMIT→OPTIMAL; 1 unresolved LIMIT).
+- R4 identity: 39/39 qualified incomplete-identity preserve (terrain/weather digests absent).
+- Registry regenerated with residual B2/B3/C4/R4/payload paths and refreshed hashes.
+- Validators V17–V23 strengthened against underlying records.
 
 ## CI links
 
-Exact residual SHA receipts on `7b62917`:
+Packaging tip receipts (fill after push):
+
+| Workflow | Run URL | Status |
+|---|---|---|
+| Full reproducibility @ packaging tip | `CI_FULL_URL_PENDING` | pending |
+| Lightweight offline tests @ packaging tip | `CI_LIGHT_URL_PENDING` | pending |
+
+Prior residual tip `7b62917`:
 
 | Workflow | Run URL | Status |
 |---|---|---|
