@@ -1,19 +1,19 @@
 # Researcher handover (Phase F5)
 
 **Prior closeout tip (audit):** `635c08c9319b976473edea566596f8c742aea4c3`.  
-**Residual corrections tip:** filled after residual commit (R1–R8).  
+**Residual freeze SHA (green CI):** `7b62917bdb3169f40acbbb3aacc1f5b644994ae2`.  
 **Prior freeze with green CI:** `2e1ce419cbe17f446e33579c8a7fc81c2e1c5608`.  
 **Reviewed baseline:** `a198f0e87f5e613e612de17729864fd3242107e8`.  
 **Manuscript:** not authored here; `paper/` untouched (see `paper_diff_vs_a198f0e.txt`).
 
 ## CI links
 
-Exact residual SHA receipts (required for COMPLETE) — fill after push:
+Exact residual SHA receipts on `7b62917`:
 
 | Workflow | Run URL | Status |
 |---|---|---|
-| Full reproducibility @ residual SHA | `CI_FULL_URL_PENDING` | pending |
-| Lightweight offline tests @ residual SHA | `CI_LIGHT_URL_PENDING` | pending |
+| Full reproducibility @ `7b62917` | `https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49004065729` | success |
+| Lightweight offline tests @ `7b62917` | `https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49004065518` | success |
 
 Prior freeze receipts:
 

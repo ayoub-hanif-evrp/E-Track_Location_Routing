@@ -1,6 +1,6 @@
 # Final research evidence index (Step 10 + closeout 2026-12-07 + residual corrections)
 
-Status: **RESIDUAL CORRECTIONS COMPLETE — awaiting exact final SHA CI confirmation.**  
+Status: **RESIDUAL CORRECTIONS COMPLETE — freeze SHA `7b62917` with both CI workflows green.**  
 Phases A–F closeout retained. Post-audit residual R1–R8 executed (T11/T13 B2,
 B3 independent HOS clocks, R4 identity audit, C4 fail-closed match, validators
 V17–V21, figure regeneration). See

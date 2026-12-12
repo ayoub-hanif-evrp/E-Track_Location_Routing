@@ -12,7 +12,7 @@ coverage inflation.
 | R5 | C4 fail-closed infra match | DONE — fully_matched=16, missing=4, intersection=3 |
 | R6 | Validators consume B2/B3/C4/D1 (+V17–V21) | DONE — validate_final_evidence n_failed=0 |
 | R7 | Stale figures (D1/D2/D3/R4/R6/R8) | DONE — E2 regenerated; catalog hashes refreshed; E3 PASSED |
-| R8 | Sync index/report/handover + commit/push/CI | LOCAL DONE — tip `2f7d86b` on `residual/dec9-verification-corrections`; push to origin/main blocked pending approval UI |
+| R8 | Sync index/report/handover + commit/push/CI | DONE — tip `7b62917` on `main`; both workflows green |
 
 ## Key numbers
 
