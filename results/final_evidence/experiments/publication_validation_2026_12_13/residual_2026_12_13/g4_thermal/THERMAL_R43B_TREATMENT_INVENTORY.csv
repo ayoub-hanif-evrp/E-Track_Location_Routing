@@ -1,0 +1,16 @@
+vehicle_key,od_id,soc_frac,weather_id,treatment,n
+eactros_600,casa_agadir,0.5,cool,,3
+eactros_600,casa_agadir,0.5,hot,combined_adverse,1
+eactros_600,casa_agadir,0.5,hot,,3
+eactros_600,casa_agadir,0.5,warm,,1
+eactros_600,casa_marrakech,0.5,cool,,3
+eactros_600,casa_marrakech,0.5,hot,combined_adverse,1
+eactros_600,casa_marrakech,0.5,hot,hot_tx_resp,1
+eactros_600,casa_marrakech,0.5,hot,,3
+eactros_600,casa_marrakech,0.5,warm,,1
+volvo_475,casa_agadir,0.8,cool,,3
+volvo_475,casa_agadir,0.8,hot,combined_adverse,1
+volvo_475,casa_agadir,0.8,hot,,3
+volvo_475,casa_agadir,0.8,warm,,1
+volvo_475,marrakech_agadir,0.8,cool,,1
+volvo_475,marrakech_agadir,0.8,hot,combined_adverse,1

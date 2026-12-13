@@ -1,0 +1,15 @@
+{
+  "eactros_600": {
+    "ok": true,
+    "mass_kg": 25000.0,
+    "v_mps": 22.22,
+    "F_trac_n": 3681.8199425,
+    "P_batt_w": 93400.04346927776,
+    "kwh_per_km_flat_independent": 1.1676173050964818,
+    "note": "Independent flat constant-speed road-load; not a matched mission replay"
+  },
+  "volvo_475": {
+    "ok": false,
+    "error": "missing vehicle yaml: C:\\Users\\AYOUB\\OneDrive - EMSI\\Bureau\\PHD_WORK\\E-Track_Location_Routing\\configs\\vehicles\\volvo_475.yaml"
+  }
+}

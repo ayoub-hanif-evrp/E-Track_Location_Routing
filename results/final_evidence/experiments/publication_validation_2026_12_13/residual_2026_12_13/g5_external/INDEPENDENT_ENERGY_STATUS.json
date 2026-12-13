@@ -1,0 +1,21 @@
+{
+  "FASTSim": {
+    "ran": false,
+    "status": "UNAVAILABLE"
+  },
+  "Level_A_telemetry": {
+    "ran": false,
+    "status": "UNAVAILABLE"
+  },
+  "Level_B_independent_flat_road_load": {
+    "ran": true,
+    "status": "EXECUTED_COMPATIBLE_INDEPENDENT_PHYSICS",
+    "caveat": "Flat constant-speed road-load; not terrain/weather/refrigeration matched"
+  },
+  "Level_C_OEM_tour": {
+    "ran": false,
+    "status": "REUSED_ORDER_OF_MAGNITUDE",
+    "value": "1.03 kWh/km at 40 t GCM (not matched to 5.3 t refrigerated Morocco)"
+  },
+  "production_energy_model_modified": false
+}

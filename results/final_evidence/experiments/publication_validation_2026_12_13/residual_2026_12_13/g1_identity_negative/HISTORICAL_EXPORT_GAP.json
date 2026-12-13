@@ -1,0 +1,10 @@
+{
+  "historical_cert_path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/NEGATIVE_CERTIFICATION.csv",
+  "historical_missing_fields": [
+    "resolved_physical_identity_sha256",
+    "resolved_run_identity_sha256",
+    "termination_reason",
+    "n_expansions"
+  ],
+  "recovery_policy": "Digests/expansions were not persisted in historical traces/CSV. Rerun under identical frozen protocol; do not invent hashes from partial rows."
+}

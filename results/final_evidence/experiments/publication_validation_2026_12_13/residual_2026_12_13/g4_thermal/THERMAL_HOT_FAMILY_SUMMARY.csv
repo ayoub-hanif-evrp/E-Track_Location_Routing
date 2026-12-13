@@ -1,0 +1,6 @@
+vehicle_key,od_id,soc_frac,treatment,n,statuses,respiration_w_unique,source
+eactros_600,casa_agadir,0.5,combined_adverse,1,OPTIMAL,234.84152777777777,R-T43b
+eactros_600,casa_marrakech,0.5,combined_adverse,1,OPTIMAL,234.84152777777777,R-T43b
+eactros_600,casa_marrakech,0.5,hot_tx_resp,1,OPTIMAL,234.84152777777777,R-T43b
+volvo_475,casa_agadir,0.8,combined_adverse,1,OPTIMAL,234.84152777777777,R-T43b
+volvo_475,marrakech_agadir,0.8,combined_adverse,1,OPTIMAL,234.84152777777777,R-T43b

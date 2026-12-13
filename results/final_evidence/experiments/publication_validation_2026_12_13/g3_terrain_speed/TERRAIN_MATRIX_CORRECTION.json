@@ -1,0 +1,10 @@
+{
+  "correction": "Prior PV TERRAIN_FIXED_ITINERARY_MATRIX.csv incorrectly copied C4_STORED_MA30_MA90_MATCHED (three-profile reopt/match). Replaced with STEP6_FIXED_ITINERARY_CROSSPROFILE_REPLAY.csv (same action plan across profiles).",
+  "fixed_itinerary_source": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step6/STEP6_FIXED_ITINERARY_CROSSPROFILE_REPLAY.csv",
+  "reopt_source": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_c/c4/C4_MA30_VS_MA90_MATCHED.csv",
+  "n_fixed_rows": 18,
+  "fixed_pass_fail": {
+    "false": 10,
+    "true": 8
+  }
+}

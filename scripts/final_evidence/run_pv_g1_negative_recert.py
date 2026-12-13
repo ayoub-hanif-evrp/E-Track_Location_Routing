@@ -231,21 +231,26 @@ def run_one(
                         actions=actions,
                         case_id=f"pv_g1_{vehicle_key}_{od_id}_{soc}_{infra_tag}",
                     )
-                    replay_ok = bool(cert.get("verified_feasible_witness") or cert.get("ok"))
+                    # Fail-closed: only explicit verified_feasible_witness True counts.
+                    # Never treat missing hos_ok / generic ok as a verified witness.
+                    replay_ok = cert.get("verified_feasible_witness") is True
                     row["replay_cert"] = {
                         k: cert.get(k)
                         for k in (
                             "station_authorization_ok",
                             "continuous_replay_ok",
-                            "discrete_replay_ok",
-                            "hos_audit_ok",
+                            "discrete_replay_ok_current",
+                            "hos_audit_ok_current",
                             "verified_feasible_witness",
                         )
-                        if k in cert
                     }
                 else:
-                    replay_ok = bool(ev.get("hos_ok", True))
-                    row["replay_cert"] = {"note": "no_actions_in_eval_payload"}
+                    # Fail closed: missing actions never certify a feasible witness.
+                    replay_ok = False
+                    row["replay_cert"] = {
+                        "verified_feasible_witness": False,
+                        "reason": "missing_actions_fail_closed",
+                    }
             except Exception as exc:  # noqa: BLE001
                 replay_ok = False
                 row["replay_error"] = str(exc)

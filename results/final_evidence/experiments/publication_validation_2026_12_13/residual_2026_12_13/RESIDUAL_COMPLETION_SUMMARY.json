@@ -1,0 +1,23 @@
+{
+  "generated_at_utc": "2026-12-13T22:17:33.012245+00:00",
+  "git_sha": "2740a7e7214b845b4f3ef65ab25e9632912a0db8",
+  "n_g1": 39,
+  "n_g1_provenance_complete": 39,
+  "bounds": {
+    "n_physical_keys_from_panel": 136,
+    "F_verified_feasible_witness_unique": 97,
+    "N_current_restricted_infeasible_unique": 39,
+    "U_unclassified_unique": 0,
+    "n_overlap_F_and_N": 0,
+    "identified_feasibility_bounds": [
+      0.7132352941176471,
+      0.7132352941176471
+    ],
+    "derivation": "F from B3 verified_feasible_witness rows \u2229 panel keys; N from residual G1 provenance-complete current_restricted_infeasible \u2229 panel keys; U = panel keys \\ (F \u222a N). No hard-coded 97.",
+    "git_sha": "2740a7e7214b845b4f3ef65ab25e9632912a0db8"
+  },
+  "n_unlock_pairs": 7,
+  "n_unlock_paired": 7,
+  "n_unlock_digest_equal": 0,
+  "residual_solves": 39
+}

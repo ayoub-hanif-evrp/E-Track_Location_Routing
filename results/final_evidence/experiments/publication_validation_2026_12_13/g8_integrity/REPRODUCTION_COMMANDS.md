@@ -17,3 +17,7 @@ G1 recert (already executed, resume-safe):
 ```
 python scripts/final_evidence/run_pv_g1_negative_recert.py --max-solves 39 --resume
 ```
+
+## Residual verification (post-audit)
+
+See `residual_2026_12_13/g8_integrity/REPRODUCTION_COMMANDS.md`.

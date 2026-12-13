@@ -94,3 +94,21 @@ Local: G1 39/39 executed; inventory/pairing/exhibits scripts; `tests/unit/test_p
 `python scripts/final_evidence/validate_final_evidence.py` still audits the frozen main evidence tree (V01–V23), which this campaign does not replace.
 
 **STOP.** No further research expansion. No merge to `main` without authorization.
+
+
+---
+
+## Residual verification (post-audit `2740a7e`)
+
+See `residual_2026_12_13/RESIDUAL_EVIDENCE_REPORT.md`.
+
+- G1 provenance-complete: **39/39**
+- Unlocks paired (auth+replay+HOS+delta charge): **7/7** (digest-equal **0/7**)
+- Bounds from unique records: F=97, N=39, U=0
+- Terrain fixed-itinerary matrix corrected to STEP6 replay (reopt separate)
+- Independent flat-road energy physics executed; FASTSim still UNAVAILABLE
+- Fail-open `hos_ok` default removed from residual/G1 witness paths
+- Adversarial residual validators added
+- New residual solves: **39** (cap accounting in residual `RUN_BUDGET_ACCOUNTING_SUMMARY.csv`)
+
+Unresolved items above remain unresolved; this residual campaign stops after authorized corrections.

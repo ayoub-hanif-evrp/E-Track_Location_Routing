@@ -287,6 +287,21 @@ def evaluate_mission_operational(
     row["certification_status"] = CERT_NOT_EVALUATED
     row["optimality_proven"] = False
     row["feasible_incumbent_verified"] = False
+    # Evidence integrity: persist expansion/termination stats from SolveResult.
+    # Do not invent counts; leave null only if the solver omitted them.
+    stats = getattr(res, "stats", None) or {}
+    row["n_expansions"] = stats.get("labels_expanded")
+    row["n_labels_generated"] = stats.get("labels_generated")
+    row["n_labels_dominated"] = stats.get("labels_dominated")
+    term = stats.get("termination_reason")
+    if term is None:
+        if res.status.value == "OPTIMAL":
+            term = "optimal"
+        elif res.status.value == "INFEASIBLE":
+            term = "infeasible_frontier_exhausted"
+        elif res.status.value == "LIMIT_REACHED":
+            term = "limit_reached_unspecified"
+    row["termination_reason"] = term
     if res.actions:
         # Keep failed/successful discrete actions for diagnostics (P0.3).
         row["solver_action_trace_json"] = json.dumps(res.actions, allow_nan=False)
