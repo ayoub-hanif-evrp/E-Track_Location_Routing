@@ -1,0 +1,13 @@
+{
+  "gate": "G3",
+  "git_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "pavement_validation_category": "UNRESOLVED_PAVEMENT_GRADE",
+  "empirical_road_impossibility_claim": false,
+  "speed_semantics_question": "C3 reports production adaptive flag false while protocol_prepare defaults speed_patch=True; treat as material identity question \u2014 do not silently change production. Crosswalk started; deeper code confirmation in SPEED_SOURCE_AUDIT.json.",
+  "reused_c4": {
+    "summary_path": "phase_c/c4/C4_MATCHED_BOUNDS_SUMMARY.json",
+    "present": true
+  },
+  "new_solver_invocations": 0,
+  "researcher_action_item": "Provide ADM alignment drawings or surveyed grade if pavement validation is required for stronger claims"
+}

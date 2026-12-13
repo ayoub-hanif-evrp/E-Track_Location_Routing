@@ -1,0 +1,4 @@
+query_or_source,date_utc,url,acquired_bytes,usable_as_pavement_grade,note
+Copernicus DEM product description,2026-12-13,https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM,False,False,DSM surface product; not road-surface longitudinal profile
+ADM motorways / service areas,2026-12-13,https://www.adm.co.ma/fr/nos-autoroutes,False,False,Official corridor context only; no grade drawings acquired
+Independent pavement/GNSS grade for Agadir critical arcs,2026-12-13,,False,False,Not available in repository; researcher-side acquisition required

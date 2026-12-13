@@ -1,0 +1,7 @@
+family,guess_path,guess_exists,discovered_paths,note
+R-T17,tables/results/R-T17_refrigeration_controls.csv,False,"tables/results/R-T17_refrigeration_controlled.csv,tables/results/R-T17_refrigeration_controlled.csv",cool refrigeration controls
+R-T35,tables/results/R-T35_hot_weather_family.csv,False,"tables/results/R-T35_hot_thermal_family.csv,tables/results/R-T35_refrigeration_replacement_family.csv,tables/results/R-T35_hot_thermal_family.csv,tables/results/R-T35_refrigeration_replacement_family.csv",hot weather family (may be superseded)
+R-T38,tables/results/R-T38_thermal_adverse.csv,False,"tables/results/R-T38_combined_adverse.csv,tables/results/R-T38_combined_adverse.csv",thermal adverse
+R-T43,tables/results/R-T43_corrected_hot_respiration.csv,True,"tables/results/R-T43_corrected_hot_respiration.csv,tables/results/R-T43b_merged_thermal_adverse_step8.csv,tables/results/R-T43_corrected_hot_respiration.csv,tables/results/R-T43b_merged_thermal_adverse_step8.csv",corrected hot respiration
+R-T43b,tables/results/R-T43b_authoritative_hot_merged.csv,False,"tables/results/R-T43b_merged_thermal_adverse_step8.csv,tables/results/R-T43b_merged_thermal_adverse_step8.csv",authoritative merged hot
+margins,tables/results/R-T44_operating_margins.csv,True,tables/results/R-T44_operating_margins.csv,operating margins for near-reserve strata

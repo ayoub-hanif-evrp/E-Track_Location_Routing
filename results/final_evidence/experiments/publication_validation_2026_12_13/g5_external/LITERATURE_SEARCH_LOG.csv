@@ -1,0 +1,12 @@
+search_date_utc,query,source_url_or_doi,access_level,relevant_scope,usable_for_claim,notes
+2026-12-13,charger location routing HOS electric heavy-duty trucks,https://doi.org/10.1016/j.trc.2026.105598,abstract,charger siting+routing+HOS,positioning_only,Closest competitor abstract reviewed; full text not asserted as read; integration of these features alone is not novel
+2026-12-13,HOS-aware siting charging battery-swapping electric trucks,https://doi.org/10.2139/ssrn.7578600,preprint_html,siting+HOS+terrain energy,positioning_only,Australia corridors; stochastic adoption; not refrigerated Moroccan motorway feasibility
+2026-12-13,cold chain EV routing charging strategies,https://ieeexplore.ieee.org/document/11264891,abstract,cold-chain distribution EVR,positioning_only,Collection/delivery cold chain; not long-haul HGV motorway missions
+2026-12-13,electric trucks corridor HOS charging,https://doi.org/10.1109/mele.2025.3592867,abstract,corridor routing+charging+HOS,positioning_only,US corridor case; not matched Morocco DEM/TRU setting
+2026-12-13,rollout charging HOS electric trucks,https://arxiv.org/html/2303.08895v5,open_html,charging+HOS on fixed route,positioning_only,Fixed route charging under HOS; different decision scope
+2026-12-13,Bank TRU thermal power refrigerated trailer,https://doi.org/10.1016/j.ijrefrig.2025.04.026,doi_landing,experimental TRU model,thermal_range_reference,Do not transfer validation stats to steady approximation
+2026-12-13,UC Davis tomato postharvest respiration,https://postharvest.ucdavis.edu/produce-facts-sheets/tomato,public_page,commodity respiration,parameter_provenance,Supports respiration conversion assumptions; not electrical TRU demand
+2026-12-13,Copernicus DEM product scope,https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM,public_docs,elevation product,terrain_limitation,DSM ≠ pavement grade
+2026-12-13,ADM Morocco motorways service areas,https://www.adm.co.ma/fr/nos-autoroutes,public_site,corridor context,site_context_only,Not confirmation of HGV charger installation or grade
+2026-12-13,Montoya nonlinear charging EVRP 2017,https://doi.org/10.1016/j.trb.2017.02.004,doi,foundational nonlinear charging,positioning_only,Do not claim taper integration is new
+2026-12-13,Schiffer Walther electric LRP 2017,https://doi.org/10.1016/j.ejor.2017.01.011,doi,foundational location-routing,positioning_only,Foundational ELRP/partial recharge

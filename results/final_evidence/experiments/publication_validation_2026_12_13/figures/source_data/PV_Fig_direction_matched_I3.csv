@@ -1,0 +1,15 @@
+vehicle_key,forward_od,reverse_od,infra_tag,forward_served_80,reverse_served_80,binary_symmetric,asymmetry,note
+eactros_600,casa_agadir,agadir_casa,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+volvo_475,casa_agadir,agadir_casa,I3,True,False,False,True,Comparable effective infrastructure treatments; routes/access may differ by direction
+eactros_600,casa_marrakech,marrakech_casa,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+volvo_475,casa_marrakech,marrakech_casa,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+eactros_600,casa_tangier,tangier_casa,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+volvo_475,casa_tangier,tangier_casa,I3,False,False,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+eactros_600,marrakech_agadir,agadir_marrakech,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+volvo_475,marrakech_agadir,agadir_marrakech,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+eactros_600,rabat_tangier,tangier_rabat,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+volvo_475,rabat_tangier,tangier_rabat,I3,True,True,True,False,Comparable effective infrastructure treatments; routes/access may differ by direction
+eactros_600,casa_fes,fes_casa,I3,,,,,Comparable effective infrastructure treatments; routes/access may differ by direction
+volvo_475,casa_fes,fes_casa,I3,,,,,Comparable effective infrastructure treatments; routes/access may differ by direction
+eactros_600,casa_oujda,oujda_casa,I3,,,,,Comparable effective infrastructure treatments; routes/access may differ by direction
+volvo_475,casa_oujda,oujda_casa,I3,,,,,Comparable effective infrastructure treatments; routes/access may differ by direction

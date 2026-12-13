@@ -1,0 +1,9 @@
+{
+  "generated_at_utc": "2026-12-13T19:46:28.913287+00:00",
+  "git_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "n_g1": 39,
+  "n_g1_infeasible": 39,
+  "n_verified_unlocks": 7,
+  "n_budget_rows": 39,
+  "new_solver_invocations_this_script": 0
+}

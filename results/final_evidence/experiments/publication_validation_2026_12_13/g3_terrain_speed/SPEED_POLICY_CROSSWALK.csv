@@ -1,0 +1,4 @@
+layer,speed_patch,adaptive_flag_name,note,source
+protocol_prepare_default,True,speed_patch,prepare_mission(speed_patch=True) patches realistic speed policy before physics,scripts/final_evidence/protocol_prepare.py
+c3_summary,,production_adaptive_flag,"{""protocol"": ""closeout_c3_adaptive_climb_diagnostic"", ""protocol_doc"": ""C3_ADAPTIVE_CLIMB_PROTOCOL.md"", ""n_cells"": 18, ""n_ok"": 8, ""production_adapt_flag"": false, ""step7_70_90_reference"": {""path"": ""results/final_evidence/experiments/referee_2026_12_03_stepwise/step7/STEP7_SPEED_POLICY.csv"", ""n"": 4, ""note"": ""Stored-terrain 70/90 + peak_adapt cells; not MA30/MA90 power cures""}, ""failure_mode_transitions"": [{""od_id"": ""agadir_casa"", ""terrain"": ""glo30_ma30"", ""no_adapt_violation"": ""peak_motor_power_exce",phase_c/c3 summary
+c4_fixed_itinerary,,,fixed_itinerary n={} pass/fail from summary keys,C4_MATCHED_BOUNDS_SUMMARY.json

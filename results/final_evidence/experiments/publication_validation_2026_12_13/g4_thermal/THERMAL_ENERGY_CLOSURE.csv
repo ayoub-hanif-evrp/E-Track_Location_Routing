@@ -1,0 +1,4 @@
+check,passed,detail
+cool_off_zero_tru,True,R-T17 off rows E_refrig=0
+cool_on_positive_tru_eactros,True,0.297 kWh casa_marrakech; 0.819 kWh casa_agadir; no feasibility change
+hot_family_authoritative_merge,True,Reuse R-T43b; do not merge stale R-T35 fingerprints as current

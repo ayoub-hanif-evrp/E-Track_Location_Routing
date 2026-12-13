@@ -1,0 +1,4 @@
+arc_id,corridor,prior_failure,pavement_grade_status,elevation_product,source
+4cdd8ccfa29a6839,agadir_directions,peak_motor_power_exceeded,UNRESOLVED_PAVEMENT_GRADE,Copernicus DSM / processed MA30|MA90 — not surveyed pavement,closeout C1/C5 / residual notes
+de460fd517a844be,agadir_directions,peak_motor_power_exceeded,UNRESOLVED_PAVEMENT_GRADE,Copernicus DSM / processed MA30|MA90 — not surveyed pavement,closeout C1/C5 / residual notes
+control_casa_marrakech,casa_marrakech,none_primary_binding_power_on_baseline_stored,UNRESOLVED_PAVEMENT_GRADE,same DEM family; control corridor,spec §4.2 control requirement

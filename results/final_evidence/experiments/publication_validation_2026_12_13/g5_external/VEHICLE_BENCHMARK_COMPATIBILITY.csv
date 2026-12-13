@@ -1,0 +1,2 @@
+benchmark,level,matched,value,our_domain,inference,source
+eActros 600 European Testing Tour 2024,C,False,1.03 kWh/km at 40 t GCM,5.3 t cargo refrigerated Moroccan constructed ODs,order_of_magnitude_plausibility_only,tables/results/R-T16_external_benchmarks.csv

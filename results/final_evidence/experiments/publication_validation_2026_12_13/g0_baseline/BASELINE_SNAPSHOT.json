@@ -1,0 +1,34 @@
+{
+  "reviewed_baseline_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "campaign_branch_head": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "generated_at_utc": "2026-12-13T16:42:11.059804+00:00",
+  "panel_path": "results/final_evidence/tables/results/R-T37_matched_corrected_224_panel.csv",
+  "panel_sha256": "fcfb1a6725b6ae48fc583d582e3d2afd1d6838fd1a5f12cf6341d99a643a9f86",
+  "n_rows": 224,
+  "n_physical_keys": 136,
+  "n_ods": 14,
+  "n_served_rows": 166,
+  "n_served_keys": 97,
+  "n_infeasible_rows": 58,
+  "n_infeasible_keys": 39,
+  "refrigeration_on_all": true,
+  "respiration_w_unique": [
+    0.0
+  ],
+  "energy_status_unique": [
+    "SKIPPED"
+  ],
+  "payload_kg_unique": [
+    5300.0
+  ],
+  "weather_id_unique": [
+    "cool"
+  ],
+  "time_step_min_unique": [
+    2.0
+  ],
+  "q_unique": [
+    2.0
+  ],
+  "preservation_constraint": "no production methodology change without researcher authorization"
+}

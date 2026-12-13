@@ -1,0 +1,11 @@
+{
+  "generated_at_utc": "2026-12-13T17:12:07.936582+00:00",
+  "git_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "n_certified_rows": 39,
+  "n_new_solves_this_run": 25,
+  "disposition_counts": {
+    "current_restricted_infeasible": 39
+  },
+  "identity_policy": "new_frozen_protocol_result when historical digests missing",
+  "cap": 39
+}

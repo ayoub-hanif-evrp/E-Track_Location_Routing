@@ -1,0 +1,25 @@
+vehicle_key,od_id,infra_tag,payload_kg,served_50,served_80,unlock_by_raising_soc,both_served,neither_served,regression_raise_soc,estimand,note
+eactros_600,casa_agadir,I0,5300.0,False,False,False,False,True,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,casa_agadir,I1,5300.0,True,True,False,True,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,casa_agadir,I2,5300.0,True,True,False,True,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,casa_agadir,I3,5300.0,True,True,False,True,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,casa_marrakech,I0,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,casa_marrakech,I1,5300.0,True,True,False,True,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,casa_marrakech,I2,5300.0,True,True,False,True,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,casa_marrakech,I3,5300.0,True,True,False,True,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,marrakech_agadir,I0,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,marrakech_agadir,I1,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,marrakech_agadir,I2,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+eactros_600,marrakech_agadir,I3,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_agadir,I0,5300.0,False,False,False,False,True,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_agadir,I1,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_agadir,I2,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_agadir,I3,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_marrakech,I0,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_marrakech,I1,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_marrakech,I2,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,casa_marrakech,I3,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,marrakech_agadir,I0,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,marrakech_agadir,I1,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,marrakech_agadir,I2,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone
+volvo_475,marrakech_agadir,I3,5300.0,False,True,True,False,False,False,within_OD_paired_50_to_80,Do not attribute pooled cross-OD differences to departure SOC alone

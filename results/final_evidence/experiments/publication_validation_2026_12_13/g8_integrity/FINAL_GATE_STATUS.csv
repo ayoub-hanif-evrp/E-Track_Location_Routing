@@ -1,0 +1,10 @@
+gate,status,note
+G0,COMPLETE,Baseline recount match; graph pin OK; plan frozen
+G1,COMPLETE_WITH_QUALIFICATION,39 current INFEASIBLE; identity is frozen-protocol not historical recert
+G2,COMPLETE,7/7 paired unlocks; two estimands; sentinels reuse
+G3,COMPLETE_WITH_QUALIFICATION,C4 reused; UNRESOLVED_PAVEMENT_GRADE
+G4,COMPLETE_WITH_QUALIFICATION,R-T17 pairs reused; no feasibility reversal; hot family not newly solved
+G5,COMPLETE_WITH_QUALIFICATION,A/B unavailable; C plausibility; ADM sites hypothetical
+G6,COMPLETE_WITH_QUALIFICATION,Reused B2/HOS/R-T11/D1; no new grid solves
+G7,COMPLETE,Exhibits + correction map; paper/ untouched
+G8,COMPLETE_WITH_QUALIFICATION,Local tests; CI on this branch pending until push receipts

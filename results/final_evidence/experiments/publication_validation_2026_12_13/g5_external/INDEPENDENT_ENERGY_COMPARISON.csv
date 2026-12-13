@@ -1,0 +1,3 @@
+comparison,status,ran,reason
+FASTSim,UNAVAILABLE,False,Not installed/configured as pinned optional env; not claimed
+matched_BEV_telemetry_level_A,UNAVAILABLE,False,No Moroccan or matched-cycle measured BEV energy in repo

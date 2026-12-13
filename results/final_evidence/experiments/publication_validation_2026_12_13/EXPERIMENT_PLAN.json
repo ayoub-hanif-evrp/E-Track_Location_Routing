@@ -1,0 +1,63 @@
+{
+  "campaign": "publication_validation_2026_12_13",
+  "reviewed_baseline_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "branch": "research/targeted-publication-validation",
+  "preservation_constraint": "no production methodology / MRLS / physical-model change without researcher authorization",
+  "frozen_before_new_outcomes": true,
+  "protocol_defaults": {
+    "payload_kg": 5300.0,
+    "weather_id": "cool",
+    "q": 2,
+    "time_step_min": 2,
+    "soc_min": 0.1,
+    "apply_taper": true,
+    "refrigeration_on": true,
+    "respiration_w": 0.0,
+    "terrain_profile_version": "stored",
+    "init_energy_policy": "legacy_round",
+    "speed_patch": true,
+    "max_seconds": 300.0,
+    "max_expansions": 1000000,
+    "escalation_max_seconds": 600.0,
+    "escalation_max_expansions": 5000000,
+    "max_escalations_per_material_key": 1
+  },
+  "budgets": {
+    "negative_key_recertification": 39,
+    "simplified_model_sentinels": 16,
+    "terrain_speed_followup": 12,
+    "thermal_ablation": 24,
+    "grid_reference_solver": 16,
+    "escalation_pool": 12,
+    "maximum_overall_solver_invocations": 119
+  },
+  "selection_rules": {
+    "negative_order": [
+      "unlock_predecessors",
+      "i3_final_unserved",
+      "remaining_historical_39_universe"
+    ],
+    "sentinel_rule": "prospective coverage of both packs, reverse Benguerir/Larache, near-reserve, plus one non-sensitive control; no outcome-based swap",
+    "thermal_base_keys": "up to 6 from R-T17/R-T43b and low-margin R-T44 strata; deterministic",
+    "discard_forbidden": "no case discarded or rerun merely for desirable outcome"
+  },
+  "gates": ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"],
+  "status_vocabulary": [
+    "verified_feasible_witness",
+    "current_finite_model_optimum",
+    "current_restricted_infeasible",
+    "historical_infeasible_qualified",
+    "UNRESOLVED_LIMIT",
+    "replay_failure",
+    "input_failure",
+    "not_evaluated"
+  ],
+  "exclusions": [
+    "no nationwide geography",
+    "no global 512-subset search",
+    "no CAPEX ranking",
+    "no fleet/queue/grid sizing",
+    "no paper/ edits",
+    "no merge to main without authorization"
+  ]
+}

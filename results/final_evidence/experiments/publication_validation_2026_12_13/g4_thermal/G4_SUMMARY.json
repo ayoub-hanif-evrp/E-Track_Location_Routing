@@ -1,0 +1,12 @@
+{
+  "gate": "G4",
+  "git_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "primary_panel_refrigeration_on": true,
+  "primary_panel_respiration_w": 0.0,
+  "primary_panel_energy_only": "SKIPPED",
+  "historical_R_T17_note": "Cool controls reported ~0.297 and ~0.819 kWh TRU energy on two ODs; feasibility unchanged \u2014 not evidence refrigeration is always negligible",
+  "reuse_first": true,
+  "new_solver_invocations": 0,
+  "n_thermal_related_tables": 9,
+  "next_solves_allowed_only_if": "compatible paired cells missing after fingerprint audit"
+}

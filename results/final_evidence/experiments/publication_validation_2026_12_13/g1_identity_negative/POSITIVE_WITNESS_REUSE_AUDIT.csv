@@ -1,0 +1,2 @@
+n_b3_witnesses,reuse_decision,justification,code_revision_material_to_positives,git_sha
+97,reuse_without_reoptimization,Production MRLS/protocol/prepare defaults unchanged in this campaign. G1 re-solved only historical negatives. B3 declared-infra + HOS clocks remain the positive-witness layer. Not automatically 97 reopts.,False,33dd879e8a8479bd96ac89aa5bef1912387b4730

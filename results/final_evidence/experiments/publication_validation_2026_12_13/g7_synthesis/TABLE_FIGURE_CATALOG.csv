@@ -1,0 +1,5 @@
+id,path,denominator,evidence_level
+PV_Fig_infra_ladder,figures/PV_Fig_infra_ladder.png,56 policy rows and 34 keys per I,historical_panel_recount
+PV_Fig_direction_matched_I3,figures/PV_Fig_direction_matched_I3.png,"reciprocal pairs at 80% SOC, I3",matched_directional_historical
+PV_Fig_dispatch_soc_paired,figures/PV_Fig_dispatch_soc_paired.png,stressed OD within-OD pairs,paired_dispatch_historical
+PV_Fig_reserve_margins,figures/PV_Fig_reserve_margins.png,served keys (deduped),R-T44 margins

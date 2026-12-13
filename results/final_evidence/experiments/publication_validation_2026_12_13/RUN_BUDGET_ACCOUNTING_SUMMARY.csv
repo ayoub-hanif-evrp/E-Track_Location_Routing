@@ -1,0 +1,8 @@
+package,max,used,note
+negative_key_recertification,39,39,39 unique keys; no escalations
+simplified_model_sentinels,16,0,reuse R-T10/11/B2/HOS/C4
+terrain_speed_followup,12,0,reuse C3–C5; no independent pavement bytes
+thermal_ablation,24,0,reuse R-T17/R-T43b
+grid_reference_solver,16,0,reuse R-T11/D1/B2
+escalation_pool,12,0,no LIMIT on G1
+overall,119,39,hard cap not a target

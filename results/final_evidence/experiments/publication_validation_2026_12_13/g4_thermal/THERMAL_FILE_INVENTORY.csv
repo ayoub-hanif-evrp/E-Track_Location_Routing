@@ -1,0 +1,10 @@
+path,bytes,sha256_prefix
+tables/results/R-T02_infrastructure_coverage.csv,2238,2e3a4591b26f9261
+tables/results/R-T08_refrigeration_from_primary_traces.csv,377,642f080f6be452a6
+tables/results/R-T08_refrigeration_headline.csv,61517,6a3b1bff61a6f1d1
+tables/results/R-T17_refrigeration_controlled.csv,4087,b83c2a9b196e6bf8
+tables/results/R-T35_hot_thermal_family.csv,8453,8f46569817df2101
+tables/results/R-T35_refrigeration_replacement_family.csv,7173,ae74f37e5c5a3db9
+tables/results/R-T39_weather_expanded_comparison.csv,1421,c6bd61fb3a8bd2a0
+tables/results/R-T43_corrected_hot_respiration.csv,8896,c02cd1f498390cd0
+tables/results/R-T43b_merged_thermal_adverse_step8.csv,26973,0388823f9c7a6a0f

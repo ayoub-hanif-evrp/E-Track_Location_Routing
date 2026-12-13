@@ -1,0 +1,26 @@
+{
+  "selection_rule": "Prospective: both packs, Benguerir reverse (agadir_casa), Larache (casa_tangier/rabat_tangier), near-reserve (eActros casa_agadir 50% I1), non-sensitive control (casa_rabat / casa_marrakech 80%). No outcome-based swap.",
+  "keys": [
+    {
+      "role": "unlock_benguerir_ca_near_reserve",
+      "physical_key": "eactros_600|casa_agadir|0.5|5300.0|I1",
+      "pred": "eactros_600|casa_agadir|0.5|5300.0|I0"
+    },
+    {
+      "role": "unlock_larache_rt",
+      "physical_key": "eactros_600|casa_tangier|0.8|5300.0|I2",
+      "pred": "eactros_600|casa_tangier|0.8|5300.0|I1"
+    },
+    {
+      "role": "unlock_benguerir_ac_reverse",
+      "physical_key": "eactros_600|agadir_casa|0.8|5300.0|I3",
+      "pred": "eactros_600|agadir_casa|0.8|5300.0|I2"
+    },
+    {
+      "role": "control_comfortable_plus_volvo_pack",
+      "physical_key": "volvo_475|casa_agadir|0.8|5300.0|I1",
+      "pred": "volvo_475|casa_agadir|0.8|5300.0|I0"
+    }
+  ],
+  "new_solver_invocations": 0
+}

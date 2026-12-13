@@ -1,0 +1,6 @@
+parameter,value_or_range,basis,source,verified_in_literature_this_run,note
+UA_W_per_K,model config (see fridge YAML),assumed/engineering,vehicle/fridge configuration in repo,False,
+COP,model config,assumed/engineering,fridge configuration,False,
+setpoint_C,9,scenario assumption,prior campaign documentation / spec,False,
+respiration_w_at_5_3t_tomato,~234.84 W midpoint (range exists),literature-derived conversion (UC Davis tomato factsheet + campaign derivation),https://postharvest.ucdavis.edu/produce-facts-sheets/tomato,False,Primary panel uses 0 W explicit respiration; do not treat midpoint as exact
+Bank_et_al_2025_TRU_model,detailed dynamic TRU; not copied into steady model,literature starting point,https://doi.org/10.1016/j.ijrefrig.2025.04.026,False,Justify steady approximation; do not transfer validation statistics

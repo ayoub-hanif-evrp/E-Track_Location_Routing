@@ -1,0 +1,111 @@
+{
+  "n_hits": 21,
+  "sample": [
+    {
+      "path": "scripts/run_stage_c_hos_national.py",
+      "line": 55,
+      "text": "_patch_realistic_speed_policy,"
+    },
+    {
+      "path": "scripts/run_stage_c_hos_national.py",
+      "line": 416,
+      "text": "orig = _patch_realistic_speed_policy()"
+    },
+    {
+      "path": "scripts/run_stage_c_hos_national.py",
+      "line": 574,
+      "text": "orig = _patch_realistic_speed_policy()"
+    },
+    {
+      "path": "scripts/run_stage_c_hos_national.py",
+      "line": 773,
+      "text": "orig = _patch_realistic_speed_policy()"
+    },
+    {
+      "path": "scripts/run_stage_c_hos_national.py",
+      "line": 885,
+      "text": "orig = _patch_realistic_speed_policy()"
+    },
+    {
+      "path": "scripts/run_stage_c_hos_national.py",
+      "line": 1063,
+      "text": "orig = _patch_realistic_speed_policy()"
+    },
+    {
+      "path": "scripts/run_stage_c_hos_national.py",
+      "line": 1284,
+      "text": "orig = _patch_realistic_speed_policy()"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 126,
+      "text": "speed_patch: bool,"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 159,
+      "text": "\"speed_patch\": bool(speed_patch),"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 205,
+      "text": "speed_patch: bool = True,"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 233,
+      "text": "if speed_patch:"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 234,
+      "text": "speed_orig = stage_c._patch_realistic_speed_policy()"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 501,
+      "text": "\"speed_patch\": bool(speed_patch),"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 557,
+      "text": "speed_patch=speed_patch,"
+    },
+    {
+      "path": "scripts/final_evidence/protocol_prepare.py",
+      "line": 601,
+      "text": "\"speed_patch\": bool(speed_patch),"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_c3_adaptive_climb.py",
+      "line": 2,
+      "text": "\"\"\"Phase C3 \u2014 adaptive climbing diagnostic on frozen itineraries (non-production).\"\"\""
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_c3_adaptive_climb.py",
+      "line": 92,
+      "text": "speed_patch=bool(base[\"speed_patch\"]),"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_c3_adaptive_climb.py",
+      "line": 156,
+      "text": "df.to_csv(OUT / \"C3_ADAPTIVE_CLIMB_RESULTS.csv\", index=False, lineterminator=\"\\n\")"
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_c3_adaptive_climb.py",
+      "line": 191,
+      "text": "\"protocol\": \"closeout_c3_adaptive_climb_diagnostic\","
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_c3_adaptive_climb.py",
+      "line": 192,
+      "text": "\"protocol_doc\": \"C3_ADAPTIVE_CLIMB_PROTOCOL.md\","
+    },
+    {
+      "path": "scripts/final_evidence/run_closeout_c3_adaptive_climb.py",
+      "line": 208,
+      "text": "(OUT / \"C3_ADAPTIVE_CLIMB_SUMMARY.json\").write_text("
+    }
+  ],
+  "git_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730"
+}

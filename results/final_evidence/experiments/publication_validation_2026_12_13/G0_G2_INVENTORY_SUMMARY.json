@@ -1,0 +1,65 @@
+{
+  "gate": "G0_G2_inventories",
+  "git_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730",
+  "n_scenario_rows": 224,
+  "n_physical_keys_from_scenario": 136,
+  "coverage_recount": [
+    {
+      "infra_tag": "I0",
+      "n_policy_rows": 56,
+      "n_policy_rows_served": 36,
+      "denom_policy_rows": 56,
+      "n_distinct_keys": 34,
+      "n_distinct_keys_served": 20,
+      "denom_distinct_keys": 34,
+      "installed_ids": "",
+      "policy_served_frac": 0.6428571428571429,
+      "key_served_frac": 0.5882352941176471
+    },
+    {
+      "infra_tag": "I1",
+      "n_policy_rows": 56,
+      "n_policy_rows_served": 40,
+      "denom_policy_rows": 56,
+      "n_distinct_keys": 34,
+      "n_distinct_keys_served": 24,
+      "denom_distinct_keys": 34,
+      "installed_ids": "y_benguerir_ca",
+      "policy_served_frac": 0.7142857142857143,
+      "key_served_frac": 0.7058823529411765
+    },
+    {
+      "infra_tag": "I2",
+      "n_policy_rows": 56,
+      "n_policy_rows_served": 44,
+      "denom_policy_rows": 56,
+      "n_distinct_keys": 34,
+      "n_distinct_keys_served": 26,
+      "denom_distinct_keys": 34,
+      "installed_ids": "y_benguerir_ca,y_larache_rt",
+      "policy_served_frac": 0.7857142857142857,
+      "key_served_frac": 0.7647058823529411
+    },
+    {
+      "infra_tag": "I3",
+      "n_policy_rows": 56,
+      "n_policy_rows_served": 46,
+      "denom_policy_rows": 56,
+      "n_distinct_keys": 34,
+      "n_distinct_keys_served": 27,
+      "denom_distinct_keys": 34,
+      "installed_ids": "y_benguerir_ac,y_benguerir_ca,y_larache_rt",
+      "policy_served_frac": 0.8214285714285714,
+      "key_served_frac": 0.7941176470588235
+    }
+  ],
+  "n_unlock_rows": 32,
+  "n_unlocks": 7,
+  "n_regressions": 0,
+  "n_direction_pair_rows": 56,
+  "n_asymmetric_80_pairs": 9,
+  "n_dispatch_pairs": 24,
+  "n_negative_inventory_keys": 39,
+  "n_priority1_negatives": 14,
+  "new_solver_invocations": 0
+}

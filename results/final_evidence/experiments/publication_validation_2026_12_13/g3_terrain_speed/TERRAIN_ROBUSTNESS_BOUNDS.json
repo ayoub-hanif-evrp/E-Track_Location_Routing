@@ -1,0 +1,22 @@
+{
+  "reopt_ma30_ma90": {
+    "n": 20,
+    "both": 3,
+    "ma90_only": 2,
+    "ma30_only": 0,
+    "neither": 15
+  },
+  "three_profile": {
+    "fully_matched": 16,
+    "stored_missing": 4,
+    "intersection": 3
+  },
+  "fixed_itinerary": {
+    "n": 18,
+    "pass": 8,
+    "fail": 10
+  },
+  "population_probability": false,
+  "pavement": "UNRESOLVED_PAVEMENT_GRADE",
+  "new_solver_invocations": 0
+}

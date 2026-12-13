@@ -1,0 +1,4 @@
+vehicle_key,od_id,soc_frac,weather_id,off_status,on_status,off_E_refrig_kwh,on_E_refrig_kwh,off_min_soc,on_min_soc,feasibility_reversal,source,off_is_counterfactual
+eactros_600,casa_marrakech,0.5,cool,OPTIMAL,OPTIMAL,0.0,0.2970204428917675,0.1151407331755507,0.1146456991040628,False,R-T17_refrigeration_controlled.csv,True
+volvo_475,casa_marrakech,0.5,cool,INFEASIBLE,INFEASIBLE,0.0,0.0,,,False,R-T17_refrigeration_controlled.csv,True
+eactros_600,casa_agadir,0.5,cool,OPTIMAL,OPTIMAL,0.0,0.8190300109271779,0.1195913960152278,0.118226345997014,False,R-T17_refrigeration_controlled.csv,True

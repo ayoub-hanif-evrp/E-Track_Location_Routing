@@ -1,0 +1,7 @@
+treatment,status,source,n,disagreement,note
+full_model_vs_direction_blind,NOT_RERUN_WITHDRAWN_FAMILY,R-T27* / C20 withdrawn; Step8 caveated 2 unlocks,,not_estimated_on_valid_protocol,Do not resurrect historical R-T27 as current mechanism evidence
+fixed_vs_flexible_routing,REUSED,tables/results/R-T10_fixed_vs_flexible_routing.csv,24.0,casa_marrakech I1/I2: fixed INFEASIBLE vs multi OPTIMAL,Isolates path flexibility; not a new PV solve
+q_grid_2_vs_1,REUSED,tables/results/R-T11_energy_grid_resolution.csv,15.0,agadir_casa I3 q=1 LIMIT vs q=2 OPTIMAL (historical 15t/AC family mixed),Feasibility not monotone in grid; q=1 AC cell LIMIT_REACHED
+HOS_on_vs_HOS_off,REUSED_ORACLE_NOT_PRIMARY_PANEL,step2/HOS_BENCHMARK_SUMMARY.json,142.0,111 AGREE; 29 MRLS-on LIMIT carryover; 2 unresolved LIMIT historically,Primary panel energy-only SKIPPED; HOS-off not a legal-rest claim
+constant_vs_taper_charging,REUSED,B2 T13 vs T13b,2.0,arrival 11 vs 7; taper slower,Binding fixture; not a coverage reversal on the 224 panel
+DEM_processed_vs_flat,REUSED_CONDITIONAL,R-T40 / C1–C5,,Agadir peak-power failures under processed DEM,Not surveyed pavement; UNRESOLVED_PAVEMENT_GRADE

@@ -1,0 +1,5 @@
+infra_tag,n_policy_rows,n_policy_rows_served,denom_policy_rows,n_distinct_keys,n_distinct_keys_served,denom_distinct_keys,installed_ids,policy_served_frac,key_served_frac
+I0,56,36,56,34,20,34,,0.6428571428571429,0.5882352941176471
+I1,56,40,56,34,24,34,y_benguerir_ca,0.7142857142857143,0.7058823529411765
+I2,56,44,56,34,26,34,"y_benguerir_ca,y_larache_rt",0.7857142857142857,0.7647058823529411
+I3,56,46,56,34,27,34,"y_benguerir_ac,y_benguerir_ca,y_larache_rt",0.8214285714285714,0.7941176470588235

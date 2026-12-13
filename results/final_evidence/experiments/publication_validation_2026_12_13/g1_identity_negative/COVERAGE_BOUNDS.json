@@ -1,0 +1,14 @@
+{
+  "n_physical_keys": 136,
+  "F_verified_feasible_witness": 97,
+  "N_current_restricted_infeasible": 39,
+  "U_historical_qualified_or_unevaluated_among_39": 0,
+  "identified_feasibility_bounds_on_136": [
+    0.7132352941176471,
+    0.7132352941176471
+  ],
+  "note": "Bounds within declared model. F=B3 witnesses. N=G1 current INFEASIBLE certificates. U=remaining of the 39 historical negatives not yet current-certified. Not confidence intervals or real-world probabilities.",
+  "n_verified_unlock_pairs": 7,
+  "n_unlock_pairs_total": 7,
+  "git_sha": "33dd879e8a8479bd96ac89aa5bef1912387b4730"
+}
