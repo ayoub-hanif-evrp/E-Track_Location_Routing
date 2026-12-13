@@ -2,8 +2,8 @@
 
 **Audited baseline:** `2740a7e`  
 **Residual branch:** `research/pv-residual-verification`  
-**Generated:** 2026-12-13T22:55:53.262262+00:00  
-**Tip SHA at packaging:** `ff3f496f1ea3e50270c57b2de8bf92bb9051cee5`
+**Generated:** 2026-12-13T22:57:36.845270+00:00  
+**Tip SHA at packaging:** `c28b1bb2d14b956e3788c716d2c06b59a7cdbb04`
 
 ## Scope discipline
 

@@ -101,7 +101,10 @@ Local: G1 39/39 executed; inventory/pairing/exhibits scripts; `tests/unit/test_p
 
 ---
 
-## Residual verification (post-audit `ff3f496`)
+
+---
+
+## Residual verification (post-audit `c28b1bb`)
 
 See `residual_2026_12_13/RESIDUAL_EVIDENCE_REPORT.md`.
 

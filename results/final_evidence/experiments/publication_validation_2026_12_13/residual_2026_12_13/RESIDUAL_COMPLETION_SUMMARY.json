@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-13T22:55:53.262262+00:00",
-  "git_sha": "ff3f496f1ea3e50270c57b2de8bf92bb9051cee5",
+  "generated_at_utc": "2026-12-13T22:57:36.845270+00:00",
+  "git_sha": "c28b1bb2d14b956e3788c716d2c06b59a7cdbb04",
   "n_g1": 39,
   "n_g1_provenance_complete": 39,
   "bounds": {
@@ -14,7 +14,7 @@
       0.7132352941176471
     ],
     "derivation": "F from B3 verified_feasible_witness rows \u2229 panel keys; N from residual G1 provenance-complete current_restricted_infeasible \u2229 panel keys; U = panel keys \\ (F \u222a N). No hard-coded 97.",
-    "git_sha": "ff3f496f1ea3e50270c57b2de8bf92bb9051cee5"
+    "git_sha": "c28b1bb2d14b956e3788c716d2c06b59a7cdbb04"
   },
   "n_unlock_pairs": 7,
   "n_unlock_paired": 7,
