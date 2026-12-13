@@ -3,7 +3,8 @@
 **Audited baseline:** `2740a7e`  
 **Residual branch:** `research/pv-residual-verification`  
 **Generated:** 2026-12-13T22:57:36.845270+00:00  
-**Tip SHA at packaging:** `c28b1bb2d14b956e3788c716d2c06b59a7cdbb04`
+**Residual tip (green Linux CI):** `8c84796`  
+**Release manifest commit:** `8c84796` (generated from science tip `91e1581`)
 
 ## Scope discipline
 

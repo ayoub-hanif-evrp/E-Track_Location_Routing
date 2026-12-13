@@ -104,17 +104,21 @@ Local: G1 39/39 executed; inventory/pairing/exhibits scripts; `tests/unit/test_p
 
 ---
 
-## Residual verification (post-audit `c28b1bb`)
+## Residual verification (post-audit `8c84796`)
 
 See `residual_2026_12_13/RESIDUAL_EVIDENCE_REPORT.md`.
 
+- Branch: `research/pv-residual-verification` tip **`8c84796`** (audited baseline `2740a7e`)
 - G1 provenance-complete: **39/39**
-- Unlocks paired (auth+replay+HOS+delta charge): **7/7** (digest-equal **0/7**)
+- Unlocks paired (auth+replay+HOS+delta charge): **7/7** (digest-equal **0/7**, qualified)
 - Bounds from unique records: F=97, N=39, U=0
 - Terrain fixed-itinerary matrix corrected to STEP6 replay (reopt separate)
 - Independent flat-road energy physics executed; FASTSim still UNAVAILABLE
 - Fail-open `hos_ok` default removed from residual/G1 witness paths
 - Adversarial residual validators added
-- New residual solves: **39** (cap accounting in residual `RUN_BUDGET_ACCOUNTING_SUMMARY.csv`)
+- New residual solves: **39** (overall 78/119; residual accounting in `RUN_BUDGET_ACCOUNTING_SUMMARY.csv`)
+- Linux CI green (software reproducibility only):
+  - Full: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49176821715
+  - Light: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49176821735
 
 Unresolved items above remain unresolved; this residual campaign stops after authorized corrections.
