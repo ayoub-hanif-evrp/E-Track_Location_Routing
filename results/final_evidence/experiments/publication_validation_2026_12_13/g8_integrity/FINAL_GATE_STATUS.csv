@@ -7,4 +7,4 @@ G4,COMPLETE_WITH_QUALIFICATION,R-T17 pairs reused; no feasibility reversal; hot 
 G5,COMPLETE_WITH_QUALIFICATION,A/B unavailable; C plausibility; ADM sites hypothetical
 G6,COMPLETE_WITH_QUALIFICATION,Reused B2/HOS/R-T11/D1; no new grid solves
 G7,COMPLETE,Exhibits + correction map; paper/ untouched
-G8,COMPLETE_WITH_QUALIFICATION,Local tests; CI on this branch pending until push receipts
+G8,COMPLETE_WITH_QUALIFICATION,"Local tests passed. Linux CI green on 137cde9: full https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49155710816 ; light https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49155710822 . CI is software reproducibility, not physical validation. Not merged to main."

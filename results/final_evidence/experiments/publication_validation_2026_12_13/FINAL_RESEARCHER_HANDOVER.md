@@ -1,6 +1,7 @@
 # Final researcher handover — publication validation 2026-12-13
 
 **Branch:** `research/targeted-publication-validation`  
+**Campaign tip (green Linux CI):** `137cde9075ec8f364c69f9a7adbe2981225947cb`  
 **Baseline compared:** `33dd879e8a8479bd96ac89aa5bef1912387b4730` (`main`)  
 **Preservation:** Path A formulation, MRLS, physical models and production protocol were **not** changed. `paper/` was **not** edited. No merge to `main`.
 
@@ -73,7 +74,9 @@ Wall times are in `RUN_BUDGET_ACCOUNTING.csv`.
 3. Optional measured BEV/TRU telemetry (Level A) — not in repo.
 4. Authorize any production default change (e.g. conservative init, speed flag) before broad rerun.
 5. Write the manuscript from PV exhibits + correction map; do not copy stale `paper/` numbers blindly.
-6. CI receipts for **this branch tip** after push — baseline green CI is not a receipt for these files.
+6. Linux CI on exact tip `137cde9` is green (software reproducibility only, not physical validation):
+   - Full: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49155710816
+   - Light: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49155710822
 
 ## Publication-ready files (outside `paper/`)
 
