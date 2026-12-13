@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "804e3f91e4e0d8b447edd265aac6f566d18cdfef",
+  "generated_from_commit": "91e1581651abb1e19537d423726665eb4707a1cd",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2518,
+  "n_artifacts": 2726,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -4109,6 +4109,11 @@
       "sha256": "6045ff616ac096d77681ea608dba82daa1113904fa38b163a6088dc1e7964ba9"
     },
     {
+      "path": "prompts/2026-12-13_TOP_TIER_SCIENTIFIC_COMPLETION_AGENT_SPEC.md",
+      "bytes": 76933,
+      "sha256": "fab128073ea88e1c050b23853942d081de65b4d63e513b8af0bc2c251d820a54"
+    },
+    {
       "path": "pyproject.toml",
       "bytes": 1323,
       "sha256": "da3c4f0c8c46bf943fceea14d5c9886ca6f6b10aa06c7dbffe365bc184e9e63b"
@@ -4592,6 +4597,986 @@
       "path": "results/final_evidence/experiments/primary_i0_i3_panel/primary_i0_i3_summary.csv",
       "bytes": 2238,
       "sha256": "2e3a4591b26f926131c7d012444cbb42dce5ab17f00e2c1d4e45ca4be367046a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/EXPERIMENT_PLAN.json",
+      "bytes": 2147,
+      "sha256": "187d1e5ec9e8f44a12da3d7ccc3627bd7c420c62decaaf2dd429c415bc6942dc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/FINAL_RESEARCHER_HANDOVER.md",
+      "bytes": 7020,
+      "sha256": "fed8d0d2c7ed196f12cd65670a96fa6a48d6dec584f241e2a74e5e1ae9b77093"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/G0_G2_INVENTORY_SUMMARY.json",
+      "bytes": 1903,
+      "sha256": "3934fade55e5bafb8f496c99db9acc8c6e084be4129265773017230d91122308"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/PV_COMPLETION_SUMMARY.json",
+      "bytes": 250,
+      "sha256": "a688531f3dd18f79caed42a70d668737613e2d29db13083827ce055ac37728dc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/RUN_BUDGET_ACCOUNTING.csv",
+      "bytes": 7205,
+      "sha256": "1e0f2eb0f2cdfdde0b68860b344919d7dc3bc79701d7b0719b484ef697d14105"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/RUN_BUDGET_ACCOUNTING_SUMMARY.csv",
+      "bytes": 377,
+      "sha256": "0ca9048b84aa1c46aa9ba3cf4b64d56f6f8a25d82201351b63ce751585eb7bf4"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_direction_matched_I3.pdf",
+      "bytes": 17827,
+      "sha256": "0bbc0bf69b63866baac3c5be750f3f0b1a055320893925bd0c50690f1623f6d9"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_direction_matched_I3.png",
+      "bytes": 182502,
+      "sha256": "24193bf88492d75583b89e0fe1aea9273b8b9dfef7bf5762a4562fdf717309e5"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_dispatch_soc_paired.pdf",
+      "bytes": 16096,
+      "sha256": "b6425182631e1e5a155f9957dab1bca24ae1a471374c6b40c8f4dcf89a1e46c7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_dispatch_soc_paired.png",
+      "bytes": 79902,
+      "sha256": "3786f4cd1a2ffe9a5b70ab8b3d5a16daadaf2f26117c60e97a752d6a847f37b8"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_infra_ladder.pdf",
+      "bytes": 15707,
+      "sha256": "80d2c8ed72aee4b56ab2184bd62b4edbb064ec3f1002659e1b81e3a0e9bbbd4f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_infra_ladder.png",
+      "bytes": 101007,
+      "sha256": "21cf145c26a209d74c344ff86b89889d90006ef397996da6415443f8ccfb3f25"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_reserve_margins.pdf",
+      "bytes": 13890,
+      "sha256": "48e46bd20facf7d22bc837eae698a4f62d14855d940b3cbdcaf6d2c1be606055"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/PV_Fig_reserve_margins.png",
+      "bytes": 75666,
+      "sha256": "3c4f26109394380c52f85d435f8c238f9ba16897b70e86b68acfb8f5b3250955"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/source_data/PV_Fig_direction_matched_I3.csv",
+      "bytes": 2105,
+      "sha256": "c0ec595853cd39108009feb45164d0ec77b5a8b7ba117f3091c0192af287d6bb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/source_data/PV_Fig_dispatch_soc_paired.csv",
+      "bytes": 4067,
+      "sha256": "41c74bb30bf240d2d3c53438d0f88e58c43bff21da409e99e69e52fd8e83ee1f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/source_data/PV_Fig_infra_ladder.csv",
+      "bytes": 498,
+      "sha256": "41e838f6464fb6ed2bda788ae596c727ab51db13b19a28a2f06fddf16eba134b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/source_data/PV_Fig_reserve_margins.csv",
+      "bytes": 4869,
+      "sha256": "b115fc5ea192ac0b70e17fdf73a52f37e850c7c98638c6861130c03c627ca9f0"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g0_baseline/BASELINE_AUDIT.md",
+      "bytes": 2500,
+      "sha256": "7b1a7cc09a6e56d66b6281e39d40c40d3729c7d0de6c9a7c76ea283eeda9f90f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g0_baseline/BASELINE_SNAPSHOT.json",
+      "bytes": 912,
+      "sha256": "3ff76baf26e686a5953d95664bd4a516f8009e571aac6293af6b885aff082363"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/COVERAGE_BOUNDS.csv",
+      "bytes": 526,
+      "sha256": "c382c25370876c550b5225691d5279aeb75f2c1e1aa283daf55689205668c7f7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/COVERAGE_BOUNDS.json",
+      "bytes": 597,
+      "sha256": "0c071347e8ecc4a454fe3d4e547df3106f0a2f8b48048be650f0f62a31f7ed13"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/NEGATIVE_CERTIFICATION.csv",
+      "bytes": 26767,
+      "sha256": "804ecb841b33770aa73aad32ffaf7f073ec30ac86964aa2c88a03b931451211a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/NEGATIVE_CERTIFICATION_SUMMARY.json",
+      "bytes": 342,
+      "sha256": "348802041ad55db4a61a7d2babc1435abcbe4413b26320e13ece671ce1ebeb48"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/NEGATIVE_KEY_INVENTORY.csv",
+      "bytes": 11030,
+      "sha256": "6feaefc98b89729e14e60208dd3e9e885820575dcb95225cee6e2cf818e72483"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/POSITIVE_WITNESS_REUSE_AUDIT.csv",
+      "bytes": 372,
+      "sha256": "be02e5d8c6122c089d108b30a0a2229c710aca57e170ceb3158d3f9160043b11"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/RESOLVED_IDENTITY_LEDGER.csv",
+      "bytes": 11292,
+      "sha256": "5d2050b0e4169390f5cd9734cf41c2d9b05e70c88c7ca7b050cf97149b23e33d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/STATUS_TRANSITION_LEDGER.csv",
+      "bytes": 7456,
+      "sha256": "bcb94fe20ece8d45f4ed8e3919f78bc1332606381e2f20ed869c048a1e4e9b6b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_agadir_casa_0p8_I0.json",
+      "bytes": 3223,
+      "sha256": "5c80acf6f5704e57d05a6724849d4c241bb87ff2c47c9c2745425c79e214a94b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_agadir_casa_0p8_I1.json",
+      "bytes": 3237,
+      "sha256": "ed22fbcaa17ce93832bbf38e24cc9cd9a3fc7de264be92793bb597f6a7ca69d2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_agadir_casa_0p8_I2.json",
+      "bytes": 3250,
+      "sha256": "dc31c93331d6e41fe0c6a452a074311e6f01615c7df2a0684898e02f9df61bf5"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_casa_agadir_0p5_I0.json",
+      "bytes": 3224,
+      "sha256": "de9e07faf8d838b70bb339e827771c436ae915fb8418c8a5ee7ddf2d37446d8b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_casa_agadir_0p8_I0.json",
+      "bytes": 3223,
+      "sha256": "224b82a95fba352dc9b11c1d84dea95265bf414bc38eb6035c5ee3927e4ab384"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_casa_marrakech_0p5_I0.json",
+      "bytes": 3226,
+      "sha256": "824208deb1001f6e0c2f7ef18b35d41fdec5937dcb3b4054bc95d64321aa5e1e"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_casa_tangier_0p8_I0.json",
+      "bytes": 3224,
+      "sha256": "325aaaa60e5cdb4bfa97a9bbb5375e31da582196db4e88455cae564a7cbca41f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_casa_tangier_0p8_I1.json",
+      "bytes": 3238,
+      "sha256": "23f7ddd10bfa9054949d0af640716ea18f2bae413d2f6f87ed4a2163aaa034e3"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I0.json",
+      "bytes": 3228,
+      "sha256": "efc549bf6b5ed32a2420286e73b7d07136bcd680550e895553d6bcc523519e0f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I1.json",
+      "bytes": 3242,
+      "sha256": "775d7bca2a7164f26d3221751d58162ef18b5b6a07ec2ae6b05338d979f9c75b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I2.json",
+      "bytes": 3254,
+      "sha256": "fc751e51f71aa7dc041822deab485c58bcccab7bfbababf3d392f4b73e29aadb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I3.json",
+      "bytes": 3270,
+      "sha256": "1ef11ae927c16c22b8b5330dbf49c5c1dc82861b06cfa20e04b01b3dabea4250"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I0.json",
+      "bytes": 3221,
+      "sha256": "1256b465e374a620539cbb42482e86509945484ac92ecd22725288e0f39657c4"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I1.json",
+      "bytes": 3235,
+      "sha256": "5e2efc641457f9ce336f66226e0757f5dc3d845e7f68a1daee303135c0c58175"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I2.json",
+      "bytes": 3248,
+      "sha256": "0c93156829aa611483cae5e42608ad250a31d71389c5db1f6828d8ff9f790d82"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I3.json",
+      "bytes": 3263,
+      "sha256": "e12003d0fbac79ca39deb2d11405f2128561dddfcba186711b2d9b0af8a90a85"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I0.json",
+      "bytes": 3221,
+      "sha256": "254b13c17cc86ea2795a016569a3d8dd7e75e98710fe2220cb05c5b71e333ecb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I1.json",
+      "bytes": 3235,
+      "sha256": "9858c863aed9dd95141464825425538d80e2304cd70b8a5cf420d9e2e63dd849"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I2.json",
+      "bytes": 3248,
+      "sha256": "5b0a04600c5ae336b774ede3537a8b5d0d7bf8a88272954801b29b0829ea3e82"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I3.json",
+      "bytes": 3263,
+      "sha256": "918075fdec7080e9f0d6713e951237dfa763f620b8dd77e6f5151306946b0210"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p8_I0.json",
+      "bytes": 3221,
+      "sha256": "b19ce0e10a83d347e0fc6f5a67f166818f10bb21a46604aaf10bf545b692ce31"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I0.json",
+      "bytes": 3224,
+      "sha256": "4bf12b4fe851a55f28d490651122b40d9dcc0003278fafaad45b3a3f3affae43"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I1.json",
+      "bytes": 3238,
+      "sha256": "6a5a21d7b7f894c17f7102ad04fc06224ba9f1ead8f7bfeaab049ce2f2d43a68"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I2.json",
+      "bytes": 3251,
+      "sha256": "4721a74a3fe2393172427f43f9467e37c41beae3227ab615d26ba40323785e7a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I3.json",
+      "bytes": 3266,
+      "sha256": "3f6eef74af3166954dd5d825d5c5e00450826ef71cf501a14f38f5d9f8025b08"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I0.json",
+      "bytes": 3222,
+      "sha256": "f09ab618295882fcccdd05f54d97015c937caecffd78f79c0dbad98f6a3f6710"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I1.json",
+      "bytes": 3236,
+      "sha256": "2ec38312ba51fd6b28362c9c40ede21d44ca2d17c403a2074957f66ea548d68a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I2.json",
+      "bytes": 3249,
+      "sha256": "dc7a630cb94211e38215bc5b6e77cee4706f79bcfb5f47555089712dc2a641cc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I3.json",
+      "bytes": 3264,
+      "sha256": "fa5c33d1a0d4f92fb698d0317cb119f5d91d18fef463bafe07632f6d8f001f26"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I0.json",
+      "bytes": 3226,
+      "sha256": "d9f37cc124914893047989ff023411bac7a66c70bd6121903bee4b117e8bbf6c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I1.json",
+      "bytes": 3240,
+      "sha256": "99e137b05dc4887bd5676b630558759195a6400a9292d145b291baf94a76deec"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I2.json",
+      "bytes": 3253,
+      "sha256": "7c9b55b89f408879109f3a9d0e356d788c70a8788ea3b3705bca8bd2e3b5537a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I3.json",
+      "bytes": 3268,
+      "sha256": "b3cca84bba2608e5b95e6d90ed4e60b5d081630f6cbf3e5c000ade4a613e0584"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_rabat_tangier_0p8_I0.json",
+      "bytes": 3223,
+      "sha256": "eb2b24dd5a5614eed7505af36ce190f8418aef933ac1725d886675c7a55b0d7a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_rabat_tangier_0p8_I1.json",
+      "bytes": 3237,
+      "sha256": "801d7257257591cd3b0c7a98e08feae5ccd16e72adf50d408c2d796b888363a9"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I0.json",
+      "bytes": 3221,
+      "sha256": "bae7caa9a1eef4bb645cb19e00c82a01f9e2259c89b076b84bfa5001a0f54bb8"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I1.json",
+      "bytes": 3236,
+      "sha256": "469f945db0cfb92f513162dff331e26ba8b27d4f93c9e799832b24d555011959"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I2.json",
+      "bytes": 3249,
+      "sha256": "2c258c0e28b288459aef33b385468bca0f2ca62f14482c7a79b464ce372f8b04"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I3.json",
+      "bytes": 3264,
+      "sha256": "36eee6487380d1a8dcf0d0669c08802e329c72c3ddb9e87d7cb289833615a615"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/COVERAGE_RECOUNT.csv",
+      "bytes": 498,
+      "sha256": "41e838f6464fb6ed2bda788ae596c727ab51db13b19a28a2f06fddf16eba134b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/DIRECTION_MATCHED_SOC.csv",
+      "bytes": 8093,
+      "sha256": "6e33d55ddae846b3497ffaa1d2e412a17a4a25b8ac87fb106a842ceec54e809d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/DISPATCH_SOC_PAIRED.csv",
+      "bytes": 4067,
+      "sha256": "41c74bb30bf240d2d3c53438d0f88e58c43bff21da409e99e69e52fd8e83ee1f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/INFRA_UNLOCKS_CURRENT_PAIRED.csv",
+      "bytes": 2990,
+      "sha256": "ffaafecaaadef631070051352848f729ea385563b30018f18531e7cff143ad97"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/INFRA_UNLOCKS_PAIRED.csv",
+      "bytes": 5385,
+      "sha256": "2c87c54102a5acd86df8b2749a4f4851804cd8d7a2433902e112dee523ea6264"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/MODEL_ABLATION_RESULTS.csv",
+      "bytes": 1166,
+      "sha256": "c189d2f5701818d36a18617185a8f6f4694ca129ff1d938e2d6a05e89c51a3b5"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/MODEL_DISAGREEMENT.csv",
+      "bytes": 236,
+      "sha256": "3f69d3c672c4bd7ddc8af94bf7d4a0d14dc004ca8aabc957f109a23419caf1ab"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/SCENARIO_TO_KEY.csv",
+      "bytes": 47651,
+      "sha256": "a66ece1f71ddd86a38f46ddd8659e8966f6bb0c239374fbf8ce7e23156c33620"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g2_design_mechanism/SENTINEL_SELECTION.json",
+      "bytes": 993,
+      "sha256": "4428a364c49a62087c5bde302344cbc18a907a1523db41c447ab47b1cb1b3d85"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/C4_MA30_VS_MA90_MATCHED.csv",
+      "bytes": 8425,
+      "sha256": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/C4_MATCHED_BOUNDS_SUMMARY.json",
+      "bytes": 2006,
+      "sha256": "9e950d78960e63070fc89ed6797210cd54b9206e0241e03c74f81658917c25df"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/C4_STORED_MA30_MA90_MATCHED.csv",
+      "bytes": 4081,
+      "sha256": "3bb07a26c9a4bd3e53687ae96fd2e61053f12b4e559c667d84f838a4a6dda218"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/CRITICAL_SEGMENT_DIAGNOSTICS.csv",
+      "bytes": 616,
+      "sha256": "a7a10ffe360df3248bd8b95c9a2cd7a711ce804549b3cef40169954b53c92ce1"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/G3_SUMMARY.json",
+      "bytes": 734,
+      "sha256": "c8c0df5d9d122b145dfae2555d1814da0f0cffa6991ec714eb85134cf563b27d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/ROAD_GRADE_SOURCE_LEDGER.csv",
+      "bytes": 617,
+      "sha256": "199bd8e65c0ebda10f0051720d253c6dad0ad177eec1f09f3e616bfe2ab1efd7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/ROAD_GRADE_VALIDATION_REPORT.md",
+      "bytes": 886,
+      "sha256": "d465aec759d1e59349935874e77adf8712f52f0f572b3a118d799f354d88b90f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/SPEED_POLICY_CROSSWALK.csv",
+      "bytes": 913,
+      "sha256": "7529b8c2f8f8bd815f0a24f26b6e0c72a494b1aa5597e84a4b7dd7a221792f83"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/SPEED_SOURCE_AUDIT.json",
+      "bytes": 3298,
+      "sha256": "35058bc5390902c3209ef040f91fcb10423ddffeb700b78ee207561de4ae1467"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/TERRAIN_FIXED_ITINERARY_MATRIX.csv",
+      "bytes": 7631,
+      "sha256": "a4ba0c8100b389d8ae2cebc3e53694e93b5a7af11ad9e29886a5a9fc3defbaf7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/TERRAIN_MATCHED_REOPT.csv",
+      "bytes": 8425,
+      "sha256": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/TERRAIN_MATRIX_CORRECTION.json",
+      "bytes": 588,
+      "sha256": "fc4da64fbe9c5eabca765fff7172c8c6d32e0659b1c44bdbcf980a6a797d4c67"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/TERRAIN_ROBUSTNESS_BOUNDS.csv",
+      "bytes": 47,
+      "sha256": "0946ead5fc69a8b7188632cc4432123eeff75a13e8e656f0301f9ff0f8444dcb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g3_terrain_speed/TERRAIN_ROBUSTNESS_BOUNDS.json",
+      "bytes": 395,
+      "sha256": "8dbadcf59de5f4357c86b740e99ac353e150e648e462d736552efc489f8f7a9b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/G4_SUMMARY.json",
+      "bytes": 552,
+      "sha256": "e0470dd87ee9ac11fa06dd93c26606bacdd2941f6b0664c379463171ce125b74"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/THERMAL_ENERGY_CLOSURE.csv",
+      "bytes": 273,
+      "sha256": "1b8ee0467201f78ffaf700f1b411b1014eabe458770a6f14ca99c72e67e966a2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/THERMAL_FILE_INVENTORY.csv",
+      "bytes": 691,
+      "sha256": "95602fb78b4a9ab27bb447f379d4b84c61d0f0a254df3c4f7b9d3cc84cf2624d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/THERMAL_FIXED_VS_REOPT.csv",
+      "bytes": 591,
+      "sha256": "610794e5dbf11f6ef7ad0ad01b1604742cade7fd2073ef42041af4b2f095b45c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/THERMAL_MATCHED_PAIRS.csv",
+      "bytes": 591,
+      "sha256": "610794e5dbf11f6ef7ad0ad01b1604742cade7fd2073ef42041af4b2f095b45c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/THERMAL_PARAMETER_PROVENANCE.csv",
+      "bytes": 831,
+      "sha256": "d571467f6910109d6c4215360dc7febdd679f8fa20efa4eb42170dd58fdbefc0"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/THERMAL_PRIOR_EVIDENCE_MAP.csv",
+      "bytes": 1343,
+      "sha256": "8ff2099740c8594e0f13b1c4b32df1628478a124c1709f34c764a1d037655ce4"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g4_thermal/THERMAL_VALIDATION_REPORT.md",
+      "bytes": 623,
+      "sha256": "ccbb5a23d01d658cf1d8d8594138251accfe26247ffe60e9cac96e4bb36c9d4c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/CLOSEST_WORKS_COMPARISON.csv",
+      "bytes": 448,
+      "sha256": "00b4d2e9359fecad71af9023c3d6d10b58d181e7689998bdc83afa4cbf132e90"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/EXTERNAL_VALIDITY_REPORT.md",
+      "bytes": 697,
+      "sha256": "612311a8a7011e871a9c9ff7d19fde27b389d9bf4d4bdf83afc21e3579327ad3"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/FREIGHT_CONTEXT_PROVENANCE.csv",
+      "bytes": 371,
+      "sha256": "ed8b61a88d6adc2e25d6d6803e6e193e2062ddb3c1f176dc06d2b2bd9fa4d8de"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/INDEPENDENT_ENERGY_COMPARISON.csv",
+      "bytes": 221,
+      "sha256": "093275ae1bd46da02488781ac347ac3fb2b0947530034396b72ebbe069e4eaed"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/LITERATURE_SEARCH_LOG.csv",
+      "bytes": 2481,
+      "sha256": "bc69dc82ca6a9d001c88504aedca5aa9dcce7abd342dfb1f5eb5f82e9f705186"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/NOVELTY_AND_POSITIONING.md",
+      "bytes": 1849,
+      "sha256": "6e2e55f69131a820ae15881fb6160e26d0529bae01ea9b151129a236a8e13bb2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/SITE_ACCESS_EVIDENCE.csv",
+      "bytes": 1315,
+      "sha256": "25a4ec264032a79edd4aa21f83ba5cb97cb6593fb37a2929350458c5d954eadd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g5_external/VEHICLE_BENCHMARK_COMPATIBILITY.csv",
+      "bytes": 261,
+      "sha256": "aecc99e29634ab4727dd73e9fc0adae810f9e4b185b013aad551abb8315a98e7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g6_numerical/COMPARABLE_SOLVER_BENCHMARK.csv",
+      "bytes": 148,
+      "sha256": "526fa028c8c4cb94f78b7e016b19c918ffddcbb4f9c0cba81a734b9e4db358e9"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g6_numerical/DOMINANCE_PROOF_SCOPE.md",
+      "bytes": 555,
+      "sha256": "df91459c3b848f4a23f43c024224bfac311311572c29b60ba7b04ec4c1f0772b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g6_numerical/MATHEMATICAL_METHOD_NOTE.md",
+      "bytes": 2421,
+      "sha256": "f72865374a981ee3b97cf46eb60e68b77acef9de0cc028404ddd6e3c35cd85d2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g6_numerical/NUMERICAL_GRID_MATCHED.csv",
+      "bytes": 4487,
+      "sha256": "f4dab26ed428bca0a6445278ec4639d9bf108eb0f48b44e417a8e921e2db9bac"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g6_numerical/NUMERICAL_VERIFICATION_REPORT.md",
+      "bytes": 368,
+      "sha256": "1cdffe41887cdb43da049148d31e2a26719b1dc0faa0abec54f6dbb3ed06e1a0"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g7_synthesis/CLAIM_TO_EVIDENCE_SUCCESSOR.csv",
+      "bytes": 7339,
+      "sha256": "5fc094724aa0cda6d610b633fcc4bb0b10756b22394b1af46535893d0635e9bd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g7_synthesis/FIGURE_BUILD_META.json",
+      "bytes": 78,
+      "sha256": "247840aebf618fab11380772659aa2260a040b9962c37a21964de0853051afd9"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g7_synthesis/LIMITATIONS_AND_SCOPE.md",
+      "bytes": 475,
+      "sha256": "51bcdb1af8262284906ed709674a6fc08cdead00983b5c7c1235c9a5a6983d80"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g7_synthesis/MANUSCRIPT_CORRECTION_MAP.md",
+      "bytes": 1794,
+      "sha256": "cd5a03c2026575b16b18b7786eef28741373e986d4cd9369e905815f3d6618aa"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g7_synthesis/PUBLICATION_RESULTS_REPORT.md",
+      "bytes": 1287,
+      "sha256": "170bedac0d9945ac14b12ed311a56376095339f7655f9772e1b81b3829f97963"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g7_synthesis/TABLE_FIGURE_CATALOG.csv",
+      "bytes": 493,
+      "sha256": "8cf21d35c81cd09f88b8bcfb34c801455cfa2861a187fd32ed63d6894dd7c62c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g8_integrity/FINAL_GATE_STATUS.csv",
+      "bytes": 979,
+      "sha256": "957c3b01556e1b946825374df3974f8250eba3c2bc8c1b9b86f83bd5e1ffbe82"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g8_integrity/KNOWN_LIMITATIONS.md",
+      "bytes": 475,
+      "sha256": "51bcdb1af8262284906ed709674a6fc08cdead00983b5c7c1235c9a5a6983d80"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g8_integrity/REPRODUCTION_COMMANDS.md",
+      "bytes": 880,
+      "sha256": "24ba2c997b54f3aea673530e50ab7f904536d8d6fbfaab49b194c29934264ca7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g8_integrity/SOURCE_PROVENANCE.csv",
+      "bytes": 323,
+      "sha256": "b6b95647d0489d135c1e226de7e90f2156604a21495933b2b58c9f1dbfcd0abc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/RESIDUAL_COMPLETION_SUMMARY.json",
+      "bytes": 856,
+      "sha256": "7212c5cd5f51c12ace658054d0aa179b079ea75674f3551df2bbb36f2317cbeb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/RESIDUAL_EVIDENCE_REPORT.md",
+      "bytes": 2420,
+      "sha256": "fbfd32bbdc90518879a271acd92f89693ef86b7235cd19635f8266077ed445b2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/RUN_BUDGET_ACCOUNTING.csv",
+      "bytes": 7174,
+      "sha256": "b2005ed907caed229612933d6b0486808d2fe03cf02d776d3c86e4aefae0ea85"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/RUN_BUDGET_ACCOUNTING_SUMMARY.csv",
+      "bytes": 195,
+      "sha256": "f24eb05c18df56f9c3bf4796b7003aad63e4629f77e32237ba60692235eb2cc2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/COVERAGE_BOUNDS.csv",
+      "bytes": 476,
+      "sha256": "e0a96721b737936739ab174a03ca1ff3d935a54601e364429beac9686ec9cf8a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/COVERAGE_BOUNDS.json",
+      "bytes": 551,
+      "sha256": "5fb89f43d13151a529d4e04e7845c6b8c8fa813648a0fdf0f4cf9087cb2e3574"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/HISTORICAL_EXPORT_GAP.json",
+      "bytes": 476,
+      "sha256": "09d522bd3be410f1895c9c53690d31671c30af81890348655adcc637cb4a273b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/NEGATIVE_CERTIFICATION.csv",
+      "bytes": 86530,
+      "sha256": "291e95a7d958d5d8eae8ab824d28b8e88bf2eee88f1dc20d71cc78e478ddd98a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/NEGATIVE_CERTIFICATION_SUMMARY.json",
+      "bytes": 321,
+      "sha256": "57a354a485fb141f01596686e99bb22c9fed1ee4fbd8cce4c4a71c4974f6b36a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_agadir_casa_0p8_I0.json",
+      "bytes": 3969,
+      "sha256": "30e1a6a1c05f4765da997c986a0ef11a2ee6b98df50c3fd9dce9555e519f426c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_agadir_casa_0p8_I1.json",
+      "bytes": 3982,
+      "sha256": "f14f9b4054a7fe96d82b1e5646047986c6f0140c457a18a16294c5a4bb6dc152"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_agadir_casa_0p8_I2.json",
+      "bytes": 3995,
+      "sha256": "08f6f910836e8c22a7f88c930e2cfe82b95667e7095a83aa3457018126dc28df"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_casa_agadir_0p5_I0.json",
+      "bytes": 3972,
+      "sha256": "c11078c7f15595eb2863e85f21804a7bafce544060657453598568ae88d17040"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_casa_agadir_0p8_I0.json",
+      "bytes": 3974,
+      "sha256": "c7bce78a872b3db4b9ddc536edd9bc40a813f9f1815f50f8816f6f4b2d625fa7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_casa_marrakech_0p5_I0.json",
+      "bytes": 3973,
+      "sha256": "53e8d195bf9a2e166cace3f654dfa3d726456c37e38f47b9b8cf5d8d4e5b2d8a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_casa_tangier_0p8_I0.json",
+      "bytes": 3977,
+      "sha256": "c016750a0fc802b811d08fd1f2ef1ea8c42c135469dd6f0689e3a7399a9683ca"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_casa_tangier_0p8_I1.json",
+      "bytes": 3991,
+      "sha256": "ffeffb85a19d9f3f09b307782ba005f73b69a4206294a08f45d860c2a1e56e1c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I0.json",
+      "bytes": 3972,
+      "sha256": "0127bf5f326457640384ca9bb1976f2cb3bb65cd9069236ab11dfa2234b9da16"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I1.json",
+      "bytes": 3985,
+      "sha256": "3ff3f3ceb4ab1b57e7ff7a36994f817062be0c3e6bf7e3a8b7168687fc9aedbd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I2.json",
+      "bytes": 3998,
+      "sha256": "06f5a0f7b8ceafbea780c56a9114d7fe4c02147ab027df99a5681eb9ccf59115"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/eactros_600_marrakech_agadir_0p5_I3.json",
+      "bytes": 4013,
+      "sha256": "09cdfb42fe6ba7e660b75eb07f8a3827890ef81762aa9e57438b20c58c81cb8b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I0.json",
+      "bytes": 3964,
+      "sha256": "1deb2949c0a34ba502b4345c2aa3589ee65dd7008134317b0b97efdd49f01bd0"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I1.json",
+      "bytes": 3978,
+      "sha256": "5279e2d6c6182948adce6d8c875be9197cb66ce40155db77c774efff142a7776"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I2.json",
+      "bytes": 3991,
+      "sha256": "38395d91b778172f5916078af95c2daadbbef85bff99a80f19e0c5e2e264f0bc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_agadir_casa_0p8_I3.json",
+      "bytes": 4006,
+      "sha256": "830effa922581fc812c39abcec99e05ff2645dc488c6ab66fbb36cf882c5fd95"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I0.json",
+      "bytes": 3965,
+      "sha256": "31b70bb030be39886b31249e89b37bea0c368826e953ebc53009fa801816fb16"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I1.json",
+      "bytes": 3980,
+      "sha256": "38514833e2fcf7517bdd2fb4c243415b2ff4baf5f7b91fa9affa48ecd5345fc5"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I2.json",
+      "bytes": 3993,
+      "sha256": "35ff8014bb8e822ce5287cc68e82686bbfa7407edd57acb6c350908b82f26822"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p5_I3.json",
+      "bytes": 4009,
+      "sha256": "e7e49fbbdbba11b83f65c6567d8601a7fabec1dfda33f965dad1b25b4238b321"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_agadir_0p8_I0.json",
+      "bytes": 3970,
+      "sha256": "7ba67a91f5ca0d4f5eccc0b8f54e837a664091bfecd8637ebb900ff6bbe44dbb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I0.json",
+      "bytes": 3969,
+      "sha256": "9ad8559ba3dbac3029d475f7575036ec2f4055b02b2aa88958201a6e365451dd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I1.json",
+      "bytes": 3983,
+      "sha256": "85a2edced1d24d0dff74ee124ea39adb9e56310171627a793399383a9f64f32e"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I2.json",
+      "bytes": 3996,
+      "sha256": "4467ec1033d2d3659abe85d46a63d825819b65de41688aa7af8433c7aff67db2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_marrakech_0p5_I3.json",
+      "bytes": 4012,
+      "sha256": "6a0ef9f701e013011d9440cc9691e98adffc8ded3a15a5effa0da365667b342d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I0.json",
+      "bytes": 3970,
+      "sha256": "3675e2470b97538ed1b77580a42bec7275443e9d47727c99261fafcdea6edb7a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I1.json",
+      "bytes": 3984,
+      "sha256": "4e596644c512bd9741315d84ef7c82b1c606100ab5c64c91b31877d21aada34f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I2.json",
+      "bytes": 3997,
+      "sha256": "fab35ec9b33d16e16cb2c10b94e55aeb3109021c610ed55bc39782076670ff74"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_casa_tangier_0p8_I3.json",
+      "bytes": 4013,
+      "sha256": "8aadac9b8d72aa63c0e055e5c759c4c9781527aca008af2f989d6eac0912761a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I0.json",
+      "bytes": 3969,
+      "sha256": "1f2840d8e53daa546c2d53576deb8d5cd0d3a640658b928a599325e9038d9168"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I1.json",
+      "bytes": 3983,
+      "sha256": "134c520bdeef0bb3f0d7e75aed4cf1e4076df41b00c6bf34209dcea7586cb932"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I2.json",
+      "bytes": 3996,
+      "sha256": "42b162db05d79845796397594a0237d8f9bfd71ab66bbb66567e9324f602f7cb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_marrakech_agadir_0p5_I3.json",
+      "bytes": 4011,
+      "sha256": "feca0e3aa69d6cd777c5d52b09b71914d691495c05692077f269365820721fac"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_rabat_tangier_0p8_I0.json",
+      "bytes": 3970,
+      "sha256": "9a3c5513444da0b2f88db881b59c38a1bafa8d440361c4acdcc96bb72be7a337"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_rabat_tangier_0p8_I1.json",
+      "bytes": 3984,
+      "sha256": "4631c6ee27ea568dba986b5517de8866ee5aa2cfe9afe73027cefcc2047a6ede"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I0.json",
+      "bytes": 3971,
+      "sha256": "b1713807c40e4b067aedb87861180dff7c6e43cd4884991b5e037fbc976ac113"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I1.json",
+      "bytes": 3986,
+      "sha256": "a580e709039c035f685dae68fb1d5d827f9ce7da1f353984e59712121f1b2bcd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I2.json",
+      "bytes": 3999,
+      "sha256": "65aab314357b07abbaa59e93ed759cf023a13e61598f0fc50e0914d5b6625d23"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g1_identity_negative/traces/volvo_475_tangier_casa_0p8_I3.json",
+      "bytes": 4014,
+      "sha256": "4bee2abb85b3efb4ab1a15804d0a128fa4781e28a25c542e4fa4acfec1f4b92a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g2_design_mechanism/INFRA_UNLOCKS_STRENGTHENED.csv",
+      "bytes": 5955,
+      "sha256": "42a695f347eea4d64e8af1d0642766deff255b04307bab3f3fbadd5efa864b17"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g2_design_mechanism/MODEL_ABLATION_RESULTS.csv",
+      "bytes": 684,
+      "sha256": "b0cb4b2c36b2206d935fa874e445e4321222455088a5f124c75d180784d4dbc2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g3_terrain_speed/TERRAIN_FIXED_ITINERARY_MATRIX.csv",
+      "bytes": 7631,
+      "sha256": "a4ba0c8100b389d8ae2cebc3e53694e93b5a7af11ad9e29886a5a9fc3defbaf7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g3_terrain_speed/TERRAIN_MATCHED_REOPT.csv",
+      "bytes": 8425,
+      "sha256": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g3_terrain_speed/TERRAIN_MATRIX_CORRECTION.json",
+      "bytes": 588,
+      "sha256": "fc4da64fbe9c5eabca765fff7172c8c6d32e0659b1c44bdbcf980a6a797d4c67"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g4_thermal/THERMAL_COOL_DELTA_KWH.csv",
+      "bytes": 123,
+      "sha256": "5c305abd2a3456f1b60d743fbb45952ba8ff9175caaea44cf069d8fccfc58356"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g4_thermal/THERMAL_HOT_FAMILY_SUMMARY.csv",
+      "bytes": 483,
+      "sha256": "d806533a6f74c93b3abb4043f6ef180e67860dffb0c548dac30e784d0d82aa70"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g4_thermal/THERMAL_MATCHED_PAIRS.csv",
+      "bytes": 494,
+      "sha256": "60e8c291ce84a8e4163354522246e66ed5872472b04dc3087a18b3045c09fc4f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g4_thermal/THERMAL_R43B_TREATMENT_INVENTORY.csv",
+      "bytes": 670,
+      "sha256": "ceda53adeb7adc012aff2017ba45ef4e115aa9f74dac249ed8f62a8531dfb03c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g4_thermal/THERMAL_VALIDATION_REPORT.md",
+      "bytes": 795,
+      "sha256": "dec669c25aca34ea59010478f3475f5203470b6b5d159e022ab5702c969ae0a9"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g5_external/EXTERNAL_VALIDITY_REPORT.md",
+      "bytes": 324,
+      "sha256": "2d104dab7514f718764ed5a6100c17e6e4fbda6d92a0ca1d17c1cf2318686bb8"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g5_external/INDEPENDENT_ENERGY_COMPARISON.csv",
+      "bytes": 19755,
+      "sha256": "ac7ca1de2d224103c7b5f5ab59fe7b9c4e22455d177dfa20ba2e2c0533b69b83"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g5_external/INDEPENDENT_ENERGY_STATUS.json",
+      "bytes": 573,
+      "sha256": "0d2f24a12494d2fc948cb77fa019944ae42c48ceb6e6a06e2bc350463e8ea7c1"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g5_external/INDEPENDENT_FLAT_ROAD_PHYSICS.json",
+      "bytes": 482,
+      "sha256": "ab794473645dc27bc78fb44263480f4cc92a9cb2e4509e8597a6fce4861e4edf"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g5_external/VEHICLE_BENCHMARK_COMPATIBILITY.csv",
+      "bytes": 464,
+      "sha256": "09bfdf4e1489b0ed0ffe2c06aaf980d61b9a4d0589e076ec94324950c2b7316c"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g6_numerical/DOMINANCE_PROOF_SCOPE.md",
+      "bytes": 555,
+      "sha256": "df91459c3b848f4a23f43c024224bfac311311572c29b60ba7b04ec4c1f0772b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g6_numerical/MATHEMATICAL_METHOD_NOTE.md",
+      "bytes": 2421,
+      "sha256": "f72865374a981ee3b97cf46eb60e68b77acef9de0cc028404ddd6e3c35cd85d2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g7_synthesis/CLAIM_TO_EVIDENCE_SUCCESSOR.csv",
+      "bytes": 7085,
+      "sha256": "e379eae891ae85da60e86e153e2b89b1d15c22845e545b57d36a0bacc0f1f2bd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/g8_integrity/REPRODUCTION_COMMANDS.md",
+      "bytes": 504,
+      "sha256": "c81bbb2af91ead5dbc7042f1e7a44075c93c6f46fbf13ea5145e7874935597fb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/CLAIM_TO_EVIDENCE_SUCCESSOR.csv",
+      "bytes": 7339,
+      "sha256": "5fc094724aa0cda6d610b633fcc4bb0b10756b22394b1af46535893d0635e9bd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/COVERAGE_RECOUNT.csv",
+      "bytes": 498,
+      "sha256": "41e838f6464fb6ed2bda788ae596c727ab51db13b19a28a2f06fddf16eba134b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/DIRECTION_MATCHED_SOC.csv",
+      "bytes": 8093,
+      "sha256": "6e33d55ddae846b3497ffaa1d2e412a17a4a25b8ac87fb106a842ceec54e809d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/DISPATCH_SOC_PAIRED.csv",
+      "bytes": 4067,
+      "sha256": "41c74bb30bf240d2d3c53438d0f88e58c43bff21da409e99e69e52fd8e83ee1f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/INFRA_UNLOCKS_CURRENT_PAIRED.csv",
+      "bytes": 2990,
+      "sha256": "ffaafecaaadef631070051352848f729ea385563b30018f18531e7cff143ad97"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/INFRA_UNLOCKS_PAIRED.csv",
+      "bytes": 5385,
+      "sha256": "2c87c54102a5acd86df8b2749a4f4851804cd8d7a2433902e112dee523ea6264"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/NEGATIVE_KEY_INVENTORY.csv",
+      "bytes": 11030,
+      "sha256": "6feaefc98b89729e14e60208dd3e9e885820575dcb95225cee6e2cf818e72483"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/tables/SCENARIO_TO_KEY.csv",
+      "bytes": 47651,
+      "sha256": "a66ece1f71ddd86a38f46ddd8659e8966f6bb0c239374fbf8ce7e23156c33620"
     },
     {
       "path": "results/final_evidence/experiments/q_grid/q_grid_agadir_casa_benguerir_ac.csv",
@@ -11489,6 +12474,51 @@
       "sha256": "403035140aa1b73c1abf7f70e021afdfeecd0cdb9044fcabb59695765b40ee05"
     },
     {
+      "path": "scripts/final_evidence/run_pv_complete_remaining.py",
+      "bytes": 27450,
+      "sha256": "5fb29a1d455e55ca5fa45877322354972103b048ab4851d03fba91f55a983b15"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_g0_g2_inventories.py",
+      "bytes": 20368,
+      "sha256": "4f95817381c2c0bd5c61f6e2910b974ecc80f0dba746af9014b8b9a78eaf2e4c"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_g1_g2_paired_unlocks_and_bounds.py",
+      "bytes": 6605,
+      "sha256": "937efa79c1c99b560bf8c218e2f803d8cfb78bf289c82f93d500c6304fdaf395"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_g1_negative_recert.py",
+      "bytes": 14782,
+      "sha256": "e6918f2ed5a8060ef0ae8601cb00e1d1e99ac9be5273e1cd504b58f885ac1453"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_g3_speed_terrain_audit.py",
+      "bytes": 9393,
+      "sha256": "e43248e31ddda7c8c63b9eeaaf5fd2ebf96a34ca372cadadce74aaa3e8e0aa65"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_g4_thermal_prior_map.py",
+      "bytes": 7190,
+      "sha256": "cc912488a48fa52c0a348ce6f371824d03a7c6ad40ac056653d5c9b1403bb413"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_g7_publication_exhibits.py",
+      "bytes": 7179,
+      "sha256": "abe66d2dd44e630cf9af53aca28632571377bbcb27748d123bb03a6522c41f21"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_residual_complete.py",
+      "bytes": 34157,
+      "sha256": "7e5bca9345435e36813b4c24f80ab5a6443b85770cb83b0e812d0cdd49d2c7fb"
+    },
+    {
+      "path": "scripts/final_evidence/run_pv_residual_g1_repair.py",
+      "bytes": 17337,
+      "sha256": "1c21b21253cbfc599c47499ce875e7cacc67f38b9638f52cf15b331cb8c7c047"
+    },
+    {
       "path": "scripts/final_evidence/run_q_grid.py",
       "bytes": 3823,
       "sha256": "204a9fcbb80e993b61047c0f1080b01ac6ffe6c7cb4c8235a91c74ca1b42458a"
@@ -11785,8 +12815,8 @@
     },
     {
       "path": "scripts/run_final_operational_correction.py",
-      "bytes": 47770,
-      "sha256": "d9821a29518db0b80eaee09d10914cd63fa72a712eb165a8218e6f388cbc1178"
+      "bytes": 48514,
+      "sha256": "88092b5415b760de70b4b7e4a615235edcbdb1b3d40c112ca78c69ef71fc4c96"
     },
     {
       "path": "scripts/run_high_impact_completion.py",
@@ -12487,6 +13517,16 @@
       "path": "tests/unit/test_placement_replay_certification.py",
       "bytes": 4321,
       "sha256": "c5129fe3d14a9f6fb92c18ccdbead1b845d166c1e0935f80082db0ef4bd5212d"
+    },
+    {
+      "path": "tests/unit/test_pv_publication_validation.py",
+      "bytes": 2058,
+      "sha256": "107a51d0775f02817a9b9d3f367fe1b1ab75ca9645a62cfba5e9f19e087678d8"
+    },
+    {
+      "path": "tests/unit/test_pv_residual_verification.py",
+      "bytes": 5512,
+      "sha256": "d039c918e15d0f8bfd2ec6d6d1235cb00c4919976dc67fe4572e22366a30e82d"
     },
     {
       "path": "tests/unit/test_quantization_error_and_charge.py",
