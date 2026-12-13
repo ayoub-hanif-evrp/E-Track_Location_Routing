@@ -1,7 +1,7 @@
 # Researcher handover (Phase F5)
 
 **Prior residual scientific tip (green CI):** `7b62917bdb3169f40acbbb3aacc1f5b644994ae2`.  
-**Packaging freeze tip:** filled after remanifest + green CI on this packaging commit.  
+**Packaging freeze tip (green CI):** `efc6008e965ffb0ffe3fb68717ceb8e4734ef705`.  
 **Reviewed baseline:** `a198f0e87f5e613e612de17729864fd3242107e8`.  
 **Manuscript:** not authored here; `paper/` untouched.
 
@@ -14,12 +14,12 @@
 
 ## CI links
 
-Packaging tip receipts (fill after push):
+Exact packaging SHA receipts on `efc6008`:
 
 | Workflow | Run URL | Status |
 |---|---|---|
-| Full reproducibility @ packaging tip | `CI_FULL_URL_PENDING` | pending |
-| Lightweight offline tests @ packaging tip | `CI_LIGHT_URL_PENDING` | pending |
+| Full reproducibility @ `efc6008` | `https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49039462116` | success |
+| Lightweight offline tests @ `efc6008` | `https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49039462142` | success |
 
 Prior residual tip `7b62917`:
 

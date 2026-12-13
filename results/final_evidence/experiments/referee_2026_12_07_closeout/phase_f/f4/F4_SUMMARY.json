@@ -2,7 +2,7 @@
   "record": "phase_f4_claim_ledger_and_referee_resolution",
   "status": "RESIDUAL_PACKAGING_COMPLETE",
   "scientific_freeze_sha_prior": "7b62917bdb3169f40acbbb3aacc1f5b644994ae2",
-  "packaging_tip_pending_remanifest": true,
+  "packaging_tip_pending_remanifest": false,
   "current_technical_report": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md",
   "historical_step10_report": "results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md",
   "classification_schema": [
@@ -37,5 +37,8 @@
   },
   "empirical_limitations_explicit": true,
   "paper_untouched": true,
-  "stop": true
+  "stop": true,
+  "packaging_freeze_sha": "efc6008e965ffb0ffe3fb68717ceb8e4734ef705",
+  "ci_full_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49039462116",
+  "ci_light_url": "https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/49039462142"
 }
