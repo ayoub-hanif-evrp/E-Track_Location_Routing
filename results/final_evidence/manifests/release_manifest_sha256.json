@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "91e1581651abb1e19537d423726665eb4707a1cd",
+  "generated_from_commit": "f198d904c7828ffd71dc0ae23d7a4bd585cbdb81",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -4605,8 +4605,8 @@
     },
     {
       "path": "results/final_evidence/experiments/publication_validation_2026_12_13/FINAL_RESEARCHER_HANDOVER.md",
-      "bytes": 7020,
-      "sha256": "fed8d0d2c7ed196f12cd65670a96fa6a48d6dec584f241e2a74e5e1ae9b77093"
+      "bytes": 7379,
+      "sha256": "03fbae68c8a3397cad37344b6a5d44f5db5aaa10f097a2b32f3161a290fc75ce"
     },
     {
       "path": "results/final_evidence/experiments/publication_validation_2026_12_13/G0_G2_INVENTORY_SUMMARY.json",
@@ -5210,8 +5210,8 @@
     },
     {
       "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/RESIDUAL_EVIDENCE_REPORT.md",
-      "bytes": 2420,
-      "sha256": "fbfd32bbdc90518879a271acd92f89693ef86b7235cd19635f8266077ed445b2"
+      "bytes": 2476,
+      "sha256": "f098bddd70fd11bad3165b01a496a56ee1e2594b4025447e478c1d48a1d391b9"
     },
     {
       "path": "results/final_evidence/experiments/publication_validation_2026_12_13/residual_2026_12_13/RUN_BUDGET_ACCOUNTING.csv",
