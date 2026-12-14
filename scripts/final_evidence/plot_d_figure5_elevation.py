@@ -110,9 +110,9 @@ def main() -> None:
         fontsize=12,
     )
     base = FIG / "D-Figure5_elevation_profiles"
-    fig.savefig(base.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     fig.savefig(base.with_suffix(".png"), dpi=400)
-    fig.savefig(base.with_suffix(".svg"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
     pd.DataFrame(summary_rows).to_csv(SRC / "D-Fig5_panel_summary.csv", index=False)
 
@@ -137,7 +137,7 @@ def main() -> None:
     ax.set_ylabel("Count")
     ax.set_title("Representative-corridor gradient distribution")
     base2 = FIG / "D-Figure5b_gradient_distribution"
-    fig2.savefig(base2.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     fig2.savefig(base2.with_suffix(".png"), dpi=400)
     plt.close(fig2)
 

@@ -1,6 +1,6 @@
 # E2 data dictionary (principal figures and compact tables)
 
-Generated: 2026-12-09T23:03:58Z
+Generated: 2026-12-14T19:52:59Z
 
 ## Figure group remap (closeout)
 

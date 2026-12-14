@@ -6,9 +6,9 @@
 
 Computational campaigns are frozen. For manuscript writing, use:
 
-1. **[`results/final_evidence/publication/FINAL_RESULTS.md`](results/final_evidence/publication/FINAL_RESULTS.md)** — consolidated scientific results (Markdown tables T01–T13 + PNG figures F01–F10)
-2. **[`results/final_evidence/publication/FINAL_HANDOVER.md`](results/final_evidence/publication/FINAL_HANDOVER.md)** — freeze state, cleanup, reproducibility, limitations
-3. **[`results/final_evidence/publication/figures/`](results/final_evidence/publication/figures/)** — publication PNGs (≥300 dpi)
+1. **[`results/final_evidence/publication/README.md`](results/final_evidence/publication/README.md)** — figure index + links to grouped tables (DT/MT/RT)
+2. **[`results/final_evidence/publication/PROVENANCE_AND_QA.md`](results/final_evidence/publication/PROVENANCE_AND_QA.md)** — sources, visual QA, regeneration command
+3. **[`results/final_evidence/publication/figures/`](results/final_evidence/publication/figures/)** — 17 publication PNGs (600 dpi, D/M/R nomenclature)
 4. Machine authority: [`FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json`](results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json), [`FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv`](results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv), [`FINAL_REFEREE_RESOLUTION_MATRIX.csv`](results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv)
 5. Evidence index: [`FINAL_RESEARCH_EVIDENCE_INDEX.md`](results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md)
 
@@ -16,7 +16,7 @@ Headline panel (R-T37): **166/224** policy rows and **97/136** distinct keys ser
 
 The manuscript in `paper/` is **author work in progress** and was left untouched by the freeze. Historical Path A folders (`results/validation/path_a/`, `results/paper_campaign/`) remain recoverable; do not treat them as current headline results.
 
-**Pre-cleanup recovery:** Git tag `archive/pre-final-cleanup-2026-12-14` (commit `cc0adaa`). See [`archive/README.md`](archive/README.md) and [`publication/CLEANUP_SUMMARY.md`](results/final_evidence/publication/CLEANUP_SUMMARY.md).
+**Pre-cleanup recovery:** Git tag `archive/pre-final-cleanup-2026-12-14` (commit `cc0adaa`); publication viz baseline `archive/pre-publication-viz-2026-12-14` (`cd57873`). See [`archive/README.md`](archive/README.md) and [`manifests/CLEANUP_SUMMARY.md`](results/final_evidence/manifests/CLEANUP_SUMMARY.md).
 
 ### Graph / CI note
 

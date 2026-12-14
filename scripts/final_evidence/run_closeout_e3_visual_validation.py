@@ -25,21 +25,19 @@ E3 = FE / "experiments/referee_2026_12_07_closeout/phase_e/e3"
 REG = FE / "FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json"
 
 # Principal selected figures for closeout E3
+# PNG-only after 2026-12-14 publication visualization cleanup (PDF exports removed).
+# Prefer new author-facing package where equivalent; retain legacy PNGs still needed by
+# executable_validation / historical closeout receipts.
 SELECTED = [
-    ("D1", "figures/dataset/D-Figure1_study_area.png"),
-    ("D1", "figures/dataset/D-Figure1_study_area.pdf"),
-    ("D3", "figures/dataset/D-Figure4_directional_candidates.png"),
-    ("D3", "figures/dataset/D-Figure4_directional_candidates.pdf"),
-    ("R1", "figures/results/R-Figure1_infrastructure_coverage_step9.png"),
-    ("R3", "figures/results/R-Figure5_casa_marrakech_operational_profile.png"),
-    ("R4", "figures/results/R-Figure14_payload_envelope_heatmap.png"),
-    ("R5", "figures/results/R-Figure5_operating_margins_step9.png"),
-    ("R6", "figures/results/R-Figure6_agadir_terrain_mechanism_closeout.png"),
-    ("R6", "figures/results/R-Figure6_agadir_terrain_mechanism_closeout.pdf"),
-    ("R7", "figures/results/R-Figure7_matched_terrain_robustness_closeout.png"),
-    ("R7", "figures/results/R-Figure7_matched_terrain_robustness_closeout.pdf"),
-    ("R8", "figures/results/R-Figure8_mathematical_verification_closeout.png"),
-    ("R8", "figures/results/R-Figure8_mathematical_verification_closeout.pdf"),
+    ("D1", "publication/figures/D01_study_area.png"),
+    ("D3", "publication/figures/D05_charging_candidates.png"),
+    ("R1", "publication/figures/R01_infrastructure_coverage.png"),
+    ("R3", "publication/figures/R05_operational_trajectories.png"),
+    ("R4", "publication/figures/R08_payload_soc_tested_points.png"),
+    ("R5", "publication/figures/R06_reserve_margins.png"),
+    ("R6", "publication/figures/R07_terrain_mechanism_and_robustness.png"),
+    ("R7", "publication/figures/R07_terrain_mechanism_and_robustness.png"),
+    ("R8", "publication/figures/R09_refrigeration_effects.png"),
     ("R9", "figures/results/R-Figure12_charging_constant_vs_taper.png"),
 ]
 

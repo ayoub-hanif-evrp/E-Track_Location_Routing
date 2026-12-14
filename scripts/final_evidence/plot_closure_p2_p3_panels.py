@@ -42,7 +42,7 @@ def _plot_direction_blind() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     out = FIG / "R-Figure13_direction_blind_coverage.png"
     fig.savefig(out, dpi=150)
-    fig.savefig(out.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
     print("wrote", out)
 
@@ -105,7 +105,7 @@ def _plot_payload_envelope() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     out = FIG / "R-Figure14_payload_envelope_heatmap.png"
     fig.savefig(out, dpi=150)
-    fig.savefig(out.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
     print("wrote", out, "from", path.name)
 

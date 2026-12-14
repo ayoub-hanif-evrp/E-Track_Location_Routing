@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-09T23:01:32Z",
+  "generated_at_utc": "2026-12-14T19:50:56Z",
   "figures": {
     "D1": {
       "png": "figures/dataset/D-Figure1_study_area.png",
-      "sha256": "1e409509d4fc6b61b5b2d1d2982da18f82587141d094380936356e46e36538a2",
-      "bytes": 586476
+      "sha256": "986b34f9ec6cf1632c544e45e61e204255564c024dda71c24b4b3ef964e66be9",
+      "bytes": 585847
     },
     "D2": {
       "png": "figures/dataset/D-Figure2_graph_reduction.png",
@@ -18,8 +18,8 @@
     },
     "D4": {
       "png": "figures/dataset/D-Figure5_elevation_profiles.png",
-      "sha256": "84343c59dcd9650627180c457e4b1b9c7e33dffb0fd8eb551b21a1bc96591f25",
-      "bytes": 1025371
+      "sha256": "fb59c57d2544b295e023f89d483dc6b96eb8209cef1ec1c1c107193a8fb1c80f",
+      "bytes": 1025560
     },
     "D5": {
       "png": "figures/dataset/D-Figure6_dataset_descriptive_stats.png",
@@ -43,8 +43,8 @@
     },
     "R4": {
       "png": "figures/results/R-Figure14_payload_envelope_heatmap.png",
-      "sha256": "5987b4cd5778fa05e0635dca1a18edc7167564a1aec821d2e10c6f4dc09f0849",
-      "bytes": 39639
+      "sha256": "9e86be777d48d21b364867fa4280c492b65dfb3105bd50532b19d1f090babcc7",
+      "bytes": 41610
     },
     "R5": {
       "png": "figures/results/R-Figure5_operating_margins_step9.png",
@@ -119,13 +119,17 @@
       "sha256": "a553f878f0da04d501d411fad65d8a4e41df37acf2c2b180ceb4de684263fbf4",
       "bytes": 791
     },
+    "tables/results/R-T28c_authoritative_payload_envelope.csv": {
+      "sha256": "6c246a6efc9d2bc63df8e6b683f0e97435f3d67877bbb19425d23f7f6143a2f9",
+      "bytes": 28368
+    },
     "tables/results/R-T28_payload_envelope.csv": {
       "sha256": "85124778987b4d0f8f5a179c616bcba5b2ca44bba8adb59367e5744b12387096",
       "bytes": 26544
     },
-    "tables/results/R-T43b_merged_thermal_adverse_step8.csv": {
-      "sha256": "0388823f9c7a6a0f1b755347f32c5d306120214206624f737d714304c03ad3b3",
-      "bytes": 26973
+    "experiments/referee_2026_12_03_stepwise/step8/STEP8_MERGED_LIMIT_PAYLOAD_SOC.csv": {
+      "sha256": "3f60f5661e3b9fd9d25f8546c1333b6d29678dd0bae30938268bd95477b305f8",
+      "bytes": 6577
     },
     "tables/results/R-T44_operating_margins.csv": {
       "sha256": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c",
@@ -148,8 +152,8 @@
       "bytes": 4081
     },
     "experiments/referee_2026_12_07_closeout/phase_b/oracle/B2_BENCHMARK_SUMMARY.json": {
-      "sha256": "d36dc2c562b1996b8e6ee3fe8c6affec73d2ddae1f7171d2baf7a9b31ab271dc",
-      "bytes": 281
+      "sha256": "42f38a54ecb41164f41ab6d5117a979fc1fd525c6c89d2674c918082268dd809",
+      "bytes": 267
     },
     "experiments/referee_2026_12_07_closeout/phase_b/certification/B3_CERTIFICATION_SUMMARY.json": {
       "sha256": "dc27dffba283b340c8d148c632aa0051bd8c1e1154ef47d41d6735504a47576c",

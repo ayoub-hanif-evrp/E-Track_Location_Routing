@@ -97,7 +97,7 @@ def main() -> int:
 
     base = FIG_R / "R-Figure7_matched_terrain_robustness_closeout"
     fig.savefig(base.with_suffix(".png"), dpi=200)
-    fig.savefig(base.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
 
     # Compact provenance tables

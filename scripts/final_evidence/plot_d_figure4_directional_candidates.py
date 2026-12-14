@@ -53,7 +53,7 @@ def main() -> int:
     ax.set_title("Directional charging-candidate accessibility")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, dpi=150)
-    fig.savefig(OUT.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
     print("wrote", OUT)
     return 0

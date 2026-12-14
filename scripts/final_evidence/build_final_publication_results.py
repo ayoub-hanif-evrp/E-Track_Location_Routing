@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic publication package from frozen final_evidence (no solvers).
 
-Writes results/final_evidence/publication/FINAL_RESULTS.md, figures/*.png (300 dpi),
-and TABLE_FIGURE_SOURCES.csv. All displayed numbers are derived from CSV/JSON sources.
+Delegates to ``publication_viz.build_all`` (600 dpi D/M/R figures + grouped Markdown).
+Legacy helpers in this module remain importable for table verification.
 """
 from __future__ import annotations
 
@@ -1069,6 +1069,12 @@ def build_markdown(
 
 
 def main() -> int:
+    from publication_viz.build_all import main as build_main  # noqa: PLC0415
+
+    return build_main()
+
+
+def _legacy_main() -> int:
     PUBL.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     reg = SourceRegistry()

@@ -186,9 +186,9 @@ def main() -> None:
     )
 
     base = FIG / "D-Figure1_study_area"
-    fig.savefig(base.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     fig.savefig(base.with_suffix(".png"), dpi=400)
-    fig.savefig(base.with_suffix(".svg"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
 
     (FIG / "D-Figure1_description.md").write_text(

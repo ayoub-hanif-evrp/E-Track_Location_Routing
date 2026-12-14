@@ -69,7 +69,7 @@ def main() -> int:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, dpi=150)
-    fig.savefig(OUT.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
     print("wrote", OUT)
     return 0

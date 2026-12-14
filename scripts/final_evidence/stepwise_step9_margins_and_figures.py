@@ -274,13 +274,13 @@ def phase_margins() -> dict[str, Any]:
 
 def _save_fig(fig: plt.Figure, stem: str) -> dict[str, str]:
     FIG_R.mkdir(parents=True, exist_ok=True)
-    pdf = FIG_R / f"{stem}.pdf"
+    pdf = None  # PDF export retired
     png = FIG_R / f"{stem}.png"
-    fig.savefig(pdf, bbox_inches="tight")
+    # PDF/SVG export retired — PNG only
     fig.savefig(png, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return {
-        "pdf": str(pdf.relative_to(ROOT)).replace("\\", "/"),
+        "pdf": "",
         "png": str(png.relative_to(ROOT)).replace("\\", "/"),
         "sha256_png": _sha256(png) or "",
     }

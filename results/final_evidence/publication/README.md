@@ -1,0 +1,123 @@
+# E-Track Morocco — author-facing publication package
+
+**Generated:** 2026-12-14 19:43 UTC · **commit** `cd57873faa55153e22f790dd921211871af0615e`
+
+Start here for figures and Markdown tables derived from frozen `results/final_evidence/` (no solver runs). Captions are external to PNG panels.
+
+## Tables
+
+- [DATASET_TABLES.md](DATASET_TABLES.md) — DT01–DT07
+- [METHODOLOGY_TABLES.md](METHODOLOGY_TABLES.md) — MT01–MT05
+- [RESULTS_TABLES.md](RESULTS_TABLES.md) — RT01–RT09
+- [VERIFICATION_TABLES.md](VERIFICATION_TABLES.md) — RT10
+- [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md) — sources, render command, visual QA
+
+## Figures (scientific order)
+
+### D01_study_area
+
+![D01_study_area](figures/D01_study_area.png)
+
+*Morocco motorway study extent and headline city anchors; Oujda-related excluded ODs noted.*
+
+### D02_dataset_construction
+
+![D02_dataset_construction](figures/D02_dataset_construction.png)
+
+*Data lineage from OSM/ADM/DEM to 14-OD panel subset.*
+
+### D03_network_construction
+
+![D03_network_construction](figures/D03_network_construction.png)
+
+*Expanded graph, path union, and decision-graph reduction (D-T02).*
+
+### D04_od_characteristics
+
+![D04_od_characteristics](figures/D04_od_characteristics.png)
+
+*Eighteen directional ODs: shortest vs alternative route lengths.*
+
+### D05_charging_candidates
+
+![D05_charging_candidates](figures/D05_charging_candidates.png)
+
+*Matched hypothetical charger sites (unmatched not geocoded).*
+
+### D06_environmental_characterization
+
+![D06_environmental_characterization](figures/D06_environmental_characterization.png)
+
+*Representative elevation/grade inputs (not pavement survey).*
+
+### M01_vehicle_energy_architecture
+
+![M01_vehicle_energy_architecture](figures/M01_vehicle_energy_architecture.png)
+
+*Schematic energy architecture for configuration A parameter packs.*
+
+### M02_experimental_design
+
+![M02_experimental_design](figures/M02_experimental_design.png)
+
+*224 policy rows vs 136 distinct physical keys and I0–I3 ladder.*
+
+### R01_infrastructure_coverage
+
+![R01_infrastructure_coverage](figures/R01_infrastructure_coverage.png)
+
+*Infrastructure ladder coverage (two estimands; descriptive).*
+
+### R02_directional_feasibility
+
+![R02_directional_feasibility](figures/R02_directional_feasibility.png)
+
+*Categorical 14×8 feasibility matrices by dispatch policy.*
+
+### R03_geographic_feasibility
+
+![R03_geographic_feasibility](figures/R03_geographic_feasibility.png)
+
+*Geographic served vs reference geometry at 80% SOC (I0/I3).*
+
+### R04_infrastructure_unlocks
+
+![R04_infrastructure_unlocks](figures/R04_infrastructure_unlocks.png)
+
+*Seven strict unlocks: site counts and reserve margins (pp).*
+
+### R05_operational_trajectories
+
+![R05_operational_trajectories](figures/R05_operational_trajectories.png)
+
+*Certified B3 SOC vs distance for representative traces.*
+
+### R06_reserve_margins
+
+![R06_reserve_margins](figures/R06_reserve_margins.png)
+
+*ECDF and strip plot of unique served-key margins.*
+
+### R07_terrain_mechanism_and_robustness
+
+![R07_terrain_mechanism_and_robustness](figures/R07_terrain_mechanism_and_robustness.png)
+
+*Agadir mechanism profiles and matched DEM robustness counts.*
+
+### R08_payload_soc_tested_points
+
+![R08_payload_soc_tested_points](figures/R08_payload_soc_tested_points.png)
+
+*R-T28c discrete payload/SOC test grid (no smoothed frontier).*
+
+### R09_refrigeration_effects
+
+![R09_refrigeration_effects](figures/R09_refrigeration_effects.png)
+
+*Matched cool trace energy and hot charge-duration pairs.*
+
+## Reproduce
+
+```bash
+python scripts/final_evidence/publication_viz/build_all.py
+```

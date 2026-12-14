@@ -155,9 +155,8 @@ def matched_candidates() -> gpd.GeoDataFrame:
 
 
 def save_fig(fig, base: Path) -> None:
+    """Write PNG only (PDF/SVG presentation exports retired)."""
     base.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(base.with_suffix(".pdf"))
     fig.savefig(base.with_suffix(".png"), dpi=400)
-    fig.savefig(base.with_suffix(".svg"))
     plt.close(fig)
-    print("Wrote", base)
+    print("Wrote", base.with_suffix(".png"))

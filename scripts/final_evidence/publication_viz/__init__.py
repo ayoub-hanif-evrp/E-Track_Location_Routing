@@ -1,0 +1,1 @@
+"""Author-facing publication figures and Markdown tables (no solvers)."""

@@ -1,9 +1,9 @@
 {
   "schema": "closeout-e3-inspection-report-v1",
-  "generated_at_utc": "2026-12-09T23:04:15Z",
+  "generated_at_utc": "2026-12-14T19:52:59Z",
   "inspector": "closeout_agent",
-  "n_selected": 15,
-  "n_pass": 15,
+  "n_selected": 10,
+  "n_pass": 10,
   "n_pending_researcher": 0,
   "n_missing": 0,
   "pending_groups": [],

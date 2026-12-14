@@ -1149,7 +1149,7 @@
           "sha256_or_tree": "b35ef5bc9dc6c1cda960940f9d3c73639b458e78b71e2346ad208d2bc26f1671",
           "active_checkout": false,
           "recovery_tag": "archive/pre-final-cleanup-2026-12-14",
-          "canonical_replacement": "results/final_evidence/publication/FINAL_RESULTS.md",
+          "canonical_replacement": "results/final_evidence/publication/README.md",
           "cleanup_note": "ARCHIVED_SUPERSEDED narrative; recover from archive/pre-final-cleanup-2026-12-14"
         },
         {
@@ -1173,14 +1173,14 @@
           "sha256_or_tree": "df4cbcb47486a761d9e4e44eb7463fc3038473e9e84f56103cf22efef12b1022",
           "active_checkout": false,
           "recovery_tag": "archive/pre-final-cleanup-2026-12-14",
-          "canonical_replacement": "results/final_evidence/publication/FINAL_HANDOVER.md",
+          "canonical_replacement": "results/final_evidence/manifests/FINAL_HANDOVER.md",
           "cleanup_note": "ARCHIVED_SUPERSEDED process note; recover from archive/pre-final-cleanup-2026-12-14"
         }
       ],
       "protocol": "pre-revision",
       "source_attempt_ids": [],
       "replaces": null,
-      "replaced_by": "results/final_evidence/publication/FINAL_RESULTS.md",
+      "replaced_by": "results/final_evidence/publication/README.md",
       "claim_scope": "none (historical)",
       "reason": "Retained; superseded by Step-10 ledgers; two narrative MD removed in 2026-12-14 cleanup; recover via archive/pre-final-cleanup-2026-12-14; FINAL_SCIENTIFIC_RESULTS_REPORT.md retained for executable_validation",
       "prior_status": null

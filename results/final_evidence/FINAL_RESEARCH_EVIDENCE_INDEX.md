@@ -8,11 +8,12 @@ The manuscript in `paper/` is **author work in progress** and was deliberately l
 
 | File | Purpose |
 |---|---|
-| `publication/FINAL_RESULTS.md` | **Primary human-readable results** (tables + PNG figures) |
-| `publication/FINAL_HANDOVER.md` | Freeze, cleanup, reproducibility, limitations |
-| `publication/figures/` | Publication PNGs (≥300 dpi) |
-| `publication/TABLE_FIGURE_SOURCES.csv` | Exact table/figure provenance |
-| `publication/CLEANUP_LEDGER.csv` | Removed/retained paths and recovery |
+| `publication/README.md` | **Primary author-facing index** (17 figures + table links) |
+| `publication/DATASET_TABLES.md` … `VERIFICATION_TABLES.md` | Grouped Markdown tables DT01–DT07, MT01–MT05, RT01–RT10 |
+| `publication/PROVENANCE_AND_QA.md` | Figure/table provenance and visual QA log |
+| `publication/figures/` | Publication PNGs (600 dpi; D/M/R ids) |
+| `manifests/TABLE_FIGURE_SOURCES.csv` | Machine-readable provenance (moved from publication/) |
+| `manifests/CLEANUP_LEDGER.csv` | Removed/retained paths and recovery |
 | `FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json` | Canonical registry with current hashes/status/replacements |
 | `FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv` | Central findings and F4 dispositions |
 | `FINAL_REFEREE_RESOLUTION_MATRIX.csv` | Requirement-level dispositions |

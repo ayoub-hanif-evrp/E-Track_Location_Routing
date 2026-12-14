@@ -131,7 +131,7 @@ def main() -> int:
 
     base = FIG_R / "R-Figure8_mathematical_verification_closeout"
     fig.savefig(base.with_suffix(".png"), dpi=200)
-    fig.savefig(base.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
 
     compact = pd.DataFrame(

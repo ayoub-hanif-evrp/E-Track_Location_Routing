@@ -159,7 +159,7 @@ def main() -> int:
 
     base = FIG_R / "R-Figure6_agadir_terrain_mechanism_closeout"
     fig.savefig(base.with_suffix(".png"), dpi=200)
-    fig.savefig(base.with_suffix(".pdf"))
+    # PDF/SVG export retired — PNG only
     plt.close(fig)
 
     pd.DataFrame(compact_rows).to_csv(TAB / "E2_R6_agadir_mechanism_compact.csv", index=False, lineterminator="\n")
