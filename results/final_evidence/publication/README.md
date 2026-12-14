@@ -1,6 +1,6 @@
 # E-Track Morocco — author-facing publication package
 
-**Generated:** 2026-12-14 19:43 UTC · **commit** `cd57873faa55153e22f790dd921211871af0615e`
+**Generated:** 2026-12-14 21:48 UTC · **commit** `ec5849bc14b79fc22e7615235d76ce7a515b5e88`
 
 Start here for figures and Markdown tables derived from frozen `results/final_evidence/` (no solver runs). Captions are external to PNG panels.
 
@@ -24,7 +24,7 @@ Start here for figures and Markdown tables derived from frozen `results/final_ev
 
 ![D02_dataset_construction](figures/D02_dataset_construction.png)
 
-*Data lineage from OSM/ADM/DEM to 14-OD panel subset.*
+*Verified network-stage counts (D-T02) and inventory metrics.*
 
 ### D03_network_construction
 
@@ -54,13 +54,13 @@ Start here for figures and Markdown tables derived from frozen `results/final_ev
 
 ![M01_vehicle_energy_architecture](figures/M01_vehicle_energy_architecture.png)
 
-*Schematic energy architecture for configuration A parameter packs.*
+*Configuration A vehicle pack parameters (installed/usable energy and peak power).*
 
 ### M02_experimental_design
 
 ![M02_experimental_design](figures/M02_experimental_design.png)
 
-*224 policy rows vs 136 distinct physical keys and I0–I3 ladder.*
+*Scenario matrix: mean served rate by OD × infrastructure for each vehicle pack.*
 
 ### R01_infrastructure_coverage
 

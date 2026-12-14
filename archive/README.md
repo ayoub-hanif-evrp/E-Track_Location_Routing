@@ -29,13 +29,15 @@ git worktree add ../E-Track_pre_cleanup archive/pre-final-cleanup-2026-12-14
 
 ## Active authority after cleanup
 
-- Primary results: `results/final_evidence/publication/FINAL_RESULTS.md`
-- Per-file disposition: `results/final_evidence/publication/CLEANUP_LEDGER.csv`
+- Primary results: `results/final_evidence/publication/README.md`
+- Provenance / QA: `results/final_evidence/publication/PROVENANCE_AND_QA.md`
 - Machine-readable registry: `results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json`
+- Cleanup ledgers: `results/final_evidence/manifests/`
 
 ## This folder
 
 | Path | Contents |
 |------|----------|
+| `historical_results/` | Former `results/paper_campaign/` and `results/validation/` (not current authority) |
 | `historical_scripts/` | Early benchmark / sensitivity runners (superseded) |
 | `historical_reports/` | Pre–Path A campaign writeups |

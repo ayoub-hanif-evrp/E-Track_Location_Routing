@@ -171,6 +171,8 @@ def fig_r02(out: Path, panel: pd.DataFrame) -> dict:
 
 
 def fig_r03(out: Path, panel: pd.DataFrame) -> dict:
+    from matplotlib.lines import Line2D
+
     paths = pd.read_csv(MR / "path_alternatives.csv")
     nodes = load_road_nodes()
     p80 = panel[panel["soc_scenario"] == "common_soc_80"]
@@ -180,33 +182,46 @@ def fig_r03(out: Path, panel: pd.DataFrame) -> dict:
         ("volvo_475", "I0"),
         ("volvo_475", "I3"),
     ]
-    fig, axes = plt.subplots(2, 2, figsize=(COL_DOUBLE_IN, 6))
+    fig, axes = plt.subplots(2, 2, figsize=(COL_DOUBLE_IN, 6.4))
+    fig.subplots_adjust(hspace=0.18, wspace=0.06, bottom=0.08)
     for ax, (veh, infra) in zip(axes.flat, configs):
-        plot_network_context(ax, mw_sample=4, trunk_sample=50)
+        plot_network_context(ax, mw_sample=1, trunk_sample=10, coastline=True, primary=False)
         served_ods = set(
             p80[
                 (p80.vehicle_key == veh)
                 & (p80.infra_tag == infra)
                 & bool_series(p80["operationally_served"])
-            ]["od_id"]
+            ]["od_id"].astype(str)
         )
-        ref = paths[paths["method"] == "shortest_distance"]
+        # method column may be shortest_distance or shortest
+        if "method" in paths.columns:
+            ref = paths[paths["method"].astype(str).str.contains("shortest", case=False, na=False)]
+        else:
+            ref = paths
+        ref = ref[ref["od_id"].astype(str).isin(set(p80["od_id"].astype(str)))]
         for _, r in ref.iterrows():
             ls = path_nodes_to_line(nodes, parse_node_path(r["node_path_json"]))
             if ls is None:
                 continue
             g = gpd.GeoSeries([ls], crs="EPSG:4326").to_crs(CRS_MOROCCO)
-            color = PAL["served"] if r["od_id"] in served_ods else PAL["grey"]
-            g.plot(ax=ax, color=color, linewidth=0.6, alpha=0.85)
-        ax.set_title(f"{veh_label(veh)} · {infra}: {len(served_ods)}/14 ODs served", fontsize=7)
-        attribution(ax)
+            served = str(r["od_id"]) in served_ods
+            color = PAL["served"] if served else "#b0b0b0"
+            lw = 1.35 if served else 0.9
+            g.plot(ax=ax, color=color, linewidth=lw, alpha=0.92, zorder=5 if served else 4)
+        ax.set_title(
+            f"{veh_label(veh)} · {infra}: {len(served_ods)}/14 ODs served",
+            fontsize=8,
+            pad=3,
+        )
+        if ax is axes.flat[0]:
+            attribution(ax)
     for i, lbl in enumerate(["(a)", "(b)", "(c)", "(d)"]):
         panel_label(axes.flat[i], lbl)
     handles = [
-        plt.Line2D([0], [0], color=PAL["served"], lw=2, label="Served OD"),
-        plt.Line2D([0], [0], color=PAL["grey"], lw=2, label="Not served"),
+        Line2D([0], [0], color=PAL["served"], lw=2.5, label="Served OD (shortest reference)"),
+        Line2D([0], [0], color="#b0b0b0", lw=2.0, label="Not served"),
     ]
-    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=6)
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=7)
     return save_figure(fig, out, width_mm=180)
 
 

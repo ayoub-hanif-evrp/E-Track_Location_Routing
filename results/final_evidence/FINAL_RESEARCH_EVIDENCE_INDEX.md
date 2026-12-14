@@ -1,6 +1,6 @@
 # Final research evidence index (publication freeze)
 
-Status: **PUBLICATION FREEZE** — consolidated author-facing results under `publication/`. B2 **38/38**, B3 **97/97**, residual G1 negatives **39/39**, seven strict infra unlocks, C4 matched **16** / missing **4** / intersection **3**, payload envelope `R-T28c`. Pre-cleanup baseline: tag `archive/pre-final-cleanup-2026-12-14` (`cc0adaa`).
+Status: **PUBLICATION FREEZE** — consolidated author-facing results under `publication/`. B2 **38/38**, B3 **97/97**, residual G1 negatives **39/39**, seven strict infra unlocks, C4 matched **16** / missing **4** / intersection **3**, payload envelope `R-T28c`. Pre-cleanup baseline: tag `archive/pre-final-cleanup-2026-12-14` (`cc0adaa`). Active `results/` contains only `final_evidence/` (historical Path A trees under `archive/historical_results/`).
 
 The manuscript in `paper/` is **author work in progress** and was deliberately left untouched.
 

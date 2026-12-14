@@ -14,7 +14,7 @@ Computational campaigns are frozen. For manuscript writing, use:
 
 Headline panel (R-T37): **166/224** policy rows and **97/136** distinct keys served across I0–I3; **seven** strict common-protocol infrastructure unlocks. This is a restricted-model computational scenario study — not field validation.
 
-The manuscript in `paper/` is **author work in progress** and was left untouched by the freeze. Historical Path A folders (`results/validation/path_a/`, `results/paper_campaign/`) remain recoverable; do not treat them as current headline results.
+The manuscript in `paper/` is **author work in progress** and was left untouched by the freeze. Active `results/` contains only [`final_evidence/`](results/final_evidence/) (see [`results/README.md`](results/README.md)). Former `paper_campaign/` and `validation/` trees live under [`archive/historical_results/`](archive/historical_results/) and are not current authority.
 
 **Pre-cleanup recovery:** Git tag `archive/pre-final-cleanup-2026-12-14` (commit `cc0adaa`); publication viz baseline `archive/pre-publication-viz-2026-12-14` (`cd57873`). See [`archive/README.md`](archive/README.md) and [`manifests/CLEANUP_SUMMARY.md`](results/final_evidence/manifests/CLEANUP_SUMMARY.md).
 

@@ -87,3 +87,5 @@ DELETE_PRESENTATION,results/final_evidence/figures/supplementary/S-Figure_direct
 DELETE_PRESENTATION,results/final_evidence/figures/supplementary/S-Figure_direction_blind_access.svg,PNG under figures/ or publication/,archive/pre-publication-viz-2026-12-14,PDF/SVG/catalog retired; PNG sources retained where required
 DELETE_PRESENTATION,results/final_evidence/figures/supplementary/S-Figure_direction_blind_access_ab.pdf,PNG under figures/ or publication/,archive/pre-publication-viz-2026-12-14,PDF/SVG/catalog retired; PNG sources retained where required
 DELETE_PRESENTATION,results/final_evidence/figures/supplementary/S-Figure_direction_blind_access_ab.svg,PNG under figures/ or publication/,archive/pre-publication-viz-2026-12-14,PDF/SVG/catalog retired; PNG sources retained where required
+MOVE_HISTORICAL,results/paper_campaign,archive/historical_results/paper_campaign,git history,not current authority; author-facing results only final_evidence
+MOVE_HISTORICAL,results/validation,archive/historical_results/validation,git history,not current authority

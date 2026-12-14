@@ -8,13 +8,13 @@ from .io_utils import git_sha
 from .paths import FIGURE_IDS
 
 VISUAL_QA_NOTES_2026_12_14 = [
-    "- **D01** — Natural Earth Morocco locator inset; regional map adds land/water context from 110m admin outline; city labels offset; Oujda exclusion note retained.",
-    "- **D05** — Candidate classes (retained/topology OK vs matched-other vs opposite-carriageway); entrance/exit probe arrows on retained sites; Benguerir CA and Larache RT zoom insets.",
-    "- **R02** — Human vehicle/infra column labels; policy titles `common 80% SOC` / `mixed stressed policy`; ✓/× glyphs with categorical legend; reciprocal OD pairing.",
-    "- **R05** — Three declared B3 traces only; axis labels Distance (km) / SOC (—); 0–1 SOC; reserve line; min SOC as percent; no raw float dumps.",
-    "- **R08** — OD×vehicle facets; discrete R-T28c points; served/infeasible/LIMIT markers; I1 open vs I1_ac filled edge encoding.",
-    "- **R03/R04/R07/R09** — Display names for vehicles/terrain; unlock margins use pred→succ infra; eActros/Volvo colors `#0072B2` / `#D55E00`.",
-    "- **Limitations** — Coastline context uses Natural Earth 110m admin polygons (not hydrographic coastline); D05 Benguerir AC has no separate D-T04 coordinate (noted beside CA inset); D05 access arrows are straight entrance/exit probes, not ramp centerlines; R05 hides site text when >2 charge events; offline rebuild requires prior Natural Earth fetch or falls back to bbox.",
+    "- **D01** — Projected Morocco CRS; Natural Earth 50m land/ocean; motorway casing hierarchy; north arrow + metric scale; Oujda muted.",
+    "- **D02** — Quantitative D-T02 counts only (no flowchart schema).",
+    "- **D03** — Aligned basemaps; path-union from node sequences; decision arcs overlaid.",
+    "- **D05** — Candidate classes + Benguerir/Larache insets with entrance/exit probes.",
+    "- **M01/M02** — Parameter bars and scenario matrix from configs/panel (schemas deferred to author).",
+    "- **R03** — Served vs not-served OD overlays on full motorway basemap at I0/I3.",
+    "- **Limitations** — Admin coastline (not hydro); DEM grades ≠ pavement survey; hypothetical chargers; HGV access unverified.",
 ]
 
 
@@ -42,13 +42,13 @@ def build_readme(out_dir: Path) -> str:
     ]
     captions = {
         "D01_study_area": "Morocco motorway study extent and headline city anchors; Oujda-related excluded ODs noted.",
-        "D02_dataset_construction": "Data lineage from OSM/ADM/DEM to 14-OD panel subset.",
+        "D02_dataset_construction": "Verified network-stage counts (D-T02) and inventory metrics.",
         "D03_network_construction": "Expanded graph, path union, and decision-graph reduction (D-T02).",
         "D04_od_characteristics": "Eighteen directional ODs: shortest vs alternative route lengths.",
         "D05_charging_candidates": "Matched hypothetical charger sites (unmatched not geocoded).",
         "D06_environmental_characterization": "Representative elevation/grade inputs (not pavement survey).",
-        "M01_vehicle_energy_architecture": "Schematic energy architecture for configuration A parameter packs.",
-        "M02_experimental_design": "224 policy rows vs 136 distinct physical keys and I0–I3 ladder.",
+        "M01_vehicle_energy_architecture": "Configuration A vehicle pack parameters (installed/usable energy and peak power).",
+        "M02_experimental_design": "Scenario matrix: mean served rate by OD × infrastructure for each vehicle pack.",
         "R01_infrastructure_coverage": "Infrastructure ladder coverage (two estimands; descriptive).",
         "R02_directional_feasibility": "Categorical 14×8 feasibility matrices by dispatch policy.",
         "R03_geographic_feasibility": "Geographic served vs reference geometry at 80% SOC (I0/I3).",
