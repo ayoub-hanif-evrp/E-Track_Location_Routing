@@ -19,7 +19,7 @@
     "WITHDRAWN",
     "UNRESOLVED"
   ],
-  "release_status": "frozen_residual_packaging: residual R1\u2013R8 complete; B2 38/38 AGREE; B3 97/97 with independent HOS clocks; C4 fully_matched=16 missing=4 intersection=3; R4 39/39 preserve_qualified_incomplete_identity; authoritative payload envelope R-T28c; CI green on packaging tip after remanifest",
+  "release_status": "frozen_residual_packaging: residual R1–R8 complete; B2 38/38 AGREE; B3 97/97 with independent HOS clocks; C4 fully_matched=16 missing=4 intersection=3; R4 39/39 preserve_qualified_incomplete_identity; authoritative payload envelope R-T28c; CI green on packaging tip after remanifest",
   "entries": [
     {
       "id": "primary_panel_224",
@@ -45,7 +45,7 @@
       "replaces": "matched_corrected_224 (authoritative_pending, 2026-11-29 registry)",
       "replaced_by": null,
       "claim_scope": "14 constructed equally weighted OD scenarios x 2 vehicles x 2 SOC scenarios x I0-I3 infrastructure ladder; not representative freight flows; hypothetical sites",
-      "reason": "Recount reproduces 224/136/166/97/58/39 (V01); served flags, traces and nesting verified (V02-V07, V12); Step-8 certification 97/97; energy semantics migration in step4 overlay. Release status conditional: no remote CI and no Linux checkout run (see S10-05). | Frozen historical stored baseline (legacy_round init). Volvo 50% conservative_floor_q (E_init=236) is Phase D1 sensitivity \u2014 not mixed into this denominator.",
+      "reason": "Recount reproduces 224/136/166/97/58/39 (V01); served flags, traces and nesting verified (V02-V07, V12); Step-8 certification 97/97; energy semantics migration in step4 overlay. Release status conditional: no remote CI and no Linux checkout run (see S10-05). | Frozen historical stored baseline (legacy_round init). Volvo 50% conservative_floor_q (E_init=236) is Phase D1 sensitivity — not mixed into this denominator.",
       "prior_status": "authoritative_pending -> resolved to active (scientific gates) with release_conditional"
     },
     {
@@ -389,7 +389,11 @@
         {
           "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_OPERATING_MARGINS.csv",
           "bytes": 141774,
-          "sha256_or_tree": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c"
+          "sha256_or_tree": "61f846781ed553b81141cfc5fbf5916aa7ebd84f5534052ff73ca58fc296332c",
+          "active_checkout": false,
+          "recovery_tag": "archive/pre-final-cleanup-2026-12-14",
+          "canonical_replacement": "results/final_evidence/tables/results/R-T44_operating_margins.csv",
+          "cleanup_note": "REMOVED_REDUNDANT identical alias; recover from archive/pre-final-cleanup-2026-12-14"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_03_stepwise/step9/STEP9_MARGINS_SUMMARY.json",
@@ -404,7 +408,7 @@
       "replaces": null,
       "replaced_by": null,
       "claim_scope": "97 unique served keys: <2 pp 10; 2-<5 pp 11; >=5 pp 76; 166 scenario rows 11/15/140",
-      "reason": "Deterministic margin bins, not probabilities; unserved rows carry nulls",
+      "reason": "Deterministic margin bins, not probabilities; unserved rows carry nulls; STEP9 alias removed from active checkout — canonical R-T44; recover via archive/pre-final-cleanup-2026-12-14",
       "prior_status": null
     },
     {
@@ -1142,7 +1146,11 @@
         {
           "path": "results/final_evidence/validation/FINAL_NUMERICAL_VALIDATION_REPORT.md",
           "bytes": 2982,
-          "sha256_or_tree": "b35ef5bc9dc6c1cda960940f9d3c73639b458e78b71e2346ad208d2bc26f1671"
+          "sha256_or_tree": "b35ef5bc9dc6c1cda960940f9d3c73639b458e78b71e2346ad208d2bc26f1671",
+          "active_checkout": false,
+          "recovery_tag": "archive/pre-final-cleanup-2026-12-14",
+          "canonical_replacement": "results/final_evidence/publication/FINAL_RESULTS.md",
+          "cleanup_note": "ARCHIVED_SUPERSEDED narrative; recover from archive/pre-final-cleanup-2026-12-14"
         },
         {
           "path": "results/final_evidence/validation/FINAL_SCIENTIFIC_RESULTS_REPORT.md",
@@ -1162,15 +1170,19 @@
         {
           "path": "results/final_evidence/validation/SCIENTIFIC_CLOSURE_STATUS.md",
           "bytes": 2298,
-          "sha256_or_tree": "df4cbcb47486a761d9e4e44eb7463fc3038473e9e84f56103cf22efef12b1022"
+          "sha256_or_tree": "df4cbcb47486a761d9e4e44eb7463fc3038473e9e84f56103cf22efef12b1022",
+          "active_checkout": false,
+          "recovery_tag": "archive/pre-final-cleanup-2026-12-14",
+          "canonical_replacement": "results/final_evidence/publication/FINAL_HANDOVER.md",
+          "cleanup_note": "ARCHIVED_SUPERSEDED process note; recover from archive/pre-final-cleanup-2026-12-14"
         }
       ],
       "protocol": "pre-revision",
       "source_attempt_ids": [],
       "replaces": null,
-      "replaced_by": "FINAL_TECHNICAL_VALIDATION_REPORT.md",
+      "replaced_by": "results/final_evidence/publication/FINAL_RESULTS.md",
       "claim_scope": "none (historical)",
-      "reason": "Retained; superseded by Step-10 ledgers",
+      "reason": "Retained; superseded by Step-10 ledgers; two narrative MD removed in 2026-12-14 cleanup; recover via archive/pre-final-cleanup-2026-12-14; FINAL_SCIENTIFIC_RESULTS_REPORT.md retained for executable_validation",
       "prior_status": null
     },
     {
@@ -1362,7 +1374,7 @@
       "replaces": null,
       "replaced_by": null,
       "claim_scope": "Init policy, equal-dispatchable control, cost withdrawal, provenance limitations",
-      "reason": "D1\u2013D4 closeout artifacts; do not mix floor-236 with legacy-238 panel claims",
+      "reason": "D1–D4 closeout artifacts; do not mix floor-236 with legacy-238 panel claims",
       "prior_status": null
     },
     {
@@ -1392,7 +1404,7 @@
       ],
       "replaces": null,
       "replaced_by": null,
-      "claim_scope": "Successor map, dynamic coverage recount, B\u2013D semantic reconciliation",
+      "claim_scope": "Successor map, dynamic coverage recount, B–D semantic reconciliation",
       "reason": "Phase E1 outputs",
       "prior_status": null
     },
@@ -1542,7 +1554,7 @@
       ],
       "replaces": null,
       "replaced_by": null,
-      "claim_scope": "38/38 AGREE; T13 binding taper vs T13b; T11 WAIT replay fixed; LIMIT\u2260AGREE",
+      "claim_scope": "38/38 AGREE; T13 binding taper vs T13b; T11 WAIT replay fixed; LIMIT≠AGREE",
       "reason": "Residual packaging verification benchmark."
     },
     {
@@ -1604,7 +1616,7 @@
       "replaces": null,
       "replaced_by": null,
       "claim_scope": "39 historical restricted_discrete_infeasible certificates",
-      "reason": "39/39 scalar/protocol compatible but identity incomplete (missing terrain_hash and weather_fixture digests). Preserved as preserve_qualified_incomplete_identity \u2014 not full resolved-current-identity verification."
+      "reason": "39/39 scalar/protocol compatible but identity incomplete (missing terrain_hash and weather_fixture digests). Preserved as preserve_qualified_incomplete_identity — not full resolved-current-identity verification."
     },
     {
       "id": "authoritative_payload_envelope_r28c",
@@ -1638,7 +1650,7 @@
       ],
       "replaces": "tables/results/R-T28_payload_envelope.csv (historical LIMIT cells)",
       "replaced_by": null,
-      "claim_scope": "64 envelope cells; 2 LIMIT\u2192OPTIMAL replacements (eActros 10t 80% casa_agadir/casa_tangier); 1 unresolved LIMIT preserved",
+      "claim_scope": "64 envelope cells; 2 LIMIT→OPTIMAL replacements (eActros 10t 80% casa_agadir/casa_tangier); 1 unresolved LIMIT preserved",
       "reason": "Authoritative heatmap source; historical R-T28 retained."
     }
   ]

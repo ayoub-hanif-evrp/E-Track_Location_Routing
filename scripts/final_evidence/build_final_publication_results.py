@@ -37,12 +37,21 @@ from fc_admission import admit_negative_certificate  # noqa: E402
 from run_pv_g0_g2_inventories import (  # noqa: E402
     I_MAP,
     I_ORDER,
-    RECIPROCAL,
     STRESSED_ODS,
     build_coverage_recount,
-    build_direction_matched,
     build_dispatch_soc_paired,
 )
+
+# Seven bidirectional pairs among the 14 headline panel ODs (not legacy casa_fes/oujda).
+PANEL_RECIPROCAL = [
+    ("casa_agadir", "agadir_casa"),
+    ("casa_marrakech", "marrakech_casa"),
+    ("casa_tangier", "tangier_casa"),
+    ("marrakech_agadir", "agadir_marrakech"),
+    ("rabat_tangier", "tangier_rabat"),
+    ("casa_rabat", "rabat_casa"),
+    ("fes_rabat", "rabat_fes"),
+]
 
 # Colorblind-safe palette (Okabe–Ito subset)
 PAL = {
@@ -260,6 +269,7 @@ def compute_scope_t01(panel: pd.DataFrame, graph_stats: pd.DataFrame | None) -> 
 
 
 def build_vehicle_table(panel: pd.DataFrame) -> pd.DataFrame:
+    """Distinguish nominal installed, usable, and effective discrete-model capacity."""
     yaml_map = {
         "eactros_600": ROOT / "configs/vehicles/eactros_600.yaml",
         "volvo_475": ROOT / "configs/vehicles/volvo_fh_electric_4x2_540kwh.yaml",
@@ -268,23 +278,162 @@ def build_vehicle_table(panel: pd.DataFrame) -> pd.DataFrame:
     for veh in sorted(panel["vehicle_key"].unique()):
         sub = panel[panel["vehicle_key"] == veh].iloc[0]
         yp = yaml_map.get(str(veh))
+        installed_yaml = (
+            _load_yaml_scalar(yp, ["battery", "installed_kwh"]) if yp else None
+        )
+        usable_yaml = _load_yaml_scalar(yp, ["battery", "usable_kwh"]) if yp else None
+        usable_panel = float(sub.get("usable_kwh")) if pd.notna(sub.get("usable_kwh")) else None
+        # Discrete-model tractor capacity used in MRLS energy accounting (panel E_truck_cap_kwh).
+        effective_discrete = (
+            float(sub.get("E_truck_cap_kwh")) if pd.notna(sub.get("E_truck_cap_kwh")) else None
+        )
+        note = (
+            "Parameter-pack comparison; not brand ranking. "
+            "Nominal installed = manufacturer declared pack; usable = declared usable energy; "
+            "effective discrete = E_truck_cap_kwh in the restricted panel model "
+            "(Volvo 474 = usable 475 quantized under q=2 kWh)."
+        )
         rows.append(
             {
                 "vehicle_key": veh,
-                "usable_kwh_panel": sub.get("usable_kwh"),
-                "installed_kwh_panel": sub.get("E_truck_cap_kwh"),
-                "usable_kwh_yaml": _load_yaml_scalar(yp, ["battery", "usable_kwh"])
-                if yp
-                else None,
+                "nominal_installed_kwh": installed_yaml,
+                "usable_kwh": usable_yaml if usable_yaml is not None else usable_panel,
+                "effective_discrete_kwh": effective_discrete,
                 "continuous_power_kw": _load_yaml_scalar(yp, ["drive", "continuous_power_kw"])
                 if yp
                 else None,
                 "peak_power_kw": _load_yaml_scalar(yp, ["drive", "peak_power_kw"]) if yp else None,
                 "config_path": str(yp.relative_to(ROOT)) if yp and yp.is_file() else "",
-                "note": "Parameter-pack comparison; not brand ranking",
+                "note": note,
             }
         )
     return pd.DataFrame(rows)
+
+
+def build_direction_matched_panel(panel: pd.DataFrame) -> pd.DataFrame:
+    """Direction table for the seven reciprocal pairs present in the 14-OD panel."""
+    p80 = panel[panel["soc_frac"].astype(float) == 0.8].copy()
+    p80["_s"] = _bool_series(p80["operationally_served"])
+    g = (
+        p80.groupby(["vehicle_key", "od_id", "infra_tag"], as_index=False)
+        .agg(served=("_s", "any"))
+    )
+    rows = []
+    for fwd, rev in PANEL_RECIPROCAL:
+        for vehicle in sorted(g["vehicle_key"].unique()):
+            for infra in I_ORDER:
+                f = g[(g.vehicle_key == vehicle) & (g.od_id == fwd) & (g.infra_tag == infra)]
+                r = g[(g.vehicle_key == vehicle) & (g.od_id == rev) & (g.infra_tag == infra)]
+                f_ok = bool(f["served"].iloc[0]) if len(f) else None
+                r_ok = bool(r["served"].iloc[0]) if len(r) else None
+                rows.append(
+                    {
+                        "vehicle_key": vehicle,
+                        "forward_od": fwd,
+                        "reverse_od": rev,
+                        "infra_tag": infra,
+                        "forward_served_80": f_ok,
+                        "reverse_served_80": r_ok,
+                    }
+                )
+    return pd.DataFrame(rows)
+
+
+def build_thermal_t10(r17: pd.DataFrame, r43: pd.DataFrame) -> pd.DataFrame:
+    """Matched cool/hot/respiration/combined rows with energy semantics and derate separation."""
+    rows: list[dict[str, Any]] = []
+
+    def _energy_note(e: Any, refrig_on: Any) -> tuple[Any, str]:
+        if not bool(refrig_on):
+            return 0.0, "off_explicit_zero"
+        if e is None or (isinstance(e, float) and pd.isna(e)):
+            return None, "NA_NOT_PERSISTED"
+        try:
+            ef = float(e)
+        except Exception:  # noqa: BLE001
+            return None, "NA_NOT_PERSISTED"
+        return ef, "trace_reported"
+
+    if len(r17):
+        for r in r17.to_dict(orient="records"):
+            e_val, e_note = _energy_note(r.get("E_refrig_kwh_trace"), r.get("refrigeration_on"))
+            rows.append(
+                {
+                    "source": "R-T17",
+                    "vehicle_key": r.get("vehicle_key"),
+                    "od_id": r.get("od_id"),
+                    "soc_frac": r.get("soc_frac"),
+                    "weather_id": r.get("weather_id", "cool"),
+                    "treatment_label": "cool_off" if not bool(r.get("refrigeration_on")) else "cool_on",
+                    "refrigeration_on": r.get("refrigeration_on"),
+                    "respiration_w_thermal": 0.0,
+                    "charge_power_derate": None,
+                    "charge_min_phys": r.get("charge_min_phys"),
+                    "E_refrig_kwh": e_val,
+                    "energy_note": e_note,
+                    "operationally_served": r.get("operationally_served"),
+                    "status": r.get("status"),
+                }
+            )
+    if len(r43):
+        for r in r43.to_dict(orient="records"):
+            if not bool(r.get("canonical", True)):
+                continue
+            tag = str(r.get("thermal_tag") or r.get("treatment") or "").strip()
+            if not tag or tag.lower() == "nan":
+                # Infer from fields
+                if bool(r.get("charge_power_derate") == 0.85) and float(r.get("respiration_w") or 0) > 0:
+                    tag = "combined_adverse"
+                elif float(r.get("respiration_w") or 0) > 0:
+                    tag = "hot_tx_resp"
+                elif bool(r.get("refrigeration_on")) and str(r.get("weather_id")) == "hot":
+                    tag = "hot_tx_on"
+                elif not bool(r.get("refrigeration_on")) and str(r.get("weather_id")) == "hot":
+                    tag = "hot_off"
+                else:
+                    tag = str(r.get("family") or "other")
+            # Prefer hot / adverse for T10 expansion; keep cool nominal from R-T17 primary.
+            if str(r.get("weather_id")) not in {"hot", "warm"} and tag not in {
+                "combined_adverse",
+                "hot_tx_on",
+                "hot_tx_resp",
+                "hot_off",
+            }:
+                continue
+            e_val, e_note = _energy_note(r.get("E_refrig_kwh_trace"), r.get("refrigeration_on"))
+            # R-T43b typically lacks mission TRU totals; pad_refrig is not total.
+            if e_val is None or (e_note == "trace_reported" and e_val == 0.0 and bool(r.get("refrigeration_on"))):
+                e_val, e_note = None, "NA_NOT_PERSISTED_total_TRU"
+            derate = r.get("charge_power_derate")
+            rows.append(
+                {
+                    "source": "R-T43b",
+                    "vehicle_key": r.get("vehicle_key"),
+                    "od_id": r.get("od_id"),
+                    "soc_frac": r.get("soc_frac"),
+                    "weather_id": r.get("weather_id"),
+                    "treatment_label": tag,
+                    "refrigeration_on": r.get("refrigeration_on"),
+                    "respiration_w_thermal": r.get("respiration_w"),
+                    "charge_power_derate": derate,
+                    "charge_min_phys": r.get("charge_min_phys"),
+                    "E_refrig_kwh": e_val,
+                    "energy_note": e_note
+                    + (
+                        "; derate_separate_from_TRU"
+                        if pd.notna(derate) and float(derate) < 1.0
+                        else ""
+                    ),
+                    "operationally_served": r.get("operationally_served"),
+                    "status": r.get("status"),
+                }
+            )
+    out = pd.DataFrame(rows)
+    if len(out):
+        out = out.sort_values(
+            ["source", "vehicle_key", "od_id", "soc_frac", "treatment_label"]
+        ).reset_index(drop=True)
+    return out
 
 
 def margin_bins_unique(margins: pd.DataFrame) -> dict[str, int]:
@@ -656,6 +805,28 @@ def verify_derived(
     return issues
 
 
+def verify_vehicle_capacities(t02: pd.DataFrame) -> list[str]:
+    """Regression: eActros 621/600/600; Volvo 540/475/474."""
+    issues: list[str] = []
+    expect = {
+        "eactros_600": (621.0, 600.0, 600.0),
+        "volvo_475": (540.0, 475.0, 474.0),
+    }
+    for veh, (inst, use, disc) in expect.items():
+        row = t02[t02.vehicle_key == veh]
+        if not len(row):
+            issues.append(f"T02 missing {veh}")
+            continue
+        got = (
+            float(row["nominal_installed_kwh"].iloc[0]),
+            float(row["usable_kwh"].iloc[0]),
+            float(row["effective_discrete_kwh"].iloc[0]),
+        )
+        if got != (inst, use, disc):
+            issues.append(f"T02 {veh} capacities {got} != {(inst, use, disc)}")
+    return issues
+
+
 def build_markdown(
     *,
     t01: pd.DataFrame,
@@ -716,7 +887,11 @@ def build_markdown(
         "",
         "### Table T02 — Parameter packs",
         "",
-        df_to_md_table(t02),
+        df_to_md_table(t02.drop(columns=["note"], errors="ignore")),
+        "",
+        "*Nominal installed = manufacturer declared pack (YAML). Usable = declared usable energy. "
+        "Effective discrete = panel `E_truck_cap_kwh` in the restricted model "
+        "(eActros 621/600/600; Volvo 540/475/474). Parameter-pack comparison, not brand ranking.*",
         "",
         "## 3. Coverage",
         "",
@@ -750,19 +925,16 @@ def build_markdown(
         "",
         "![F03 Vehicle dispatch coverage](figures/F03_vehicle_soc_coverage.png)",
         "",
-        "### Table T05 — Directional feasibility at 80% SOC (I3; panel ODs only)",
+        "### Table T05 — Directional feasibility at 80% SOC (I3; all seven bidirectional pairs)",
         "",
         df_to_md_table(
-            direction[
-                (direction.infra_tag == "I3")
-                & direction.forward_od.isin(panel_ods)
-                & direction.reverse_od.isin(panel_ods)
-                & direction["forward_served_80"].notna()
-                & direction["reverse_served_80"].notna()
-            ][
+            direction[direction.infra_tag == "I3"][
                 ["vehicle_key", "forward_od", "reverse_od", "forward_served_80", "reverse_served_80"]
             ].sort_values(["forward_od", "vehicle_key"])
         ),
+        "",
+        f"*Seven reciprocal OD pairs × two vehicle packs = {len(direction[direction.infra_tag == 'I3'])} rows; "
+        f"panel ODs n={len(panel_ods)}.*",
         "",
         "Paired stressed-OD dispatch (50%→80%) summary:",
         "",
@@ -803,9 +975,14 @@ def build_markdown(
         "",
         "## 5. Certification",
         "",
-        "### Table T07 — Witness and negative strata",
+        "### Table T07 — Witness, oracle and negative strata",
         "",
         df_to_md_table(t07),
+        "",
+        "*Feasible witnesses ≠ optimality proofs. B3 verifies physical/HOS replay of served keys; "
+        "B2 is the nonlinear-charging oracle agreement stratum; residual G1 negatives are "
+        "restricted-model INFEASIBLE certificates (not road impossibility). Fresh primary-panel "
+        "optimum proofs remain 0.*",
         "",
         "## 6. Reserve margins",
         "",
@@ -833,9 +1010,15 @@ def build_markdown(
         "",
         "## 8. Refrigeration and thermal",
         "",
-        "### Table T10 — Primary thermal inventories (excerpt)",
+        "### Table T10 — Refrigeration and adverse treatments",
         "",
-        df_to_md_table(t10.head(12)),
+        df_to_md_table(t10),
+        "",
+        "*Cool rows from R-T17 (trace E_refrig where present). Hot off/on/respiration and "
+        "combined-adverse from R-T43b. Respiration is thermal W (234.8415 W when active), not "
+        "electrical kWh. `charge_power_derate=0.85` is a separate charging-power treatment, not "
+        "TRU energy. `NA_NOT_PERSISTED` means total mission TRU kWh was not stored — do not read "
+        "as zero demand. No temperature/ATP claim.*",
         "",
         "### Table T11 — Finer grid and HOS diagnostic",
         "",
@@ -851,18 +1034,34 @@ def build_markdown(
         "",
         "![F09 Analytical energy](figures/F09_analytical_energy.png)",
         "",
-        "## 10. Claims and limitations",
+        "*Matched-equation analytical checks under declared inputs; not field-calibrated accuracy "
+        "or FASTSim/telemetry validation.*",
         "",
-        "### Table T13 — Claim readiness (excerpt)",
+        "## 10. Payload envelope",
         "",
-        df_to_md_table(t13.head(16)),
+        "![F10 Authoritative payload envelope](figures/F10_payload_envelope.png)",
+        "",
+        "*Figure F10 — Maximum served payload (t) by OD and vehicle pack from R-T28c authoritative "
+        "envelope under the restricted model. Scenario study only; not a national freight capacity "
+        "forecast or warranty claim.*",
+        "",
+        "## 11. Claims and limitations",
+        "",
+        "### Table T13 — Current claim and reviewer dispositions",
+        "",
+        df_to_md_table(t13),
+        "",
+        "*Sources: `FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv` and focused-closure "
+        "`REVIEWER_OBJECTION_MATRIX.csv`. WITHDRAWN/UNRESOLVED rows are retained for audit; "
+        "they are not current positive findings.*",
         "",
         "---",
         "",
         "## Provenance",
         "",
         "Machine-readable source map: [TABLE_FIGURE_SOURCES.csv](TABLE_FIGURE_SOURCES.csv).  ",
-        "Central ledgers: `FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv`, `FINAL_REFEREE_RESOLUTION_MATRIX.csv`.",
+        "Central ledgers: `FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv`, `FINAL_REFEREE_RESOLUTION_MATRIX.csv`.  ",
+        "Handover: [FINAL_HANDOVER.md](FINAL_HANDOVER.md).",
         issue_block,
         "",
     ]
@@ -906,7 +1105,7 @@ def main() -> int:
 
     cov = build_coverage_recount(panel)
     vsc = compute_vehicle_soc_coverage(panel)
-    direction = build_direction_matched(panel)
+    direction = build_direction_matched_panel(panel)
     dispatch = build_dispatch_soc_paired(panel)
 
     # F01 — reuse validated map
@@ -970,65 +1169,65 @@ def main() -> int:
 
     b3 = pd.read_csv(b3_path)
     n_b3 = int(_bool_series(b3["verified_feasible_witness"]).sum())
+    n_hos = (
+        int(_bool_series(b3["hos_audit_ok_current"]).sum())
+        if "hos_audit_ok_current" in b3.columns
+        else None
+    )
+    b2_sum_path = CLOSE / "phase_b/oracle/B2_BENCHMARK_SUMMARY.json"
+    b2_agree, b2_n = 0, 0
+    if b2_sum_path.is_file():
+        b2j = json.loads(b2_sum_path.read_text(encoding="utf-8"))
+        b2_agree = int(b2j.get("n_agree", 0))
+        b2_n = int(b2j.get("n_cases", 0))
     neg_ok, neg_n = admit_negatives(neg_path)
     served_mask = _bool_series(panel["operationally_served"])
     served_rows = int(served_mask.sum())
     served_keys = int(panel[served_mask].drop_duplicates(PHYS_KEY_COLS).shape[0])
     t07 = pd.DataFrame(
         [
-            {"stratum": "B3 verified_feasible_witness", "n": n_b3, "denominator": len(b3)},
-            {"stratum": "Residual G1 admitted negatives", "n": neg_ok, "denominator": neg_n},
-            {"stratum": "optimality_proven_current (panel)", "n": 0, "denominator": "n/a"},
+            {
+                "stratum": "B3 verified_feasible_witness",
+                "n": n_b3,
+                "denominator": len(b3),
+                "interpretation": "physical witnesses; not optimality proofs",
+            },
+            {
+                "stratum": "B3 hos_audit_ok_current",
+                "n": n_hos if n_hos is not None else "NA",
+                "denominator": len(b3),
+                "interpretation": "independent HOS clocks on served witnesses",
+            },
+            {
+                "stratum": "B2 nonlinear-charging oracle AGREE",
+                "n": b2_agree,
+                "denominator": b2_n,
+                "interpretation": "oracle agreement on taper/constant benchmark cases",
+            },
+            {
+                "stratum": "Residual G1 admitted negatives",
+                "n": neg_ok,
+                "denominator": neg_n,
+                "interpretation": "restricted-model INFEASIBLE; not road impossibility",
+            },
+            {
+                "stratum": "optimality_proven_current (panel)",
+                "n": 0,
+                "denominator": "n/a",
+                "interpretation": "no fresh primary-panel optimum proofs",
+            },
             {
                 "stratum": "Descriptive panel served keys",
                 "n": served_keys,
                 "denominator": 136,
+                "interpretation": "coverage description; mixed-era with residual N",
             },
         ]
     )
 
     r17 = pd.read_csv(r17_path) if r17_path.is_file() else pd.DataFrame()
     r43 = pd.read_csv(r43_path) if r43_path.is_file() else pd.DataFrame()
-    t10_parts = []
-    if len(r17):
-        t10_parts.append(
-            r17[
-                [
-                    c
-                    for c in [
-                        "vehicle_key",
-                        "od_id",
-                        "soc_frac",
-                        "refrigeration_on",
-                        "charge_min_phys",
-                        "E_refrig_kwh_trace",
-                        "operationally_served",
-                    ]
-                    if c in r17.columns
-                ]
-            ]
-        )
-    if len(r43):
-        t10_parts.append(
-            r43[
-                [
-                    c
-                    for c in [
-                        "vehicle_key",
-                        "od_id",
-                        "soc_frac",
-                        "refrigeration_on",
-                        "charge_min_phys",
-                        "weather_id",
-                        "respiration_w",
-                        "charge_power_derate",
-                        "operationally_served",
-                    ]
-                    if c in r43.columns
-                ]
-            ].head(8)
-        )
-    t10 = pd.concat(t10_parts, ignore_index=True) if t10_parts else pd.DataFrame()
+    t10 = build_thermal_t10(r17, r43)
 
     hos = pd.read_csv(hos_path) if hos_path.is_file() else pd.DataFrame()
     t11_rows = []
@@ -1062,19 +1261,42 @@ def main() -> int:
 
     t12 = energy.copy()
     ledger = pd.read_csv(ledger_path) if ledger_path.is_file() else pd.DataFrame()
-    matrix = pd.read_csv(matrix_path) if matrix_path.is_file() else pd.DataFrame()
-    t13_parts = []
+    obj_path = FC / "g7_synthesis/REVIEWER_OBJECTION_MATRIX.csv"
+    obj = pd.read_csv(obj_path) if obj_path.is_file() else pd.DataFrame()
+    t13_rows: list[dict[str, Any]] = []
     if len(ledger):
-        t13_parts.append(
-            ledger[["claim_id", "classification", "scenario_denominator"]].head(8)
-        )
-    if len(matrix):
-        t13_parts.append(
-            matrix[["requirement_id", "final_status", "residual_limitation_or_note"]].head(8)
-        )
-    t13 = pd.concat(t13_parts, ignore_index=True) if t13_parts else pd.DataFrame()
+        for r in ledger.to_dict(orient="records"):
+            t13_rows.append(
+                {
+                    "record_type": "claim",
+                    "id": r.get("claim_id"),
+                    "classification_or_position": r.get("classification"),
+                    "denominator_or_summary": str(r.get("scenario_denominator") or "")[:120],
+                    "note": str(r.get("limitations") or "")[:100],
+                }
+            )
+    if len(obj):
+        for r in obj.to_dict(orient="records"):
+            t13_rows.append(
+                {
+                    "record_type": "reviewer_objection",
+                    "id": r.get("referee_id"),
+                    "classification_or_position": r.get("position"),
+                    "denominator_or_summary": str(r.get("objection") or "")[:120],
+                    "note": str(r.get("evidence_summary") or "")[:100],
+                }
+            )
+    t13 = pd.DataFrame(t13_rows)
 
     issues = verify_derived(panel, cov, vsc, unlocks, margins, terrain, fixed, energy, grid)
+    issues.extend(verify_vehicle_capacities(t02))
+    n_t05 = len(direction[direction.infra_tag == "I3"])
+    if n_t05 != 14:
+        issues.append(f"T05 I3 rows {n_t05} != 14 (7 pairs × 2 vehicles)")
+    if b2_agree != 38 or b2_n != 38:
+        issues.append(f"B2 oracle {b2_agree}/{b2_n} != 38/38")
+    if n_hos is not None and n_hos != 97:
+        issues.append(f"B3 HOS audit {n_hos} != 97")
 
     md_path = PUBL / "FINAL_RESULTS.md"
     md_text = build_markdown(
