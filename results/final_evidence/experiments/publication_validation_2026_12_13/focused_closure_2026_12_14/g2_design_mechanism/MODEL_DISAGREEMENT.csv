@@ -1,5 +1,5 @@
-comparison,status,disagreement,relative_to
-fixed_vs_flexible,REUSED,casa_marrakech I1/I2 fixed INFEASIBLE vs multi OPTIMAL,full_model_reference_not_empirical_truth
-taper_vs_constant,REUSED_B2,arrival 11 vs 7; taper binding,B2 T13/T13b
-HOS_off_primary_panel,NOT_EXECUTED,,no primary-panel HOS-off matched campaign in FC budget preference
-direction_blind,NOT_RESURRECTED,,withdrawn/caveated family
+comparison,status,disagreement,relative_to,sentinel
+fixed_vs_flexible,REUSED,casa_marrakech I1/I2 fixed INFEASIBLE vs multi OPTIMAL,full_model_reference_not_empirical_truth,
+taper_vs_constant,REUSED_B2,arrival 11 vs 7; taper binding,B2 T13/T13b,
+direction_blind,NOT_RESURRECTED,,withdrawn/caveated family,
+HOS_off_vs_full,EXECUTED_ESCALATION,false_feasible_under_full_model: HOS-off OPTIMAL but full HOS/continuous replay failed,full_model_HOS_on_certification_of_hos_off_actions,eactros_600|casa_marrakech|0.5|I1

@@ -3,4 +3,4 @@ fixed_vs_flexible,REUSED,tables/results/R-T10_fixed_vs_flexible_routing.csv,casa
 q_grid,REUSED,tables/results/R-T11_energy_grid_resolution.csv,feasibility not monotone in q; AC q=1 LIMIT_REACHED,0
 taper_vs_constant,REUSED,B2 T13/T13b,arrival 11 vs 7; taper binding,0
 direction_blind,NOT_RERUN_WITHDRAWN_OR_CAVEATED,C20 / Step8 caveated,not resurrected as current mechanism evidence,0
-HOS_off_primary_panel,NOT_EXECUTED_PRIMARY_ENERGY_ONLY_SKIPPED,panel energy_status SKIPPED; HOS oracle 142 synthetic,no primary-panel HOS-off matched campaign in residual budget after G1 repair,0
+HOS_off_primary_panel,EXECUTED_DIAGNOSTIC_WITH_ESCALATION,focused_closure hos-off sentinel + one escalation,Standard LIMIT; escalation OPTIMAL under HOS-off; full-model replay hos/continuous FAIL => false-feasible vs full model,2

@@ -1,0 +1,7 @@
+package,physical_key,invocation_kind,max_seconds,max_expansions,wall_s,status,git_sha,ts_utc
+fc4_thermal_ts1,eactros_600|casa_agadir|0.5|5300.0|I1|hot_off_ts1,standard,300.0,1000000,122.951,OPTIMAL,2bed5b8a108133403c7a5b11400da20ef8f7a273,2026-12-14T13:58:01.839838+00:00
+fc4_thermal_ts1,eactros_600|casa_agadir|0.5|5300.0|I1|hot_on_ts1,standard,300.0,1000000,131.433,OPTIMAL,2bed5b8a108133403c7a5b11400da20ef8f7a273,2026-12-14T14:00:13.322066+00:00
+fc4_thermal_ts1,volvo_475|casa_agadir|0.8|5300.0|I1|hot_off_ts1,standard,300.0,1000000,106.859,OPTIMAL,2bed5b8a108133403c7a5b11400da20ef8f7a273,2026-12-14T14:02:00.215224+00:00
+fc4_thermal_ts1,volvo_475|casa_agadir|0.8|5300.0|I1|hot_on_ts1,standard,300.0,1000000,114.673,OPTIMAL,2bed5b8a108133403c7a5b11400da20ef8f7a273,2026-12-14T14:03:54.915154+00:00
+fc6_hos_off_sentinel,eactros_600|casa_marrakech|0.5|5300.0|I1|hos_off,standard,300.0,1000000,333.513,LIMIT_REACHED,2bed5b8a108133403c7a5b11400da20ef8f7a273,2026-12-14T14:09:28.474014+00:00
+fc6_hos_off_sentinel_escalation,eactros_600|casa_marrakech|0.5|5300.0|I1|hos_off_esc,escalation,600.0,5000000,413.777,OPTIMAL,2bed5b8a108133403c7a5b11400da20ef8f7a273,2026-12-14T14:16:53.025027+00:00

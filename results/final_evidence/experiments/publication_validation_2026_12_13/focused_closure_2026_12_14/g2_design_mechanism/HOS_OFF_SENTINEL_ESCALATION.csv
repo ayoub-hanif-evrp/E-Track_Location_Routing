@@ -1,0 +1,2 @@
+vehicle_key,od_id,soc_frac,infra_tag,treatment,hos_in_search,status,objective,charge_min_phys,min_soc,wall_s,n_actions,n_expansions,termination_reason,full_model_replay_hos_ok,full_model_replay_verified_feasible,full_model_replay_continuous_ok,git_sha
+eactros_600,casa_marrakech,0.5,I1,HOS_off_search_counterfactual_escalation,False,OPTIMAL,27597,16.0,0.11464569910406289,413.777,8,442778,optimal,False,False,False,2bed5b8a108133403c7a5b11400da20ef8f7a273

@@ -4,3 +4,5 @@ FC-N1,SUPPORTED_RESTRICTED_MODEL,39 residual negatives remain current_restricted
 FC-E1,SUPPORTED_WITH_QUALIFICATION,Independent analytical road-load for eActros and Volvo packs; not empirical validation,focused_closure_2026_12_14/g5_energy/
 FC-T1,SUPPORTED_NULL_EFFECT,No refrigeration-driven feasibility reversal under matched cool controls; hot inventory without isolated causal claim for combined adverse,focused_closure_2026_12_14/g4_thermal/
 FC-P1,UNRESOLVED,Pavement-validated grade and legal HGV charger access,g3_terrain/TERRAIN_SCOPE_AND_EXPOSURE.md; g5_external/SITE_ACCESS_LIMITATIONS.csv
+FC-T2,SUPPORTED_SENSITIVITY,Hot off→on +2 min charge persists at ts=1 for two predeclared pairs; no feasibility reversal,g4_thermal/THERMAL_GRID_SENSITIVITY.csv
+FC-H1,SUPPORTED_MECHANISM,HOS-off sentinel can be OPTIMAL while failing full-model HOS/continuous replay (false-feasible vs full model),g2_design_mechanism/HOS_OFF_SENTINEL.csv

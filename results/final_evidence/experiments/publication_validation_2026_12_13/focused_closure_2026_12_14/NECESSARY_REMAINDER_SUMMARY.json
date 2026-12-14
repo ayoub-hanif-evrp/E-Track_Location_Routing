@@ -1,0 +1,9 @@
+{
+  "git_sha": "2bed5b8a108133403c7a5b11400da20ef8f7a273",
+  "fc_solves": 6,
+  "overall_used": 84,
+  "remaining": 35,
+  "ts1_deltas_persist": true,
+  "hos_off": "false_feasible_after_escalation",
+  "generated_at_utc": "2026-12-14T14:17:22.200125+00:00"
+}
