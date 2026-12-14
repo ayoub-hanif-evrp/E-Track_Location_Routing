@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "b4fdf3e49b6054aefbc76e993c6dc986ac29502c",
+  "generated_from_commit": "e96d896d653239f7937197bc2bf96f95a04a2cde",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -4115,8 +4115,8 @@
     },
     {
       "path": "results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json",
-      "bytes": 66671,
-      "sha256": "cd8ae3c80131ea039f6aa018adbeb0ae2aa44347dd87818e1834caa481490790"
+      "bytes": 67874,
+      "sha256": "e78292c8f4bdb756687ee7a20b178ba074d9d86daf214bf792a9ce78eb8fdc29"
     },
     {
       "path": "results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv",
@@ -10950,18 +10950,18 @@
     },
     {
       "path": "results/final_evidence/publication/CLEANUP_SUMMARY.md",
-      "bytes": 2863,
-      "sha256": "b63ea5121b61d4fe0158e063c605bff7f7a31986bf33b7d73bde7cbb6f151c8b"
+      "bytes": 1754,
+      "sha256": "e6735ca6e030224c8c0fefac5e6711367b47e9541d7b08402d0fe24bed20a9ad"
     },
     {
       "path": "results/final_evidence/publication/FINAL_HANDOVER.md",
-      "bytes": 5406,
-      "sha256": "2852ff27fea8e9575ea5a7f962381ecb92c6225084f8ef3be3d9929cb720a275"
+      "bytes": 2964,
+      "sha256": "97f733b28e8daead805732aa1645f99e006d03ad1e06770d8be445668d7b552c"
     },
     {
       "path": "results/final_evidence/publication/FINAL_RESULTS.md",
-      "bytes": 11811,
-      "sha256": "1d7e7d315cf2aa9db0766e9d6407fe901485b1e7407ca38ef157cdfa5ba94329"
+      "bytes": 21537,
+      "sha256": "bd92e3d0da6e33700059952d1b9520d9dd822e5fe87107cdb34d898b6082cfd6"
     },
     {
       "path": "results/final_evidence/publication/TABLE_FIGURE_SOURCES.csv",
@@ -12145,8 +12145,8 @@
     },
     {
       "path": "scripts/final_evidence/build_final_publication_results.py",
-      "bytes": 42527,
-      "sha256": "e66804dcbe49d31e2cdd8a5ac0e0eeb66aa4966fd4d23b9a6d69e0695765d973"
+      "bytes": 53560,
+      "sha256": "75780cf505faf0fabcf4980410459b024f03d762512294ebf23d34e2d879715d"
     },
     {
       "path": "scripts/final_evidence/build_mandatory_completion_packaging.py",
