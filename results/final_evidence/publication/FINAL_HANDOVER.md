@@ -4,7 +4,8 @@
 **Starting commit (audited):** `cc0adaa10ac715adb61861e5ada5496efff475fa`  
 **Baseline tag:** `archive/pre-final-cleanup-2026-12-14`  
 **Local bundle backup:** `%TEMP%\etrack_pre_cleanup_backup\pre-final-cleanup-cc0adaa.bundle`  
-**Final tip SHA:** *(filled after freeze commits; see `git rev-parse HEAD` on this branch)*  
+**Publication package commit:** `c4cada43376f4848456ef60308856fd0fee6de55`  
+**Final tip SHA:** *(updated after remanifest commit — run `git rev-parse HEAD`)*  
 **Campaign solver budget:** 84 / 119 cumulative; **0 new campaign solves** in this freeze.
 
 ## 1. What to open first
