@@ -1,0 +1,2 @@
+comparison,status,note,new_solves
+fixed_vs_reopt,NOT_EXECUTED_NEW,Reuse existing fixed replays where present; no new thermal solves in this pass,0

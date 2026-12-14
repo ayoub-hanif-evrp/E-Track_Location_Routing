@@ -1,0 +1,8 @@
+gate,status,detail
+FC1_unlocks,PASS,7/7 STRICT; 0 solves
+FC2_cert_tests,PASS,fc_admission + 14 unit tests
+FC3_energy,PASS_WITH_QUALIFICATION,independent analytical both vehicles; FASTSim UNAVAILABLE
+FC4_thermal,PASS_WITH_QUALIFICATION,reuse; no reversal; ts=1 not forced
+FC5_terrain_external,PASS_WITH_QUALIFICATION,preserved residual terrain; pavement unresolved
+FC6_ablation_math,PASS_WITH_QUALIFICATION,reuse ablations; math note expanded; HOS-off not forced
+FC7_referee_pack,PASS,objection matrix + readiness

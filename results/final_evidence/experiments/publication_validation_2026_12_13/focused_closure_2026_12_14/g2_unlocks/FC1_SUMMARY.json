@@ -1,0 +1,11 @@
+{
+  "generated_at_utc": "2026-12-14T13:33:55.860646+00:00",
+  "git_sha": "9eeb55c761e0a9943356f127f7db5f0df186961c",
+  "n_pairs": 7,
+  "n_strict": 7,
+  "n_strict_common_protocol": 0,
+  "n_qualified": 0,
+  "n_unresolved": 0,
+  "new_solver_invocations": 0,
+  "gate_fc1": "PASS"
+}

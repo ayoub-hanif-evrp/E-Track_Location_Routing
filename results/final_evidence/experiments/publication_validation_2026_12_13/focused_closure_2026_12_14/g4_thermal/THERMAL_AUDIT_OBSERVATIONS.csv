@@ -1,0 +1,4 @@
+vehicle_key,od_id,soc_frac,hot_off_charge_min,hot_on_charge_min,plus_respiration_charge_min,combined_adverse_charge_min,served_all,causal_isolation
+eactros_600,casa_agadir,0.5,58,60,60,70,True,NOT_PROVEN — combined includes 0.85 derate
+eactros_600,casa_marrakech,0.5,16,18,18,20,True,NOT_PROVEN — combined includes 0.85 derate
+volvo_475,casa_agadir,0.8,46,48,48,58,True,NOT_PROVEN — combined includes 0.85 derate

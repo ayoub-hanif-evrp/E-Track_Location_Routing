@@ -54,18 +54,37 @@ def test_no_limit_labeled_as_infeasible_without_flag(neg):
 
 
 def test_fail_closed_missing_actions_never_verified_witness():
-    # Simulate the residual policy: missing actions => replay_ok False
-    actions = []
-    replay_ok = False if not actions else True
-    assert replay_ok is False
-    # Old fail-open pattern must not be used
-    hos_ok_missing = None
-    assert not bool(hos_ok_missing if hos_ok_missing is not None else True) or True
-    # Explicit: default True is forbidden for certification
-    forbidden = True  # what ev.get("hos_ok", True) would do when missing
-    correct = hos_ok_missing is True  # only explicit True
-    assert correct is False
-    assert forbidden is True  # documents the bug class
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts" / "final_evidence"))
+    from fc_admission import admit_positive_witness
+
+    # Missing actions must not certify
+    ok, reason = admit_positive_witness(
+        {
+            "authoritative_admission": True,
+            "station_authorization_ok": True,
+            "continuous_replay_ok": True,
+            "discrete_replay_ok_current": True,
+            "hos_audit_ok_current": True,
+            "verified_feasible_witness": True,
+            "n_actions": 0,
+        }
+    )
+    assert ok is False and reason == "missing_actions"
+    # Missing hos must not default to True
+    ok2, reason2 = admit_positive_witness(
+        {
+            "authoritative_admission": True,
+            "station_authorization_ok": True,
+            "continuous_replay_ok": True,
+            "discrete_replay_ok_current": True,
+            "hos_audit_ok_current": None,
+            "verified_feasible_witness": True,
+            "n_actions": 5,
+        }
+    )
+    assert ok2 is False and "hos" in reason2
 
 
 def test_unlock_pairs_require_compatible_evidence():

@@ -1,0 +1,4 @@
+vehicle_key,od_id,soc_frac,off_status,on_status,on_E_refrig_kwh,feasibility_reversal
+eactros_600,casa_agadir,0.5,OPTIMAL,OPTIMAL,0.8190300109271779,False
+eactros_600,casa_marrakech,0.5,OPTIMAL,OPTIMAL,0.2970204428917675,False
+volvo_475,casa_marrakech,0.5,INFEASIBLE,INFEASIBLE,0.0,False

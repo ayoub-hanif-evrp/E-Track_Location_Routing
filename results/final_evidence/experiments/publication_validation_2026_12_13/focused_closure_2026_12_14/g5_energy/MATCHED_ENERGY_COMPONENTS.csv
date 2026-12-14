@@ -1,0 +1,3 @@
+vehicle_key,independent_flat_kwh_per_km,production_flat_kwh_per_km,rel_abs_error,comparison_class,not_empirical_validation
+eactros_600,1.1676173050964818,1.1676173050964818,0.0,independent_vs_internal_production_consistency,True
+volvo_475,1.173973467133519,1.173973467133519,0.0,independent_vs_internal_production_consistency,True

@@ -1,0 +1,31 @@
+{
+  "FASTSim": {
+    "ran": false,
+    "status": "UNAVAILABLE"
+  },
+  "Level_A_telemetry": {
+    "ran": false,
+    "status": "UNAVAILABLE"
+  },
+  "Level_B_matched_simulator": {
+    "ran": false,
+    "status": "UNAVAILABLE"
+  },
+  "Level_C_OEM_tour": {
+    "value": "1.03 kWh/km at 40 t GCM",
+    "applies_to": "eactros_600_context_only",
+    "not_volvo_benchmark": true
+  },
+  "independent_analytical": {
+    "ran": true,
+    "imports_production_forces": false,
+    "vehicles_resolved": [
+      "eactros_600",
+      "volvo_475"
+    ],
+    "volvo_yaml": "configs/vehicles/volvo_fh_electric_4x2_540kwh.yaml"
+  },
+  "prior_residual_reclassification": "RES flat-road used production compute_forces; Volvo failed on missing volvo_475.yaml; capacity/initial energy was misused as consumption context. Reclassified as internal estimate.",
+  "git_sha": "9eeb55c761e0a9943356f127f7db5f0df186961c",
+  "generated_at_utc": "2026-12-14T13:32:01.305203+00:00"
+}

@@ -1,0 +1,2 @@
+comparison,status,note,preferred_pairs,new_solves
+ts1_finer_grid,NOT_EXECUTED,2-min charge delta equals one baseline time quantum; ts=1 off/on reserved if budget remains after FC1–FC3. Not assumed monotone.,eactros_600 casa_agadir 0.5; volvo_475 casa_agadir 0.8,0

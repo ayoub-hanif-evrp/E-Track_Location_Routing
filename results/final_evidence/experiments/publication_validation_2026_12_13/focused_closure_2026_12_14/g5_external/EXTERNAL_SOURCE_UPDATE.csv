@@ -1,0 +1,3 @@
+topic,status,query,access,date_utc
+pavement_grade,UNRESOLVED,surveyed ADM alignment / as-built profiles / GNSS grade,not_obtained,2026-12-14
+FASTSim,UNAVAILABLE,pinned FASTSim matched cycle,not_run,2026-12-14

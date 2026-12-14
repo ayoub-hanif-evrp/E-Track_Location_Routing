@@ -1,0 +1,15 @@
+treatment_id,gate,vehicle_key,od_id,soc_frac,payload_kg,pred_infra,succ_infra,delta_site,intent,max_new_solves,notes
+U1,FC1,eactros_600,casa_agadir,0.5,5300.0,I0,I1,y_benguerir_ca,common_protocol_unlock_replay,2,replay B3 first
+U2,FC1,eactros_600,casa_agadir,0.8,5300.0,I0,I1,y_benguerir_ca,common_protocol_unlock_replay,2,replay B3 first
+U3,FC1,eactros_600,casa_marrakech,0.5,5300.0,I0,I1,y_benguerir_ca,common_protocol_unlock_replay,2,replay B3 first
+U4,FC1,volvo_475,casa_agadir,0.8,5300.0,I0,I1,y_benguerir_ca,common_protocol_unlock_replay,2,replay B3 first
+U5,FC1,eactros_600,casa_tangier,0.8,5300.0,I1,I2,y_larache_rt,common_protocol_unlock_replay,2,replay B3 first
+U6,FC1,volvo_475,rabat_tangier,0.8,5300.0,I1,I2,y_larache_rt,common_protocol_unlock_replay,2,replay B3 first
+U7,FC1,eactros_600,agadir_casa,0.8,5300.0,I2,I3,y_benguerir_ac,common_protocol_unlock_replay,2,replay B3 first
+T1,FC4,eactros_600,casa_agadir,0.5,5300.0,I1,I1,,hot_thermal_matched_effects,2,reuse R-T43b; ts=1 if needed
+T2,FC4,eactros_600,casa_marrakech,0.5,5300.0,I1,I1,,hot_thermal_matched_effects,2,reuse R-T43b
+T3,FC4,volvo_475,casa_agadir,0.8,5300.0,I1,I1,,hot_thermal_matched_effects,2,reuse R-T43b; ts=1 if needed
+S1,FC6,eactros_600,agadir_casa,0.8,5300.0,I3,I3,,sentinel_ablation_ref,2,reuse strict refs first
+S2,FC6,volvo_475,rabat_tangier,0.8,5300.0,I2,I2,,sentinel_ablation_ref,2,reuse strict refs first
+S3,FC6,eactros_600,casa_marrakech,0.5,5300.0,I1,I1,,sentinel_ablation_ref,2,reuse strict refs first
+S4,FC6,,,0,,I3,I3,,sentinel_control_no_charge,1,explicit max-reserve rule

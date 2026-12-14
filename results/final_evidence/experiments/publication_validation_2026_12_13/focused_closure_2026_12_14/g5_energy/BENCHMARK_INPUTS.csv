@@ -1,0 +1,3 @@
+vehicle_key,yaml_path,unladen_tractor_kg,unladen_trailer_kg,payload_kg,mass_kg,CdA_m2,Crr,eta_prop,eta_regen,P_aux_w,usable_kwh,installed_kwh,g,rho
+eactros_600,configs/vehicles/eactros_600.yaml,11700.0,8000.0,5300.0,25000.0,6.5,0.007,0.9,0.7,2500.0,600.0,621.0,9.80665,1.225
+volvo_475,configs/vehicles/volvo_fh_electric_4x2_540kwh.yaml,12000.0,8000.0,5300.0,25300.0,6.5,0.007,0.9,0.7,2500.0,475.0,540.0,9.80665,1.225

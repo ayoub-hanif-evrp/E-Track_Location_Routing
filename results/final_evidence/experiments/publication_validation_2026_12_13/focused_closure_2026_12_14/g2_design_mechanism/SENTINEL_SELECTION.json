@@ -1,0 +1,12 @@
+{
+  "frozen_before_outcomes": true,
+  "sentinels": [
+    "eactros_600|agadir_casa|0.8|5300.0|I3",
+    "volvo_475|rabat_tangier|0.8|5300.0|I2",
+    "eactros_600|casa_marrakech|0.5|5300.0|I1"
+  ],
+  "control_rule": "largest_replay_min_soc among B3 rows with empty charged_at_nodes",
+  "control_key": "eactros_600|rabat_casa|0.8|5300.0|I0",
+  "new_solves": 0,
+  "note": "Purposive design; not representative sample"
+}

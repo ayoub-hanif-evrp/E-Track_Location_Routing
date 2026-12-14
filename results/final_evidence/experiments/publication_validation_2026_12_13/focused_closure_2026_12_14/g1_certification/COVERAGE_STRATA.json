@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "n_panel_keys": 136,
+  "F": 97,
+  "N": 39,
+  "U": 0,
+  "n_overlap_F_and_N": 0,
+  "identified_feasibility_bounds": [
+    0.7132352941176471,
+    0.7132352941176471
+  ],
+  "note": "Bounds only for an explicitly fixed compatible universe. If positive/negative evidence come from mixed prepare eras, report strata separately.",
+  "evidence_strata": {
+    "descriptive_served_keys_panel": 97,
+    "descriptive_served_rows_panel": 166,
+    "B3_verified_feasible_witness": 97,
+    "residual_G1_admitted_negatives": 39,
+    "common_protocol_unlock_pairs_strict": 7,
+    "note": "Do not claim a single fully verified mixed-era universe with U=0 without common-protocol admission of all F keys. Report strata."
+  }
+}

@@ -1,0 +1,2 @@
+note,primary_panel_respiration_w,corrected_respiration_thermal_w,respiration_is_electrical_input
+Trace-level energy balance extracted where E_refrig_kwh_trace present; nulls preserved,0.0,234.8415,False

@@ -1,0 +1,6 @@
+treatment,status,source,material_finding,new_solves
+fixed_vs_flexible,REUSED,tables/results/R-T10_fixed_vs_flexible_routing.csv,casa_marrakech I1/I2 fixed INFEASIBLE vs multi OPTIMAL,0
+q_grid,REUSED,tables/results/R-T11_energy_grid_resolution.csv,feasibility not monotone in q; AC q=1 LIMIT_REACHED,0
+taper_vs_constant,REUSED,B2 T13/T13b,arrival 11 vs 7; taper binding,0
+direction_blind,NOT_RERUN_WITHDRAWN_OR_CAVEATED,C20 / Step8 caveated,not resurrected as current mechanism evidence,0
+HOS_off_primary_panel,NOT_EXECUTED_PRIMARY_ENERGY_ONLY_SKIPPED,panel energy_status SKIPPED; HOS oracle 142 synthetic,no primary-panel HOS-off matched campaign in residual budget after G1 repair,0

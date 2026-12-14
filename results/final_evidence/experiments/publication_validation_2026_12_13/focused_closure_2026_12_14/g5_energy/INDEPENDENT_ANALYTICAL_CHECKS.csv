@@ -1,0 +1,9 @@
+vehicle_key,case,kwh,kwh_per_km,ok,note
+eactros_600,flat_no_wind_1km,1.1676173050964818,1.1676173050964818,True,positive draw expected
+eactros_600,uphill_3pct_1km,3.1826225280853717,3.1826225280853717,True,uphill > flat
+eactros_600,downhill_3pct_1km,-0.8398071400230058,-0.8398071400230058,True,downhill less draw than flat (regen may apply)
+eactros_600,zero_speed,0.0,,True,dt=0 at v=0; aux handled separately in stationary model
+volvo_475,flat_no_wind_1km,1.173973467133519,1.173973467133519,True,positive draw expected
+volvo_475,uphill_3pct_1km,3.2162165236500853,3.2162165236500853,True,uphill > flat
+volvo_475,downhill_3pct_1km,-0.852966197817236,-0.852966197817236,True,downhill less draw than flat (regen may apply)
+volvo_475,zero_speed,0.0,,True,dt=0 at v=0; aux handled separately in stationary model

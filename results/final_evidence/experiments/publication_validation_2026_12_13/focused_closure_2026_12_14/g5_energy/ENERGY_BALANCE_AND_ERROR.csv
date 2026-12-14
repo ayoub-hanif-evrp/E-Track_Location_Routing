@@ -1,0 +1,7 @@
+vehicle_key,grade,distance_m,v_mps,E_net_kwh,E_trac_kwh,E_aux_kwh,boundary
+eactros_600,0.0,5000.0,20.0,5.279573688271604,5.1059625771604935,0.1736111111111111,no_refrigeration_in_this_analytical_boundary
+volvo_475,0.0,5000.0,20.0,5.311354498456789,5.137743387345678,0.1736111111111111,no_refrigeration_in_this_analytical_boundary
+eactros_600,0.02,5000.0,20.0,12.845903523024473,12.672292411913363,0.1736111111111111,no_refrigeration_in_this_analytical_boundary
+volvo_475,0.02,5000.0,20.0,12.96848029122669,12.79486918011558,0.1736111111111111,no_refrigeration_in_this_analytical_boundary
+eactros_600,-0.02,5000.0,20.0,-1.377087724939026,-1.5506988360501373,0.1736111111111111,no_refrigeration_in_this_analytical_boundary
+volvo_475,-0.02,5000.0,20.0,-1.4142752776382943,-1.5878863887494055,0.1736111111111111,no_refrigeration_in_this_analytical_boundary

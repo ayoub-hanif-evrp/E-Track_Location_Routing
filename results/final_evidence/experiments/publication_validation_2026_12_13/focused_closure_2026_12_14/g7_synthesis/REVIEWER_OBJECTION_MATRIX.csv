@@ -1,0 +1,17 @@
+referee_id,objection,artifact,evidence_summary,position,commit
+R01,Originality vs HDT routing/HOS literature,CLOSEST_WORKS_COMPARISON.csv,applied_conditional_contribution,SUPPORTED_WITH_QUALIFICATION,9eeb55c761e0a9943356f127f7db5f0df186961c
+R02,Charger unlock confounded by input changes,g2_unlocks/UNLOCK_REPLAY_CERTIFICATES.csv,7/7 strict common-protocol,SUPPORTED,9eeb55c761e0a9943356f127f7db5f0df186961c
+R03,Infeasible = timeout/stale,RES G1 NEGATIVE_CERTIFICATION.csv,39 INFEASIBLE no LIMIT; residual provenance complete,SUPPORTED_RESTRICTED_MODEL,9eeb55c761e0a9943356f127f7db5f0df186961c
+R04,OPTIMAL implies proof,B3 certification,97 witnesses; 0 fresh primary optima,SUPPORTED_WITNESS_NOT_OPTIMUM,9eeb55c761e0a9943356f127f7db5f0df186961c
+R05,224 not independent,panel key map / COVERAGE_STRATA.json,224→136 keys; strata denominators,SUPPORTED_DESIGN_COVERAGE,9eeb55c761e0a9943356f127f7db5f0df186961c
+R06,Vehicle comparison confounds packs,BENCHMARK_INPUTS.csv / D2,parameter-pack comparison; not brand superiority,SUPPORTED_WITH_QUALIFICATION,9eeb55c761e0a9943356f127f7db5f0df186961c
+R07,Terrain not measured grades,TERRAIN_SCOPE_AND_EXPOSURE.md,UNRESOLVED_PAVEMENT_GRADE,UNRESOLVED_PHYSICAL,9eeb55c761e0a9943356f127f7db5f0df186961c
+R08,Refrigeration irrelevant/unrealistic,g4_thermal/*,small/non-reversing under tested conditions,SUPPORTED_NULL_EFFECT,9eeb55c761e0a9943356f127f7db5f0df186961c
+R09,Energy model validates itself,g5_energy/BENCHMARK_SCOPE.md,independent analytical vs internal vs Level C,SUPPORTED_WITH_QUALIFICATION,9eeb55c761e0a9943356f127f7db5f0df186961c
+R10,Chargers/HOS fictional,SITE_ACCESS_LIMITATIONS.csv,hypothetical installations; modeled HOS clocks,DECLARED_MODEL_ONLY,9eeb55c761e0a9943356f127f7db5f0df186961c
+R11,Why 5.3 t / 14 ODs,R-T28c / OD design,scenario study; no national freight inference,SUPPORTED_SCOPE,9eeb55c761e0a9943356f127f7db5f0df186961c
+R12,Discretization drives result,D1 / q-ts notes / thermal quantum note,finite-grid + sensitivity; no continuous optimality,SUPPORTED_WITH_QUALIFICATION,9eeb55c761e0a9943356f127f7db5f0df186961c
+R13,Why not all subsets/costs/queues,withdrawn claims,nested ladder only; no optimal placement,OUT_OF_SCOPE,9eeb55c761e0a9943356f127f7db5f0df186961c
+R14,Robustness overstated,fixed replay vs reopt,conditional sensitivity not robust opt,SUPPORTED_WITH_QUALIFICATION,9eeb55c761e0a9943356f127f7db5f0df186961c
+R15,Cannot reproduce / manuscript sync,REPRODUCTION_COMMANDS.md / CI,computational reproducibility within scope; paper/ untouched,PENDING_AUTHOR_SYNC,9eeb55c761e0a9943356f127f7db5f0df186961c
+R16,Hides limitations / cherry-picks,BUDGET_LEDGER / predeclared treatments / negatives preserved,null/negative retained,SUPPORTED_PROCESS,9eeb55c761e0a9943356f127f7db5f0df186961c

@@ -1,0 +1,6 @@
+claim_id,classification,statement,sources
+FC-U1,SUPPORTED_STRICT,7/7 infrastructure unlocks under common-protocol fresh prepare + B3 replay certification,focused_closure_2026_12_14/g2_unlocks/STRICT_INFRA_UNLOCKS.csv
+FC-N1,SUPPORTED_RESTRICTED_MODEL,39 residual negatives remain current_restricted_infeasible with complete provenance (no third blanket rerun),residual_2026_12_13/g1_identity_negative/NEGATIVE_CERTIFICATION.csv
+FC-E1,SUPPORTED_WITH_QUALIFICATION,Independent analytical road-load for eActros and Volvo packs; not empirical validation,focused_closure_2026_12_14/g5_energy/
+FC-T1,SUPPORTED_NULL_EFFECT,No refrigeration-driven feasibility reversal under matched cool controls; hot inventory without isolated causal claim for combined adverse,focused_closure_2026_12_14/g4_thermal/
+FC-P1,UNRESOLVED,Pavement-validated grade and legal HGV charger access,g3_terrain/TERRAIN_SCOPE_AND_EXPOSURE.md; g5_external/SITE_ACCESS_LIMITATIONS.csv
