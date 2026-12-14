@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "f198d904c7828ffd71dc0ae23d7a4bd585cbdb81",
+  "generated_from_commit": "f3c3c4ee793e2367c9a27a33bb3b972472c77dcb",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -16,7 +16,7 @@
     "results/final_evidence/experiments/referee_2026_12_03_stepwise/step10/*"
   ],
   "exclusion_rationale": "mutable verification reports, process trackers and the Step-10 checkpoint are updated after the release commit and cannot be pinned by it",
-  "n_artifacts": 2726,
+  "n_artifacts": 2781,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -4114,6 +4114,11 @@
       "sha256": "fab128073ea88e1c050b23853942d081de65b4d63e513b8af0bc2c251d820a54"
     },
     {
+      "path": "prompts/2026-12-14_FINAL_FOCUSED_REVIEWER_CLOSURE_CURSOR.md",
+      "bytes": 51229,
+      "sha256": "296f34a2bbc3f155fcbc9d599ea1f4b51e45018373f752658994360ab9cdf36f"
+    },
+    {
       "path": "pyproject.toml",
       "bytes": 1323,
       "sha256": "da3c4f0c8c46bf943fceea14d5c9886ca6f6b10aa06c7dbffe365bc184e9e63b"
@@ -4687,6 +4692,246 @@
       "path": "results/final_evidence/experiments/publication_validation_2026_12_13/figures/source_data/PV_Fig_reserve_margins.csv",
       "bytes": 4869,
       "sha256": "b115fc5ea192ac0b70e17fdf73a52f37e850c7c98638c6861130c03c627ca9f0"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/BASELINE_AND_PLAN.md",
+      "bytes": 2290,
+      "sha256": "000a1b13bea80b57d3351f8a179f3f35b7c2c2717b5277c6d5bbd4299d7d5757"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/BUDGET_LEDGER.csv",
+      "bytes": 118,
+      "sha256": "ec5c8bef52ab18795da8985396504be3c0d98c6122497a5d78eebaf1f0b6972e"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/FINAL_GATE_STATUS.csv",
+      "bytes": 513,
+      "sha256": "0135604699b2a10a0025147bbb6de046771a26ebc77c574157723c82be77ba5e"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/FINAL_HANDOVER.md",
+      "bytes": 1825,
+      "sha256": "e1ebc94b03e449d678f0ada0fccb994c1b9344a83da7dd2cd9ac3c4c59d5b265"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/KNOWN_LIMITATIONS.md",
+      "bytes": 617,
+      "sha256": "4bf25574dee497bc0b9078b896baea39bc1070388b1666ee735b68f70418ba15"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/PREDECLARED_TREATMENTS.csv",
+      "bytes": 1569,
+      "sha256": "84fd6c7a46db8b86b8c09086c35df4714bce45db007106f315d9d283406b9351"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/REPRODUCTION_COMMANDS.md",
+      "bytes": 448,
+      "sha256": "51dcc3f8a4040e0dd35209418236a1063a91db65f411518b2f0eebda55c723a0"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/SOURCE_PROVENANCE.csv",
+      "bytes": 170,
+      "sha256": "4b382c3b0d53b40473496de757743d761ff1e1671eb42f2554ba0d4d8a3e3d8d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g1_certification/CERTIFICATION_SCHEMA.md",
+      "bytes": 1113,
+      "sha256": "3abd5cc4f245ac02170f82daf010370ea49e7320777708cf21df9b907c317285"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g1_certification/COVERAGE_STRATA.json",
+      "bytes": 725,
+      "sha256": "ce9c964c84ddf9f518feba7b90868e45280f1de973a6d525e8777b68c3460799"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g1_certification/IDENTITY_VALIDATION_REPORT.md",
+      "bytes": 520,
+      "sha256": "9fb11974ec5f9cb029287bf2bcff78d9259a21d755e408c954ed2f89044a2986"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_design_mechanism/MATCHED_MODEL_ABLATIONS.csv",
+      "bytes": 684,
+      "sha256": "b0cb4b2c36b2206d935fa874e445e4321222455088a5f124c75d180784d4dbc2"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_design_mechanism/MODEL_DISAGREEMENT.csv",
+      "bytes": 396,
+      "sha256": "b617cbd33724c004f0af973032b3727411fdb5fe56d25b01192e2cad62278510"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_design_mechanism/SENTINEL_SELECTION.json",
+      "bytes": 415,
+      "sha256": "647407d54954b1e5486971a1512129cf79451d28ffdc5cf9ed768cc4b975395a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/FC1_SUMMARY.json",
+      "bytes": 278,
+      "sha256": "a02411e75a7e87a0fa12b052b1b5235a6080c8526340f0b93761b0e8a7073ebe"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/IDENTITY_COMPONENT_CROSSWALK.csv",
+      "bytes": 12443,
+      "sha256": "49c585096d0755965f1406672a54b596ff9aafe28d623a1f45a4c248262c029e"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/STRICT_INFRA_UNLOCKS.csv",
+      "bytes": 5318,
+      "sha256": "53bbcff61673f1fdd951daa1e9995bd0af7bccb92469f30998cc693d4fa69f3d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/UNLOCK_MECHANISM_REPORT.md",
+      "bytes": 1292,
+      "sha256": "f98c66b76a36ac53868e154bcad2abf85254073ddce10d01808fdb62db8bf2cc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/UNLOCK_REPLAY_CERTIFICATES.csv",
+      "bytes": 5318,
+      "sha256": "53bbcff61673f1fdd951daa1e9995bd0af7bccb92469f30998cc693d4fa69f3d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/UNLOCK_REPLAY_DETAILS.json",
+      "bytes": 18520,
+      "sha256": "c2b58399245040b1b0e14724753c207ef8b9b707bf89bd065f385589b8cc5fda"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g3_terrain/TERRAIN_FIXED_ITINERARY_MATRIX.csv",
+      "bytes": 7631,
+      "sha256": "a4ba0c8100b389d8ae2cebc3e53694e93b5a7af11ad9e29886a5a9fc3defbaf7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g3_terrain/TERRAIN_MATCHED_REOPT.csv",
+      "bytes": 8425,
+      "sha256": "3f674c7fd17b14cd9b74501737ef20c8b158ee2bceed5bada61d6cac66f10235"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g3_terrain/TERRAIN_SCOPE_AND_EXPOSURE.md",
+      "bytes": 760,
+      "sha256": "9053cf8f869c22603d6d7c12b13fbc0d869a5d62b944d4e9782c2f520edc82f7"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/FC4_SUMMARY.json",
+      "bytes": 220,
+      "sha256": "e1eaf96b92f94ad77bb74bb5cda82231d687fdd3037425ec8663c4b38459354b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_AUDIT_OBSERVATIONS.csv",
+      "bytes": 419,
+      "sha256": "c758f1ff29d9e5b35fd3c0be5b30efdd0cac0e090c102713538c2e2c41715a6a"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_COOL_RT17_PAIRS.csv",
+      "bytes": 287,
+      "sha256": "8bc98b2a4a2c0d581ea5678b9103c5255cbd9218706552fe4888606d9ecf1bc8"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_ENERGY_BALANCE.csv",
+      "bytes": 203,
+      "sha256": "9ccbbe3e0cb23dde55211ca9a082ce3e156069ed2dab27c6b1f1a8b81da7387d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_FIXED_VS_REOPT.csv",
+      "bytes": 147,
+      "sha256": "39b29d90142a0d04ad3dcdcc1dde58ba0bb5a9c86bef6a9fd9ef1662f3dfceb6"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_GRID_SENSITIVITY.csv",
+      "bytes": 266,
+      "sha256": "46e1b4ab3c3d2a0c26aacde9d288b203575a607c61886fe87bdddb4c45f2f7ee"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_MATCHED_EFFECTS.csv",
+      "bytes": 3184,
+      "sha256": "522b98e7aa39a5f6ea50cd551e5dfa50b5a650fb3b4525ebd5b14556241065cc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_TREATMENT_REGISTRY.csv",
+      "bytes": 7201,
+      "sha256": "00c46449b80cac0e0ef374a28e750dcdefd257eee41747210e50dd9eed88cdef"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g4_thermal/THERMAL_VALIDATION_REPORT.md",
+      "bytes": 1086,
+      "sha256": "86b2216ce1b41a702328ced442e8375fa6735c02977e1ec5b282581668a6be8b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_energy/BENCHMARK_INPUTS.csv",
+      "bytes": 417,
+      "sha256": "88e16de855a93f7d3642b97e59bf21045cd0c12160975b39a8f0427ad609a864"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_energy/BENCHMARK_SCOPE.md",
+      "bytes": 728,
+      "sha256": "fcd1189031439a67006b54632d79623934d4710d84b62dd5e7694dc8ca0f4aba"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_energy/ENERGY_BALANCE_AND_ERROR.csv",
+      "bytes": 853,
+      "sha256": "1278675746ad36d5c2df316a77f2234f5769fb93016bad68f3f4cc6a42e52590"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_energy/INDEPENDENT_ANALYTICAL_CHECKS.csv",
+      "bytes": 810,
+      "sha256": "1a4edee68f2e39719cabfb6567265050be4ecd5aa5be6c93c655120c95b35506"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_energy/INDEPENDENT_ENERGY_STATUS.json",
+      "bytes": 948,
+      "sha256": "a3a3a2861b4fc7b8459b1ded190bd77f5181d67ac68aab13d0909334982b8a3f"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_energy/MATCHED_ENERGY_COMPONENTS.csv",
+      "bytes": 331,
+      "sha256": "4d69cdb1a649468700f71cd93600eed5b5bb4f3072fff06f1920964234cb8dbb"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_external/EXTERNAL_SOURCE_UPDATE.csv",
+      "bytes": 209,
+      "sha256": "04559aabc4e90a721e8cdffe8651e93bdd1d64c895ac7870ee14539453575d6b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_external/RESEARCHER_DATA_REQUESTS.md",
+      "bytes": 399,
+      "sha256": "5d696082a9dc0d63ac752ce96861727a33593c9f1363eeb0bfba06ae71050ccc"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g5_external/SITE_ACCESS_LIMITATIONS.csv",
+      "bytes": 1315,
+      "sha256": "25a4ec264032a79edd4aa21f83ba5cb97cb6593fb37a2929350458c5d954eadd"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g6_numerical/DOMINANCE_PROOF_SCOPE.md",
+      "bytes": 555,
+      "sha256": "df91459c3b848f4a23f43c024224bfac311311572c29b60ba7b04ec4c1f0772b"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g6_numerical/MATHEMATICAL_METHOD_NOTE.md",
+      "bytes": 4104,
+      "sha256": "72063438ee12228cc487272dd5e3b29e40460a1fa0ebee3e1cfd0bc19efd8321"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g7_synthesis/CLAIM_TO_EVIDENCE_SUCCESSOR.csv",
+      "bytes": 946,
+      "sha256": "ef31f8bdcbcdbbf50d0ec0647900648f1762e8215f3644a860fd4a0ec95ed6d4"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g7_synthesis/CLOSEST_WORKS_COMPARISON.csv",
+      "bytes": 1083,
+      "sha256": "f581b3d14d5cf0d1fa1fb3475dae1b51ce2fc97ad83395d3e099cbfd7e9202e6"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g7_synthesis/NOVELTY_AND_POSITIONING.md",
+      "bytes": 562,
+      "sha256": "3b82aec867a2e360e2aebff94355944b2082652eeaebb3cd1e332e4e5fd94c5e"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g7_synthesis/REFEREE_READINESS.md",
+      "bytes": 982,
+      "sha256": "fb6d1bdba4478aaf2cc9f731d71891850db8bafb10e1dae6958473772bc6a43d"
+    },
+    {
+      "path": "results/final_evidence/experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g7_synthesis/REVIEWER_OBJECTION_MATRIX.csv",
+      "bytes": 2761,
+      "sha256": "4f1daf7fcd3c121e04fa8ea02baa2ba72ffd15959faec73c0b6fa858f17f9ff8"
     },
     {
       "path": "results/final_evidence/experiments/publication_validation_2026_12_13/g0_baseline/BASELINE_AUDIT.md",
@@ -12154,6 +12399,11 @@
       "sha256": "01f3c075eef450a9c090702e5fe85d1dbe477c8de15f65523a798a7e59628229"
     },
     {
+      "path": "scripts/final_evidence/fc_admission.py",
+      "bytes": 6632,
+      "sha256": "346c9d32065928d32f0ccc6362f08ac29a4106037d99a7e91b8e10990cb22429"
+    },
+    {
       "path": "scripts/final_evidence/finalize_campaign_packaging.py",
       "bytes": 4239,
       "sha256": "e12b485579c5c91e1be7345f99b8d00ea475eca85a7715270e2c2e049f080b86"
@@ -12437,6 +12687,26 @@
       "path": "scripts/final_evidence/run_dem_vs_flat.py",
       "bytes": 14315,
       "sha256": "88a180b05547243f46982dc1889e0956fb733e741d738956910fe6c9c2bcc0e4"
+    },
+    {
+      "path": "scripts/final_evidence/run_fc_energy_independent.py",
+      "bytes": 12930,
+      "sha256": "3e3bed05b2ad6e6bbca62d932081f2262358877741786a777ff80c001704cef1"
+    },
+    {
+      "path": "scripts/final_evidence/run_fc_package_closeout.py",
+      "bytes": 28462,
+      "sha256": "7f85681fbb2753ed9e71744ced4c231c03890482a372abce3d9a04c6a2974c5e"
+    },
+    {
+      "path": "scripts/final_evidence/run_fc_thermal_matched.py",
+      "bytes": 13169,
+      "sha256": "4d80ec2a294238dd0e71a05ba9642a4d5409a426830a3cf39b94aade0a3cb2fb"
+    },
+    {
+      "path": "scripts/final_evidence/run_fc_unlock_common_protocol.py",
+      "bytes": 21018,
+      "sha256": "f626232c9fe6c63c613b7b0c8a355450258689d20424808bc7f3c07a97c4e7c9"
     },
     {
       "path": "scripts/final_evidence/run_freeze_corrections_workflow.py",
@@ -13394,6 +13664,11 @@
       "sha256": "41f6c7526d7de69e5235ae5f54bba4246b2af72c62160d6ade20becc7542f679"
     },
     {
+      "path": "tests/unit/test_fc_admission.py",
+      "bytes": 4314,
+      "sha256": "6a93d8fcd1d4f70a983489514c3970f3a7dbb3d22b9411e14864518e162cab0b"
+    },
+    {
       "path": "tests/unit/test_final_validators_negative.py",
       "bytes": 6610,
       "sha256": "faa729887b8536e51502b02d6771b6b971a56420466221903d986fac8331b3e3"
@@ -13525,8 +13800,8 @@
     },
     {
       "path": "tests/unit/test_pv_residual_verification.py",
-      "bytes": 5512,
-      "sha256": "d039c918e15d0f8bfd2ec6d6d1235cb00c4919976dc67fe4572e22366a30e82d"
+      "bytes": 5963,
+      "sha256": "48a5039c557ffd68ba8836005cd7ef87b14142178f693fde80e4d900360fe3c9"
     },
     {
       "path": "tests/unit/test_quantization_error_and_charge.py",
