@@ -126,7 +126,23 @@ def run_thermal_ts1() -> pd.DataFrame:
                     "wait_min_phys": ev.get("wait_min_phys"),
                     "min_soc": ev.get("min_soc"),
                     "arrival_soc": ev.get("arrival_soc"),
-                    "E_refrig_kwh_trace": ev.get("E_refrig_kwh_trace") or ev.get("pad_refrig_kwh"),
+                    # Do NOT use truthiness/`or` on energy: zero pad must not masquerade
+                    # as total TRU mission energy. Prefer explicit total; else NA.
+                    "E_refrig_kwh_trace": (
+                        ev["E_refrig_kwh_trace"]
+                        if ("E_refrig_kwh_trace" in ev and ev.get("E_refrig_kwh_trace") is not None)
+                        else None
+                    ),
+                    "pad_refrig_kwh": ev.get("pad_refrig_kwh"),
+                    "E_refrig_export_note": (
+                        "total_from_E_refrig_kwh_trace"
+                        if ("E_refrig_kwh_trace" in ev and ev.get("E_refrig_kwh_trace") is not None)
+                        else (
+                            "NOT_PERSISTED_total_TRU"
+                            if bool(refrig)
+                            else "off_explicit_zero_expected"
+                        )
+                    ),
                     "operationally_served": ev.get("operationally_served"),
                     "hos_ok": ev.get("hos_ok"),
                     "n_expansions": ev.get("n_expansions"),

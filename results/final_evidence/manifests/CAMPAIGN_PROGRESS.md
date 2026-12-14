@@ -2,7 +2,7 @@
 
 Baseline experimental depth: `4af9259e66b8db5537ca676ae7ab7012c81efd87`  
 Scientific closure freeze: `84911fa83aa2bd7800e1402c98ab313544ef5116`  
-See `validation/SCIENTIFIC_CLOSURE_STATUS.md`  
+See `publication/FINAL_RESULTS.md` (superseded narrative: recover from tag `archive/pre-final-cleanup-2026-12-14` → `validation/SCIENTIFIC_CLOSURE_STATUS.md`).  
 Campaign status: **COMPLETE**
 
 ## Closed (prior journal freeze)

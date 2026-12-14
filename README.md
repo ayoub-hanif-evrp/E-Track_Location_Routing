@@ -1,33 +1,26 @@
 # E-Track_Location_Routing
 
-**Path A (approved research direction):** operational feasibility and charging-infrastructure assessment for refrigerated eHDT on Moroccan motorways.  
-**Authoritative Path A evidence:** `results/validation/path_a/` (observed infra ladder, cold-chain, physics, HOS policy).  
-**Historical algorithm-selection tables:** `results/paper_campaign/` (screened E=11/14 at Benguerir — preserve; do not call it best observed B2 coverage).  
-**Archive:** superseded development scripts/reports live under `archive/`.
+**Path A (approved research direction):** operational feasibility and charging-infrastructure assessment for refrigerated eHDT on Moroccan motorways.
 
-### Observed infrastructure ladder (matched multi-route, 600 s / 2e6)
+## Start here — publication results (author-facing)
 
-| Config | Sites | Ops |
-|--------|-------|-----|
-| I0 | none | 9/14 |
-| I1 | Benguerir CA | 11/14 |
-| I2 | Benguerir CA + Larache | **12/14** |
+Computational campaigns are frozen. For manuscript writing, use:
 
-Historical screened E (Benguerir alone) remains 11/14. Report I2 separately.
+1. **[`results/final_evidence/publication/FINAL_RESULTS.md`](results/final_evidence/publication/FINAL_RESULTS.md)** — consolidated scientific results (Markdown tables T01–T13 + PNG figures F01–F10)
+2. **[`results/final_evidence/publication/FINAL_HANDOVER.md`](results/final_evidence/publication/FINAL_HANDOVER.md)** — freeze state, cleanup, reproducibility, limitations
+3. **[`results/final_evidence/publication/figures/`](results/final_evidence/publication/figures/)** — publication PNGs (≥300 dpi)
+4. Machine authority: [`FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json`](results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json), [`FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv`](results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv), [`FINAL_REFEREE_RESOLUTION_MATRIX.csv`](results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv)
+5. Evidence index: [`FINAL_RESEARCH_EVIDENCE_INDEX.md`](results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md)
 
-## Start here: final revision evidence (Step 10)
+Headline panel (R-T37): **166/224** policy rows and **97/136** distinct keys served across I0–I3; **seven** strict common-protocol infrastructure unlocks. This is a restricted-model computational scenario study — not field validation.
 
-**Status: PARTIAL.** Revision Steps 1-9 passed. Step 10 / closeout Phase A is partial: the pin and workflows now target release tag `multiroute-graph-v2` (exact pinned archive SHA-256 `9c55942a…`), but that asset is not published yet; historical `multiroute-graph-v1` remains a different archive. Lightweight CI excludes `requires_graph` tests. Linux clean-checkout restore from the published asset is still pending. Details: [`results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md`](results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md) and `results/final_evidence/experiments/referee_2026_12_07_closeout/`.
+The manuscript in `paper/` is **author work in progress** and was left untouched by the freeze. Historical Path A folders (`results/validation/path_a/`, `results/paper_campaign/`) remain recoverable; do not treat them as current headline results.
 
-The manuscript in `paper/` is **not current evidence**. It was left untouched and may be stale.
+**Pre-cleanup recovery:** Git tag `archive/pre-final-cleanup-2026-12-14` (commit `cc0adaa`). See [`archive/README.md`](archive/README.md) and [`publication/CLEANUP_SUMMARY.md`](results/final_evidence/publication/CLEANUP_SUMMARY.md).
 
-### Where to look
+### Graph / CI note
 
-- Index: [`results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md`](results/final_evidence/FINAL_RESEARCH_EVIDENCE_INDEX.md)
-- Authoritative registry (status, paths, hashes, replacements): [`results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json`](results/final_evidence/FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json)
-- Claim-to-evidence ledger: [`results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv`](results/final_evidence/FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv)
-- Referee resolution matrix: [`results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv`](results/final_evidence/FINAL_REFEREE_RESOLUTION_MATRIX.csv)
-- Step checkpoints: `results/final_evidence/experiments/referee_2026_12_03_stepwise/checkpoints/`
+Pinned multiroute graph archive SHA-256 `9c55942a…` (`multiroute-graph-v2`). Lightweight CI excludes `requires_graph` tests when the archive is absent. Details: [`FINAL_TECHNICAL_VALIDATION_REPORT.md`](results/final_evidence/FINAL_TECHNICAL_VALIDATION_REPORT.md).
 
 ### Quickstart (Windows PowerShell; verified on Windows 11, Python 3.12.10)
 

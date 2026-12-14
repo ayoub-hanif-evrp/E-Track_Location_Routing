@@ -1,18 +1,22 @@
-# Final research evidence index (residual packaging freeze)
+# Final research evidence index (publication freeze)
 
-Status: **RESIDUAL PACKAGING COMPLETE** — B2 **38/38**, B3 **97/97** HOS, C4 matched **16** / missing **4** / intersection **3**, R4 **39** qualified preserve, authoritative payload envelope `R-T28c`, registry refreshed. Exact tip SHA and CI URLs are recorded in the researcher handover after remanifest.
+Status: **PUBLICATION FREEZE** — consolidated author-facing results under `publication/`. B2 **38/38**, B3 **97/97**, residual G1 negatives **39/39**, seven strict infra unlocks, C4 matched **16** / missing **4** / intersection **3**, payload envelope `R-T28c`. Pre-cleanup baseline: tag `archive/pre-final-cleanup-2026-12-14` (`cc0adaa`).
 
-The manuscript in `paper/` is **not current evidence** and was deliberately left untouched.
+The manuscript in `paper/` is **author work in progress** and was deliberately left untouched.
 
 ## 1. Start here
 
 | File | Purpose |
 |---|---|
+| `publication/FINAL_RESULTS.md` | **Primary human-readable results** (tables + PNG figures) |
+| `publication/FINAL_HANDOVER.md` | Freeze, cleanup, reproducibility, limitations |
+| `publication/figures/` | Publication PNGs (≥300 dpi) |
+| `publication/TABLE_FIGURE_SOURCES.csv` | Exact table/figure provenance |
+| `publication/CLEANUP_LEDGER.csv` | Removed/retained paths and recovery |
 | `FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json` | Canonical registry with current hashes/status/replacements |
 | `FINAL_CLAIM_TO_EVIDENCE_LEDGER.csv` | Central findings and F4 dispositions |
 | `FINAL_REFEREE_RESOLUTION_MATRIX.csv` | Requirement-level dispositions |
-| `experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md` | Current technical closeout |
-| `experiments/referee_2026_12_07_closeout/phase_f/f5/RESEARCHER_HANDOVER.md` | Handover (no manuscript text) |
+| `experiments/referee_2026_12_07_closeout/phase_f/f4/F4_TECHNICAL_VALIDATION_CLOSEOUT.md` | Technical closeout (historical campaign) |
 | `manifests/release_manifest_sha256.json` | Release manifest |
 
 ## 2. Canonical numerical basis

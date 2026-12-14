@@ -233,6 +233,16 @@ def run_pair(
         "preparation_fingerprint": None if neg_row is None else neg_row.get("preparation_fingerprint"),
     }
     compatible = True
+    # Mandatory identity fields: absence on either side is NOT compatibility.
+    _mandatory_identity = {
+        "resolved_physical_identity_sha256",
+        "terrain_hash",
+        "weather_fixture_digest",
+        "q_kwh",
+        "time_step_min",
+        "soc_frac",
+        "payload_kg",
+    }
     for f in non_infra_fields:
         pv, sv = pred_c.get(f), succ_c.get(f)
         cross.append(
@@ -244,8 +254,16 @@ def run_pair(
                 residual_val=residual_map.get(f),
             )
         )
-        if pv is not None and sv is not None and str(pv) != str(sv):
+        pv_missing = pv is None or (isinstance(pv, float) and str(pv) == "nan") or str(pv).strip() == ""
+        sv_missing = sv is None or (isinstance(sv, float) and str(sv) == "nan") or str(sv).strip() == ""
+        if f in _mandatory_identity and (pv_missing or sv_missing):
             compatible = False
+            cross[-1]["status"] = "missing_mandatory_identity"
+        elif (not pv_missing) and (not sv_missing) and str(pv) != str(sv):
+            compatible = False
+        elif pv_missing and sv_missing and f not in _mandatory_identity:
+            # Both absent on optional fields: unresolved, do not count as equal.
+            cross[-1]["status"] = "both_absent_unresolved"
     # Residual vs fresh pred physical identity (may differ by campaign era)
     residual_vs_fresh = (
         residual_phys is not None
