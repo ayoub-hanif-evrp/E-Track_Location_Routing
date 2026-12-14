@@ -1,8 +1,8 @@
 id,role,group,path,script,source_csv_or_note,file_exists,sha256,bytes,status
-D1,dataset,D1,figures/dataset/D-Figure1_study_area.png,plot_d_figure1*,study geography,True,1e409509d4fc6b61b5b2d1d2982da18f82587141d094380936356e46e36538a2,644518,present
+D1,dataset,D1,figures/dataset/D-Figure1_study_area.png,plot_d_figure1*,study geography,True,986b34f9ec6cf1632c544e45e61e204255564c024dda71c24b4b3ef964e66be9,644518,present
 D2,dataset,D2,figures/dataset/D-Figure2_graph_reduction.png,plot_d_*,graph stages,True,26aba3a5a541253df30a36dffa05d706ae1c4d23b7c4688b6a75037e2fe11d05,178789,present
 D3,dataset,D3,figures/dataset/D-Figure4_directional_candidates.png,plot_d_*,access,True,3fa607810d7fb16174fda0e2ddc57c592cc2b71961c0e6fc13eb9e3bbd8266fb,305875,present
-D4,dataset,D4,figures/dataset/D-Figure5_elevation_profiles.png,plot_d_figure5*,terrain/weather,True,84343c59dcd9650627180c457e4b1b9c7e33dffb0fd8eb551b21a1bc96591f25,1025371,present
+D4,dataset,D4,figures/dataset/D-Figure5_elevation_profiles.png,plot_d_figure5*,terrain/weather,True,fb59c57d2544b295e023f89d483dc6b96eb8209cef1ec1c1c107193a8fb1c80f,1025371,present
 D5,dataset,D5,figures/dataset/D-Figure6_dataset_descriptive_stats.png,plot_d_figure6*,quality,True,13a26f036939d3ab35f434b9a7e1c1d2c933ae8f9b412b0b152e9d8a2b5e5beb,545814,present
 R1,results,R1,figures/results/R-Figure1_infrastructure_coverage_step9.png,stepwise_step9*,R-T37b,True,6e1c177a2b51a790d6822403897bca5ea6ea6a5a71171dc4944911732a056802,80062,present
 R2,results,R2,figures/results/R-Figure2_volvo_settat_benguerir_matched_step9.png,stepwise_step9*,R-T02b step8,True,fe3f770bb85224d86a228691834585df0ab4516d206cd2411be0ca85ad4fd0cd,63357,present
