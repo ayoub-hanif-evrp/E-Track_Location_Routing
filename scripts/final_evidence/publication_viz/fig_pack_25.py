@@ -200,15 +200,16 @@ def _soc_panel(ax, veh: str, od: str, soc: float, infra: str, lab: str) -> None:
         ax_e.set_ylabel("Elevation (m)", color="#7a8690", fontsize=7)
         ax_e.tick_params(axis="y", labelsize=6, colors="#7a8690")
         ax_e.set_ylim(0, max(float(prof["elevation_m"].max()) * 1.4, 1))
-    ax.plot(dist, socs, color=color, lw=1.7, marker="o", ms=2.6, zorder=5)
-    ax.axhline(RESERVE_FRAC, color=PAL["orange"], ls="--", lw=0.9, zorder=4)
-    ax.text(route_km * 0.98, RESERVE_FRAC + 0.03, "reserve", ha="right", fontsize=6, color=PAL["orange"])
+    soc_pct = [s * 100.0 for s in socs]
+    ax.plot(dist, soc_pct, color=color, lw=1.7, marker="o", ms=2.6, zorder=5)
+    ax.axhline(RESERVE_FRAC * 100.0, color=PAL["orange"], ls="--", lw=0.9, zorder=4)
+    ax.text(route_km * 0.98, RESERVE_FRAC * 100.0 + 3.0, "reserve", ha="right", fontsize=6, color=PAL["orange"])
     for dk, sb, sa, site in charges:
-        ax.plot([dk, dk], [sb, sa], color="#555", lw=1.5, zorder=5)
-        ax.plot(dk, sa, "o", mfc="white", mec=PAL["orange"], ms=5.5, zorder=6)
+        ax.plot([dk, dk], [sb * 100.0, sa * 100.0], color="#555", lw=1.5, zorder=5)
+        ax.plot(dk, sa * 100.0, "o", mfc="white", mec=PAL["orange"], ms=5.5, zorder=6)
         ax.annotate(
             site,
-            (dk, sa),
+            (dk, sa * 100.0),
             xytext=(0, 8),
             textcoords="offset points",
             fontsize=5.5,
@@ -221,18 +222,18 @@ def _soc_panel(ax, veh: str, od: str, soc: float, infra: str, lab: str) -> None:
         if "panel_min_soc" in row.index and pd.notna(row.get("panel_min_soc"))
         else float(socs[idx])
     )
-    ax.plot(dist[idx], socs[idx], marker="v", color="#111", ms=6, zorder=7)
+    ax.plot(dist[idx], socs[idx] * 100.0, marker="v", color="#111", ms=6, zorder=7)
     ax.annotate(
         f"min {min_soc * 100:.1f}%",
-        (dist[idx], socs[idx]),
+        (dist[idx], socs[idx] * 100.0),
         xytext=(0, -12),
         textcoords="offset points",
         fontsize=5.5,
         ha="center",
     )
-    ax.set_ylim(0, 1.08)
+    ax.set_ylim(0, 108)
     ax.set_xlim(0, route_km * 1.02)
-    ax.set_ylabel("SOC (−)")
+    ax.set_ylabel("SOC (%)")
     ax.set_xlabel("Executed route distance (km)")
     ax.set_title(f"{veh_label(veh)} · {_od_city(od)} · dep. {int(soc * 100)}% · {infra}", fontsize=8)
     if lab:
@@ -785,13 +786,15 @@ def fig_f16(out: Path, panel: pd.DataFrame) -> dict:
 
 
 def fig_f17(out: Path) -> dict:
+    """Matched U2: eActros Casa→Agadir 80% I1 (not the 50% illustrative case)."""
     fig, ax = plt.subplots(figsize=(COL_DOUBLE_IN, 3.4))
-    _soc_panel(ax, "eactros_600", "casa_agadir", 0.5, "I1", "")
+    _soc_panel(ax, "eactros_600", "casa_agadir", 0.8, "I1", "")
     fig.tight_layout()
     return save_figure(fig, out, width_mm=180)
 
 
 def fig_f18(out: Path) -> dict:
+    """Matched U4: Volvo Casa→Agadir 80% I1."""
     fig, ax = plt.subplots(figsize=(COL_DOUBLE_IN, 3.4))
     _soc_panel(ax, "volvo_475", "casa_agadir", 0.8, "I1", "")
     fig.tight_layout()
@@ -799,8 +802,9 @@ def fig_f18(out: Path) -> dict:
 
 
 def fig_f19(out: Path) -> dict:
+    """Matched U2/U4 schedules at common 80% departure SOC."""
     fig, axes = plt.subplots(1, 2, figsize=(COL_DOUBLE_IN, 2.6))
-    _schedule_panel(axes[0], "eactros_600", "casa_agadir", 0.5, "I1", "(a)")
+    _schedule_panel(axes[0], "eactros_600", "casa_agadir", 0.8, "I1", "(a)")
     _schedule_panel(axes[1], "volvo_475", "casa_agadir", 0.8, "I1", "(b)")
     fig.tight_layout()
     return save_figure(fig, out, width_mm=180)
@@ -1121,7 +1125,7 @@ def render_pack_25(fig_dir: Path, panel: pd.DataFrame) -> dict[str, dict]:
         ("F22_terrain_power_limit.png", lambda p: fig_f22(p)),
         ("F23_terrain_robustness.png", lambda p: fig_f23(p)),
         ("F24_refrigeration_thermal.png", lambda p: fig_f24(p)),
-        ("F25_negative_outcomes.png", lambda p: fig_f25(p, panel)),
+        # F25 payload matrix rendered in fig_enrich.render_enrichment
     ]
     for name, fn in mapping:
         print(f"Rendering {name} ...")

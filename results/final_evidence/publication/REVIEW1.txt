@@ -1,0 +1,356 @@
+# **Latest E-Track figure review**
+
+I checked the latest repository revision [`836cd16`](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/commit/836cd16f6cd9661346c0ec2a28a675e1dc8dc961?utm_source=chatgpt.com).
+
+You now have **25 publication PNG figures**, which is a significant improvement in scientific coverage compared with the previous version.
+
+Dataset
+
+# **7**
+
+F01–F07
+
+Methodology
+
+# **2**
+
+F08–F09
+
+Results
+
+# **16**
+
+F10–F25
+
+The new coverage curves are considerably clearer. The geographical maps have improved, and separating operational trajectories, schedules and terrain mechanisms was a good decision.
+
+However, I still see an important gap: **your figures explain whether missions are feasible much better than they explain their energy consumption, charging performance and operational efficiency.**
+
+For a paper about electric refrigerated freight, these are essential scientific dimensions. I would focus any additional figures on them rather than create further variations of the coverage results.
+
+## **1. Additional figures that would genuinely strengthen the paper**
+
+I recommend adding six scientifically useful figures. Most can be generated from existing evidence without running the solver again.
+
+| Proposed figure                       | Scientific value                               | Priority  |
+| ------------------------------------- | ---------------------------------------------- | --------- |
+| F26 — Energy consumption breakdown    | Explains where battery energy goes             | Very high |
+| F27 — Energy intensity by corridor    | Compares energy efficiency across missions     | Very high |
+| F28 — Payload–SOC feasibility         | Establishes operational loading limitations    | Very high |
+| F29 — Charging power sensitivity      | Quantifies infrastructure performance          | High      |
+| F30 — Minimum SOC reserve sensitivity | Demonstrates operational vulnerability         | Very high |
+| F31 — Physical parameter sensitivity  | Identifies influential engineering assumptions | High      |
+
+### **F26 — Energy consumption breakdown**
+
+This is the most important missing figure.
+
+I inspected your certified Casablanca → Agadir eActros trace and confirmed that it already contains the necessary energy-component fields.
+
+eActros · Casablanca → Agadir · 50% departure SOC · I1
+
+Traction
+
+**590.50 kWh**
+
+Auxiliaries
+
+**16.82 kWh**
+
+Refrigeration
+
+**0.82 kWh**
+
+Regeneration recovered
+
+**41.08 kWh**
+
+Net battery energy consumption
+
+# **567.06 kWh**
+
+These values are extracted from the actual action trace, not illustrative data.
+
+The complete energy balance can be presented as a waterfall chart:
+
+Energy balance reconstructed from the certified mission trace.
+
+This is considerably more informative than another feasibility chart.
+
+Cursor should verify the accounting convention for traction and regeneration, include stationary auxiliary and refrigeration consumption, and reconcile the energy balance against arrival SOC.
+
+**Source:** [Certified Casablanca–Agadir action trace](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/blob/main/results/final_evidence/experiments/referee_2026_11_29/traces/p3_eactros_600_casa_agadir_s50_I1_94dc827b47b8.json?utm_source=chatgpt.com).
+
+### **F27 — Energy intensity across corridors**
+
+**Filename:** `F27_energy_intensity.png`
+
+Your paper should answer how much energy the electric trucks require per kilometer, not just whether they can complete a mission.
+
+Recommended design:
+
+- Horizontal axis: directional OD.
+- Vertical axis: energy consumption (kWh/km).
+- Blue circles: eActros.
+- Orange squares: Volvo.
+- Identical payload, infrastructure and departure SOC for matched comparisons.
+
+For the inspected eActros mission:
+
+Executed distance
+
+# **445.62 km**
+
+Net mission energy intensity
+
+# **1.27 kWh/km**
+
+Cursor can reconstruct this metric for the certified missions with complete energy traces.
+
+Do not treat charging energy alone as vehicle energy consumption, and do not compare unequal sets of served missions without acknowledging the selection difference.
+
+This figure could become a principal paper result.
+
+### **F28 — Payload and SOC feasibility matrix**
+
+The latest 25-figure collection still lacks a proper detailed payload–SOC matrix.
+
+F25 only summarizes the number of tested outcomes:
+
+Served
+
+**15/64**
+
+Restricted-model infeasible
+
+**48/64**
+
+Solver limit
+
+**1/64**
+
+These counts are useful, but they do not explain which payload and SOC combinations produce those outcomes.
+
+Cursor should generate a categorical matrix with payload, departure SOC, vehicle, infrastructure configuration and directional OD.
+
+The matrix must distinguish tested infeasible conditions from solver limits and unevaluated conditions. No interpolated feasibility frontier.
+
+**Source:** [R-T28c authoritative payload envelope](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/blob/main/results/final_evidence/tables/results/R-T28c_authoritative_payload_envelope.csv?utm_source=chatgpt.com).
+
+### **F29 — Charging infrastructure power sensitivity**
+
+Your existing F08 describes the assumed charging taper, but that is a methodology figure, not a result.
+
+You already have experiments demonstrating what happens when available charging power is reduced to 85% of nominal.
+
+### **Charging duration sensitivity**
+
+**eActros · 50% SOC**
+
+Nominal
+
+64 min
+
+85%
+
+74 min
+
++10 min
+
+**eActros · 80% SOC**
+
+Nominal
+
+30 min
+
+85%
+
+36 min
+
++6 min
+
+**Volvo · 80% SOC**
+
+Nominal
+
+54 min
+
+85%
+
+62 min
+
++8 min
+
+Matched Casablanca → Agadir scenarios.
+
+All three selected cases remain served, but their charging duration increases.
+
+For the publication PNG, I would use a compact horizontal dumbbell plot rather than large bars.
+
+**Source:** [R-T36 charging derating experiments](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/blob/main/results/final_evidence/tables/results/R-T36_charge_envelope_derate.csv?utm_source=chatgpt.com).
+
+### **F30 — Minimum SOC reserve sensitivity**
+
+This is potentially one of the strongest additional results.
+
+Your existing F20 shows how close feasible missions operate to the minimum SOC. However, you also performed controlled experiments increasing the reserve from 10% to 15%.
+
+| Vehicle and mission              | 10% reserve | 15% reserve |
+| -------------------------------- | ----------- | ----------- |
+| eActros — Casablanca → Agadir    | Served      | Not served  |
+| eActros — Casablanca → Marrakech | Served      | Not served  |
+| Volvo — Casablanca → Agadir      | Served      | Served      |
+| Volvo — Marrakech → Agadir       | Served      | Not served  |
+
+**10% reserve**
+
+**4/4**
+
+**15% reserve**
+
+**1/4**
+
+Four selected matched boundary cases, not the entire OD dataset.
+
+**Three of four selected missions lose modeled feasibility when the minimum reserve increases by five percentage points.**
+
+This is an excellent complement to F20. It demonstrates an actual controlled sensitivity result rather than merely observing small operating margins.
+
+**Source:** [R-T34 reserve sensitivity](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/blob/main/results/final_evidence/tables/results/R-T34_reserve_sensitivity.csv?utm_source=chatgpt.com).
+
+### **F31 — Physical parameter sensitivity**
+
+Your repository already contains controlled variations of aerodynamic resistance, rolling resistance, propulsion efficiency and auxiliary power.
+
+A horizontal sensitivity plot would present these results elegantly.
+
+Change in arrival SOC relative to baseline
+
+Rolling resistance +20%
+
+-4.05 pp
+
+Propulsion efficiency −5%
+
+-2.15 pp
+
+Aerodynamic parameter +10%
+
+-1.39 pp
+
+Auxiliary power +1 kW
+
+-0.64 pp
+
+Selected eActros Casablanca → Marrakech experiment, 80% departure SOC. Perturbations differ in magnitude, so this is not a normalized ranking of parameter importance.
+
+This provides a stronger engineering interpretation of your results and demonstrates the importance of parameter uncertainty.
+
+**Source:** [R-T41 vehicle physics sensitivity](https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/blob/main/results/final_evidence/tables/results/R-T41_vehicle_physics_sensitivity.csv?utm_source=chatgpt.com).
+
+## **2. Additional optional scientific exhibits**
+
+These are valuable but could remain supplementary.
+
+| Proposed exhibit                             | Recommended format                       |
+| -------------------------------------------- | ---------------------------------------- |
+| Departure SOC versus minimum SOC             | Scatter plot                             |
+| Charging time versus mission distance        | Scatter plot                             |
+| Battery-capacity counterfactual              | Paired comparison                        |
+| Constant-power versus taper charging         | Paired duration plot                     |
+| Fixed versus flexible routing                | Matched feasibility table                |
+| HOS-constrained versus unconstrained routing | Operational comparison table             |
+| Driving, charging and waiting shares         | Horizontal stacked bars                  |
+| Weather conditions across the dataset        | Temperature profiles and observation map |
+
+The battery-capacity counterfactual is particularly interesting because it helps separate battery capacity from manufacturer differences.
+
+Your existing experiments compare the Volvo 475 kWh pack against a hypothetical 600 kWh version with mass held fixed. That can help explain vehicle-dependent feasibility without making unsupported claims about brand superiority.
+
+## **3. Additional dataset figures**
+
+I would add at most two more dataset visualizations.
+
+[Routing/Shortest Path Analysis in Python and QGIS | by Callum Scoby | Medium](https://images.openai.com/static-rsc-4/h0nv8SOINlwTBL8gR8txV03vsjTuHF6DeWeU3gAifqomYnJmb3ackfuxU-wBAlvyQzS2T38Uny023FCRjuzckBzIUaZsyMo4KsvPy6fRrC7xvufbvJamF4SAKf06OE6myXQQyE5mDuzN3vWKmY_3BfNkPlyPmURPFQTqN0hpHek?purpose=inline)
+
+**Spatial network construction**
+
+Show the expanded geographical network and the restricted decision graph side by side. Your current F06 only shows counts, which do not demonstrate the spatial transformation.
+
+[Identification of factors contributing to broken and buckled rails: insights from long-term data | European Transport Research Review | Springer Nature Link](https://images.openai.com/static-rsc-4/gQ62bxSvxtvvDOB70O3mbt1uOX2zCqqUk_voF7IEUK-1D438JLXwX9iJv5X9JEOtnGKTc-wbUGRDjoMrdHs9xbrWP_8I1RjT2iHI94XFrDDRRNwR_CbEW4F2I5VEBNbWsSIc0xpL6CMO_WdYkQKMjdRyyHkWPoUGLhLfZiEQG5w?purpose=inline)
+
+**Environmental data coverage**
+
+Show actual weather sampling locations, their relationship to the study corridors, and the selected temperature conditions. This would strengthen dataset provenance and the refrigeration analysis.
+
+These are design references only. Cursor should construct the actual maps from repository data.
+
+Your dataset section should explain where the inputs originate, how they are transformed and how they are connected to the physical and optimization models.
+
+## **4. Improvements still required in the existing figures**
+
+I visually inspected nine of the latest rendered PNGs and reviewed the inventory for all 25.
+
+| Current figure             | Remaining improvement                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------ |
+| F01 — Study area           | Reduce road-line thickness; resolve overlapping candidate markers; simplify basemap labels |
+| F10 — Coverage ladders     | Good figure; use one shared legend                                                         |
+| F11/F12 — Feasibility      | Combine into one four-column matrix                                                        |
+| F13 — Geographic unlocks   | Separate overlapping vehicle routes; make directions explicit; move scale away from Agadir |
+| F17/F18 — SOC trajectories | Use SOC percentages; separate elevation from SOC where possible                            |
+| F19 — Schedules            | Use two compact horizontal timeline rows; move legend outside data                         |
+| F22 — Motor power          | Explain disconnected power samples; align failure marker with the correct profile          |
+| F24 — Refrigeration        | Clearly identify missing observations versus actual zero effects                           |
+| F25 — Negative outcomes    | Replace identical failure bars with the detailed payload matrix or table                   |
+
+I would also correct the map provenance inconsistency: the documentation references both Carto and Esri basemaps. Cursor must record the actual provider and ensure that attribution and publication-use requirements are satisfied.
+
+## **5. What I would include in the main article**
+
+Although the repository can contain 30 or more figures, the manuscript should be much more selective.
+
+| Section                | Main figures                                               |
+| ---------------------- | ---------------------------------------------------------- |
+| Dataset                | Study area, network construction, directional access       |
+| Methodology            | Vehicle architecture (author-drawn), charging envelope     |
+| Infrastructure results | Coverage, first-served matrix, geographic unlocks          |
+| Operational results    | SOC trajectories, energy breakdown, energy intensity       |
+| Refrigeration          | Matched thermal effects                                    |
+| Robustness             | Reserve sensitivity, terrain mechanism, payload–SOC matrix |
+
+That gives approximately 15 main figures, potentially fewer by combining related panels. The remaining material should be supplementary.
+
+## **6. Instructions for Cursor**
+
+Review the current 25-figure publication package and extend it selectively using existing authoritative evidence.
+
+Prioritize the following additional PNG figures:
+
+1. Certified mission energy-component breakdown and energy-balance waterfall.
+2. Energy intensity (kWh/km) across matched directional missions and vehicle packs.
+3. Full categorical payload–SOC–infrastructure feasibility matrix from R-T28c.
+4. Paired charging-duration sensitivity under nominal and 85% charging power.
+5. Matched feasibility transitions under 10% and 15% SOC reserve.
+6. Physical parameter sensitivity using changes in arrival SOC from R-T41.
+
+Optionally add a spatial network-construction comparison and environmental sampling coverage map to the dataset section.
+
+Correct remaining overlap, scale, legend and labeling problems in F01, F13, F17–F19, F22 and F24–F25.
+
+Consolidate redundant figures instead of blindly increasing their number.
+
+Use only PNG figures and Markdown tables. No long titles, explanatory sentences, decorative text or programming identifiers inside images. Use concise labels, physical units, accessible colors and external Markdown captions.
+
+Derive all values from frozen authoritative evidence and certified traces. Verify energy balances, matched conditions and missing-data classifications. Do not invent missing data or make new solver runs merely to fill figures.
+
+Preserve the scientific methodology, existing experiments and author-owned vehicle architecture drawings.
+
+## **Final recommendation**
+
+The three most valuable additions are **energy consumption decomposition, corridor-level energy intensity and minimum SOC reserve sensitivity**.
+
+These would shift the paper from primarily describing feasibility to explaining energy performance, charging requirements and operational robustness.
+
+You already have most of the underlying data. The next improvement should be extracting its scientific value, not simply producing more images.
+
+My review did not independently rerun the experiments or regenerate the figures. The additional designs are recommendations for Cursor, and no repository files have been modified.

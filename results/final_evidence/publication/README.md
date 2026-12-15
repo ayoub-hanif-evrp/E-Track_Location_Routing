@@ -1,13 +1,18 @@
 # E-Track Morocco — author-facing publication package
 
-**Generated:** 2026-12-15 17:58 UTC · **commit** `b5cbca6f93ccb2a4f79a02f4846cfb50e14f47b7`
+**Generated:** 2026-12-15 19:05 UTC · **commit** `836cd16f6cd9661346c0ec2a28a675e1dc8dc961`
 
-Twenty-five manuscript figures (≤2 panels each) plus grouped Markdown tables.
+Author-facing scientific figure package (≤2 panels each) plus grouped Markdown tables.
 Captions are external to PNG panels. Numerics are frozen — no new optimization solves.
 Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live here, not under panels.
 
+Recommended main-paper figures emphasize energy accounting, charging–scheduling interaction,
+reserve robustness and the seven strict infrastructure unlocks. Supplementary figures hold
+controlled battery/physics sensitivities that support interpretation without claiming OEM ranking.
+
 ## Tables
 
+- [SCIENTIFIC_ENRICHMENT_TABLES.md](SCIENTIFIC_ENRICHMENT_TABLES.md)
 - [DATASET_TABLES.md](DATASET_TABLES.md)
 - [METHODOLOGY_TABLES.md](METHODOLOGY_TABLES.md)
 - [RESULTS_TABLES.md](RESULTS_TABLES.md)
@@ -15,13 +20,13 @@ Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live he
 - [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md)
 - [FIGURE_PLAN_25.md](FIGURE_PLAN_25.md)
 
-## Figures (F01–F25)
+## Recommended main-paper figures
 
 ### F01_study_area_map
 
 ![F01_study_area_map](figures/F01_study_area_map.png)
 
-*Morocco study corridors (14 ODs) on a real Carto basemap with retained candidates and Benguerir CA/AC + Larache.*
+*Morocco study corridors (14 headline ODs) on Esri WorldStreetMap with retained candidates and Benguerir CA/AC + Larache.*
 
 ### F02_directional_candidates
 
@@ -63,7 +68,7 @@ Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live he
 
 ![F08_charging_taper](figures/F08_charging_taper.png)
 
-*Research CCS taper envelopes: relative charge power vs SOC for both vehicles.*
+*Research CCS taper vs constant-power duration on identical SOC intervals (R-T23b); modeled envelope, not a measured OEM curve.*
 
 ### F09_infrastructure_ladder
 
@@ -93,7 +98,7 @@ Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live he
 
 ![F13_geographic_unlocks](figures/F13_geographic_unlocks.png)
 
-*Continuous OD geometries for the seven strict infrastructure unlocks.*
+*Continuous OD geometries for the seven strict common-protocol infrastructure unlocks.*
 
 ### F14_unlock_mechanism
 
@@ -117,25 +122,25 @@ Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live he
 
 ![F17_soc_trajectory_eactros](figures/F17_soc_trajectory_eactros.png)
 
-*B3-certified eActros SOC vs distance on Casablanca→Agadir (I1).*
+*Matched U2: eActros Casa→Agadir · 80% · I1 · action-boundary SOC% vs executed distance.*
 
 ### F18_soc_trajectory_volvo
 
 ![F18_soc_trajectory_volvo](figures/F18_soc_trajectory_volvo.png)
 
-*B3-certified Volvo SOC vs distance on Casablanca→Agadir (I1).*
+*Matched U4: Volvo Casa→Agadir · 80% · I1 · action-boundary SOC% vs executed distance.*
 
 ### F19_operational_schedules
 
 ![F19_operational_schedules](figures/F19_operational_schedules.png)
 
-*Driving / charging / wait schedules for the two certified missions.*
+*Matched U2/U4 driving / charging / waiting at common 80% departure SOC.*
 
 ### F20_reserve_margins
 
 ![F20_reserve_margins](figures/F20_reserve_margins.png)
 
-*ECDF and vehicle strip of reserve margin (pp) for 97 unique feasible keys.*
+*ECDF and vehicle strip of reserve margin (pp) for 97 unique verified feasible keys.*
 
 ### F21_terrain_location_elevation
 
@@ -161,11 +166,49 @@ Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live he
 
 *Cool refrigeration energy and hot charge-duration off→on pairs.*
 
-### F25_negative_outcomes
+### F25_payload_matrix
 
-![F25_negative_outcomes](figures/F25_negative_outcomes.png)
+![F25_payload_matrix](figures/F25_payload_matrix.png)
 
-*Never-served ODs through I3 and R-T28c status counts (failure transparency).*
+*Full R-T28c categorical payload–SOC–infrastructure tested matrix (15 OPTIMAL / 48 INFEASIBLE / 1 LIMIT).*
+
+### F26_energy_decomposition
+
+![F26_energy_decomposition](figures/F26_energy_decomposition.png)
+
+*Matched U2/U4 Casa→Agadir signed energy waterfall with magnified aux/refrigeration; balance residual 0.*
+
+### F27_corridor_energy_intensity
+
+![F27_corridor_energy_intensity](figures/F27_corridor_energy_intensity.png)
+
+*Paired net kWh/km for jointly served I3 · 80% · 5.3 t B3-certified missions.*
+
+### F28_charging_derate_schedule
+
+![F28_charging_derate_schedule](figures/F28_charging_derate_schedule.png)
+
+*85% charge-power derate durations and eActros 80% charge↔wait stationary substitution.*
+
+### F31_reserve_sensitivity
+
+![F31_reserve_sensitivity](figures/F31_reserve_sensitivity.png)
+
+*Corrected 10%/15% reserve boundary missions and Step-6 reopt vs fixed-itinerary replay.*
+
+## Supplementary figures
+
+### F29_battery_capacity_controls
+
+![F29_battery_capacity_controls](figures/F29_battery_capacity_controls.png)
+
+*Equal-SOC vs equal-initial vs equal-dispatchable battery controls (D2; hypothetical 600 kWh).*
+
+### F30_physics_sensitivity
+
+![F30_physics_sensitivity](figures/F30_physics_sensitivity.png)
+
+*eActros Casa–Marrakech 80% min-SOC deltas under unequal physical perturbations (R-T41).*
 
 ## Reproduce
 
@@ -178,3 +221,4 @@ python scripts/final_evidence/publication_viz/build_all.py
 - Basemap tiles require network on first render (cached by contextily).
 - Vehicle architecture drawings are author-owned — not generated here.
 - Legacy presentation PNGs: archive/historical_results/.
+- Do not promote historical direction-blind or withdrawn placement claims as current-protocol evidence.

@@ -89,7 +89,14 @@ PRINCIPAL_FIGURES = [
     "F22_terrain_power_limit",
     "F23_terrain_robustness",
     "F24_refrigeration_thermal",
-    "F25_negative_outcomes",
+    "F25_payload_matrix",
+    "F26_energy_decomposition",
+    "F27_corridor_energy_intensity",
+    "F28_charging_derate_schedule",
+    "F31_reserve_sensitivity",
 ]
-SUPPLEMENTARY_FIGURES: list[str] = []
+SUPPLEMENTARY_FIGURES = [
+    "F29_battery_capacity_controls",
+    "F30_physics_sensitivity",
+]
 FIGURE_IDS = PRINCIPAL_FIGURES + SUPPLEMENTARY_FIGURES

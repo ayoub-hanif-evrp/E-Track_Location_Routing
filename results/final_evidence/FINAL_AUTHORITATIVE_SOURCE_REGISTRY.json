@@ -1468,18 +1468,21 @@
         },
         {
           "path": "results/final_evidence/figures/results/R-Figure6_agadir_terrain_mechanism_closeout.png",
-          "bytes": 421845,
-          "sha256_or_tree": "c12f175c0ab7dcbc6c59f0ae7928d8d5ac1d905b4d19989063483c829a904a18"
+          "bytes": 0,
+          "sha256_or_tree": null,
+          "missing": true
         },
         {
           "path": "results/final_evidence/figures/results/R-Figure7_matched_terrain_robustness_closeout.png",
-          "bytes": 108969,
-          "sha256_or_tree": "6f895524758a3145050b14b57b39682f88dd11cf1e31f29d9e2307444dc915a8"
+          "bytes": 0,
+          "sha256_or_tree": null,
+          "missing": true
         },
         {
           "path": "results/final_evidence/figures/results/R-Figure8_mathematical_verification_closeout.png",
-          "bytes": 154345,
-          "sha256_or_tree": "368d76820915255a3efabc9f38ca351c9a06c54c199cdbbd4d5b9b140e0adaef"
+          "bytes": 0,
+          "sha256_or_tree": null,
+          "missing": true
         }
       ],
       "protocol": "closeout Phase E2 principal figures",
@@ -1499,13 +1502,13 @@
       "paths": [
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_VISUAL_INSPECTION_LOG.csv",
-          "bytes": 4547,
-          "sha256_or_tree": "f1ba5fbff6a767e15293cd30d21c424301f67e7828c5a727422f3e40ba35d2dd"
+          "bytes": 4519,
+          "sha256_or_tree": "1072bb312b40090d9901f0da8e7a22006f30f71f74561a1ddf7701bb35d2cc1a"
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/phase_e/e3/E3_INSPECTION_REPORT.json",
           "bytes": 735,
-          "sha256_or_tree": "f34a15090fc2a93d31e208a74c7527d318d36312f0194c1d20552130561424c5"
+          "sha256_or_tree": "0a38e6b922d45c30b51a8dd9ef722dd7a68a6ad9b36fc87e80e52e3f3520dca4"
         }
       ],
       "protocol": "closeout Phase E3 visual inspection (not stepwise inspect)",
@@ -1623,8 +1626,9 @@
         },
         {
           "path": "results/final_evidence/figures/results/source_data/R-Fig14_authoritative_payload_envelope.csv",
-          "bytes": 28368,
-          "sha256_or_tree": "6c246a6efc9d2bc63df8e6b683f0e97435f3d67877bbb19425d23f7f6143a2f9"
+          "bytes": 0,
+          "sha256_or_tree": null,
+          "missing": true
         },
         {
           "path": "results/final_evidence/experiments/referee_2026_12_07_closeout/residual_corrections/payload_soc/P1_PAYLOAD_ENVELOPE_MERGE_SUMMARY.json",
@@ -1633,8 +1637,9 @@
         },
         {
           "path": "results/final_evidence/figures/results/R-Figure14_payload_envelope_heatmap.png",
-          "bytes": 41610,
-          "sha256_or_tree": "9e86be777d48d21b364867fa4280c492b65dfb3105bd50532b19d1f090babcc7"
+          "bytes": 0,
+          "sha256_or_tree": null,
+          "missing": true
         }
       ],
       "protocol": "R-T28 base + STEP8_MERGED_LIMIT_PAYLOAD_SOC OPTIMAL successors; exact key identity",
