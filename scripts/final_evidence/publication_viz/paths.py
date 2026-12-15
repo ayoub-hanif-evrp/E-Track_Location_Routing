@@ -13,6 +13,7 @@ FC = FE / "experiments/publication_validation_2026_12_13/focused_closure_2026_12
 PV = FE / "experiments/publication_validation_2026_12_13"
 RES = PV / "residual_2026_12_13"
 CLOSE = FE / "experiments/referee_2026_12_07_closeout"
+B3 = CLOSE / "phase_b/certification/B3_SERVED_KEY_CERTIFICATION.csv"
 
 PANEL = FE / "tables/results/R-T37_matched_corrected_224_panel.csv"
 MARGINS = FE / "tables/results/R-T44_operating_margins.csv"
@@ -20,6 +21,12 @@ UNLOCKS = FC / "g2_unlocks/STRICT_INFRA_UNLOCKS.csv"
 R28C = FE / "tables/results/R-T28c_authoritative_payload_envelope.csv"
 R17 = FE / "tables/results/R-T17_refrigeration_controlled.csv"
 R43B = FE / "tables/results/R-T43b_merged_thermal_adverse_step8.csv"
+THERMAL_GRID = FC / "g4_thermal/THERMAL_GRID_SENSITIVITY.csv"
+THERMAL_TS1 = FC / "g4_thermal/THERMAL_TS1_RAW.csv"
+DT04 = FE / "tables/dataset/D-T04_candidate_inventory.csv"
+DT03 = FE / "tables/dataset/D-T03_od_inventory.csv"
+DT02 = FE / "tables/dataset/D-T02_road_network_and_decision_graph_stats.csv"
+DT06 = FE / "tables/dataset/D-T06_quality_checks.csv"
 
 I_ORDER = ["I0", "I1", "I2", "I3"]
 I_MAP = {
@@ -52,12 +59,22 @@ OUJDA_ODS = {"fes_oujda", "oujda_fes", "casa_oujda", "oujda_casa"}
 MARGIN_KEY = ["vehicle_key", "od_id", "soc_frac", "payload_kg", "infra_config_id"]
 PHYS_KEY_COLS = ["vehicle_key", "od_id", "soc_frac", "payload_kg", "infra_tag"]
 
-FIGURE_IDS = [
-    "D01_study_area", "D02_dataset_construction", "D03_network_construction",
-    "D04_od_characteristics", "D05_charging_candidates", "D06_environmental_characterization",
-    "M01_vehicle_energy_architecture", "M02_experimental_design",
-    "R01_infrastructure_coverage", "R02_directional_feasibility", "R03_geographic_feasibility",
-    "R04_infrastructure_unlocks", "R05_operational_trajectories", "R06_reserve_margins",
-    "R07_terrain_mechanism_and_robustness", "R08_payload_soc_tested_points",
-    "R09_refrigeration_effects",
+# Principal + supplementary figure stems (PNG filenames without .png)
+PRINCIPAL_FIGURES = [
+    "F01_study_area_charging",
+    "F02_dataset_decision_graph",
+    "F03_vehicle_architecture",
+    "F04_infrastructure_coverage",
+    "F05_first_served_matrix",
+    "F06_geographic_unlocks",
+    "F07_operational_trajectories",
+    "F08_reserve_margins",
+    "F09_terrain_mechanism",
+    "F10_refrigeration_thermal",
 ]
+SUPPLEMENTARY_FIGURES = [
+    "S01_od_characterization",
+    "S02_environmental_characterization",
+    "S03_payload_soc_matrix",
+]
+FIGURE_IDS = PRINCIPAL_FIGURES + SUPPLEMENTARY_FIGURES

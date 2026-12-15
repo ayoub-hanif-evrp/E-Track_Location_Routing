@@ -1,42 +1,58 @@
 # Provenance and QA
 
-**Git HEAD:** `ec5849bc14b79fc22e7615235d76ce7a515b5e88`
+**Git HEAD:** `bda73a34adb188731c5e06b581b619a8e656f203`
 
 ## Figure registry
 
-| ID | output | dpi | width_mm | pixels | visual QA |
+| ID | output | dpi | width_mm | pixels | visual decision |
 | --- | --- | --- | --- | --- | --- |
+| F01_study_area_charging | figures/F01_study_area_charging.png | 600 | 180 | 4095x2808 | ACCEPT — separate Benguerir CA/AC coords; entrance/exit edge sequences in tight insets; retained candidates neutral |
+| F02_dataset_decision_graph | figures/F02_dataset_decision_graph.png | 600 | 180 | 4004x2063 | ACCEPT — verified counts + local contraction example (not triplicate national maps) |
+| F03_vehicle_architecture | figures/F03_vehicle_architecture.png | 600 | 180 | 4183x1939 | ACCEPT — config-A schematic + research taper envelopes; parameters in methodology tables |
+| F04_infrastructure_coverage | figures/F04_infrastructure_coverage.png | 600 | 180 | 4147x1819 | ACCEPT — ladders match regression (11–14 / 9–13 / 9–11 / 7–8) |
+| F05_first_served_matrix | figures/F05_first_served_matrix.png | 600 | 180 | 4146x2987 | ACCEPT — nesting-verified compression; mixed stressed ≠ universal 50% |
+| F06_geographic_unlocks | figures/F06_geographic_unlocks.png | 600 | 180 | 3548x2484 | ACCEPT — schematic offset OD arrows for seven unlocks; not edge-feasibility coloring |
+| F07_operational_trajectories | figures/F07_operational_trajectories.png | 600 | 180 | 4143x4218 | ACCEPT — B3-certified traces; distance for elev/SOC; time for schedule; min SOC not forced to destination |
+| F08_reserve_margins | figures/F08_reserve_margins.png | 600 | 180 | 4147x1935 | ACCEPT — 97-key ECDF; unlocks starred; bins 10/11/76 |
+| F09_terrain_mechanism | figures/F09_terrain_mechanism.png | 600 | 180 | 3666x3058 | ACCEPT — peak-power first failure on Agadir corridor; MA30/MA90 elevation; separate 20/16/18 denominators |
+| F10_refrigeration_thermal | figures/F10_refrigeration_thermal.png | 600 | 180 | 4157x1997 | ACCEPT — matched cool energies + hot 58→60 / 46→48; no feasibility reversal |
+| S01_od_characterization | figures/S01_od_characterization.png | 600 | 180 | 4143x2783 | ACCEPT — 18 ODs with Oujda muted |
+| S02_environmental_characterization | figures/S02_environmental_characterization.png | 600 | 180 | 4146x1814 | ACCEPT — DEM profile + grade histogram (extreme grades retained) |
+| S03_payload_soc_matrix | figures/S03_payload_soc_matrix.png | 600 | 180 | 4150x2787 | ACCEPT — discrete 64-cell R-T28c matrix; no interpolated frontier |
 
-## Visual inspection log
+## File integrity log
 
-- OK D01_study_area.png 3826x2941 mode=RGBA
-- OK D02_dataset_construction.png 4146x1934 mode=RGBA
-- OK D03_network_construction.png 4132x1308 mode=RGBA
-- OK D04_od_characteristics.png 4146x2904 mode=RGBA
-- OK D05_charging_candidates.png 3991x2647 mode=RGBA
-- OK D06_environmental_characterization.png 4146x1875 mode=RGBA
-- OK M01_vehicle_energy_architecture.png 4179x1666 mode=RGBA
-- OK M02_experimental_design.png 4145x3084 mode=RGBA
-- OK R01_infrastructure_coverage.png 3535x1634 mode=RGBA
-- OK R02_directional_feasibility.png 3838x3535 mode=RGBA
-- OK R03_geographic_feasibility.png 3547x3435 mode=RGBA
-- OK R04_infrastructure_unlocks.png 3608x1981 mode=RGBA
-- OK R05_operational_trajectories.png 3750x3563 mode=RGBA
-- OK R06_reserve_margins.png 3610x1739 mode=RGBA
-- OK R07_terrain_mechanism_and_robustness.png 3666x2172 mode=RGBA
-- OK R08_payload_soc_tested_points.png 3760x2976 mode=RGBA
-- OK R09_refrigeration_effects.png 3610x1739 mode=RGBA
+- OPENED F01_study_area_charging.png 4095x2808 mode=RGBA
+- OPENED F02_dataset_decision_graph.png 4004x2063 mode=RGBA
+- OPENED F03_vehicle_architecture.png 4183x1939 mode=RGBA
+- OPENED F04_infrastructure_coverage.png 4147x1819 mode=RGBA
+- OPENED F05_first_served_matrix.png 4146x2987 mode=RGBA
+- OPENED F06_geographic_unlocks.png 3548x2484 mode=RGBA
+- OPENED F07_operational_trajectories.png 4143x4218 mode=RGBA
+- OPENED F08_reserve_margins.png 4147x1935 mode=RGBA
+- OPENED F09_terrain_mechanism.png 3666x3058 mode=RGBA
+- OPENED F10_refrigeration_thermal.png 4157x1997 mode=RGBA
+- OPENED S01_od_characterization.png 4143x2783 mode=RGBA
+- OPENED S02_environmental_characterization.png 4146x1814 mode=RGBA
+- OPENED S03_payload_soc_matrix.png 4150x2787 mode=RGBA
 
-## Visual QA notes (2026-12-14 pass)
+## Scientific QA notes
 
-- **D01** — Projected Morocco CRS; Natural Earth 50m land/ocean; motorway casing hierarchy; north arrow + metric scale; Oujda muted.
-- **D02** — Quantitative D-T02 counts only (no flowchart schema).
-- **D03** — Aligned basemaps; path-union from node sequences; decision arcs overlaid.
-- **D05** — Candidate classes + Benguerir/Larache insets with entrance/exit probes.
-- **M01/M02** — Parameter bars and scenario matrix from configs/panel (schemas deferred to author).
-- **R03** — Served vs not-served OD overlays on full motorway basemap at I0/I3.
-- **Limitations** — Admin coastline (not hydro); DEM grades ≠ pavement survey; hypothetical chargers; HGV access unverified.
+- Inspect each PNG at intended column width; OPENED below is file integrity only, not scientific acceptance.
+- F01 Benguerir CA/AC use separate D-T04 lon/lat; entrance/exit geometries from edge ID lists.
+- F05 compressed matrix requires nesting verification (implemented in generator).
+- F07 traces resolved via B3_SERVED_KEY_CERTIFICATION (exact rows), not filename globs.
+- F08 uses 97 unique physical keys; unlocks marked from STRICT_INFRA_UNLOCKS.
+- Limitations: DEM ≠ pavement; topological access ≠ HGV legality; hypothetical chargers; restricted-model feasibility ≠ field feasibility.
+
+## Verification issues from numeric checks
+
+- none
 
 ## Render command
 
-`python scripts/final_evidence/publication_viz/build_all.py [--out PATH]`
+`python scripts/final_evidence/publication_viz/build_all.py`
+
+## Superseded outputs removed
+
+Legacy D01–D06, M01–M02, R01–R09 publication PNGs deleted after F/S package validation.

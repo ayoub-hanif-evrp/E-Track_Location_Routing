@@ -29,15 +29,15 @@ REG = FE / "FINAL_AUTHORITATIVE_SOURCE_REGISTRY.json"
 # Prefer new author-facing package where equivalent; retain legacy PNGs still needed by
 # executable_validation / historical closeout receipts.
 SELECTED = [
-    ("D1", "publication/figures/D01_study_area.png"),
-    ("D3", "publication/figures/D05_charging_candidates.png"),
-    ("R1", "publication/figures/R01_infrastructure_coverage.png"),
-    ("R3", "publication/figures/R05_operational_trajectories.png"),
-    ("R4", "publication/figures/R08_payload_soc_tested_points.png"),
-    ("R5", "publication/figures/R06_reserve_margins.png"),
-    ("R6", "publication/figures/R07_terrain_mechanism_and_robustness.png"),
-    ("R7", "publication/figures/R07_terrain_mechanism_and_robustness.png"),
-    ("R8", "publication/figures/R09_refrigeration_effects.png"),
+    ("D1", "publication/figures/F01_study_area_charging.png"),
+    ("D3", "publication/figures/F01_study_area_charging.png"),
+    ("R1", "publication/figures/F04_infrastructure_coverage.png"),
+    ("R3", "publication/figures/F07_operational_trajectories.png"),
+    ("R4", "publication/figures/S03_payload_soc_matrix.png"),
+    ("R5", "publication/figures/F08_reserve_margins.png"),
+    ("R6", "publication/figures/F09_terrain_mechanism.png"),
+    ("R7", "publication/figures/F09_terrain_mechanism.png"),
+    ("R8", "publication/figures/F10_refrigeration_thermal.png"),
     ("R9", "figures/results/R-Figure12_charging_constant_vs_taper.png"),
 ]
 

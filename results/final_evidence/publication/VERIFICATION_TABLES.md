@@ -1,4 +1,6 @@
-## RT10 — Verification and claim scope
+# Verification tables
+
+## VT01 — Mathematical, operational and analytical verification
 
 | check | result | qualification |
 | --- | --- | --- |
@@ -9,3 +11,5 @@
 | Fresh primary optimality proofs | 0 | none in freeze |
 | Analytical flat kWh/km eactros_600 | 1.16762 | not field validation |
 | Analytical flat kWh/km volvo_475 | 1.17397 | not field validation |
+
+*Restricted-model feasibility is not field feasibility. DEM grades are not pavement surveys.*

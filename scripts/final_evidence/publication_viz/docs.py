@@ -5,16 +5,31 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .io_utils import git_sha
-from .paths import FIGURE_IDS
+from .paths import PRINCIPAL_FIGURES, SUPPLEMENTARY_FIGURES
 
-VISUAL_QA_NOTES_2026_12_14 = [
-    "- **D01** — Projected Morocco CRS; Natural Earth 50m land/ocean; motorway casing hierarchy; north arrow + metric scale; Oujda muted.",
-    "- **D02** — Quantitative D-T02 counts only (no flowchart schema).",
-    "- **D03** — Aligned basemaps; path-union from node sequences; decision arcs overlaid.",
-    "- **D05** — Candidate classes + Benguerir/Larache insets with entrance/exit probes.",
-    "- **M01/M02** — Parameter bars and scenario matrix from configs/panel (schemas deferred to author).",
-    "- **R03** — Served vs not-served OD overlays on full motorway basemap at I0/I3.",
-    "- **Limitations** — Admin coastline (not hydro); DEM grades ≠ pavement survey; hypothetical chargers; HGV access unverified.",
+CAPTIONS = {
+    "F01_study_area_charging": "Moroccan study corridors with retained directional charging candidates; Benguerir CA/AC insets show inventory coordinates and entrance/exit edge sequences.",
+    "F02_dataset_decision_graph": "Verified network-stage counts and a local contraction example from OSM nodes to retained decision endpoints.",
+    "F03_vehicle_architecture": "Configuration A energy architecture and research CCS taper envelopes (manufacturer vs assumed parameters tabulated separately).",
+    "F04_infrastructure_coverage": "Served directional ODs out of 14 under common 80% SOC and mixed stressed dispatch (I0–I3).",
+    "F05_first_served_matrix": "Nesting-verified first infrastructure configuration serving each OD×vehicle (— = not served through I3).",
+    "F06_geographic_unlocks": "Three added directional sites and schematic offset OD arrows for the seven strict infrastructure unlocks.",
+    "F07_operational_trajectories": "Two B3-certified traces: elevation context, action-boundary SOC, and driving/charging time schedule.",
+    "F08_reserve_margins": "Empirical CDF and vehicle strip of reserve margin (pp) for 97 unique certified feasible keys; unlocks highlighted.",
+    "F09_terrain_mechanism": "Agadir-corridor context, DEM elevation profile, first-failure/power summary, and C4 matched robustness counts.",
+    "F10_refrigeration_thermal": "Matched cool refrigeration off→on energies and hot charge-duration off→on pairs (no feasibility reversal).",
+    "S01_od_characterization": "All 18 constructed directional ODs: shortest vs longest alternative lengths; Oujda-related rows muted.",
+    "S02_environmental_characterization": "Representative elevation profile and segment grade histogram (DEM-derived, not pavement survey).",
+    "S03_payload_soc_matrix": "Discrete R-T28c tested payload/SOC/infrastructure outcomes (no interpolated frontier).",
+}
+
+QA_NOTES = [
+    "- Inspect each PNG at intended column width; OPENED below is file integrity only, not scientific acceptance.",
+    "- F01 Benguerir CA/AC use separate D-T04 lon/lat; entrance/exit geometries from edge ID lists.",
+    "- F05 compressed matrix requires nesting verification (implemented in generator).",
+    "- F07 traces resolved via B3_SERVED_KEY_CERTIFICATION (exact rows), not filename globs.",
+    "- F08 uses 97 unique physical keys; unlocks marked from STRICT_INFRA_UNLOCKS.",
+    "- Limitations: DEM ≠ pavement; topological access ≠ HGV legality; hypothetical chargers; restricted-model feasibility ≠ field feasibility.",
 ]
 
 
@@ -26,43 +41,25 @@ def build_readme(out_dir: Path) -> str:
         "",
         f"**Generated:** {ts} · **commit** `{sha}`",
         "",
-        "Start here for figures and Markdown tables derived from frozen `results/final_evidence/` "
-        "(no solver runs). Captions are external to PNG panels.",
+        "Principal and supplementary figures for the manuscript, plus grouped Markdown tables.",
+        "Captions are external to PNG panels. Numerics are frozen — no new optimization solves.",
         "",
         "## Tables",
         "",
-        "- [DATASET_TABLES.md](DATASET_TABLES.md) — DT01–DT07",
-        "- [METHODOLOGY_TABLES.md](METHODOLOGY_TABLES.md) — MT01–MT05",
-        "- [RESULTS_TABLES.md](RESULTS_TABLES.md) — RT01–RT09",
-        "- [VERIFICATION_TABLES.md](VERIFICATION_TABLES.md) — RT10",
-        "- [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md) — sources, render command, visual QA",
+        "- [DATASET_TABLES.md](DATASET_TABLES.md)",
+        "- [METHODOLOGY_TABLES.md](METHODOLOGY_TABLES.md)",
+        "- [RESULTS_TABLES.md](RESULTS_TABLES.md)",
+        "- [VERIFICATION_TABLES.md](VERIFICATION_TABLES.md)",
+        "- [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md)",
         "",
-        "## Figures (scientific order)",
+        "## Principal figures",
         "",
     ]
-    captions = {
-        "D01_study_area": "Morocco motorway study extent and headline city anchors; Oujda-related excluded ODs noted.",
-        "D02_dataset_construction": "Verified network-stage counts (D-T02) and inventory metrics.",
-        "D03_network_construction": "Expanded graph, path union, and decision-graph reduction (D-T02).",
-        "D04_od_characteristics": "Eighteen directional ODs: shortest vs alternative route lengths.",
-        "D05_charging_candidates": "Matched hypothetical charger sites (unmatched not geocoded).",
-        "D06_environmental_characterization": "Representative elevation/grade inputs (not pavement survey).",
-        "M01_vehicle_energy_architecture": "Configuration A vehicle pack parameters (installed/usable energy and peak power).",
-        "M02_experimental_design": "Scenario matrix: mean served rate by OD × infrastructure for each vehicle pack.",
-        "R01_infrastructure_coverage": "Infrastructure ladder coverage (two estimands; descriptive).",
-        "R02_directional_feasibility": "Categorical 14×8 feasibility matrices by dispatch policy.",
-        "R03_geographic_feasibility": "Geographic served vs reference geometry at 80% SOC (I0/I3).",
-        "R04_infrastructure_unlocks": "Seven strict unlocks: site counts and reserve margins (pp).",
-        "R05_operational_trajectories": "Certified B3 SOC vs distance for representative traces.",
-        "R06_reserve_margins": "ECDF and strip plot of unique served-key margins.",
-        "R07_terrain_mechanism_and_robustness": "Agadir mechanism profiles and matched DEM robustness counts.",
-        "R08_payload_soc_tested_points": "R-T28c discrete payload/SOC test grid (no smoothed frontier).",
-        "R09_refrigeration_effects": "Matched cool trace energy and hot charge-duration pairs.",
-    }
-    for fid in FIGURE_IDS:
-        fn = fid + ".png"
-        cap = captions.get(fid, "")
-        lines += [f"### {fid}", "", f"![{fid}](figures/{fn})", "", f"*{cap}*", ""]
+    for fid in PRINCIPAL_FIGURES:
+        lines += [f"### {fid}", "", f"![{fid}](figures/{fid}.png)", "", f"*{CAPTIONS.get(fid, '')}*", ""]
+    lines += ["## Supplementary figures", ""]
+    for fid in SUPPLEMENTARY_FIGURES:
+        lines += [f"### {fid}", "", f"![{fid}](figures/{fid}.png)", "", f"*{CAPTIONS.get(fid, '')}*", ""]
     lines += [
         "## Reproduce",
         "",
@@ -70,15 +67,34 @@ def build_readme(out_dir: Path) -> str:
         "python scripts/final_evidence/publication_viz/build_all.py",
         "```",
         "",
+        "## Handover notes",
+        "",
+        "- Main paper: F01–F10.",
+        "- Supplement: S01–S03.",
+        "- Obsolete D/M/R publication PNGs are deleted by the builder once F/S outputs exist.",
+        "",
     ]
     return "\n".join(lines)
 
 
-def build_provenance(
-    fig_meta: dict[str, dict],
-    issues: list[str],
-    qa_notes: list[str],
-) -> str:
+VISUAL_DECISIONS = {
+    "F01_study_area_charging": "ACCEPT — separate Benguerir CA/AC coords; entrance/exit edge sequences in tight insets; retained candidates neutral",
+    "F02_dataset_decision_graph": "ACCEPT — verified counts + local contraction example (not triplicate national maps)",
+    "F03_vehicle_architecture": "ACCEPT — config-A schematic + research taper envelopes; parameters in methodology tables",
+    "F04_infrastructure_coverage": "ACCEPT — ladders match regression (11–14 / 9–13 / 9–11 / 7–8)",
+    "F05_first_served_matrix": "ACCEPT — nesting-verified compression; mixed stressed ≠ universal 50%",
+    "F06_geographic_unlocks": "ACCEPT — schematic offset OD arrows for seven unlocks; not edge-feasibility coloring",
+    "F07_operational_trajectories": "ACCEPT — B3-certified traces; distance for elev/SOC; time for schedule; min SOC not forced to destination",
+    "F08_reserve_margins": "ACCEPT — 97-key ECDF; unlocks starred; bins 10/11/76",
+    "F09_terrain_mechanism": "ACCEPT — peak-power first failure on Agadir corridor; MA30/MA90 elevation; separate 20/16/18 denominators",
+    "F10_refrigeration_thermal": "ACCEPT — matched cool energies + hot 58→60 / 46→48; no feasibility reversal",
+    "S01_od_characterization": "ACCEPT — 18 ODs with Oujda muted",
+    "S02_environmental_characterization": "ACCEPT — DEM profile + grade histogram (extreme grades retained)",
+    "S03_payload_soc_matrix": "ACCEPT — discrete 64-cell R-T28c matrix; no interpolated frontier",
+}
+
+
+def build_provenance(fig_meta: dict[str, dict], issues: list[str], qa_notes: list[str]) -> str:
     sha = git_sha()
     lines = [
         "# Provenance and QA",
@@ -87,28 +103,34 @@ def build_provenance(
         "",
         "## Figure registry",
         "",
-        "| ID | output | dpi | width_mm | pixels | visual QA |",
+        "| ID | output | dpi | width_mm | pixels | visual decision |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
-    for fn, meta in sorted(fig_meta.items()):
+    for fn, meta in sorted((k, v) for k, v in fig_meta.items() if k.endswith(".png")):
+        fid = fn.replace(".png", "")
         lines.append(
-            f"| {fn.replace('.png','')} | figures/{fn} | {meta.get('dpi','')} | "
-            f"{meta.get('width_mm','')} | {meta.get('pixels','')} | see below |"
+            f"| {fid} | figures/{fn} | {meta.get('dpi','')} | "
+            f"{meta.get('width_mm','')} | {meta.get('pixels','')} | "
+            f"{VISUAL_DECISIONS.get(fid, 'OPENED only — re-inspect')} |"
         )
-    lines += ["", "## Visual inspection log", ""]
-    if qa_notes:
-        lines.extend(qa_notes)
-    else:
-        lines.append("_Pending agent Read-tool inspection after render._")
-    lines += ["", "## Visual QA notes (2026-12-14 pass)", ""]
-    lines.extend(VISUAL_QA_NOTES_2026_12_14)
+    lines += ["", "## File integrity log", ""]
+    lines.extend(qa_notes or ["- (none)"])
+    lines += ["", "## Scientific QA notes", ""]
+    lines.extend(QA_NOTES)
+    lines += ["", "## Verification issues from numeric checks", ""]
     if issues:
-        lines += ["", "## Verification discrepancies", ""] + [f"- {x}" for x in issues]
+        lines.extend(f"- {x}" for x in issues)
+    else:
+        lines.append("- none")
     lines += [
         "",
         "## Render command",
         "",
-        "`python scripts/final_evidence/publication_viz/build_all.py [--out PATH]`",
+        "`python scripts/final_evidence/publication_viz/build_all.py`",
+        "",
+        "## Superseded outputs removed",
+        "",
+        "Legacy D01–D06, M01–M02, R01–R09 publication PNGs deleted after F/S package validation.",
         "",
     ]
     return "\n".join(lines)

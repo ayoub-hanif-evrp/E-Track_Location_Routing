@@ -56,24 +56,40 @@ def _read_csv(p: Path) -> pd.DataFrame:
 def build_dt01() -> pd.DataFrame:
     d01 = _read_csv(FE / "tables/dataset/D-T01_data_provenance.csv")
     if len(d01):
-        return d01
+        keep = [
+            c
+            for c in ["name", "url", "access_date", "data_date_or_snapshot", "licence", "intended_use", "limitations"]
+            if c in d01.columns
+        ]
+        return d01[keep] if keep else d01
     # fallback minimal from sources manifest
     src = _read_csv(ROOT / "data/metadata/sources.csv")
     return src.head(20) if len(src) else pd.DataFrame([{"note": "See D-T01_data_provenance.csv"}])
 
 
 def build_dt02() -> pd.DataFrame:
-    rows = []
-    for fname in (
-        "D-T02_road_network_and_decision_graph_stats.csv",
-        "D-T02_network_counts_verification.csv",
-    ):
-        p = FE / "tables/dataset" / fname
-        if p.is_file():
-            sub = pd.read_csv(p)
-            sub.insert(0, "source_file", fname)
-            rows.append(sub)
-    return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+    stats = _read_csv(FE / "tables/dataset/D-T02_road_network_and_decision_graph_stats.csv")
+    if not len(stats):
+        return stats
+    keep = [
+        c
+        for c in [
+            "network",
+            "n_nodes",
+            "n_edges",
+            "directed_length_km",
+            "unique_physical_length_km_approx",
+            "undirected_components",
+        ]
+        if c in stats.columns
+    ]
+    out = stats[keep].copy()
+    # Compact verification footnote counts
+    ver = _read_csv(FE / "tables/dataset/D-T02_network_counts_verification.csv")
+    if len(ver) and {"metric", "verified"}.issubset(ver.columns):
+        note = "; ".join(f"{r.metric}={int(r.verified)}" for _, r in ver.iterrows() if pd.notna(r.verified))
+        out.attrs["note"] = note
+    return out
 
 
 def build_dt03() -> pd.DataFrame:
@@ -83,45 +99,105 @@ def build_dt03() -> pd.DataFrame:
     inv = inv.copy()
     excluded = {"fes_oujda", "oujda_fes", "casa_oujda", "oujda_casa"}
     inv["headline_panel"] = ~inv["od_id"].astype(str).isin(excluded)
-    return inv
+    keep = [
+        c
+        for c in [
+            "od_id",
+            "headline_panel",
+            "is_oujda_related",
+            "n_path_alts",
+            "length_m_shortest",
+            "length_m_longest",
+            "max_jaccard_vs_shortest",
+            "cum_gain_m",
+            "cum_loss_m",
+            "max_abs_grade",
+            "continuity_ok",
+        ]
+        if c in inv.columns
+    ]
+    out = inv[keep].copy()
+    if "length_m_shortest" in out.columns:
+        out["shortest_km"] = (out["length_m_shortest"] / 1000.0).round(1)
+        out["longest_km"] = (out["length_m_longest"] / 1000.0).round(1)
+        out = out.drop(columns=["length_m_shortest", "length_m_longest"])
+    return out
 
 
 def build_dt04() -> pd.DataFrame:
-    return _read_csv(FE / "tables/dataset/D-T04_candidate_inventory.csv")
+    cand = _read_csv(FE / "tables/dataset/D-T04_candidate_inventory.csv")
+    if not len(cand):
+        return cand
+    keep = [
+        c
+        for c in [
+            "official_name",
+            "travel_direction",
+            "name_token",
+            "lat",
+            "lon",
+            "location_match_status",
+            "directed_access_status",
+            "hgv_access_status",
+            "entrance_path_m",
+            "exit_path_m",
+            "retained_in_headline_candidate_pool",
+            "inclusion_exclusion_reason",
+        ]
+        if c in cand.columns
+    ]
+    return cand[keep]
 
 
 def build_dt05() -> pd.DataFrame:
-    parts = []
-    for fname in (
-        "D-T05_elevation_by_mission.csv",
-        "D-T_weather_expanded_era5_sample.csv",
-        "P2_2_dem_raw_vs_processed_stats.csv",
-    ):
-        p = FE / "tables/dataset" / fname
-        if p.is_file():
-            sub = pd.read_csv(p)
-            sub.insert(0, "table", fname)
-            parts.append(sub.head(40))
-    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    elev = _read_csv(FE / "tables/dataset/D-T05_elevation_by_mission.csv")
+    if len(elev):
+        keep = [c for c in elev.columns if c.lower() in {
+            "od_id", "route_method", "path_length_m", "cum_gain_m", "cum_loss_m",
+            "max_abs_grade", "dem_coverage_frac", "continuity_ok", "n_missing_profiles",
+        } or c in elev.columns]
+        prefer = [
+            c
+            for c in [
+                "od_id",
+                "route_method",
+                "path_length_m",
+                "cum_gain_m",
+                "cum_loss_m",
+                "max_abs_grade",
+                "dem_coverage_frac",
+                "continuity_ok",
+            ]
+            if c in elev.columns
+        ]
+        return elev[prefer] if prefer else elev.head(20)
+    return elev
 
 
 def build_dt06() -> pd.DataFrame:
-    base = _read_csv(FE / "tables/dataset/D-T06_quality_and_coverage_audit.csv")
+    # Authoritative quality source per publication spec.
+    base = _read_csv(FE / "tables/dataset/D-T06_quality_checks.csv")
+    if not len(base):
+        base = _read_csv(FE / "tables/dataset/D-T06_quality_and_coverage_audit.csv")
     note = pd.DataFrame(
         [
             {
-                "audit_item": "grade_discrepancy",
-                "arc_level_arcs_gt_20pct": 0,
-                "od_row_max_grade_fraction": 0.229534,
-                "shared_arc": "343a5225681579e5",
-                "interpretation": (
-                    "Unresolved: arc-level audit counts 0 arcs >20%; D-T03 records ~0.23 in three "
-                    "Casablanca-headed OD rows sharing one arc. Do not alter source; sampling/units differ."
+                "check": "grade_discrepancy_note",
+                "result": "unresolved sampling/units difference",
+                "detail": (
+                    "Arc-level audit reports 0 arcs >20% while D-T03 records max_abs_grade≈0.23 "
+                    "on shared Casablanca-headed arcs; retain both records."
                 ),
             }
         ]
     )
-    return pd.concat([base, note], ignore_index=True) if len(base) else note
+    if len(base):
+        # Keep a readable subset of columns if wide
+        prefer = [c for c in ["check", "metric", "value", "status", "result", "notes", "detail"] if c in base.columns]
+        if prefer:
+            base = base[prefer]
+        return pd.concat([base, note], ignore_index=True, sort=False)
+    return note
 
 
 def build_dt07() -> pd.DataFrame:
@@ -199,35 +275,73 @@ def build_rt01(panel: pd.DataFrame, cov: pd.DataFrame) -> pd.DataFrame:
             "installed_ids",
         ]
     ].copy()
-    out["policy_pct"] = out["n_policy_rows_served"] / out["denom_policy_rows"] * 100
-    out["key_pct"] = out["n_distinct_keys_served"] / out["denom_distinct_keys"] * 100
-    return out
+    out["policy_pct"] = (out["n_policy_rows_served"] / out["denom_policy_rows"] * 100).round(1)
+    out["key_pct"] = (out["n_distinct_keys_served"] / out["denom_distinct_keys"] * 100).round(1)
+    # Append vehicle×policy OD coverage (served / 14)
+    vsc = compute_vehicle_soc_coverage(panel)
+    rows = []
+    for _, r in out.iterrows():
+        rows.append(
+            {
+                "block": "aggregate",
+                "vehicle_or_scope": "all",
+                "soc_scenario": "—",
+                "infra_tag": r.infra_tag,
+                "served": int(r.n_policy_rows_served),
+                "denominator": int(r.denom_policy_rows),
+                "pct": float(r.policy_pct),
+                "note": f"distinct keys {int(r.n_distinct_keys_served)}/{int(r.denom_distinct_keys)}",
+            }
+        )
+    for _, r in vsc.iterrows():
+        rows.append(
+            {
+                "block": "vehicle_od",
+                "vehicle_or_scope": r.vehicle_key,
+                "soc_scenario": r.soc_scenario,
+                "infra_tag": r.infra_tag,
+                "served": int(r.n_ods_served),
+                "denominator": 14,
+                "pct": round(100.0 * float(r.n_ods_served) / 14.0, 1),
+                "note": "served directional ODs / 14",
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def build_rt02(panel: pd.DataFrame) -> pd.DataFrame:
-    """Full 14×8 categorical matrix (long format)."""
+    """Complete directional outcomes + first-served compression (nesting-verified in figure)."""
     rows = []
-    od_order = sorted(panel["od_id"].unique())
-    for od in od_order:
-        for veh in sorted(panel["vehicle_key"].unique()):
-            for infra in I_ORDER:
-                sub = panel[
-                    (panel.od_id == od)
-                    & (panel.vehicle_key == veh)
-                    & (panel.infra_tag == infra)
-                ]
-                if not len(sub):
-                    continue
-                for _, r in sub.iterrows():
-                    served = bool_series(pd.Series([r["operationally_served"]])).iloc[0]
+    for od in PANEL_RECIPROCAL:
+        for od_id in od:
+            for veh in sorted(panel["vehicle_key"].unique()):
+                for scen in ["common_soc_80", "stressed_mixed"]:
+                    first = "—"
+                    ladder = []
+                    for infra in I_ORDER:
+                        hit = panel[
+                            (panel.od_id == od_id)
+                            & (panel.vehicle_key == veh)
+                            & (panel.soc_scenario == scen)
+                            & (panel.infra_tag == infra)
+                        ]
+                        if not len(hit):
+                            ladder.append("missing")
+                            continue
+                        served = bool(bool_series(hit["operationally_served"]).iloc[0])
+                        ladder.append("served" if served else "no")
+                        if served and first == "—":
+                            first = infra
                     rows.append(
                         {
-                            "od_id": od,
-                            "vehicle_key": veh,
-                            "soc_scenario": r["soc_scenario"],
-                            "infra_tag": infra,
-                            "operationally_served": served,
-                            "status": r.get("status", ""),
+                            "od_id": od_id,
+                            "vehicle": veh,
+                            "soc_scenario": scen,
+                            "first_served": first,
+                            "I0": ladder[0],
+                            "I1": ladder[1],
+                            "I2": ladder[2],
+                            "I3": ladder[3],
                         }
                     )
     return pd.DataFrame(rows)
@@ -306,17 +420,39 @@ def build_rt08(terrain: pd.DataFrame, fixed: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_rt09(panel: pd.DataFrame) -> pd.DataFrame:
-    sens_files = [
-        "R-T34_reserve_sensitivity.csv",
-        "R-T41_vehicle_physics_sensitivity.csv",
-        "R-T36_charge_envelope_derate.csv",
-        "R-T39_weather_expanded_comparison.csv",
+    """Compact sensitivity findings rather than filename inventories."""
+    rows = [
+        {
+            "family": "Reserve margin",
+            "finding": "10 / 11 / 76 unique served keys in <2 / [2,5) / ≥5 pp bins; all 7 unlocks <5 pp",
+            "source": "R-T44 + STRICT_INFRA_UNLOCKS",
+        },
+        {
+            "family": "Thermal grid (hot)",
+            "finding": "Charge duration +2 min (eActros 58→60; Volvo 46→48); no feasibility reversal in matched pairs",
+            "source": "THERMAL_GRID_SENSITIVITY",
+        },
+        {
+            "family": "Terrain MA30/MA90",
+            "finding": "20 matched reopt keys: both_served=3, ma90_only=2, neither=15; fixed itinerary 8/18 pass",
+            "source": "TERRAIN_MATCHED_REOPT + FIXED_ITINERARY",
+        },
+        {
+            "family": "Payload–SOC",
+            "finding": "64 R-T28c tested cells; discrete outcomes only (no interpolated frontier)",
+            "source": "R-T28c",
+        },
     ]
-    rows = []
-    for fn in sens_files:
+    # Optional row counts for recoverability
+    for fn, fam in [
+        ("R-T34_reserve_sensitivity.csv", "Reserve sensitivity table"),
+        ("R-T41_vehicle_physics_sensitivity.csv", "Vehicle physics sensitivity"),
+        ("R-T36_charge_envelope_derate.csv", "Charge envelope derate"),
+        ("R-T39_weather_expanded_comparison.csv", "Weather expanded comparison"),
+    ]:
         p = FE / "tables/results" / fn
         if p.is_file():
-            rows.append({"family": fn, "n_rows": len(pd.read_csv(p))})
+            rows.append({"family": fam, "finding": f"n={len(pd.read_csv(p))} rows retained in canonical CSV", "source": fn})
     return pd.DataFrame(rows)
 
 
@@ -386,18 +522,25 @@ def assemble_markdown(bundle: TableBundle, panels: dict[str, pd.DataFrame]) -> T
     )
     bundle.results_md = "\n\n".join(
         [
-            "## RT01 — Infrastructure coverage\n\n" + df_to_md(panels["rt01"]),
-            "## RT02 — Directional feasibility (long matrix)\n\n" + df_to_md(panels["rt02"]),
-            "## RT03 — Strict infrastructure unlocks (full margin precision)\n\n" + df_to_md(panels["rt03"], float_fmt="{:.12g}"),
-            "## RT04 — Operational itinerary traces (selected)\n\n" + df_to_md(panels["rt04"]),
-            "## RT05 — Payload / SOC tested cells (R-T28c)\n\n" + df_to_md(panels["rt05"]),
-            "## RT06 — Thermal matched comparisons\n\n" + df_to_md(panels["rt06"]),
-            "## RT07 — Reserve margins (unique served keys)\n\n" + df_to_md(panels["rt07"]),
-            "## RT08 — Terrain robustness\n\n" + df_to_md(panels["rt08"]),
-            "## RT09 — Sensitivity families (index)\n\n" + df_to_md(panels["rt09"]),
+            "## RT01 — Infrastructure coverage (aggregate + vehicle OD / 14)\n\n"
+            + df_to_md(panels["rt01"])
+            + "\n\n*Em dash (—) marks unavailable quantities. Aggregate uses policy-row and distinct-key denominators; vehicle block uses 14 headline ODs.*",
+            "## RT02 — Directional feasibility and first-served infrastructure\n\n" + df_to_md(panels["rt02"]),
+            "## RT03 — Seven strict infrastructure unlocks\n\n" + df_to_md(panels["rt03"], float_fmt="{:.6g}"),
+            "## RT04 — Operational itinerary metrics (selected unlock witnesses)\n\n" + df_to_md(panels["rt04"]),
+            "## RT05 — Payload / SOC / infrastructure tested outcomes (R-T28c)\n\n" + df_to_md(panels["rt05"]),
+            "## RT06 — Matched thermal comparisons\n\n" + df_to_md(panels["rt06"]),
+            "## RT07 — Reserve-margin statistics (97 unique served keys)\n\n" + df_to_md(panels["rt07"]),
+            "## RT08 — Terrain robustness (separate denominators)\n\n" + df_to_md(panels["rt08"]),
+            "## RT09 — Sensitivity findings (compact index)\n\n" + df_to_md(panels["rt09"]),
         ]
     )
-    bundle.verification_md = "## RT10 — Verification and claim scope\n\n" + df_to_md(panels["rt10"])
+    bundle.verification_md = (
+        "# Verification tables\n\n"
+        "## VT01 — Mathematical, operational and analytical verification\n\n"
+        + df_to_md(panels["rt10"])
+        + "\n\n*Restricted-model feasibility is not field feasibility. DEM grades are not pavement surveys.*"
+    )
     return bundle
 
 
@@ -415,19 +558,51 @@ def load_all_tables(panel: pd.DataFrame | None = None) -> tuple[TableBundle, dic
     grid = _read_csv(FC / "g4_thermal/THERMAL_GRID_SENSITIVITY.csv")
 
     trace_rows: list[dict[str, Any]] = []
-    for _, u in unlocks.head(3).iterrows():
+    for _, u in unlocks.iterrows():
         tp = ROOT / str(u["b3_trace_path"])
-        if tp.is_file():
-            tr = json.loads(tp.read_text(encoding="utf-8"))
-            trace_rows.append(
-                {
-                    "pair_id": u["pair_id"],
-                    "trace_path": str(tp.relative_to(ROOT)).replace("\\", "/"),
-                    "min_soc": tr.get("min_soc"),
-                    "objective": tr.get("objective"),
-                    "n_actions": len(json.loads(tr.get("action_trace_json", "[]"))),
-                }
-            )
+        if not tp.is_file():
+            continue
+        tr = json.loads(tp.read_text(encoding="utf-8"))
+        acts = tr.get("action_trace_json") or tr.get("actions") or []
+        if isinstance(acts, str):
+            acts = json.loads(acts)
+        drive_s = charge_s = wait_s = 0.0
+        e_trac = e_regen = e_aux = e_ref = e_chg = 0.0
+        dist_m = 0.0
+        for a in acts:
+            typ = str(a.get("action_type") or "").upper()
+            dt = float(a.get("dt_s") or (float(a.get("t_end_s", 0)) - float(a.get("t_start_s", 0))))
+            if typ == "DRIVE":
+                drive_s += dt
+                dist_m = max(dist_m, float(a.get("cum_distance_m") or 0.0))
+                e_trac += float(a.get("E_traction_kwh") or 0.0)
+                e_regen += float(a.get("E_regen_credit_kwh") or 0.0)
+                e_aux += float(a.get("E_aux_kwh") or 0.0)
+                e_ref += float(a.get("E_refrig_kwh") or 0.0)
+            elif typ == "CHARGE":
+                charge_s += dt
+                e_chg += float(a.get("E_charged_kwh") or a.get("energy_kwh") or 0.0)
+            else:
+                wait_s += dt
+        trace_rows.append(
+            {
+                "pair_id": u["pair_id"],
+                "vehicle": u["vehicle_key"],
+                "od_id": u["od_id"],
+                "dep_soc": float(u["soc_frac"]),
+                "infra": u["succ_infra"],
+                "distance_km": round(dist_m / 1000.0, 1) if dist_m else "—",
+                "drive_min": round(drive_s / 60.0, 1),
+                "charge_min": round(charge_s / 60.0, 1),
+                "wait_min": round(wait_s / 60.0, 1),
+                "E_traction_kWh": round(e_trac, 2) if e_trac else "—",
+                "E_regen_kWh": round(e_regen, 2) if e_regen else "—",
+                "E_aux_kWh": round(e_aux, 2) if e_aux else "—",
+                "E_refrig_kWh": round(e_ref, 3) if e_ref else "—",
+                "arrival_SOC": round(float(u["succ_replay_arrival_soc"]), 4),
+                "min_SOC": round(float(u["succ_replay_min_soc"]), 4),
+            }
+        )
 
     panels = {
         "dt01": build_dt01(),

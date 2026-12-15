@@ -150,13 +150,16 @@ def draw_basemap(ax, *, clip: bool = True) -> None:
     ax.set_facecolor("#e8f2f8")
     try:
         land = ma.geometry.intersection(clip_poly) if clip else ma.geometry
-        gpd.GeoDataFrame(geometry=land, crs=CRS_MOROCCO).plot(
-            ax=ax,
-            facecolor="#f4f1ea",
-            edgecolor="#9aa3a8",
-            linewidth=0.45,
-            zorder=0,
-        )
+        land_gdf = gpd.GeoDataFrame(geometry=land, crs=CRS_MOROCCO)
+        land_gdf = land_gdf[~land_gdf.geometry.is_empty & land_gdf.geometry.notna()]
+        if len(land_gdf):
+            land_gdf.plot(
+                ax=ax,
+                facecolor="#f4f1ea",
+                edgecolor="#9aa3a8",
+                linewidth=0.45,
+                zorder=0,
+            )
     except Exception:  # noqa: BLE001
         ax.add_patch(
             mpatches.Rectangle(
@@ -186,15 +189,18 @@ def plot_road_layers(
     """Visual hierarchy: pale primary → trunk → motorway casing + core."""
     if primary:
         pr = _edge_gdf_cached("primary", primary_sample).to_crs(CRS_MOROCCO)
-        pr.plot(ax=ax, color="#d9d4cc", linewidth=0.22, zorder=1)
+        if len(pr) and not pr.empty:
+            pr.plot(ax=ax, color="#d9d4cc", linewidth=0.22, zorder=1)
     if trunk:
         tr = _edge_gdf_cached("trunk", trunk_sample).to_crs(CRS_MOROCCO)
-        tr.plot(ax=ax, color="#b8b0a4", linewidth=0.35, zorder=2)
+        if len(tr) and not tr.empty:
+            tr.plot(ax=ax, color="#b8b0a4", linewidth=0.35, zorder=2)
     if motorway:
         mw = _edge_gdf_cached("motorway", mw_sample).to_crs(CRS_MOROCCO)
-        # casing then core for journal look
-        mw.plot(ax=ax, color="#ffffff", linewidth=1.55, zorder=3)
-        mw.plot(ax=ax, color="#1f4e79", linewidth=0.85, zorder=4)
+        if len(mw) and not mw.empty:
+            # casing then core for journal look
+            mw.plot(ax=ax, color="#ffffff", linewidth=1.55, zorder=3)
+            mw.plot(ax=ax, color="#1f4e79", linewidth=0.85, zorder=4)
 
 
 def plot_network_context(

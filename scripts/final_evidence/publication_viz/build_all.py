@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build author-facing publication/ PNG + Markdown package (no solvers)."""
+"""Build author-facing publication package: F01–F10 + S01–S03 PNG and Markdown tables."""
 from __future__ import annotations
 
 import argparse
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -14,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts" / "final_evidence"))
 
 from publication_viz.docs import build_provenance, build_readme  # noqa: E402
-from publication_viz.fig_dataset import render_all as render_dataset  # noqa: E402
-from publication_viz.fig_method import render_all as render_method  # noqa: E402
-from publication_viz.fig_results import render_all as render_results  # noqa: E402
+from publication_viz.fig_f01_f05 import render_f01_f05  # noqa: E402
+from publication_viz.fig_f06_f10 import render_f06_f10  # noqa: E402
+from publication_viz.fig_supp import render_supp  # noqa: E402
 from publication_viz.io_utils import git_sha  # noqa: E402
-from publication_viz.paths import DEFAULT_OUT, FC, FE, PANEL  # noqa: E402
+from publication_viz.paths import DEFAULT_OUT, FC, FE, FIGURE_IDS, PANEL  # noqa: E402
 from publication_viz.tables import load_all_tables  # noqa: E402
 from publication_viz.verify import verify_all  # noqa: E402
 from build_final_publication_results import compute_vehicle_soc_coverage  # noqa: E402
@@ -31,51 +30,44 @@ def visual_qa_read(fig_path: Path) -> str:
 
         with Image.open(fig_path) as im:
             im.load()
-            return f"OK {fig_path.name} {im.size[0]}x{im.size[1]} mode={im.mode}"
+            return f"OPENED {fig_path.name} {im.size[0]}x{im.size[1]} mode={im.mode}"
     except Exception as exc:  # noqa: BLE001
         return f"FAIL {fig_path.name}: {exc}"
 
 
-def cleanup_legacy(publication: Path, manifests: Path) -> dict:
-    manifests.mkdir(parents=True, exist_ok=True)
-    moved = []
-    for name in ("CLEANUP_LEDGER.csv", "TABLE_FIGURE_SOURCES.csv", "CLEANUP_SUMMARY.md", "FINAL_HANDOVER.md"):
-        src = publication / name
-        if src.is_file():
-            dst = manifests / name
-            shutil.move(str(src), str(dst))
-            moved.append(name)
-    deleted_f = []
-    fig_dir = publication / "figures"
-    for old in fig_dir.glob("F*.png"):
-        old.unlink()
-        deleted_f.append(old.name)
-    for md in ("FINAL_RESULTS.md",):
-        p = publication / md
-        if p.is_file():
+def delete_superseded(fig_dir: Path) -> list[str]:
+    """Remove legacy D/M/R publication PNGs after F/S package exists."""
+    removed = []
+    keep = {f"{x}.png" for x in FIGURE_IDS}
+    for p in fig_dir.glob("*.png"):
+        if p.name not in keep:
             p.unlink()
-            deleted_f.append(md)
-    return {"moved_to_manifests": moved, "deleted_publication": deleted_f}
+            removed.append(p.name)
+    return removed
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    parser.add_argument("--skip-cleanup", action="store_true")
     parser.add_argument("--skip-figures", action="store_true")
+    parser.add_argument("--keep-legacy-png", action="store_true")
     args = parser.parse_args()
     out: Path = args.out
     fig_dir = out / "figures"
     out.mkdir(parents=True, exist_ok=True)
+    fig_dir.mkdir(parents=True, exist_ok=True)
 
     panel = pd.read_csv(PANEL)
-    bundle, _panels = load_all_tables(panel)
+    bundle, _ = load_all_tables(panel)
 
     fig_meta: dict[str, dict] = {}
     if not args.skip_figures:
-        fig_meta.update(render_dataset(fig_dir))
-        fig_meta.update(render_method(fig_dir))
-        fig_meta.update(render_results(fig_dir, panel))
+        fig_meta.update(render_f01_f05(fig_dir, panel))
+        fig_meta.update(render_f06_f10(fig_dir))
+        fig_meta.update(render_supp(fig_dir))
+        if not args.keep_legacy_png and args.out == DEFAULT_OUT:
+            removed = delete_superseded(fig_dir)
+            fig_meta["_removed_legacy"] = {"count": len(removed), "files": removed}
 
     (out / "DATASET_TABLES.md").write_text("# Dataset tables\n\n" + bundle.dataset_md + "\n", encoding="utf-8")
     (out / "METHODOLOGY_TABLES.md").write_text("# Methodology tables\n\n" + bundle.method_md + "\n", encoding="utf-8")
@@ -92,24 +84,16 @@ def main() -> int:
     vsc = compute_vehicle_soc_coverage(panel)
     issues = verify_all(panel, cov, vsc, unlocks, margins, terrain, fixed, energy)
 
-    qa_notes = []
-    for png in sorted(fig_dir.glob("*.png")):
-        qa_notes.append(f"- {visual_qa_read(png)}")
-
-    (out / "PROVENANCE_AND_QA.md").write_text(
-        build_provenance(fig_meta, issues, qa_notes), encoding="utf-8"
-    )
-
-    cleanup_report = {}
-    if not args.skip_cleanup and args.out == DEFAULT_OUT:
-        cleanup_report = cleanup_legacy(out, FE / "manifests")
+    qa_notes = [f"- {visual_qa_read(p)}" for p in sorted(fig_dir.glob("*.png"))]
+    (out / "PROVENANCE_AND_QA.md").write_text(build_provenance(fig_meta, issues, qa_notes), encoding="utf-8")
 
     summary = {
         "git_sha": git_sha(),
         "out": str(out.relative_to(ROOT)).replace("\\", "/"),
         "n_figures": len(list(fig_dir.glob("*.png"))),
+        "figure_ids": sorted(p.stem for p in fig_dir.glob("*.png")),
         "verification_issues": issues,
-        "cleanup": cleanup_report,
+        "removed_legacy": fig_meta.get("_removed_legacy"),
     }
     print(json.dumps(summary, indent=2))
     return 1 if issues else 0
