@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build author-facing publication package: F01–F10 + S01–S03 PNG and Markdown tables."""
+"""Build author-facing publication package: F01–F10 + S01–S04 PNG and Markdown tables."""
 from __future__ import annotations
 
 import argparse

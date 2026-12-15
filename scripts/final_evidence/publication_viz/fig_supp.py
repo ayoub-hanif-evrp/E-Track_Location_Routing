@@ -1,14 +1,19 @@
-"""Supplementary figures S01–S03."""
+"""Supplementary figures S01–S04."""
 from __future__ import annotations
 
 from pathlib import Path
 
+import geopandas as gpd
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
+from shapely.geometry import box
 
-from .paths import DT03, FE, OUJDA_ODS, R28C
+from .access_geom import benguerir_ca_ac_rows, candidate_access_geoms, to_plot_gdf
+from .geo import CRS_MOROCCO, add_north_arrow, add_scale_bar_km, attribution, _edge_gdf_cached
+from .io_utils import load_road_nodes
+from .paths import DEM_PROFILE_CASA_AGADIR, DEM_PROFILE_RABAT_FES, DT03, DT04, OUJDA_ODS, R28C
 from .style import COL_DOUBLE_IN, PAL, panel_label, save_figure, veh_label
 
 
@@ -46,23 +51,102 @@ def fig_s01(out: Path) -> dict:
 
 
 def fig_s02(out: Path) -> dict:
-    prof = FE / "figures/dataset/source_data/D-Fig5_casa_agadir_shortest_profile.csv"
-    fig, axes = plt.subplots(1, 2, figsize=(COL_DOUBLE_IN, 3.2), gridspec_kw={"width_ratios": [1.35, 1]})
-    if prof.exists():
-        p = pd.read_csv(prof)
-        axes[0].fill_between(p["distance_km"], p["elevation_m"], color="#cfe2f3")
-        axes[0].plot(p["distance_km"], p["elevation_m"], color="#1f4e79", lw=1.0)
-        axes[0].set_xlabel("Distance (km)")
-        axes[0].set_ylabel("Elevation (m)")
-        d = p["distance_m"].astype(float).to_numpy()
-        z = p["elevation_m"].astype(float).to_numpy()
-        grades = 100.0 * np.diff(z) / np.maximum(np.diff(d), 1.0)
-        axes[1].hist(grades, bins=45, color="#56B4E9", edgecolor="white", linewidth=0.3)
-        axes[1].set_xlabel("Segment grade (%)")
-        axes[1].set_ylabel("Count")
-    panel_label(axes[0], "(a)")
-    panel_label(axes[1], "(b)")
+    """Elevation profiles for critical corridors + grade histogram (DEM, not pavement)."""
+    fig, axes = plt.subplots(1, 3, figsize=(COL_DOUBLE_IN, 3.2), gridspec_kw={"width_ratios": [1.15, 1.15, 1]})
+    profiles = [
+        (DEM_PROFILE_CASA_AGADIR, "Casablanca → Agadir", axes[0], "(a)"),
+        (DEM_PROFILE_RABAT_FES, "Rabat → Fès", axes[1], "(b)"),
+    ]
+    all_grades: list[np.ndarray] = []
+    for path, title, ax, lab in profiles:
+        if path.exists():
+            p = pd.read_csv(path)
+            ax.fill_between(p["distance_km"], p["elevation_m"], color="#cfe2f3")
+            ax.plot(p["distance_km"], p["elevation_m"], color="#1f4e79", lw=1.0)
+            ax.set_xlabel("Distance (km)")
+            ax.set_ylabel("Elevation (m)")
+            ax.set_title(title, fontsize=7.5)
+            d = p["distance_m"].astype(float).to_numpy()
+            z = p["elevation_m"].astype(float).to_numpy()
+            all_grades.append(100.0 * np.diff(z) / np.maximum(np.diff(d), 1.0))
+        panel_label(ax, lab)
+    if all_grades:
+        grades = np.concatenate(all_grades)
+        axes[2].hist(grades, bins=45, color="#56B4E9", edgecolor="white", linewidth=0.3)
+        axes[2].set_xlabel("Segment grade (%)")
+        axes[2].set_ylabel("Count")
+        axes[2].set_title("Combined grade histogram", fontsize=7.5)
+    panel_label(axes[2], "(c)")
     fig.tight_layout()
+    return save_figure(fig, out, width_mm=180)
+
+
+def fig_s04(out: Path) -> dict:
+    """Benguerir CA & AC access topology at readable local scale (ex-F01 insets)."""
+    cand = pd.read_csv(DT04)
+    nodes = load_road_nodes()
+    ca, ac = benguerir_ca_ac_rows(cand)
+    fig, axes = plt.subplots(1, 2, figsize=(COL_DOUBLE_IN, 3.8))
+
+    def _panel(ax, row, title, color, lab: str) -> None:
+        if row is None or pd.isna(row.get("lon")):
+            ax.set_axis_off()
+            return
+        lon, lat = float(row.lon), float(row.lat)
+        pad = 0.014
+        bbox = box(lon - pad, lat - pad * 1.2, lon + pad, lat + pad * 1.2)
+        clip = gpd.GeoDataFrame(geometry=[bbox], crs="EPSG:4326").to_crs(CRS_MOROCCO)
+        ax.set_facecolor("#e8f2f8")
+        mw = _edge_gdf_cached("motorway", 1).to_crs(CRS_MOROCCO)
+        clipped = gpd.clip(mw, clip)
+        if clipped is not None and len(clipped) and not clipped.empty:
+            clipped.plot(ax=ax, color="#ffffff", linewidth=4.0, zorder=2)
+            clipped.plot(ax=ax, color="#1f4e79", linewidth=2.2, zorder=3)
+        try:
+            links = _edge_gdf_cached("motorway_link", 1).to_crs(CRS_MOROCCO)
+            clipped_l = gpd.clip(links, clip)
+            if clipped_l is not None and len(clipped_l) and not clipped_l.empty:
+                clipped_l.plot(ax=ax, color="#6b8799", linewidth=1.2, zorder=3)
+        except Exception:  # noqa: BLE001
+            pass
+        geoms = candidate_access_geoms(row, nodes)
+        if geoms["entrance"] is not None:
+            eg = to_plot_gdf(geoms["entrance"])
+            if len(eg) and not eg.empty:
+                eg.plot(ax=ax, color="#E69F00", linewidth=3.4, zorder=5)
+        if geoms["exit"] is not None:
+            xg = to_plot_gdf(geoms["exit"])
+            if len(xg) and not xg.empty:
+                xg.plot(ax=ax, color="#56B4E9", linewidth=3.0, linestyle="--", zorder=5)
+        if geoms["site"] is not None:
+            sg = to_plot_gdf(geoms["site"])
+            if len(sg) and not sg.empty:
+                sg.plot(ax=ax, color=color, marker="^", markersize=110, zorder=7, edgecolor="white", linewidth=0.7)
+        xmin, ymin, xmax, ymax = clip.total_bounds
+        ax.set_xlim(xmin, xmax)
+        ax.set_ylim(ymin, ymax)
+        ax.set_aspect("equal", adjustable="box")
+        ax.set_title(title, fontsize=8)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for spine in ax.spines.values():
+            spine.set_edgecolor("#888")
+            spine.set_linewidth(0.7)
+        add_scale_bar_km(ax, 0.5)
+        add_north_arrow(ax, x_frac=0.9, y_frac=0.15)
+        panel_label(ax, lab)
+
+    _panel(axes[0], ca, "Benguerir CA — Casa→Agadir carriageway", "#D55E00", "(a)")
+    _panel(axes[1], ac, "Benguerir AC — Agadir→Casa carriageway", "#0072B2", "(b)")
+    handles = [
+        Line2D([0], [0], color="#1f4e79", lw=2.2, label="Motorway"),
+        Line2D([0], [0], color="#E69F00", lw=2.5, label="Entrance edges (D-T04)"),
+        Line2D([0], [0], color="#56B4E9", lw=2.2, ls="--", label="Exit edges (D-T04)"),
+        Line2D([0], [0], marker="^", color="w", markerfacecolor="#D55E00", markersize=8, label="Facility marker"),
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=4, frameon=False, fontsize=6.5, bbox_to_anchor=(0.5, -0.02))
+    attribution(axes[0], "Topological access ≠ verified HGV legality")
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
     return save_figure(fig, out, width_mm=180)
 
 
@@ -156,4 +240,5 @@ def render_supp(fig_dir: Path) -> dict[str, dict]:
         "S01_od_characterization.png": fig_s01(fig_dir / "S01_od_characterization.png"),
         "S02_environmental_characterization.png": fig_s02(fig_dir / "S02_environmental_characterization.png"),
         "S03_payload_soc_matrix.png": fig_s03(fig_dir / "S03_payload_soc_matrix.png"),
+        "S04_benguerir_access_topology.png": fig_s04(fig_dir / "S04_benguerir_access_topology.png"),
     }

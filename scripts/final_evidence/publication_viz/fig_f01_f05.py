@@ -1,7 +1,6 @@
 """Principal figures F01–F05."""
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import geopandas as gpd
@@ -9,35 +8,25 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Circle, FancyArrow
-from shapely.geometry import Point, box
+from matplotlib.patches import FancyBboxPatch
 
-from .access_geom import benguerir_ca_ac_rows, candidate_access_geoms, to_plot_gdf
+from .access_geom import benguerir_ca_ac_rows
 from .geo import (
     CRS_MOROCCO,
     add_north_arrow,
     add_scale_bar_km,
     annotate_cities,
     attribution,
-    draw_basemap,
     load_city_anchors,
-    path_nodes_to_line,
     plot_network_context,
-    plot_road_layers,
     plot_study_locator_inset,
-    study_bounds,
-    _edge_gdf_cached,
 )
-from .io_utils import bool_series, load_road_nodes, parse_node_path
+from .io_utils import bool_series
 from .paths import (
     DT02,
     DT04,
-    I_MAP,
     I_ORDER,
-    MR,
-    PANEL,
     PANEL_RECIPROCAL,
-    STRESSED_ODS,
 )
 from .style import COL_DOUBLE_IN, PAL, panel_label, save_figure, veh_label
 
@@ -59,9 +48,8 @@ def _od_label(od: str) -> str:
 
 
 def fig_f01(out: Path) -> dict:
-    """Study area + directional charging candidates with Benguerir/Larache insets."""
+    """National study-area map: continuous corridors + candidates (no local insets)."""
     cand = pd.read_csv(DT04)
-    nodes = load_road_nodes()
     ca, ac = benguerir_ca_ac_rows(cand)
     retained = cand[cand["retained_in_headline_candidate_pool"] == True].copy()  # noqa: E712
     retained = retained[pd.to_numeric(retained["lon"], errors="coerce").notna()]
@@ -70,14 +58,13 @@ def fig_f01(out: Path) -> dict:
         & pd.to_numeric(cand["lon"], errors="coerce").notna()
     ]
 
-    fig = plt.figure(figsize=(COL_DOUBLE_IN, 5.4))
-    ax = fig.add_axes([0.04, 0.08, 0.58, 0.86])
+    fig, ax = plt.subplots(figsize=(COL_DOUBLE_IN, 5.6))
     # Corridor-first: continuous 14-OD shortest paths as the study network.
     # Suppress raw OSM motorway dual-carriageway clutter (reads as broken at national scale).
     plot_network_context(
         ax,
         mw_sample=1,
-        trunk_sample=4,  # light context only; corridors carry continuity
+        trunk_sample=4,
         coastline=True,
         primary=False,
         motorway=False,
@@ -102,7 +89,6 @@ def fig_f01(out: Path) -> dict:
         oujda_c.plot(ax=ax, color=PAL["grey"], markersize=16, zorder=6, edgecolor="white", linewidth=0.4)
     annotate_cities(ax, cities, fontsize=7.5)
 
-    # Retained directional candidates (neutral); special sites overplotted below.
     special_lons = set()
     for row in (ca, ac):
         if row is not None and pd.notna(row.get("lon")):
@@ -118,20 +104,23 @@ def fig_f01(out: Path) -> dict:
             ax=ax, color="#888888", marker="o", markersize=28, zorder=7, edgecolor="white", linewidth=0.4
         )
 
-    # Benguerir CA / AC (separate inventory coordinates) and Larache
     for row, marker, color in [
         (ca, "^", "#D55E00"),
         (ac, "v", "#0072B2"),
     ]:
         if row is not None:
             g = gpd.GeoDataFrame(geometry=gpd.points_from_xy([float(row.lon)], [float(row.lat)]), crs="EPSG:4326")
-            g.to_crs(CRS_MOROCCO).plot(ax=ax, color=color, marker=marker, markersize=70, zorder=8, edgecolor="white", linewidth=0.5)
+            g.to_crs(CRS_MOROCCO).plot(
+                ax=ax, color=color, marker=marker, markersize=70, zorder=8, edgecolor="white", linewidth=0.5
+            )
 
     if len(lara):
         g = gpd.GeoDataFrame(
             geometry=gpd.points_from_xy(lara.lon.astype(float), lara.lat.astype(float)), crs="EPSG:4326"
         )
-        g.to_crs(CRS_MOROCCO).plot(ax=ax, color="#009E73", marker="s", markersize=45, zorder=8, edgecolor="white", linewidth=0.4)
+        g.to_crs(CRS_MOROCCO).plot(
+            ax=ax, color="#009E73", marker="s", markersize=45, zorder=8, edgecolor="white", linewidth=0.4
+        )
 
     if len(oujda_c):
         ax.annotate(
@@ -146,7 +135,7 @@ def fig_f01(out: Path) -> dict:
         )
 
     add_scale_bar_km(ax, 100)
-    add_north_arrow(ax, x_frac=0.93, y_frac=0.2)
+    add_north_arrow(ax, x_frac=0.93, y_frac=0.18)
     handles = [
         Line2D([0], [0], color="#1f4e79", lw=2.4, label="Study corridors (14 ODs)"),
         Line2D([0], [0], color="#a8b0b7", lw=1.0, label="Trunk context"),
@@ -156,174 +145,47 @@ def fig_f01(out: Path) -> dict:
         Line2D([0], [0], marker="s", color="w", markerfacecolor="#009E73", markersize=7, label="Larache RT"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#222", markersize=6, label="City anchor"),
     ]
-    ax.legend(handles=handles, loc="lower right", fontsize=6, framealpha=0.92)
-    attribution(ax, "Topological access ≠ verified HGV legality")
-    panel_label(ax, "(a)")
-    plot_study_locator_inset(fig, ax, rect=(0.05, 0.62, 0.18, 0.28))
-
-    def _inset(rect, row, title, color):
-        ax_i = fig.add_axes(rect)
-        if row is None or pd.isna(row.get("lon")):
-            ax_i.set_axis_off()
-            return
-        lon, lat = float(row.lon), float(row.lat)
-        # Local window (~1.2 km) showing dual carriageways + facility access edges.
-        pad = 0.012
-        bbox = box(lon - pad, lat - pad * 1.15, lon + pad, lat + pad * 1.15)
-        clip = gpd.GeoDataFrame(geometry=[bbox], crs="EPSG:4326").to_crs(CRS_MOROCCO)
-        ax_i.set_facecolor("#e8f2f8")
-        mw = _edge_gdf_cached("motorway", 1).to_crs(CRS_MOROCCO)
-        clipped = gpd.clip(mw, clip)
-        if clipped is not None and len(clipped) and not clipped.empty:
-            clipped.plot(ax=ax_i, color="#ffffff", linewidth=3.2, zorder=2)
-            clipped.plot(ax=ax_i, color="#1f4e79", linewidth=1.8, zorder=3)
-        # Also show motorway_link if present in expanded cache context via primary=False motorway only.
-        geoms = candidate_access_geoms(row, nodes)
-        if geoms["entrance"] is not None:
-            eg = to_plot_gdf(geoms["entrance"])
-            if len(eg) and not eg.empty:
-                eg.plot(ax=ax_i, color="#E69F00", linewidth=3.2, zorder=5)
-        if geoms["exit"] is not None:
-            xg = to_plot_gdf(geoms["exit"])
-            if len(xg) and not xg.empty:
-                xg.plot(ax=ax_i, color="#56B4E9", linewidth=3.0, linestyle="--", zorder=5)
-        if geoms["site"] is not None:
-            sg = to_plot_gdf(geoms["site"])
-            if len(sg) and not sg.empty:
-                sg.plot(ax=ax_i, color=color, marker="^", markersize=90, zorder=7, edgecolor="white", linewidth=0.6)
-        xmin, ymin, xmax, ymax = clip.total_bounds
-        ax_i.set_xlim(xmin, xmax)
-        ax_i.set_ylim(ymin, ymax)
-        ax_i.set_aspect("equal", adjustable="box")
-        ax_i.set_title(title, fontsize=7, pad=2)
-        ax_i.set_xticks([])
-        ax_i.set_yticks([])
-        for spine in ax_i.spines.values():
-            spine.set_edgecolor("#888")
-            spine.set_linewidth(0.7)
-
-    _inset((0.66, 0.58, 0.30, 0.34), ca, "(b) Benguerir CA — Casa→Agadir", "#D55E00")
-    _inset((0.66, 0.12, 0.30, 0.34), ac, "(c) Benguerir AC — Agadir→Casa", "#0072B2")
-    fig.text(0.81, 0.48, "Solid = entrance edges · Dashed = exit edges\n(from D-T04 edge IDs)", ha="center", fontsize=5.5, color="#555")
+    ax.legend(handles=handles, loc="lower right", fontsize=6.5, framealpha=0.92)
+    attribution(ax, "Access topology for Benguerir: see S04 · Topological access ≠ verified HGV legality")
+    plot_study_locator_inset(fig, ax, rect=(0.08, 0.68, 0.16, 0.24))
     return save_figure(fig, out, width_mm=180)
 
 
 def fig_f02(out: Path) -> dict:
-    """Dataset construction: counts + local decision-arc contraction example."""
+    """Network-stage reduction counts only (log scale); no local contraction doodle."""
     stats = pd.read_csv(DT02)
-    nodes = load_road_nodes()
-    dg = json.loads((MR / "decision_graph.json").read_text(encoding="utf-8"))
-    fig, axes = plt.subplots(1, 2, figsize=(COL_DOUBLE_IN, 3.6), gridspec_kw={"width_ratios": [1.05, 1.15]})
+    fig, ax = plt.subplots(figsize=(COL_DOUBLE_IN * 0.72, 3.5))
 
     order = ["motorway_only", "expanded_motorway_trunk_primary", "decision_graph"]
-    labels = ["Motorway", "Expanded", "Decision"]
+    labels = ["Motorway", "Expanded\nmotorway+trunk+primary", "Decision\ngraph"]
     sub = stats.set_index("network").reindex(order)
     x = np.arange(3)
     w = 0.35
     nodes_k = sub["n_nodes"].astype(float).to_numpy()
     edges_k = sub["n_edges"].astype(float).to_numpy()
-    axes[0].bar(x - w / 2, nodes_k / 1e3, width=w, color=PAL["blue"], label="Nodes")
-    axes[0].bar(x + w / 2, edges_k / 1e3, width=w, color=PAL["orange"], label="Arcs")
-    axes[0].set_xticks(x)
-    axes[0].set_xticklabels(labels)
-    axes[0].set_ylabel("Count × 10³")
-    axes[0].legend(frameon=False, fontsize=7)
-    # Decision graph is tiny vs expanded — annotate absolute counts so it is not invisible.
-    for i, lab in enumerate(labels):
+    ax.bar(x - w / 2, nodes_k, width=w, color=PAL["blue"], label="Nodes", log=True)
+    ax.bar(x + w / 2, edges_k, width=w, color=PAL["orange"], label="Arcs", log=True)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_ylabel("Count (log scale)")
+    ax.legend(frameon=False, fontsize=8, loc="upper right")
+    for i in range(3):
         n_n = int(nodes_k[i]) if np.isfinite(nodes_k[i]) else 0
         n_e = int(edges_k[i]) if np.isfinite(edges_k[i]) else 0
-        if lab == "Decision":
-            axes[0].annotate(
-                f"{n_n} nodes\n{n_e} arcs",
-                xy=(i, max(n_n, n_e) / 1e3 + 8),
-                ha="center",
-                va="bottom",
-                fontsize=6.5,
-                color="#333",
-            )
-    axes[0].text(
+        ax.text(i - w / 2, n_n * 1.15, f"{n_n:,}", ha="center", va="bottom", fontsize=6.5, color=PAL["blue"])
+        ax.text(i + w / 2, n_e * 1.15, f"{n_e:,}", ha="center", va="bottom", fontsize=6.5, color=PAL["orange"])
+    ax.text(
         0.02,
         0.97,
-        "18 OD · 36 path records · 14 headline",
-        transform=axes[0].transAxes,
-        fontsize=6.5,
+        "18 constructed ODs · 36 path records · 14 headline panel",
+        transform=ax.transAxes,
+        fontsize=7,
         va="top",
     )
-    axes[0].spines["top"].set_visible(False)
-    axes[0].spines["right"].set_visible(False)
-    panel_label(axes[0], "(a)")
-
-    # Local contraction near Rabat using one decision arc with many OSM edges
-    ax = axes[1]
-    draw_basemap(ax)
-    # pick longest OSM path among decision arcs near Atlantic corridor
-    best = None
-    for arc in dg.get("arcs", []):
-        pn = arc.get("path_nodes") or []
-        if len(pn) > 40:
-            best = arc
-            break
-    if best is None and dg.get("arcs"):
-        best = max(dg["arcs"], key=lambda a: len(a.get("path_nodes") or []))
-    if best:
-        pn = best.get("path_nodes") or []
-        line = path_nodes_to_line(nodes, pn)
-        if line is not None:
-            gdf = gpd.GeoDataFrame(geometry=[line], crs="EPSG:4326").to_crs(CRS_MOROCCO)
-            # zoom to arc
-            xmin, ymin, xmax, ymax = gdf.total_bounds
-            pad_x = (xmax - xmin) * 0.25 + 2000
-            pad_y = (ymax - ymin) * 0.25 + 2000
-            ax.set_xlim(xmin - pad_x, xmax + pad_x)
-            ax.set_ylim(ymin - pad_y, ymax + pad_y)
-            # underlying motorway
-            mw = _edge_gdf_cached("motorway", 1).to_crs(CRS_MOROCCO)
-            clip = box(xmin - pad_x, ymin - pad_y, xmax + pad_x, ymax + pad_y)
-            clipped_mw = gpd.clip(mw, gpd.GeoDataFrame(geometry=[clip], crs=CRS_MOROCCO))
-            if clipped_mw is not None and len(clipped_mw) and not clipped_mw.empty:
-                clipped_mw.plot(ax=ax, color="#c5cdd4", linewidth=0.5, zorder=1)
-            if len(gdf) and not gdf.empty:
-                gdf.plot(ax=ax, color="#0072B2", linewidth=2.0, zorder=3)
-            # intermediate OSM nodes
-            idc = "osm_node_id"
-            xy = nodes.set_index(idc)
-            pts = []
-            for nid in pn[:: max(1, len(pn) // 25)]:
-                try:
-                    r = xy.loc[int(nid)]
-                    pts.append(Point(float(r.lon), float(r.lat)))
-                except KeyError:
-                    continue
-            if pts:
-                gpd.GeoDataFrame(geometry=pts, crs="EPSG:4326").to_crs(CRS_MOROCCO).plot(
-                    ax=ax, color="#999", markersize=6, zorder=4
-                )
-            ends = []
-            for nid in (pn[0], pn[-1]):
-                try:
-                    r = xy.loc[int(nid)]
-                    ends.append(Point(float(r.lon), float(r.lat)))
-                except KeyError:
-                    pass
-            if ends:
-                gpd.GeoDataFrame(geometry=ends, crs="EPSG:4326").to_crs(CRS_MOROCCO).plot(
-                    ax=ax, color="#D55E00", markersize=28, zorder=5, edgecolor="white", linewidth=0.5
-                )
-    ax.set_axis_off()
-    ax.set_title("Local reduction: OSM nodes → retained decision endpoints", fontsize=7.5)
-    ax.legend(
-        handles=[
-            Line2D([0], [0], color="#0072B2", lw=2, label="Decision arc geometry"),
-            Line2D([0], [0], marker="o", color="w", markerfacecolor="#999", markersize=5, label="Intermediate OSM nodes"),
-            Line2D([0], [0], marker="o", color="w", markerfacecolor="#D55E00", markersize=7, label="Retained endpoints"),
-        ],
-        loc="lower left",
-        fontsize=5.5,
-        frameon=True,
-    )
-    panel_label(ax, "(b)")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
     fig.tight_layout()
-    return save_figure(fig, out, width_mm=180)
+    return save_figure(fig, out, width_mm=120)
 
 
 def fig_f03(out: Path) -> dict:

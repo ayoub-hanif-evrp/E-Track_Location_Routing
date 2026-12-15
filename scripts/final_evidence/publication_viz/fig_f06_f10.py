@@ -168,28 +168,26 @@ def fig_f06(out: Path) -> dict:
 
 
 def fig_f07(out: Path) -> dict:
-    """Two certified trajectories: elevation & SOC vs route distance; schedule vs time."""
+    """Two certified missions: SOC vs distance + elapsed-time schedule (no elevation fight)."""
+    from .paths import DEM_PROFILE_CASA_AGADIR
+
     cases = [
         ("eactros_600", "casa_agadir", 0.5, "I1"),
         ("volvo_475", "casa_agadir", 0.8, "I1"),
     ]
-    # Context DEM profile (shortest OD geometry); not continuous onboard telemetry.
-    prof_path = FE / "figures/dataset/source_data/D-Fig5_casa_agadir_shortest_profile.csv"
-    prof = pd.read_csv(prof_path) if prof_path.exists() else None
+    # Thin DEM context under SOC only (secondary axis), not a competing panel.
+    prof = pd.read_csv(DEM_PROFILE_CASA_AGADIR) if DEM_PROFILE_CASA_AGADIR.exists() else None
 
-    # Do not share x across rows: distance panels ≠ elapsed-time schedule.
-    fig, axes = plt.subplots(3, 2, figsize=(COL_DOUBLE_IN, 7.2), sharex=False)
+    fig, axes = plt.subplots(2, 2, figsize=(COL_DOUBLE_IN, 5.4), sharex=False)
     meta_notes = []
     for col, (veh, od, soc, infra) in enumerate(cases):
         row = _resolve_b3_trace(veh, od, soc, infra)
         acts, path, digest = _load_actions(str(row.trace_path))
         meta_notes.append(f"{veh} {od} s{soc} {infra} sha={digest[:12]} file={path.name}")
 
-        # Action-boundary SOC vs executed cumulative distance (charging stationary in distance).
         dist = [0.0]
         socs = [float(soc)]
         charges = []
-        waits = []
         for a in acts:
             typ = str(a.get("action_type") or "").upper()
             dk = float(a.get("cum_distance_m", dist[-1] * 1000.0) or dist[-1] * 1000.0) / 1000.0
@@ -199,37 +197,23 @@ def fig_f07(out: Path) -> dict:
             elif typ == "CHARGE":
                 sb = float(a.get("soc_before", socs[-1]))
                 sa = float(a.get("soc_after", sb))
-                t0 = float(a.get("t_start_s", 0.0)) / 60.0
-                t1 = float(a.get("t_end_s", t0)) / 60.0
-                charges.append((dk, sb, sa, str(a.get("site") or a.get("node") or "chg"), t0, t1))
+                charges.append((dk, sb, sa, str(a.get("site") or a.get("node") or "chg")))
                 dist.extend([dk, dk])
                 socs.extend([sb, sa])
-            elif typ in {"WAIT", "REST", "HOS_REST", "PAD"}:
-                t0 = float(a.get("t_start_s", 0.0)) / 60.0
-                t1 = float(a.get("t_end_s", t0)) / 60.0
-                waits.append((t0, t1, typ))
 
         route_km = max(dist) if dist else 1.0
         color = PAL["eactros"] if "eactros" in veh else PAL["volvo"]
 
-        # (a/b) elevation vs distance (DEM context aligned to OD geometry)
-        ax_e = axes[0, col]
+        ax_s = axes[0, col]
         if prof is not None:
-            ax_e.fill_between(prof["distance_km"], prof["elevation_m"], color="#d9e8f5", zorder=1)
-            ax_e.plot(prof["distance_km"], prof["elevation_m"], color="#1f4e79", lw=0.9, zorder=2)
-            ax_e.set_xlim(0, max(float(prof["distance_km"].max()), route_km) * 1.02)
-        else:
-            ax_e.set_xlim(0, route_km * 1.02)
-        for dk, *_rest in charges:
-            ax_e.axvline(dk, color="#E69F00", ls=":", lw=0.8, alpha=0.8)
-        ax_e.set_ylabel("Elevation (m)")
-        ax_e.set_title(f"{veh_label(veh)} · {_od_city(od)} · dep. SOC {int(soc*100)}% · {infra}", fontsize=7.5)
-        panel_label(ax_e, "(a)" if col == 0 else "(b)")
-
-        # (c/d) SOC vs executed distance — discrete action boundaries only
-        ax_s = axes[1, col]
-        ax_s.plot(dist, socs, color=color, lw=1.4, marker="o", ms=2.5, label="Action-boundary SOC")
-        ax_s.axhline(RESERVE_FRAC, color=PAL["orange"], ls="--", lw=0.9)
+            ax_e = ax_s.twinx()
+            ax_e.fill_between(prof["distance_km"], prof["elevation_m"], color="#d9e8f5", zorder=1, alpha=0.7)
+            ax_e.plot(prof["distance_km"], prof["elevation_m"], color="#9bb4c9", lw=0.7, zorder=2)
+            ax_e.set_ylabel("Elevation (m)", color="#7a8690", fontsize=6.5)
+            ax_e.tick_params(axis="y", labelsize=6, colors="#7a8690")
+            ax_e.set_ylim(0, max(float(prof["elevation_m"].max()) * 1.35, 1))
+        ax_s.plot(dist, socs, color=color, lw=1.6, marker="o", ms=2.8, zorder=5, label="Action-boundary SOC")
+        ax_s.axhline(RESERVE_FRAC, color=PAL["orange"], ls="--", lw=0.9, zorder=4)
         ax_s.text(
             0.98,
             RESERVE_FRAC + 0.02,
@@ -238,25 +222,31 @@ def fig_f07(out: Path) -> dict:
             ha="right",
             fontsize=6,
             color=PAL["orange"],
+            zorder=6,
         )
-        for dk, sb, sa, site, _t0, _t1 in charges:
-            ax_s.plot([dk, dk], [sb, sa], color="#666", lw=1.4, zorder=4)
-            ax_s.plot(dk, sa, "o", mfc="white", mec=PAL["orange"], ms=5, zorder=5)
-            ax_s.text(dk, min(sa + 0.04, 1.0), site.replace("_", " "), fontsize=5.5, ha="center")
-        # Minimum SOC at first matching action-boundary observation
-        min_soc = float(row["panel_min_soc"]) if "panel_min_soc" in row.index and pd.notna(row.get("panel_min_soc")) else float(min(socs))
-        arr = np.asarray(socs, dtype=float)
-        idx = int(np.argmin(arr))
-        ax_s.plot(dist[idx], socs[idx], marker="v", color="#111", ms=6, zorder=6)
+        for dk, sb, sa, site in charges:
+            ax_s.plot([dk, dk], [sb, sa], color="#666", lw=1.4, zorder=5)
+            ax_s.plot(dk, sa, "o", mfc="white", mec=PAL["orange"], ms=5, zorder=6)
+            ax_s.text(dk, min(sa + 0.04, 1.0), site.replace("_", " "), fontsize=5.5, ha="center", zorder=6)
+        min_soc = (
+            float(row["panel_min_soc"])
+            if "panel_min_soc" in row.index and pd.notna(row.get("panel_min_soc"))
+            else float(min(socs))
+        )
+        idx = int(np.argmin(np.asarray(socs, dtype=float)))
+        ax_s.plot(dist[idx], socs[idx], marker="v", color="#111", ms=6, zorder=7)
         ax_s.text(dist[idx], max(socs[idx] - 0.06, 0.02), f"min {min_soc * 100:.1f}%", fontsize=5.5, ha="center")
         ax_s.set_ylim(0, 1.05)
         ax_s.set_xlim(0, route_km * 1.02)
         ax_s.set_ylabel("SOC (−)")
         ax_s.set_xlabel("Executed route distance (km)")
-        panel_label(ax_s, "(c)" if col == 0 else "(d)")
+        ax_s.set_title(
+            f"{veh_label(veh)} · {_od_city(od)} · dep. SOC {int(soc * 100)}% · {infra}",
+            fontsize=7.5,
+        )
+        panel_label(ax_s, "(a)" if col == 0 else "(b)")
 
-        # (e/f) elapsed-time schedule (charging has duration; distance unchanged)
-        ax_t = axes[2, col]
+        ax_t = axes[1, col]
         t_end = 0.0
         for a in acts:
             typ = str(a.get("action_type") or "").upper()
@@ -283,7 +273,7 @@ def fig_f07(out: Path) -> dict:
             fontsize=6,
             frameon=False,
         )
-        panel_label(ax_t, "(e)" if col == 0 else "(f)")
+        panel_label(ax_t, "(c)" if col == 0 else "(d)")
 
     fig.tight_layout()
     print("F07 traces:", meta_notes)
@@ -361,41 +351,54 @@ def fig_f08(out: Path) -> dict:
 
 
 def fig_f09(out: Path) -> dict:
-    """Terrain mechanism: corridor location, DEM elevation, power-limit first failure, matched counts."""
+    """Terrain mechanism: corridor pin + elevation near failure + power exceedance (3 panels)."""
     seg = pd.read_csv(CLOSE / "phase_c/c1/C1_FIRST_FAILURE_SEGMENTS.csv", low_memory=False)
     viol = seg[seg["violation_type"].astype(str) == "peak_motor_power_exceeded"].copy()
-    # Prefer Casablanca→Agadir MA30 first-failure witness (authoritative peak-power exceedance).
     prefer = viol[(viol.od_id == "casa_agadir") & (viol.terrain_profile_version == "glo30_ma30")]
     focus = prefer.iloc[0] if len(prefer) else (viol.iloc[0] if len(viol) else None)
 
-    fig, axes = plt.subplots(2, 2, figsize=(COL_DOUBLE_IN, 5.8))
+    fig, axes = plt.subplots(1, 3, figsize=(COL_DOUBLE_IN, 3.6), gridspec_kw={"width_ratios": [1.05, 1.1, 1.1]})
 
-    # (a) map of corridor + first-failure location if coordinates exist
-    ax = axes[0, 0]
-    plot_network_context(ax, mw_sample=1, trunk_sample=1, coastline=True)
-    cities = load_city_anchors().to_crs(CRS_MOROCCO)
-    if len(cities):
-        cities.plot(ax=ax, color="#222", markersize=14, zorder=5)
+    ax = axes[0]
+    plot_network_context(
+        ax,
+        mw_sample=1,
+        trunk_sample=4,
+        coastline=True,
+        motorway=False,
+        overlay_study_corridors=False,
+        fit_to="corridors",
+    )
     paths = pd.read_csv(MR / "path_alternatives.csv")
     nodes = load_road_nodes()
-    ref = paths[(paths.od_id == "casa_agadir") & (paths.method.astype(str).str.contains("shortest", case=False, na=False))]
+    ref = paths[
+        (paths.od_id == "casa_agadir")
+        & (paths.method.astype(str).str.contains("shortest", case=False, na=False))
+    ]
     if len(ref):
         ls = path_nodes_to_line(nodes, parse_node_path(ref.iloc[0]["node_path_json"]))
         if ls is not None:
             gdf = gpd.GeoDataFrame(geometry=[ls], crs="EPSG:4326").to_crs(CRS_MOROCCO)
             if len(gdf) and not gdf.empty:
-                gdf.plot(ax=ax, color=PAL["vermillion"], linewidth=1.6, zorder=6)
+                gdf.plot(ax=ax, color=PAL["vermillion"], linewidth=2.0, zorder=6)
+                xmin, ymin, xmax, ymax = gdf.total_bounds
+                pad = 35000.0
+                ax.set_xlim(xmin - pad, xmax + pad)
+                ax.set_ylim(ymin - pad, ymax + pad)
+                ax.set_aspect("equal", adjustable="box")
+    cities = load_city_anchors().to_crs(CRS_MOROCCO)
+    if len(cities):
+        cities.plot(ax=ax, color="#222", markersize=14, zorder=5, edgecolor="white", linewidth=0.3)
     if focus is not None and pd.notna(focus.get("lon_start")) and pd.notna(focus.get("lat_start")):
         pt = gpd.GeoDataFrame(
             geometry=gpd.points_from_xy([float(focus.lon_start)], [float(focus.lat_start)]),
             crs="EPSG:4326",
         ).to_crs(CRS_MOROCCO)
-        pt.plot(ax=ax, color="#111", marker="*", markersize=80, zorder=8)
-    ax.set_title("Casablanca–Agadir corridor", fontsize=7.5)
+        pt.plot(ax=ax, color="#111", marker="*", markersize=90, zorder=8)
+    ax.set_title("First peak-power failure pin", fontsize=7.5)
     panel_label(ax, "(a)")
 
-    # (b) elevation for critical parent window — stored / MA30 / MA90 on common chainage
-    ax = axes[0, 1]
+    ax = axes[1]
     if focus is not None:
         parent = focus.get("parent_arc_id")
         ch0 = float(focus.chainage_start_m)
@@ -404,22 +407,21 @@ def fig_f09(out: Path) -> dict:
             & (seg.chainage_start_m >= ch0 - 2500)
             & (seg.chainage_start_m <= ch0 + 2500)
         ].copy()
-        # Do not truncate with .head before grouping by terrain treatment.
         for ver, lab, color in [
             ("stored", "stored DEM", "#0072B2"),
-            ("glo30_ma30", "MA30 window", "#009E73"),
-            ("glo30_ma90", "MA90 window", "#D55E00"),
+            ("glo30_ma30", "MA30", "#009E73"),
+            ("glo30_ma90", "MA90", "#D55E00"),
         ]:
             sub = window[window.terrain_profile_version == ver].sort_values("chainage_start_m")
             if not len(sub):
                 continue
             x = sub["chainage_start_m"].to_numpy(dtype=float) / 1000.0
             y = pd.to_numeric(sub["elevation_start_m"], errors="coerce").to_numpy(dtype=float)
-            ax.plot(x, y, color=color, lw=1.1, label=lab)
-        ax.axvline(ch0 / 1000.0, color="#111", ls=":", lw=0.9, label="first peak-power failure")
-        ax.set_xlabel("Chainage on critical parent arc (km)")
+            ax.plot(x, y, color=color, lw=1.2, label=lab)
+        ax.axvline(ch0 / 1000.0, color="#111", ls=":", lw=0.9, label="first failure")
+        ax.set_xlabel("Chainage on parent arc (km)")
         ax.set_ylabel("Elevation (m)")
-        ax.set_title("DEM elevation near first failure (not pavement survey)", fontsize=7)
+        ax.set_title("DEM near failure (≠ pavement)", fontsize=7.5)
         if ax.get_legend_handles_labels()[0]:
             ax.legend(frameon=False, fontsize=5.5, loc="best")
     else:
@@ -427,8 +429,7 @@ def fig_f09(out: Path) -> dict:
         ax.set_axis_off()
     panel_label(ax, "(b)")
 
-    # (c) required motor power vs available peak/continuous near first failure
-    ax = axes[1, 0]
+    ax = axes[2]
     if focus is not None:
         parent = focus.get("parent_arc_id")
         ch0 = float(focus.chainage_start_m)
@@ -441,49 +442,43 @@ def fig_f09(out: Path) -> dict:
         ].sort_values("chainage_start_m")
         x = sub["chainage_start_m"].to_numpy(dtype=float) / 1000.0
         req = pd.to_numeric(sub["required_motor_power_kw"], errors="coerce").to_numpy(dtype=float)
-        avail = float(pd.to_numeric(sub["available_power_kw"], errors="coerce").dropna().iloc[0]) if len(sub) else 600.0
-        cont = float(pd.to_numeric(sub["available_continuous_power_kw"], errors="coerce").dropna().iloc[0]) if len(sub) else 400.0
-        ax.plot(x, req, color="#0072B2", lw=1.2, label="Required motor power")
-        ax.axhline(avail, color="#D55E00", ls="--", lw=1.0, label=f"Peak limit {avail:.0f} kW")
-        ax.axhline(cont, color="#E69F00", ls=":", lw=1.0, label=f"Continuous {cont:.0f} kW")
+        avail = (
+            float(pd.to_numeric(sub["available_power_kw"], errors="coerce").dropna().iloc[0])
+            if len(sub)
+            else 600.0
+        )
+        cont = (
+            float(pd.to_numeric(sub["available_continuous_power_kw"], errors="coerce").dropna().iloc[0])
+            if len(sub)
+            else 400.0
+        )
+        ax.plot(x, req, color="#0072B2", lw=1.3, label="Required")
+        ax.axhline(avail, color="#D55E00", ls="--", lw=1.0, label=f"Peak {avail:.0f} kW")
+        ax.axhline(cont, color="#E69F00", ls=":", lw=1.0, label=f"Cont. {cont:.0f} kW")
         peak_req = float(focus.required_motor_power_kw)
         ax.plot(ch0 / 1000.0, peak_req, "k*", ms=9, zorder=5)
         ax.set_xlabel("Chainage (km)")
         ax.set_ylabel("Motor power (kW)")
-        ax.set_title(f"{ver} · first failure {peak_req:.0f} kW", fontsize=7)
+        ax.set_title(f"{ver} · fail @ {peak_req:.0f} kW", fontsize=7.5)
         ax.legend(frameon=False, fontsize=5.5, loc="best")
         ax.set_ylim(0, max(peak_req * 1.08, avail * 1.2))
+        tr = pd.read_csv(FC / "g3_terrain/TERRAIN_MATCHED_REOPT.csv")
+        fx = pd.read_csv(FC / "g3_terrain/TERRAIN_FIXED_ITINERARY_MATRIX.csv")
+        n_fix_pass = int(bool_series(fx["replay_ok"]).sum()) if "replay_ok" in fx.columns else 0
+        ax.text(
+            0.02,
+            0.02,
+            f"Reopt n={len(tr)} · fixed itinerary {n_fix_pass}/{len(fx)}",
+            transform=ax.transAxes,
+            fontsize=5.5,
+            va="bottom",
+            color="#555",
+        )
     else:
         ax.text(0.5, 0.5, "No power-limit witness", ha="center")
         ax.set_axis_off()
     panel_label(ax, "(c)")
-
-    # (d) matched robustness counts — separate denominators (20 / 16 / 18)
-    ax = axes[1, 1]
-    tr = pd.read_csv(FC / "g3_terrain/TERRAIN_MATCHED_REOPT.csv")
-    c4b = pd.read_csv(CLOSE / "phase_c/c4/C4_STORED_MA30_MA90_MATCHED.csv")
-    fx = pd.read_csv(FC / "g3_terrain/TERRAIN_FIXED_ITINERARY_MATRIX.csv")
-    vc = tr["outcome_cell"].astype(str).value_counts()
-    order = [k for k in ["both_served", "ma90_only", "ma30_only", "neither"] if k in vc.index]
-    order += [k for k in vc.index if k not in order]
-    vals = [int(vc[k]) for k in order]
-    ax.barh(range(len(order)), vals, color="#0072B2")
-    ax.set_yticks(range(len(order)))
-    ax.set_yticklabels(order, fontsize=7)
-    for i, v in enumerate(vals):
-        ax.text(v + 0.1, i, str(v), va="center", fontsize=7)
-    ax.set_xlabel("Matched reoptimization keys")
-    n3 = int(c4b["fully_matched_three_profile"].astype(bool).sum()) if "fully_matched_three_profile" in c4b.columns else len(c4b)
-    n_fix_pass = int(bool_series(fx["replay_ok"]).sum()) if "replay_ok" in fx.columns else 0
-    n_fix = len(fx)
-    ax.set_title(
-        f"MA30/MA90 reopt n={len(tr)}\n"
-        f"Three-profile matched n={n3} · Fixed itinerary {n_fix_pass}/{n_fix} pass",
-        fontsize=7,
-    )
-    ax.set_xlim(0, max(vals) * 1.25 if vals else 1)
-    panel_label(ax, "(d)")
-    fig.subplots_adjust(hspace=0.35, wspace=0.28)
+    fig.tight_layout()
     return save_figure(fig, out, width_mm=180)
 
 

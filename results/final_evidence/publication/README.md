@@ -1,6 +1,6 @@
 # E-Track Morocco — author-facing publication package
 
-**Generated:** 2026-12-15 17:36 UTC · **commit** `7b0410f691def896f7f91967d0d8284f202318a2`
+**Generated:** 2026-12-15 17:42 UTC · **commit** `b371249b1445c3dd0abbc9b90dd4c72f1b743a1f`
 
 Principal and supplementary figures for the manuscript, plus grouped Markdown tables.
 Captions are external to PNG panels. Numerics are frozen — no new optimization solves.
@@ -19,13 +19,13 @@ Captions are external to PNG panels. Numerics are frozen — no new optimization
 
 ![F01_study_area_charging](figures/F01_study_area_charging.png)
 
-*Moroccan study corridors with retained directional charging candidates; Benguerir CA/AC insets show inventory coordinates and entrance/exit edge sequences.*
+*National study corridors (14 headline ODs), retained directional candidates, and Benguerir CA/AC + Larache; local access topology is S04.*
 
 ### F02_dataset_decision_graph
 
 ![F02_dataset_decision_graph](figures/F02_dataset_decision_graph.png)
 
-*Verified network-stage counts and a local contraction example from OSM nodes to retained decision endpoints.*
+*Verified motorway → expanded → decision-graph node/arc counts on a log scale (absolute annotations).*
 
 ### F04_infrastructure_coverage
 
@@ -43,13 +43,13 @@ Captions are external to PNG panels. Numerics are frozen — no new optimization
 
 ![F06_geographic_unlocks](figures/F06_geographic_unlocks.png)
 
-*Three added directional sites and schematic offset OD arrows for the seven strict infrastructure unlocks.*
+*Continuous shortest-OD geometries for the seven strict infrastructure unlocks with Benguerir CA/AC and Larache markers.*
 
 ### F07_operational_trajectories
 
 ![F07_operational_trajectories](figures/F07_operational_trajectories.png)
 
-*Two B3-certified traces: elevation context, action-boundary SOC, and driving/charging time schedule.*
+*Two B3-certified missions: action-boundary SOC vs distance (thin DEM context) and driving/charging schedules.*
 
 ### F08_reserve_margins
 
@@ -61,7 +61,7 @@ Captions are external to PNG panels. Numerics are frozen — no new optimization
 
 ![F09_terrain_mechanism](figures/F09_terrain_mechanism.png)
 
-*Agadir-corridor context, DEM elevation profile, first-failure/power summary, and C4 matched robustness counts.*
+*Casablanca–Agadir first peak-power failure pin, DEM elevation near failure, and required vs peak/continuous motor power.*
 
 ### F10_refrigeration_thermal
 
@@ -81,13 +81,19 @@ Captions are external to PNG panels. Numerics are frozen — no new optimization
 
 ![S02_environmental_characterization](figures/S02_environmental_characterization.png)
 
-*Representative elevation profile and segment grade histogram (DEM-derived, not pavement survey).*
+*DEM elevation profiles for Casa–Agadir and Rabat–Fès plus combined segment grade histogram (not pavement survey).*
 
 ### S03_payload_soc_matrix
 
 ![S03_payload_soc_matrix](figures/S03_payload_soc_matrix.png)
 
 *Discrete R-T28c tested payload/SOC/infrastructure outcomes (no interpolated frontier).*
+
+### S04_benguerir_access_topology
+
+![S04_benguerir_access_topology](figures/S04_benguerir_access_topology.png)
+
+*Benguerir CA and AC entrance/exit edge sequences from D-T04 at local readable scale.*
 
 ## Reproduce
 
@@ -98,5 +104,5 @@ python scripts/final_evidence/publication_viz/build_all.py
 ## Handover notes
 
 - Main paper: see FIGURE_PLAN_25.md (recommended spine ~10–12; no AI architecture schemas).
-- Supplement: S01–S03 and additional SI ideas in the plan.
+- Supplement: S01–S04 and additional SI ideas in FIGURE_PLAN_25.md.
 - Legacy presentation PNGs live under archive/historical_results/.

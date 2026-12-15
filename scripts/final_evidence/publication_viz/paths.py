@@ -6,6 +6,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 FE = ROOT / "results/final_evidence"
 DEFAULT_OUT = FE / "publication"
+PUB_SOURCE = DEFAULT_OUT / "source_data"
+DEM_PROFILE_CASA_AGADIR = PUB_SOURCE / "D-Fig5_casa_agadir_shortest_profile.csv"
+DEM_PROFILE_RABAT_FES = PUB_SOURCE / "D-Fig5_rabat_fes_shortest_profile.csv"
+GRADE_DIST = PUB_SOURCE / "D-Fig5_grade_distribution.csv"
 MR = ROOT / "data/processed/multiroute"
 CFG = ROOT / "configs"
 
@@ -76,5 +80,6 @@ SUPPLEMENTARY_FIGURES = [
     "S01_od_characterization",
     "S02_environmental_characterization",
     "S03_payload_soc_matrix",
+    "S04_benguerir_access_topology",
 ]
 FIGURE_IDS = PRINCIPAL_FIGURES + SUPPLEMENTARY_FIGURES

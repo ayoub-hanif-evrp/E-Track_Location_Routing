@@ -218,6 +218,28 @@ Installed / usable energy, motor limits, reserve — manufacturer vs assumed.
 
 ---
 
-## Stopping rule for the next implementation pass
+## Implemented spine (2026-12-15)
 
-Do **not** generate 25 PNGs. Implement the spine (~10–12), put the rest in SI or tables, and kill any panel that cannot answer its question in one glance at column width.
+| Idea | Asset | Status |
+|---|---|---|
+| 1 | `F01_study_area_charging.png` | National only; no Benguerir insets |
+| 3 | `S04_benguerir_access_topology.png` | Dedicated CA/AC access SI |
+| 4 | `S01_od_characterization.png` | Kept |
+| 5 | `F02_dataset_decision_graph.png` | Counts only (log); doodle removed |
+| 6 | `S02_environmental_characterization.png` | Casa–Agadir + Rabat–Fès + grades |
+| 11 | `F04_infrastructure_coverage.png` | Kept |
+| 12 | `F05_first_served_matrix.png` | Kept |
+| 13 | `F06_geographic_unlocks.png` | Continuous OD geometries |
+| 17–18 | `F07_operational_trajectories.png` | SOC + schedule; thin DEM twin axis |
+| 20 | `F08_reserve_margins.png` | Kept |
+| 21 | `F09_terrain_mechanism.png` | 3 panels (pin / DEM / power) |
+| 23 | `F10_refrigeration_thermal.png` | Kept |
+| 24 | `S03_payload_soc_matrix.png` | Kept |
+
+Remaining ideas (2, 7–10, 14–16, 19, 22, 25) stay as tables or optional SI — do not auto-generate.
+
+---
+
+## Stopping rule
+
+Do **not** generate 25 PNGs. Spine is implemented; kill any panel that cannot answer its question in one glance at column width.

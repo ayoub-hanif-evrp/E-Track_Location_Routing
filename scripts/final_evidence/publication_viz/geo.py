@@ -543,10 +543,16 @@ def add_scale_bar_km(ax, length_km: float = 100.0, y_frac: float = 0.07) -> None
             zorder=19,
         )
     )
+    if length_km >= 1.0:
+        label = f"{length_km:.0f} km"
+    elif length_km >= 0.1:
+        label = f"{length_km * 1000:.0f} m"
+    else:
+        label = f"{length_km * 1000:.0f} m"
     ax.text(
         x0 + length_m / 2,
         y0 + tick * 2.0,
-        f"{length_km:.0f} km",
+        label,
         ha="center",
         va="bottom",
         fontsize=8,

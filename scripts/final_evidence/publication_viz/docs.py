@@ -8,26 +8,29 @@ from .io_utils import git_sha
 from .paths import PRINCIPAL_FIGURES, SUPPLEMENTARY_FIGURES
 
 CAPTIONS = {
-    "F01_study_area_charging": "Moroccan study corridors with retained directional charging candidates; Benguerir CA/AC insets show inventory coordinates and entrance/exit edge sequences.",
-    "F02_dataset_decision_graph": "Verified network-stage counts and a local contraction example from OSM nodes to retained decision endpoints.",
+    "F01_study_area_charging": "National study corridors (14 headline ODs), retained directional candidates, and Benguerir CA/AC + Larache; local access topology is S04.",
+    "F02_dataset_decision_graph": "Verified motorway → expanded → decision-graph node/arc counts on a log scale (absolute annotations).",
     "F04_infrastructure_coverage": "Served directional ODs out of 14 under common 80% SOC and mixed stressed dispatch (I0–I3).",
     "F05_first_served_matrix": "Nesting-verified first infrastructure configuration serving each OD×vehicle (— = not served through I3).",
-    "F06_geographic_unlocks": "Three added directional sites and schematic offset OD arrows for the seven strict infrastructure unlocks.",
-    "F07_operational_trajectories": "Two B3-certified traces: elevation context, action-boundary SOC, and driving/charging time schedule.",
+    "F06_geographic_unlocks": "Continuous shortest-OD geometries for the seven strict infrastructure unlocks with Benguerir CA/AC and Larache markers.",
+    "F07_operational_trajectories": "Two B3-certified missions: action-boundary SOC vs distance (thin DEM context) and driving/charging schedules.",
     "F08_reserve_margins": "Empirical CDF and vehicle strip of reserve margin (pp) for 97 unique certified feasible keys; unlocks highlighted.",
-    "F09_terrain_mechanism": "Agadir-corridor context, DEM elevation profile, first-failure/power summary, and C4 matched robustness counts.",
+    "F09_terrain_mechanism": "Casablanca–Agadir first peak-power failure pin, DEM elevation near failure, and required vs peak/continuous motor power.",
     "F10_refrigeration_thermal": "Matched cool refrigeration off→on energies and hot charge-duration off→on pairs (no feasibility reversal).",
     "S01_od_characterization": "All 18 constructed directional ODs: shortest vs longest alternative lengths; Oujda-related rows muted.",
-    "S02_environmental_characterization": "Representative elevation profile and segment grade histogram (DEM-derived, not pavement survey).",
+    "S02_environmental_characterization": "DEM elevation profiles for Casa–Agadir and Rabat–Fès plus combined segment grade histogram (not pavement survey).",
     "S03_payload_soc_matrix": "Discrete R-T28c tested payload/SOC/infrastructure outcomes (no interpolated frontier).",
+    "S04_benguerir_access_topology": "Benguerir CA and AC entrance/exit edge sequences from D-T04 at local readable scale.",
 }
 
 QA_NOTES = [
     "- Inspect each PNG at intended column width; OPENED below is file integrity only, not scientific acceptance.",
-    "- F01 Benguerir CA/AC use separate D-T04 lon/lat; entrance/exit geometries from edge ID lists.",
+    "- F01 is national only; Benguerir entrance/exit topology lives in S04 (D-T04 edge IDs).",
+    "- F02 is counts-only (log scale); no local contraction schematic.",
     "- F05 compressed matrix requires nesting verification (implemented in generator).",
     "- F07 traces resolved via B3_SERVED_KEY_CERTIFICATION (exact rows), not filename globs.",
     "- F08 uses 97 unique physical keys; unlocks marked from STRICT_INFRA_UNLOCKS.",
+    "- No AI vehicle-architecture schematics (author-owned).",
     "- Limitations: DEM ≠ pavement; topological access ≠ HGV legality; hypothetical chargers; restricted-model feasibility ≠ field feasibility.",
 ]
 
@@ -69,7 +72,7 @@ def build_readme(out_dir: Path) -> str:
         "## Handover notes",
         "",
         "- Main paper: see FIGURE_PLAN_25.md (recommended spine ~10–12; no AI architecture schemas).",
-        "- Supplement: S01–S03 and additional SI ideas in the plan.",
+        "- Supplement: S01–S04 and additional SI ideas in FIGURE_PLAN_25.md.",
         "- Legacy presentation PNGs live under archive/historical_results/.",
         "",
     ]
@@ -77,18 +80,19 @@ def build_readme(out_dir: Path) -> str:
 
 
 VISUAL_DECISIONS = {
-    "F01_study_area_charging": "ACCEPT — separate Benguerir CA/AC coords; entrance/exit edge sequences in tight insets; retained candidates neutral",
-    "F02_dataset_decision_graph": "ACCEPT — verified counts + local contraction example (not triplicate national maps)",
+    "F01_study_area_charging": "ACCEPT — national corridors + candidates only; access topology deferred to S04",
+    "F02_dataset_decision_graph": "ACCEPT — log-scale verified counts only; local doodle removed",
     "F04_infrastructure_coverage": "ACCEPT — ladders match regression (11–14 / 9–13 / 9–11 / 7–8)",
     "F05_first_served_matrix": "ACCEPT — nesting-verified compression; mixed stressed ≠ universal 50%",
-    "F06_geographic_unlocks": "ACCEPT — schematic offset OD arrows for seven unlocks; not edge-feasibility coloring",
-    "F07_operational_trajectories": "ACCEPT — B3-certified traces; distance for elev/SOC; time for schedule; min SOC not forced to destination",
+    "F06_geographic_unlocks": "ACCEPT — continuous OD geometries for seven unlocks; not edge-feasibility coloring",
+    "F07_operational_trajectories": "ACCEPT — B3-certified SOC + schedule; thin DEM twin axis; min SOC at true action boundary",
     "F08_reserve_margins": "ACCEPT — 97-key ECDF; unlocks starred; bins 10/11/76",
-    "F09_terrain_mechanism": "ACCEPT — peak-power first failure on Agadir corridor; MA30/MA90 elevation; separate 20/16/18 denominators",
+    "F09_terrain_mechanism": "ACCEPT — three panels: failure pin, DEM near failure, required vs peak/continuous power",
     "F10_refrigeration_thermal": "ACCEPT — matched cool energies + hot 58→60 / 46→48; no feasibility reversal",
     "S01_od_characterization": "ACCEPT — 18 ODs with Oujda muted",
-    "S02_environmental_characterization": "ACCEPT — DEM profile + grade histogram (extreme grades retained)",
+    "S02_environmental_characterization": "ACCEPT — Casa–Agadir + Rabat–Fès DEM + grade histogram",
     "S03_payload_soc_matrix": "ACCEPT — discrete 64-cell R-T28c matrix; no interpolated frontier",
+    "S04_benguerir_access_topology": "ACCEPT — dedicated local CA/AC access map from D-T04 edge IDs",
 }
 
 
