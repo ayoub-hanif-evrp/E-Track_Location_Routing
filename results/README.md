@@ -12,11 +12,13 @@
 
 ## Historical folders (not current authority)
 
-Earlier Path A campaign trees (`paper_campaign/`, `validation/`) and legacy presentation PNGs under `final_evidence/figures/` were moved to:
+Earlier Path A campaign trees (`paper_campaign/`, `validation/`) and non-catalog legacy presentation exports were archived under:
 
 [`../archive/historical_results/`](../archive/historical_results/)
 
-Including: `final_evidence_presentation_figures_2026-12-15/` (old D/R PNGs + dropped AI architecture schematic).
+Including: `final_evidence_presentation_figures_2026-12-15/`.
+
+**Validator dependency:** the 16 PNGs listed in `final_evidence/tables/results/R-T00_figure_table_catalog_step9.csv` remain at their canonical `final_evidence/figures/{dataset,results}/` paths (byte-identical to the archive copies) so V14 and `test_final_validators_negative.py` stay strict. Author-facing manuscript figures live only under `final_evidence/publication/figures/`.
 
 They remain recoverable from Git history and the archive folder. Do **not** use them for manuscript numbers or figures.
 

@@ -100,17 +100,19 @@
 | U6 | volvo_475 | rabat_tangier | 0.8 | I1 | I2 | y_larache_rt | 0.131889 | 3.1889 | 0.131889 | STRICT_INFRA_UNLOCK |
 | U7 | eactros_600 | agadir_casa | 0.8 | I2 | I3 | y_benguerir_ac | 0.11313 | 1.31299 | 0.11313 | STRICT_INFRA_UNLOCK |
 
-## RT04 — Operational itinerary metrics (selected unlock witnesses)
+## RT04 — Operational itinerary and energy balance (unlock witnesses)
 
-| pair_id | vehicle | od_id | dep_soc | infra | distance_km | drive_min | charge_min | wait_min | E_traction_kWh | E_regen_kWh | E_aux_kWh | E_refrig_kWh | arrival_SOC | min_SOC |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| U1 | eactros_600 | casa_agadir | 0.5 | I1 | 445.6 | 339.7 | 64 | 0 | 590.5 | 41.08 | 14.15 | 0.679 | 0.1182 | 0.1182 |
-| U2 | eactros_600 | casa_agadir | 0.8 | I1 | 445.6 | 339.7 | 30 | 16 | 590.5 | 41.08 | 14.15 | 0.679 | 0.1196 | 0.1196 |
-| U3 | eactros_600 | casa_marrakech | 0.5 | I1 | 257.8 | 199.7 | 16 | 0 | 313.56 | 5.63 | 8.32 | 0.262 | 0.1146 | 0.1146 |
-| U4 | volvo_475 | casa_agadir | 0.8 | I1 | 445.6 | 339.9 | 54 | 0 | 594.3 | 41.85 | 14.16 | 0.68 | 0.127 | 0.1268 |
-| U5 | eactros_600 | casa_tangier | 0.8 | I2 | 348.1 | 266.2 | 10 | 36 | 447.29 | 9.66 | 11.09 | 0.384 | 0.1282 | 0.1282 |
-| U6 | volvo_475 | rabat_tangier | 0.8 | I2 | 247.2 | 189.7 | 2 | 0 | 321.6 | 6.52 | 7.9 | 0.274 | 0.1319 | 0.1319 |
-| U7 | eactros_600 | agadir_casa | 0.8 | I3 | 429.2 | 322.1 | 16 | 30 | 521.42 | 37.37 | 13.42 | 0.655 | 0.1131 | 0.1131 |
+| pair_id | vehicle | od_id | dep_soc | infra | distance_km | drive_min | charge_min | wait_min | E_traction_kWh | E_regen_kWh | E_aux_drive_kWh | E_aux_stat_kWh | E_aux_total_kWh | E_refrig_drive_kWh | E_refrig_stat_kWh | E_refrig_total_kWh | E_net_kWh | E_charged_kWh | intensity_kWh_per_km | balance_resid_kWh | arrival_SOC | min_SOC |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| U1 | eactros_600 | casa_agadir | 0.5 | I1 | 445.616 | 339.7 | 64 | 0 | 590.5 | 41.08 | 14.15 | 2.67 | 16.82 | 0.679 | 0.14 | 0.819 | 567.06 | 338 | 1.273 | -0 | 0.1182 | 0.1182 |
+| U2 | eactros_600 | casa_agadir | 0.8 | I1 | 445.616 | 339.7 | 30 | 16 | 590.5 | 41.08 | 14.15 | 1.92 | 16.07 | 0.679 | 0.089 | 0.768 | 566.26 | 158 | 1.271 | 0 | 0.1196 | 0.1196 |
+| U3 | eactros_600 | casa_marrakech | 0.5 | I1 | 257.765 | 199.7 | 16 | 0 | 313.56 | 5.63 | 8.32 | 0.67 | 8.99 | 0.262 | 0.035 | 0.297 | 317.21 | 86 | 1.231 | 0 | 0.1146 | 0.1146 |
+| U4 | volvo_475 | casa_agadir | 0.8 | I1 | 445.616 | 339.9 | 54 | 0 | 594.3 | 41.85 | 14.16 | 2.25 | 16.41 | 0.68 | 0.118 | 0.798 | 569.66 | 250 | 1.278 | 0 | 0.127 | 0.1268 |
+| U5 | eactros_600 | casa_tangier | 0.8 | I2 | 348.125 | 266.2 | 10 | 36 | 447.29 | 9.66 | 11.09 | 1.92 | 13.01 | 0.384 | 0.074 | 0.458 | 451.09 | 48 | 1.296 | 0 | 0.1282 | 0.1282 |
+| U6 | volvo_475 | rabat_tangier | 0.8 | I2 | 247.211 | 189.7 | 2 | 0 | 321.6 | 6.52 | 7.9 | 0.08 | 7.99 | 0.274 | 0.004 | 0.278 | 323.35 | 6 | 1.308 | -0 | 0.1319 | 0.1319 |
+| U7 | eactros_600 | agadir_casa | 0.8 | I3 | 429.153 | 322.1 | 16 | 30 | 521.42 | 37.37 | 13.42 | 1.92 | 15.34 | 0.655 | 0.078 | 0.733 | 500.12 | 88 | 1.165 | 0 | 0.1131 | 0.1131 |
+
+*Auxiliaries and refrigeration are split into driving vs stationary. `E_aux_total` / `E_refrig_total` are mission totals; do not treat driving-only columns as totals. Balance residual uses recorded initial SOC × usable pack energy.*
 
 ## RT05 — Payload / SOC / infrastructure tested outcomes (R-T28c)
 
@@ -233,15 +235,17 @@
 | no | — | 10 |
 | yes | — | 8 |
 
-## RT09 — Sensitivity findings (compact index)
+## RT09 — Sensitivity findings
 
 | family | finding | source |
 | --- | --- | --- |
-| Reserve margin | 10 / 11 / 76 unique served keys in <2 / [2,5) / ≥5 pp bins; all 7 unlocks <5 pp | R-T44 + STRICT_INFRA_UNLOCKS |
-| Thermal grid (hot) | Charge duration +2 min (eActros 58→60; Volvo 46→48); no feasibility reversal in matched pairs | THERMAL_GRID_SENSITIVITY |
+| Reserve margin (97 unique served keys) | 10 / 11 / 76 keys in <2 / [2,5) / ≥5 pp; all 7 unlocks <5 pp | R-T44 + STRICT_INFRA_UNLOCKS |
+| Reserve boundary (corrected) | Selected missions 4/4 served at 10% reserve; 1/4 at 15%. Step-6: reopt can serve when fixed itinerary fails (0/8 replay) | R-T34 corrected + STEP6_RESERVE_FIRST_FAILURE |
+| Charge-power derate (85%) | eActros 50%: 64→74 min; eActros 80%: 30→36 min with wait 16→10 (Σ46); Volvo 80%: 54→62 min; all still served | R-T36 / STEP7_CHARGING_DERATE_PRESERVED |
+| Corridor energy intensity | 11 jointly served I3·80%·5.3 t ODs; corridor deltas ≫ vehicle deltas; Marrakech→Agadir uses different drive-arc sequences | B3 certified traces + energy_account |
+| Battery capacity controls | Equal discrete dispatchable 332 kWh: all 4 D2 cells served; 600 kWh pack is hypothetical | D2_EQUAL_DISPATCHABLE_SOLVES |
+| Vehicle physics (unequal Δ) | eActros Casa→Marrakech 80%: Crr+20% ≈ −4.05 pp min SOC; all five configs remain served | R-T41 |
+| Thermal grid (hot) | Charge duration +2 min in matched pairs; no feasibility reversal | THERMAL_GRID_SENSITIVITY |
 | Terrain MA30/MA90 | 20 matched reopt keys: both_served=3, ma90_only=2, neither=15; fixed itinerary 8/18 pass | TERRAIN_MATCHED_REOPT + FIXED_ITINERARY |
-| Payload–SOC | 64 R-T28c tested cells; discrete outcomes only (no interpolated frontier) | R-T28c |
-| Reserve sensitivity table | n=8 rows retained in canonical CSV | R-T34_reserve_sensitivity.csv |
-| Vehicle physics sensitivity | n=5 rows retained in canonical CSV | R-T41_vehicle_physics_sensitivity.csv |
-| Charge envelope derate | n=6 rows retained in canonical CSV | R-T36_charge_envelope_derate.csv |
-| Weather expanded comparison | n=4 rows retained in canonical CSV | R-T39_weather_expanded_comparison.csv |
+| Payload–SOC–infra | 64 R-T28c cells: 15 verified served, 48 restricted infeasible, 1 LIMIT; no interpolated frontier | R-T28c |
+| Settat vs Benguerir (D3 conservative) | 3 Volvo 50% pairs @ 236 kWh: 0 jointly served — categorical only, no paired cost/energy deltas | D3_PAIRED_DELTAS + D3_COST_CLAIM_SCOPE |

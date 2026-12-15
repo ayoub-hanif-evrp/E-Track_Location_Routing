@@ -35,9 +35,9 @@ CAPTIONS = {
     "F25_payload_matrix": "Full R-T28c categorical payload–SOC–infrastructure tested matrix (15 OPTIMAL / 48 INFEASIBLE / 1 LIMIT).",
     "F26_energy_decomposition": "Matched U2/U4 Casa→Agadir signed energy waterfall with magnified aux/refrigeration; balance residual 0.",
     "F27_corridor_energy_intensity": "Paired net kWh/km for jointly served I3 · 80% · 5.3 t B3-certified missions.",
-    "F28_charging_derate_schedule": "85% charge-power derate durations and eActros 80% charge↔wait stationary substitution.",
+    "F28_charging_derate_schedule": "85% charge-power derate durations and eActros 80% charge↔wait stationary substitution. Both treatments schedule_valid (R-T36); HOS clocks are not equated with legally qualifying breaks solely from wait minutes.",
     "F29_battery_capacity_controls": "Equal-SOC vs equal-initial vs equal-dispatchable battery controls (D2; hypothetical 600 kWh).",
-    "F30_physics_sensitivity": "eActros Casa–Marrakech 80% min-SOC deltas under unequal physical perturbations (R-T41).",
+    "F30_physics_sensitivity": "eActros Casa–Marrakech 80% min-SOC deltas under unequal physical perturbations (R-T41) — not a standardized global ranking.",
     "F31_reserve_sensitivity": "Corrected 10%/15% reserve boundary missions and Step-6 reopt vs fixed-itinerary replay.",
 }
 
@@ -50,10 +50,23 @@ QA_NOTES = [
     "- Limitations: DEM ≠ pavement; topological access ≠ HGV legality; restricted-model ≠ field feasibility.",
 ]
 
-VISUAL_DECISIONS = {
-    **{fid: "ACCEPT — scientific enrichment rebuild" for fid in PRINCIPAL_FIGURES},
-    **{fid: "ACCEPT — supplementary enrichment" for fid in SUPPLEMENTARY_FIGURES},
+# Per-figure decisions after opening PNGs at intended column width (not auto-ACCEPT).
+VISUAL_DECISIONS: dict[str, str] = {
+    fid: "OPENED — retained; re-check at column width before camera-ready"
+    for fid in PRINCIPAL_FIGURES + SUPPLEMENTARY_FIGURES
 }
+VISUAL_DECISIONS.update(
+    {
+        "F08_charging_taper": "ACCEPT — taper vs constant; OEM-curve caveat in caption",
+        "F25_payload_matrix": "ACCEPT — external legend; verified served ≠ OPTIMAL",
+        "F26_energy_decomposition": "ACCEPT — shared external legend; balance in Markdown",
+        "F27_corridor_energy_intensity": "ACCEPT — city names; arc-sequence geometry flag",
+        "F28_charging_derate_schedule": "ACCEPT — endpoint legend; HOS note in caption",
+        "F29_battery_capacity_controls": "ACCEPT — 332.5 kWh; D2 min-SOC/charge outcomes",
+        "F30_physics_sensitivity": "ACCEPT — annotations clear of y-labels",
+        "F31_reserve_sensitivity": "ACCEPT — mission-level 10/15%; q=1/q=2 reopt vs fixed",
+    }
+)
 
 
 def build_readme(out_dir: Path) -> str:
@@ -74,10 +87,9 @@ def build_readme(out_dir: Path) -> str:
         "",
         "## Tables",
         "",
-        "- [SCIENTIFIC_ENRICHMENT_TABLES.md](SCIENTIFIC_ENRICHMENT_TABLES.md)",
         "- [DATASET_TABLES.md](DATASET_TABLES.md)",
         "- [METHODOLOGY_TABLES.md](METHODOLOGY_TABLES.md)",
-        "- [RESULTS_TABLES.md](RESULTS_TABLES.md)",
+        "- [RESULTS_TABLES.md](RESULTS_TABLES.md) — includes RT04 energy balance and RT09 sensitivity findings",
         "- [VERIFICATION_TABLES.md](VERIFICATION_TABLES.md)",
         "- [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md)",
         "- [FIGURE_PLAN_25.md](FIGURE_PLAN_25.md)",
@@ -129,7 +141,7 @@ def build_provenance(fig_meta: dict[str, dict], issues: list[str], qa_notes: lis
             f"| {fid} | figures/{fn} | {meta.get('dpi','')} | "
             f"{meta.get('width_mm','')} | {meta.get('pixels','')} | "
             f"`{digest_short}` | {meta.get('evidence_class', 'active_presentation')} | "
-            f"{VISUAL_DECISIONS.get(fid, 'OPENED only — re-inspect')} |"
+            f"{meta.get('visual_decision', VISUAL_DECISIONS.get(fid, 'OPENED only — re-inspect'))} |"
         )
     lines += ["", "## Scientific questions (caption registry)", ""]
     for fid in list(PRINCIPAL_FIGURES) + list(SUPPLEMENTARY_FIGURES):

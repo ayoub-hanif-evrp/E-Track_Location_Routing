@@ -2,7 +2,7 @@
 
 **Status:** author-facing package after scientific enrichment (reviews reconciled with authoritative evidence).  
 **Evidence freeze:** Path A / MRLS / R-T37 / B3 / unlocks / Step-6–7 / D2–D3 — **no new solves**.  
-**Commit inspected by reviews:** `836cd16`. Regenerated presentation assets may sit ahead of that tip until committed.
+**Audited enrichment tip:** `e9b030b`. Follow-up fixes restore V14 catalog PNG dependencies under `results/final_evidence/figures/` (hash-matched archive copies) while author-facing plots remain in `publication/figures/`.
 
 ## Classification
 

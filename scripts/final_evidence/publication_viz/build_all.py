@@ -19,9 +19,11 @@ from publication_viz.io_utils import git_sha, sha256_file  # noqa: E402
 from publication_viz.paths import DEFAULT_OUT, FC, FE, FIGURE_IDS, PANEL  # noqa: E402
 from publication_viz.tables import load_all_tables  # noqa: E402
 from publication_viz.verify import verify_all  # noqa: E402
-from publication_viz.write_enrichment_tables import write as write_enrichment_tables  # noqa: E402
 from build_final_publication_results import compute_vehicle_soc_coverage  # noqa: E402
 from run_pv_g0_g2_inventories import build_coverage_recount  # noqa: E402
+
+# Author-facing package must not retain draft reviewer notes.
+_PUBLICATION_EXCLUDE = ("REVIEW1.txt", "REVIEW2.txt", "SCIENTIFIC_ENRICHMENT_TABLES.md")
 
 
 def visual_qa_read(fig_path: Path) -> str:
@@ -105,7 +107,10 @@ def main() -> int:
     (out / "METHODOLOGY_TABLES.md").write_text("# Methodology tables\n\n" + bundle.method_md + "\n", encoding="utf-8")
     (out / "RESULTS_TABLES.md").write_text("# Results tables\n\n" + bundle.results_md + "\n", encoding="utf-8")
     (out / "VERIFICATION_TABLES.md").write_text(bundle.verification_md + "\n", encoding="utf-8")
-    write_enrichment_tables(out)
+    for name in _PUBLICATION_EXCLUDE:
+        p = out / name
+        if p.is_file():
+            p.unlink()
     (out / "README.md").write_text(build_readme(out), encoding="utf-8")
 
     margins = pd.read_csv(FE / "tables/results/R-T44_operating_margins.csv")

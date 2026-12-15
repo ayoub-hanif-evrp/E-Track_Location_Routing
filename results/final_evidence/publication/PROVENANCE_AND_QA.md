@@ -1,42 +1,42 @@
 # Provenance and QA
 
-**Git HEAD:** `836cd16f6cd9661346c0ec2a28a675e1dc8dc961`
+**Git HEAD:** `e9b030b2fb398a59fbb01269abaaf31120b630d3`
 
 ## Figure registry
 
 | ID | output | dpi | width_mm | pixels | sha256 | evidence | visual decision |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| F01_study_area_map | figures/F01_study_area_map.png | 600 | 148.0 | 3495x2696 | `dcfeb848fe2a0086…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F02_directional_candidates | figures/F02_directional_candidates.png | 600 | 82.2 | 1942x2553 | `ff46724f88ad0a04…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F03_benguerir_ca_access | figures/F03_benguerir_ca_access.png | 600 | 65.3 | 1543x2205 | `07a7f3990a273814…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F04_benguerir_ac_access | figures/F04_benguerir_ac_access.png | 600 | 65.3 | 1543x2205 | `7030eb7f921a9931…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F05_od_portfolio | figures/F05_od_portfolio.png | 600 | 175.4 | 4143x2775 | `38df85861f29506b…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F06_network_reduction_counts | figures/F06_network_reduction_counts.png | 600 | 116.0 | 2740x1912 | `6a9b4e7056ee1fc4…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F07_elevation_profiles | figures/F07_elevation_profiles.png | 600 | 175.5 | 4146x1816 | `d0ae2b639680f2cf…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F08_charging_taper | figures/F08_charging_taper.png | 600 | 175.5 | 4145x1877 | `91cb3c9c24724075…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F09_infrastructure_ladder | figures/F09_infrastructure_ladder.png | 600 | 145.8 | 3444x1548 | `58775f81e6bd595e…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F10_coverage_ladders | figures/F10_coverage_ladders.png | 600 | 175.6 | 4147x1820 | `3687b9fed7d8579d…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F11_first_served_common80 | figures/F11_first_served_common80.png | 600 | 125.4 | 2962x2907 | `874c3fd695defeef…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F12_first_served_stressed | figures/F12_first_served_stressed.png | 600 | 125.4 | 2962x2907 | `a2f9ff64de504039…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F13_geographic_unlocks | figures/F13_geographic_unlocks.png | 600 | 79.5 | 1878x2461 | `e04c7ee1b3e08be1…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F14_unlock_mechanism | figures/F14_unlock_mechanism.png | 600 | 175.5 | 4146x2425 | `bff7c79756308a61…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F15_coverage_gains | figures/F15_coverage_gains.png | 600 | 175.5 | 4146x1820 | `7e721f1e298f841d…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F16_reciprocity | figures/F16_reciprocity.png | 600 | 175.7 | 4150x2178 | `43105cabafdad5bc…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F17_soc_trajectory_eactros | figures/F17_soc_trajectory_eactros.png | 600 | 173.0 | 4086x1905 | `5e657ecc4d5eab41…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F18_soc_trajectory_volvo | figures/F18_soc_trajectory_volvo.png | 600 | 175.6 | 4149x1936 | `98110657c5164111…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F19_operational_schedules | figures/F19_operational_schedules.png | 600 | 176.9 | 4179x1457 | `9a3387a3bc689de6…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F20_reserve_margins | figures/F20_reserve_margins.png | 600 | 175.6 | 4147x1877 | `817fe6f8c9945c63…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F21_terrain_location_elevation | figures/F21_terrain_location_elevation.png | 600 | 162.3 | 3834x1999 | `9eb44a1dcfcd9887…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F22_terrain_power_limit | figures/F22_terrain_power_limit.png | 600 | 126.2 | 2980x1882 | `c9a7084521d07661…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F23_terrain_robustness | figures/F23_terrain_robustness.png | 600 | 175.6 | 4147x1816 | `99ce91637b462419…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F24_refrigeration_thermal | figures/F24_refrigeration_thermal.png | 600 | 175.9 | 4154x1997 | `9ba180563bcd3abc…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F25_payload_matrix | figures/F25_payload_matrix.png | 600 | 172.3 | 4070x2860 | `a0a3e461de6db198…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F26_energy_decomposition | figures/F26_energy_decomposition.png | 600 | 175.5 | 4145x2423 | `17c41bf748c433a3…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F27_corridor_energy_intensity | figures/F27_corridor_energy_intensity.png | 600 | 172.3 | 4069x2697 | `ddf6e9374194a49b…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F28_charging_derate_schedule | figures/F28_charging_derate_schedule.png | 600 | 175.5 | 4146x1937 | `ef746796e2cd5596…` | active_presentation | ACCEPT — scientific enrichment rebuild |
-| F29_battery_capacity_controls | figures/F29_battery_capacity_controls.png | 600 | 175.6 | 4149x2055 | `1ae40386ded48623…` | active_presentation | ACCEPT — supplementary enrichment |
-| F30_physics_sensitivity | figures/F30_physics_sensitivity.png | 600 | 134.0 | 3166x1870 | `d3883b77d9d074cf…` | active_presentation | ACCEPT — supplementary enrichment |
-| F31_reserve_sensitivity | figures/F31_reserve_sensitivity.png | 600 | 176.1 | 4161x1998 | `4d09b5d79d180c7f…` | active_presentation | ACCEPT — scientific enrichment rebuild |
+| F01_study_area_map | figures/F01_study_area_map.png | 600 | 148.0 | 3495x2696 | `dcfeb848fe2a0086…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F02_directional_candidates | figures/F02_directional_candidates.png | 600 | 82.2 | 1942x2553 | `ff46724f88ad0a04…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F03_benguerir_ca_access | figures/F03_benguerir_ca_access.png | 600 | 65.3 | 1543x2205 | `07a7f3990a273814…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F04_benguerir_ac_access | figures/F04_benguerir_ac_access.png | 600 | 65.3 | 1543x2205 | `7030eb7f921a9931…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F05_od_portfolio | figures/F05_od_portfolio.png | 600 | 175.4 | 4143x2775 | `38df85861f29506b…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F06_network_reduction_counts | figures/F06_network_reduction_counts.png | 600 | 116.0 | 2740x1912 | `6a9b4e7056ee1fc4…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F07_elevation_profiles | figures/F07_elevation_profiles.png | 600 | 175.5 | 4146x1816 | `d0ae2b639680f2cf…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F08_charging_taper | figures/F08_charging_taper.png | 600 | 175.5 | 4145x1877 | `3a2faddb7cc05f38…` | active_presentation | ACCEPT — taper vs constant; OEM-curve caveat in caption |
+| F09_infrastructure_ladder | figures/F09_infrastructure_ladder.png | 600 | 145.8 | 3444x1548 | `58775f81e6bd595e…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F10_coverage_ladders | figures/F10_coverage_ladders.png | 600 | 175.6 | 4147x1820 | `3687b9fed7d8579d…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F11_first_served_common80 | figures/F11_first_served_common80.png | 600 | 125.4 | 2962x2907 | `874c3fd695defeef…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F12_first_served_stressed | figures/F12_first_served_stressed.png | 600 | 125.4 | 2962x2907 | `a2f9ff64de504039…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F13_geographic_unlocks | figures/F13_geographic_unlocks.png | 600 | 79.5 | 1878x2461 | `e04c7ee1b3e08be1…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F14_unlock_mechanism | figures/F14_unlock_mechanism.png | 600 | 175.5 | 4146x2425 | `bff7c79756308a61…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F15_coverage_gains | figures/F15_coverage_gains.png | 600 | 175.5 | 4146x1820 | `7e721f1e298f841d…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F16_reciprocity | figures/F16_reciprocity.png | 600 | 175.7 | 4150x2178 | `43105cabafdad5bc…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F17_soc_trajectory_eactros | figures/F17_soc_trajectory_eactros.png | 600 | 173.0 | 4086x1905 | `5e657ecc4d5eab41…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F18_soc_trajectory_volvo | figures/F18_soc_trajectory_volvo.png | 600 | 175.6 | 4149x1936 | `98110657c5164111…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F19_operational_schedules | figures/F19_operational_schedules.png | 600 | 176.9 | 4179x1457 | `9a3387a3bc689de6…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F20_reserve_margins | figures/F20_reserve_margins.png | 600 | 175.6 | 4147x1877 | `817fe6f8c9945c63…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F21_terrain_location_elevation | figures/F21_terrain_location_elevation.png | 600 | 162.3 | 3834x1999 | `9eb44a1dcfcd9887…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F22_terrain_power_limit | figures/F22_terrain_power_limit.png | 600 | 126.2 | 2980x1882 | `c9a7084521d07661…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F23_terrain_robustness | figures/F23_terrain_robustness.png | 600 | 175.6 | 4147x1816 | `99ce91637b462419…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F24_refrigeration_thermal | figures/F24_refrigeration_thermal.png | 600 | 175.9 | 4154x1997 | `9ba180563bcd3abc…` | active_presentation | OPENED — retained; re-check at column width before camera-ready |
+| F25_payload_matrix | figures/F25_payload_matrix.png | 600 | 174.5 | 4122x2636 | `760ccdf578228b80…` | active_presentation | ACCEPT — external legend; verified served ≠ OPTIMAL |
+| F26_energy_decomposition | figures/F26_energy_decomposition.png | 600 | 175.5 | 4145x2400 | `33aee6f69cc131ff…` | active_presentation | ACCEPT — shared external legend; balance in Markdown |
+| F27_corridor_energy_intensity | figures/F27_corridor_energy_intensity.png | 600 | 175.6 | 4149x2741 | `08733f6d81cdfac7…` | active_presentation | ACCEPT — city names; arc-sequence geometry flag |
+| F28_charging_derate_schedule | figures/F28_charging_derate_schedule.png | 600 | 175.5 | 4146x1969 | `9ba6755de50fb626…` | active_presentation | ACCEPT — endpoint legend; HOS note in caption |
+| F29_battery_capacity_controls | figures/F29_battery_capacity_controls.png | 600 | 175.6 | 4149x2176 | `573adcfd1c1aa71f…` | active_presentation | ACCEPT — 332.5 kWh; D2 min-SOC/charge outcomes |
+| F30_physics_sensitivity | figures/F30_physics_sensitivity.png | 600 | 135.7 | 3206x1755 | `d8c842c1db336e86…` | active_presentation | ACCEPT — annotations clear of y-labels |
+| F31_reserve_sensitivity | figures/F31_reserve_sensitivity.png | 600 | 175.7 | 4151x2063 | `c3516eef8bcc0baa…` | active_presentation | ACCEPT — mission-level 10/15%; q=1/q=2 reopt vs fixed |
 
 ## Scientific questions (caption registry)
 
@@ -67,10 +67,10 @@
 - **F25_payload_matrix:** Full R-T28c categorical payload–SOC–infrastructure tested matrix (15 OPTIMAL / 48 INFEASIBLE / 1 LIMIT).
 - **F26_energy_decomposition:** Matched U2/U4 Casa→Agadir signed energy waterfall with magnified aux/refrigeration; balance residual 0.
 - **F27_corridor_energy_intensity:** Paired net kWh/km for jointly served I3 · 80% · 5.3 t B3-certified missions.
-- **F28_charging_derate_schedule:** 85% charge-power derate durations and eActros 80% charge↔wait stationary substitution.
+- **F28_charging_derate_schedule:** 85% charge-power derate durations and eActros 80% charge↔wait stationary substitution. Both treatments schedule_valid (R-T36); HOS clocks are not equated with legally qualifying breaks solely from wait minutes.
 - **F31_reserve_sensitivity:** Corrected 10%/15% reserve boundary missions and Step-6 reopt vs fixed-itinerary replay.
 - **F29_battery_capacity_controls:** Equal-SOC vs equal-initial vs equal-dispatchable battery controls (D2; hypothetical 600 kWh).
-- **F30_physics_sensitivity:** eActros Casa–Marrakech 80% min-SOC deltas under unequal physical perturbations (R-T41).
+- **F30_physics_sensitivity:** eActros Casa–Marrakech 80% min-SOC deltas under unequal physical perturbations (R-T41) — not a standardized global ranking.
 
 ## File integrity log
 
@@ -98,13 +98,13 @@
 - OPENED F22_terrain_power_limit.png 2980x1882 mode=RGBA
 - OPENED F23_terrain_robustness.png 4147x1816 mode=RGBA
 - OPENED F24_refrigeration_thermal.png 4154x1997 mode=RGBA
-- OPENED F25_payload_matrix.png 4070x2860 mode=RGBA
-- OPENED F26_energy_decomposition.png 4145x2423 mode=RGBA
-- OPENED F27_corridor_energy_intensity.png 4069x2697 mode=RGBA
-- OPENED F28_charging_derate_schedule.png 4146x1937 mode=RGBA
-- OPENED F29_battery_capacity_controls.png 4149x2055 mode=RGBA
-- OPENED F30_physics_sensitivity.png 3166x1870 mode=RGBA
-- OPENED F31_reserve_sensitivity.png 4161x1998 mode=RGBA
+- OPENED F25_payload_matrix.png 4122x2636 mode=RGBA
+- OPENED F26_energy_decomposition.png 4145x2400 mode=RGBA
+- OPENED F27_corridor_energy_intensity.png 4149x2741 mode=RGBA
+- OPENED F28_charging_derate_schedule.png 4146x1969 mode=RGBA
+- OPENED F29_battery_capacity_controls.png 4149x2176 mode=RGBA
+- OPENED F30_physics_sensitivity.png 3206x1755 mode=RGBA
+- OPENED F31_reserve_sensitivity.png 4151x2063 mode=RGBA
 
 ## Scientific QA notes
 

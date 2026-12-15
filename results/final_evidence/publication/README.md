@@ -1,6 +1,6 @@
 # E-Track Morocco — author-facing publication package
 
-**Generated:** 2026-12-15 19:05 UTC · **commit** `836cd16f6cd9661346c0ec2a28a675e1dc8dc961`
+**Generated:** 2026-12-15 20:20 UTC · **commit** `e9b030b2fb398a59fbb01269abaaf31120b630d3`
 
 Author-facing scientific figure package (≤2 panels each) plus grouped Markdown tables.
 Captions are external to PNG panels. Numerics are frozen — no new optimization solves.
@@ -12,10 +12,9 @@ controlled battery/physics sensitivities that support interpretation without cla
 
 ## Tables
 
-- [SCIENTIFIC_ENRICHMENT_TABLES.md](SCIENTIFIC_ENRICHMENT_TABLES.md)
 - [DATASET_TABLES.md](DATASET_TABLES.md)
 - [METHODOLOGY_TABLES.md](METHODOLOGY_TABLES.md)
-- [RESULTS_TABLES.md](RESULTS_TABLES.md)
+- [RESULTS_TABLES.md](RESULTS_TABLES.md) — includes RT04 energy balance and RT09 sensitivity findings
 - [VERIFICATION_TABLES.md](VERIFICATION_TABLES.md)
 - [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md)
 - [FIGURE_PLAN_25.md](FIGURE_PLAN_25.md)
@@ -188,7 +187,7 @@ controlled battery/physics sensitivities that support interpretation without cla
 
 ![F28_charging_derate_schedule](figures/F28_charging_derate_schedule.png)
 
-*85% charge-power derate durations and eActros 80% charge↔wait stationary substitution.*
+*85% charge-power derate durations and eActros 80% charge↔wait stationary substitution. Both treatments schedule_valid (R-T36); HOS clocks are not equated with legally qualifying breaks solely from wait minutes.*
 
 ### F31_reserve_sensitivity
 
@@ -208,7 +207,7 @@ controlled battery/physics sensitivities that support interpretation without cla
 
 ![F30_physics_sensitivity](figures/F30_physics_sensitivity.png)
 
-*eActros Casa–Marrakech 80% min-SOC deltas under unequal physical perturbations (R-T41).*
+*eActros Casa–Marrakech 80% min-SOC deltas under unequal physical perturbations (R-T41) — not a standardized global ranking.*
 
 ## Reproduce
 

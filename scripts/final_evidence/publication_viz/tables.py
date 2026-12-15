@@ -420,16 +420,41 @@ def build_rt08(terrain: pd.DataFrame, fixed: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_rt09(panel: pd.DataFrame) -> pd.DataFrame:
-    """Compact sensitivity findings rather than filename inventories."""
+    """Compact sensitivity findings (not filename inventories)."""
     rows = [
         {
-            "family": "Reserve margin",
-            "finding": "10 / 11 / 76 unique served keys in <2 / [2,5) / ≥5 pp bins; all 7 unlocks <5 pp",
+            "family": "Reserve margin (97 unique served keys)",
+            "finding": "10 / 11 / 76 keys in <2 / [2,5) / ≥5 pp; all 7 unlocks <5 pp",
             "source": "R-T44 + STRICT_INFRA_UNLOCKS",
         },
         {
+            "family": "Reserve boundary (corrected)",
+            "finding": "Selected missions 4/4 served at 10% reserve; 1/4 at 15%. Step-6: reopt can serve when fixed itinerary fails (0/8 replay)",
+            "source": "R-T34 corrected + STEP6_RESERVE_FIRST_FAILURE",
+        },
+        {
+            "family": "Charge-power derate (85%)",
+            "finding": "eActros 50%: 64→74 min; eActros 80%: 30→36 min with wait 16→10 (Σ46); Volvo 80%: 54→62 min; all still served",
+            "source": "R-T36 / STEP7_CHARGING_DERATE_PRESERVED",
+        },
+        {
+            "family": "Corridor energy intensity",
+            "finding": "11 jointly served I3·80%·5.3 t ODs; corridor deltas ≫ vehicle deltas; Marrakech→Agadir uses different drive-arc sequences",
+            "source": "B3 certified traces + energy_account",
+        },
+        {
+            "family": "Battery capacity controls",
+            "finding": "Equal discrete dispatchable 332 kWh: all 4 D2 cells served; 600 kWh pack is hypothetical",
+            "source": "D2_EQUAL_DISPATCHABLE_SOLVES",
+        },
+        {
+            "family": "Vehicle physics (unequal Δ)",
+            "finding": "eActros Casa→Marrakech 80%: Crr+20% ≈ −4.05 pp min SOC; all five configs remain served",
+            "source": "R-T41",
+        },
+        {
             "family": "Thermal grid (hot)",
-            "finding": "Charge duration +2 min (eActros 58→60; Volvo 46→48); no feasibility reversal in matched pairs",
+            "finding": "Charge duration +2 min in matched pairs; no feasibility reversal",
             "source": "THERMAL_GRID_SENSITIVITY",
         },
         {
@@ -438,21 +463,16 @@ def build_rt09(panel: pd.DataFrame) -> pd.DataFrame:
             "source": "TERRAIN_MATCHED_REOPT + FIXED_ITINERARY",
         },
         {
-            "family": "Payload–SOC",
-            "finding": "64 R-T28c tested cells; discrete outcomes only (no interpolated frontier)",
+            "family": "Payload–SOC–infra",
+            "finding": "64 R-T28c cells: 15 verified served, 48 restricted infeasible, 1 LIMIT; no interpolated frontier",
             "source": "R-T28c",
         },
+        {
+            "family": "Settat vs Benguerir (D3 conservative)",
+            "finding": "3 Volvo 50% pairs @ 236 kWh: 0 jointly served — categorical only, no paired cost/energy deltas",
+            "source": "D3_PAIRED_DELTAS + D3_COST_CLAIM_SCOPE",
+        },
     ]
-    # Optional row counts for recoverability
-    for fn, fam in [
-        ("R-T34_reserve_sensitivity.csv", "Reserve sensitivity table"),
-        ("R-T41_vehicle_physics_sensitivity.csv", "Vehicle physics sensitivity"),
-        ("R-T36_charge_envelope_derate.csv", "Charge envelope derate"),
-        ("R-T39_weather_expanded_comparison.csv", "Weather expanded comparison"),
-    ]:
-        p = FE / "tables/results" / fn
-        if p.is_file():
-            rows.append({"family": fam, "finding": f"n={len(pd.read_csv(p))} rows retained in canonical CSV", "source": fn})
     return pd.DataFrame(rows)
 
 
@@ -527,12 +547,16 @@ def assemble_markdown(bundle: TableBundle, panels: dict[str, pd.DataFrame]) -> T
             + "\n\n*Em dash (—) marks unavailable quantities. Aggregate uses policy-row and distinct-key denominators; vehicle block uses 14 headline ODs.*",
             "## RT02 — Directional feasibility and first-served infrastructure\n\n" + df_to_md(panels["rt02"]),
             "## RT03 — Seven strict infrastructure unlocks\n\n" + df_to_md(panels["rt03"], float_fmt="{:.6g}"),
-            "## RT04 — Operational itinerary metrics (selected unlock witnesses)\n\n" + df_to_md(panels["rt04"]),
+            "## RT04 — Operational itinerary and energy balance (unlock witnesses)\n\n"
+            + df_to_md(panels["rt04"])
+            + "\n\n*Auxiliaries and refrigeration are split into driving vs stationary. "
+            "`E_aux_total` / `E_refrig_total` are mission totals; do not treat driving-only columns as totals. "
+            "Balance residual uses recorded initial SOC × usable pack energy.*",
             "## RT05 — Payload / SOC / infrastructure tested outcomes (R-T28c)\n\n" + df_to_md(panels["rt05"]),
             "## RT06 — Matched thermal comparisons\n\n" + df_to_md(panels["rt06"]),
             "## RT07 — Reserve-margin statistics (97 unique served keys)\n\n" + df_to_md(panels["rt07"]),
             "## RT08 — Terrain robustness (separate denominators)\n\n" + df_to_md(panels["rt08"]),
-            "## RT09 — Sensitivity findings (compact index)\n\n" + df_to_md(panels["rt09"]),
+            "## RT09 — Sensitivity findings\n\n" + df_to_md(panels["rt09"]),
         ]
     )
     bundle.verification_md = (
@@ -557,33 +581,15 @@ def load_all_tables(panel: pd.DataFrame | None = None) -> tuple[TableBundle, dic
     r43 = _read_csv(FE / "tables/results/R-T43b_merged_thermal_adverse_step8.csv")
     grid = _read_csv(FC / "g4_thermal/THERMAL_GRID_SENSITIVITY.csv")
 
+    from publication_viz.energy_account import EnergyAccountError, account_unlock  # noqa: PLC0415
+
     trace_rows: list[dict[str, Any]] = []
     for _, u in unlocks.iterrows():
-        tp = ROOT / str(u["b3_trace_path"])
-        if not tp.is_file():
+        usable = 600.0 if "eactros" in str(u["vehicle_key"]) else 475.0
+        try:
+            acc = account_unlock(str(u["pair_id"]), usable_kwh=usable)
+        except (EnergyAccountError, KeyError, FileNotFoundError, ValueError):
             continue
-        tr = json.loads(tp.read_text(encoding="utf-8"))
-        acts = tr.get("action_trace_json") or tr.get("actions") or []
-        if isinstance(acts, str):
-            acts = json.loads(acts)
-        drive_s = charge_s = wait_s = 0.0
-        e_trac = e_regen = e_aux = e_ref = e_chg = 0.0
-        dist_m = 0.0
-        for a in acts:
-            typ = str(a.get("action_type") or "").upper()
-            dt = float(a.get("dt_s") or (float(a.get("t_end_s", 0)) - float(a.get("t_start_s", 0))))
-            if typ == "DRIVE":
-                drive_s += dt
-                dist_m = max(dist_m, float(a.get("cum_distance_m") or 0.0))
-                e_trac += float(a.get("E_traction_kwh") or 0.0)
-                e_regen += float(a.get("E_regen_credit_kwh") or 0.0)
-                e_aux += float(a.get("E_aux_kwh") or 0.0)
-                e_ref += float(a.get("E_refrig_kwh") or 0.0)
-            elif typ == "CHARGE":
-                charge_s += dt
-                e_chg += float(a.get("E_charged_kwh") or a.get("energy_kwh") or 0.0)
-            else:
-                wait_s += dt
         trace_rows.append(
             {
                 "pair_id": u["pair_id"],
@@ -591,14 +597,22 @@ def load_all_tables(panel: pd.DataFrame | None = None) -> tuple[TableBundle, dic
                 "od_id": u["od_id"],
                 "dep_soc": float(u["soc_frac"]),
                 "infra": u["succ_infra"],
-                "distance_km": round(dist_m / 1000.0, 1) if dist_m else "—",
-                "drive_min": round(drive_s / 60.0, 1),
-                "charge_min": round(charge_s / 60.0, 1),
-                "wait_min": round(wait_s / 60.0, 1),
-                "E_traction_kWh": round(e_trac, 2) if e_trac else "—",
-                "E_regen_kWh": round(e_regen, 2) if e_regen else "—",
-                "E_aux_kWh": round(e_aux, 2) if e_aux else "—",
-                "E_refrig_kWh": round(e_ref, 3) if e_ref else "—",
+                "distance_km": round(float(acc["distance_km"]), 3),
+                "drive_min": round(float(acc["drive_min"]), 1),
+                "charge_min": round(float(acc["charge_min"]), 1),
+                "wait_min": round(float(acc["wait_min"]), 1),
+                "E_traction_kWh": round(float(acc["traction_kwh"]), 2),
+                "E_regen_kWh": round(float(acc["regen_credit_kwh"]), 2),
+                "E_aux_drive_kWh": round(float(acc["aux_drive_kwh"]), 2),
+                "E_aux_stat_kWh": round(float(acc["aux_stationary_kwh"]), 2),
+                "E_aux_total_kWh": round(float(acc["aux_total_kwh"]), 2),
+                "E_refrig_drive_kWh": round(float(acc["refrig_drive_kwh"]), 3),
+                "E_refrig_stat_kWh": round(float(acc["refrig_stationary_kwh"]), 3),
+                "E_refrig_total_kWh": round(float(acc["refrig_total_kwh"]), 3),
+                "E_net_kWh": round(float(acc["net_accounted_kwh"]), 2),
+                "E_charged_kWh": round(float(acc["charged_kwh"]), 1),
+                "intensity_kWh_per_km": round(float(acc["intensity_kwh_per_km"]), 3),
+                "balance_resid_kWh": round(float(acc["balance_residual_kwh"]), 6),
                 "arrival_SOC": round(float(u["succ_replay_arrival_soc"]), 4),
                 "min_SOC": round(float(u["succ_replay_min_soc"]), 4),
             }
