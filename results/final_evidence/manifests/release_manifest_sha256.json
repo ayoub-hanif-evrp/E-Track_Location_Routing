@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "7df5687bc3cd6cbd5e5f0aa5c2e93d00656ad1cf",
+  "generated_from_commit": "803fbba5b2eb5e884dc209ae3b569bb1f4a7ad71",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -102,6 +102,296 @@
       "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/dataset/D-Figure6_dataset_descriptive_stats.png",
       "bytes": 545814,
       "sha256": "13a26f036939d3ab35f434b9a7e1c1d2c933ae8f9b412b0b152e9d8a2b5e5beb"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig1_candidates.csv",
+      "bytes": 1295,
+      "sha256": "40f38c03f480c72aaa265f451559cca2072e08444f3a71df83d209da12cc7ee6"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig1_cities.csv",
+      "bytes": 219,
+      "sha256": "966837ac3bd8285ffdeffdf94c592e6f034b5e703ce67f1955060f2f28cfbf00"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig2_panel_counts.csv",
+      "bytes": 238,
+      "sha256": "1607b6c1b6e7a41aaba82f6aed72392d0df063660cb63a443d86c70e169f7e0c"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig3_od_routes.csv",
+      "bytes": 2290,
+      "sha256": "8a65b7aeff7c9ad2058368f7d9f6d86bd5fbafa2da81adccac07140e9fd416ac"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig4_benguerir_access_inset.csv",
+      "bytes": 189,
+      "sha256": "e8dfa06afff85b4728e53c862581c6d11902c77c8177701f9dcc45b616c5d0e9"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig4_candidates.csv",
+      "bytes": 12219,
+      "sha256": "7a7a97069907ee823119438b7ad44a1d3cc39cb344fa6eb456e752989ed5a5f2"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_agadir_casa_edge_penalty_profile.csv",
+      "bytes": 171825,
+      "sha256": "2ef8e8f20578f659a121302e5567b5d284d0adfba8c2878fff484b683d795460"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_agadir_casa_profile.csv",
+      "bytes": 208947,
+      "sha256": "d60dd422875942a1a78fcd4e467e26e1bfb8191dffecf5ac3d62b342aba8a071"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_agadir_casa_shortest_profile.csv",
+      "bytes": 157382,
+      "sha256": "106b2f38697c0b10013490c01d0ec00e31beb7b31def06580fede9c5076c8c53"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_casa_agadir_edge_penalty_profile.csv",
+      "bytes": 179109,
+      "sha256": "eddc4c7bee5b43a5d1b94649db7508696739412e7bc62410c2f939761cbd0b43"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_casa_agadir_profile.csv",
+      "bytes": 217113,
+      "sha256": "d9a75328cf11eb3f629bf8c9693e806eef8eeabfa49a949bb8bba42fe39af309"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_casa_agadir_shortest_profile.csv",
+      "bytes": 163532,
+      "sha256": "c1653906d5d025f7d651387ff77dc57b1d3aceef63620caf90cebe8afd5cf2fd"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_casa_marrakech_edge_penalty_profile.csv",
+      "bytes": 95612,
+      "sha256": "7a030631273d901c6161b7c19167742ebb921f9fad4968f2eac2a2918f177227"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_casa_marrakech_profile.csv",
+      "bytes": 115879,
+      "sha256": "b50ef70dfca575d3b8ca987351057768ba374e3d1e1f9f03f8f0eb21cbcfb1fb"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_casa_marrakech_shortest_profile.csv",
+      "bytes": 87372,
+      "sha256": "a94141645313a6ac7317bd1d286e9f6dd0e98a20f485679a1ff4a18761d68b91"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_grade_distribution.csv",
+      "bytes": 193,
+      "sha256": "4af87d9e0cb96f03e8cfec862f2b8de1be95255e96647c1110e657c0d3fd3930"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_panel_summary.csv",
+      "bytes": 1047,
+      "sha256": "2a9b02beb7b0cb81c82461b6c305b67be52123a6ac929dba6d98e0d562096408"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_rabat_fes_edge_penalty_profile.csv",
+      "bytes": 86037,
+      "sha256": "42888ad66557d781df7aa5c44a3eeae1ddc2e5ae69cfca387de87663ae384e4e"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_rabat_fes_profile.csv",
+      "bytes": 100869,
+      "sha256": "f7d34607ccc19e72361e77c987273826e66bcb457cee880b0a1f33e94505cd3c"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig5_rabat_fes_shortest_profile.csv",
+      "bytes": 75980,
+      "sha256": "2644866c4cdbff42ab9588143073618d0dc7acd52daae111876a51c483c3d1b3"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig6a_highway_km.csv",
+      "bytes": 394,
+      "sha256": "3dcc6e3b2ae678af1065f8f04501fabdf285618afb645978aa2499d127f42606"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig6b_od_km.csv",
+      "bytes": 669,
+      "sha256": "abe3b7d4ea75a2d1f4450961577e958c62c9648ef88c8cb85ba82c53c08b3b58"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig6c_diversity.csv",
+      "bytes": 933,
+      "sha256": "3dec995b293a70a2919efdd86bee0ee4c5dd0d088d70742c895e219c57626d02"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig6d_grade_summary.csv",
+      "bytes": 167,
+      "sha256": "b13c9904c705de0c3660dcdf834ae1963d07b23967945c35209ad64ee9871a2f"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig6e_candidate_match.csv",
+      "bytes": 36,
+      "sha256": "45cc4ab177d017eb1ab0bcd66f155900ada222e5a228a098f411c63ab3b00d9e"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/dataset/source_data/D-Fig6f_candidate_access.csv",
+      "bytes": 71,
+      "sha256": "1c1536ec17f46f95729cb15e0df2662f4f87df36fbd5a78b362f5265a64ea643"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/figure_catalog_complete.csv",
+      "bytes": 4878,
+      "sha256": "bbcce67b167a20649357e4af8d5007cb19cbee9668519f582f2d62be66e395c8"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig10_q_grid.csv",
+      "bytes": 4487,
+      "sha256": "f4dab26ed428bca0a6445278ec4639d9bf108eb0f48b44e417a8e921e2db9bac"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig10b_corrected_screen.csv",
+      "bytes": 28342,
+      "sha256": "fc554f4ed1c08466b64980c0e24f0d3badab253c1b1e9a6a1205ebd4a3721abe"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig10b_hos_accumulation.csv",
+      "bytes": 1389,
+      "sha256": "0fb5c97bc330aee6a51885d642e2384fc97811c1ecedc4585d3239340e07d4b8"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig11_refrigeration_controlled.csv",
+      "bytes": 46860,
+      "sha256": "b0f6ea0ffe6349aa49f733e069d06c4b09fa3895a5a92ede0e3c5db6e8e20dc4"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig11_remedies.csv",
+      "bytes": 2187,
+      "sha256": "ee6eba821df4f4e2039cde67e874cac45d27a7c9f416def2a48a81db13bc0436"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig12_charging_comparison.csv",
+      "bytes": 1319,
+      "sha256": "e8f889e1860f11e5218d75195a22f833afb5a8be267dd304ac11a60272c33811"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig12_taper_envelope.csv",
+      "bytes": 5958,
+      "sha256": "67fcdaeb9d88969c9616bfeba6a9b700132e64c6c5ce8b394412bda362217932"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig14_authoritative_payload_envelope.csv",
+      "bytes": 28368,
+      "sha256": "6c246a6efc9d2bc63df8e6b683f0e97435f3d67877bbb19425d23f7f6143a2f9"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig1_primary_summary.csv",
+      "bytes": 2238,
+      "sha256": "2e3a4591b26f926131c7d012444cbb42dce5ab17f00e2c1d4e45ca4be367046a"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig1_step9_coverage_from_R-T37b.csv",
+      "bytes": 601,
+      "sha256": "8a4720a3d9bf92f57124c58e7eec4c35d42c19b7ef3d253fe090f1a2d9e16332"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig2_feasibility_by_infra.csv",
+      "bytes": 1818,
+      "sha256": "c45c2f483c46ce1e076ba1180d1ed29c80ea6180b192ffe46b44d372972cf462"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig2_volvo_matched_step8.csv",
+      "bytes": 115961,
+      "sha256": "5c3afbf24438215b97d3757f6526b173e89bd627f8824dff9b9c6073ce383560"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig3_feasibility_matrix.csv",
+      "bytes": 1817,
+      "sha256": "7daca4ad35fb92de30bf31a53f7d5476949a169c936705112ca3576db36bdc48"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig4_payload_soc.csv",
+      "bytes": 3853,
+      "sha256": "a9d0f87ea843d5d9074e998b8b4ddf43450bad53c0b7d20804d6190760769563"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_agadir_elevation.csv",
+      "bytes": 261669,
+      "sha256": "7c80cff60861374360ae827db21bf31a0ed39141dcab8ac4c6d49b942f4bef08"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_agadir_elevation_executed.csv",
+      "bytes": 345741,
+      "sha256": "73b67dbdf88ab895d882b27fd399de00a4cdcbd9665c56edae1291390664da2c"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_agadir_executed_arcs.csv",
+      "bytes": 588,
+      "sha256": "c5c9a7415141954e7068b0fcdc86bb449bfd8dbe039f790077696ceb374763a7"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_agadir_soc.csv",
+      "bytes": 440,
+      "sha256": "41fd80e268d6833279475a424e2d152272b14c6e5c29d6e5903bc4fe9a62a63c"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_marrakech_elevation.csv",
+      "bytes": 153496,
+      "sha256": "873e4a35b4de6148b2d80926367b3f08f375b050d0d7ff85de9244326b6b4460"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_marrakech_elevation_executed.csv",
+      "bytes": 207062,
+      "sha256": "99593f7b3613ab781d8e4cdf55221f1a2e743dfcf5b2d5c582ffd476e5856f74"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_marrakech_executed_arcs.csv",
+      "bytes": 404,
+      "sha256": "4d3853b9dfc38f3215c0afc3cf7fcd70dade6b4c4013edc6216f254e7e39a5bc"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_casa_marrakech_soc.csv",
+      "bytes": 326,
+      "sha256": "f3a27cc99190a784a556fd7112c3b6e1469da944eb03c93c7a5ccb1147ff5261"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig5_operating_margins_unique.csv",
+      "bytes": 69368,
+      "sha256": "f19b87e674503e2092e0f943bf3f46b9da9a8653832cb49d77d6983747702344"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig6_closeout_agadir_mechanism.csv",
+      "bytes": 499,
+      "sha256": "986975950733633b2d3fb6f2d1c9efe6a4c5cbb7034ea97b45bff411f66728f3"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig6_energy_decomposition.csv",
+      "bytes": 999,
+      "sha256": "5ffaad68c329ab6cd365527925f1f5b857f2853ad49be8365b81a29dca418a3a"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig7_closeout_matched_terrain.csv",
+      "bytes": 240,
+      "sha256": "184fd64f7e9ed86b5e79bb4396ce162b0fa448de71300acdcb8ba71f5d6ad61f"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig7_settat_benguerir.csv",
+      "bytes": 428,
+      "sha256": "101b85a21f70f4d9e68db15723d7433218b65bda58c8c76169a2e5f0d8f53cdb"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig8_closeout_math_verification.csv",
+      "bytes": 119,
+      "sha256": "b20b3bee562345b890cc600b98a31b3f8fa136bdf869d99991153f2d61d55fc0"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig8_sensitivity_deltas.csv",
+      "bytes": 2402,
+      "sha256": "34958a0c5b8fc2e188c3a42960dbb667e7120fc281cc31253e9960be14887aa8"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig9_dem_flat.csv",
+      "bytes": 4314,
+      "sha256": "a1715ee3768ef3ff2aec3caad340cd86a64ab689a770c61806f2fe85ecd0e333"
+    },
+    {
+      "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/leftover_shell/results/source_data/R-Fig9b_casa_marrakech_triptych.csv",
+      "bytes": 438,
+      "sha256": "31bfefb58609e16beb90a76cc18dcc699f0e020713287be71a6223d97ef45e33"
     },
     {
       "path": "archive/historical_results/final_evidence_presentation_figures_2026-12-15/publication_dropped/F03_vehicle_architecture.png",
@@ -10762,296 +11052,6 @@
       "path": "results/final_evidence/experiments/volvo_targeted_infra/volvo_targeted_infra_summary.csv",
       "bytes": 209,
       "sha256": "e77e2599fee2f7e673e2e064315d14aad94a247d5ca04ec7f7fbc4dd02dbb32d"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig1_candidates.csv",
-      "bytes": 1295,
-      "sha256": "40f38c03f480c72aaa265f451559cca2072e08444f3a71df83d209da12cc7ee6"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig1_cities.csv",
-      "bytes": 219,
-      "sha256": "966837ac3bd8285ffdeffdf94c592e6f034b5e703ce67f1955060f2f28cfbf00"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig2_panel_counts.csv",
-      "bytes": 238,
-      "sha256": "1607b6c1b6e7a41aaba82f6aed72392d0df063660cb63a443d86c70e169f7e0c"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig3_od_routes.csv",
-      "bytes": 2290,
-      "sha256": "8a65b7aeff7c9ad2058368f7d9f6d86bd5fbafa2da81adccac07140e9fd416ac"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig4_benguerir_access_inset.csv",
-      "bytes": 189,
-      "sha256": "e8dfa06afff85b4728e53c862581c6d11902c77c8177701f9dcc45b616c5d0e9"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig4_candidates.csv",
-      "bytes": 12219,
-      "sha256": "7a7a97069907ee823119438b7ad44a1d3cc39cb344fa6eb456e752989ed5a5f2"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_agadir_casa_edge_penalty_profile.csv",
-      "bytes": 171825,
-      "sha256": "2ef8e8f20578f659a121302e5567b5d284d0adfba8c2878fff484b683d795460"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_agadir_casa_profile.csv",
-      "bytes": 208947,
-      "sha256": "d60dd422875942a1a78fcd4e467e26e1bfb8191dffecf5ac3d62b342aba8a071"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_agadir_casa_shortest_profile.csv",
-      "bytes": 157382,
-      "sha256": "106b2f38697c0b10013490c01d0ec00e31beb7b31def06580fede9c5076c8c53"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_agadir_edge_penalty_profile.csv",
-      "bytes": 179109,
-      "sha256": "eddc4c7bee5b43a5d1b94649db7508696739412e7bc62410c2f939761cbd0b43"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_agadir_profile.csv",
-      "bytes": 217113,
-      "sha256": "d9a75328cf11eb3f629bf8c9693e806eef8eeabfa49a949bb8bba42fe39af309"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_agadir_shortest_profile.csv",
-      "bytes": 163532,
-      "sha256": "c1653906d5d025f7d651387ff77dc57b1d3aceef63620caf90cebe8afd5cf2fd"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_marrakech_edge_penalty_profile.csv",
-      "bytes": 95612,
-      "sha256": "7a030631273d901c6161b7c19167742ebb921f9fad4968f2eac2a2918f177227"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_marrakech_profile.csv",
-      "bytes": 115879,
-      "sha256": "b50ef70dfca575d3b8ca987351057768ba374e3d1e1f9f03f8f0eb21cbcfb1fb"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_casa_marrakech_shortest_profile.csv",
-      "bytes": 87372,
-      "sha256": "a94141645313a6ac7317bd1d286e9f6dd0e98a20f485679a1ff4a18761d68b91"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_grade_distribution.csv",
-      "bytes": 193,
-      "sha256": "4af87d9e0cb96f03e8cfec862f2b8de1be95255e96647c1110e657c0d3fd3930"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_panel_summary.csv",
-      "bytes": 1047,
-      "sha256": "2a9b02beb7b0cb81c82461b6c305b67be52123a6ac929dba6d98e0d562096408"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_rabat_fes_edge_penalty_profile.csv",
-      "bytes": 86037,
-      "sha256": "42888ad66557d781df7aa5c44a3eeae1ddc2e5ae69cfca387de87663ae384e4e"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_rabat_fes_profile.csv",
-      "bytes": 100869,
-      "sha256": "f7d34607ccc19e72361e77c987273826e66bcb457cee880b0a1f33e94505cd3c"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig5_rabat_fes_shortest_profile.csv",
-      "bytes": 75980,
-      "sha256": "2644866c4cdbff42ab9588143073618d0dc7acd52daae111876a51c483c3d1b3"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig6a_highway_km.csv",
-      "bytes": 394,
-      "sha256": "3dcc6e3b2ae678af1065f8f04501fabdf285618afb645978aa2499d127f42606"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig6b_od_km.csv",
-      "bytes": 669,
-      "sha256": "abe3b7d4ea75a2d1f4450961577e958c62c9648ef88c8cb85ba82c53c08b3b58"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig6c_diversity.csv",
-      "bytes": 933,
-      "sha256": "3dec995b293a70a2919efdd86bee0ee4c5dd0d088d70742c895e219c57626d02"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig6d_grade_summary.csv",
-      "bytes": 167,
-      "sha256": "b13c9904c705de0c3660dcdf834ae1963d07b23967945c35209ad64ee9871a2f"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig6e_candidate_match.csv",
-      "bytes": 36,
-      "sha256": "45cc4ab177d017eb1ab0bcd66f155900ada222e5a228a098f411c63ab3b00d9e"
-    },
-    {
-      "path": "results/final_evidence/figures/dataset/source_data/D-Fig6f_candidate_access.csv",
-      "bytes": 71,
-      "sha256": "1c1536ec17f46f95729cb15e0df2662f4f87df36fbd5a78b362f5265a64ea643"
-    },
-    {
-      "path": "results/final_evidence/figures/figure_catalog_complete.csv",
-      "bytes": 4878,
-      "sha256": "bbcce67b167a20649357e4af8d5007cb19cbee9668519f582f2d62be66e395c8"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig10_q_grid.csv",
-      "bytes": 4487,
-      "sha256": "f4dab26ed428bca0a6445278ec4639d9bf108eb0f48b44e417a8e921e2db9bac"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig10b_corrected_screen.csv",
-      "bytes": 28342,
-      "sha256": "fc554f4ed1c08466b64980c0e24f0d3badab253c1b1e9a6a1205ebd4a3721abe"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig10b_hos_accumulation.csv",
-      "bytes": 1389,
-      "sha256": "0fb5c97bc330aee6a51885d642e2384fc97811c1ecedc4585d3239340e07d4b8"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig11_refrigeration_controlled.csv",
-      "bytes": 46860,
-      "sha256": "b0f6ea0ffe6349aa49f733e069d06c4b09fa3895a5a92ede0e3c5db6e8e20dc4"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig11_remedies.csv",
-      "bytes": 2187,
-      "sha256": "ee6eba821df4f4e2039cde67e874cac45d27a7c9f416def2a48a81db13bc0436"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig12_charging_comparison.csv",
-      "bytes": 1319,
-      "sha256": "e8f889e1860f11e5218d75195a22f833afb5a8be267dd304ac11a60272c33811"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig12_taper_envelope.csv",
-      "bytes": 5958,
-      "sha256": "67fcdaeb9d88969c9616bfeba6a9b700132e64c6c5ce8b394412bda362217932"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig14_authoritative_payload_envelope.csv",
-      "bytes": 28368,
-      "sha256": "6c246a6efc9d2bc63df8e6b683f0e97435f3d67877bbb19425d23f7f6143a2f9"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig1_primary_summary.csv",
-      "bytes": 2238,
-      "sha256": "2e3a4591b26f926131c7d012444cbb42dce5ab17f00e2c1d4e45ca4be367046a"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig1_step9_coverage_from_R-T37b.csv",
-      "bytes": 601,
-      "sha256": "8a4720a3d9bf92f57124c58e7eec4c35d42c19b7ef3d253fe090f1a2d9e16332"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig2_feasibility_by_infra.csv",
-      "bytes": 1818,
-      "sha256": "c45c2f483c46ce1e076ba1180d1ed29c80ea6180b192ffe46b44d372972cf462"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig2_volvo_matched_step8.csv",
-      "bytes": 115961,
-      "sha256": "5c3afbf24438215b97d3757f6526b173e89bd627f8824dff9b9c6073ce383560"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig3_feasibility_matrix.csv",
-      "bytes": 1817,
-      "sha256": "7daca4ad35fb92de30bf31a53f7d5476949a169c936705112ca3576db36bdc48"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig4_payload_soc.csv",
-      "bytes": 3853,
-      "sha256": "a9d0f87ea843d5d9074e998b8b4ddf43450bad53c0b7d20804d6190760769563"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_elevation.csv",
-      "bytes": 261669,
-      "sha256": "7c80cff60861374360ae827db21bf31a0ed39141dcab8ac4c6d49b942f4bef08"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_elevation_executed.csv",
-      "bytes": 345741,
-      "sha256": "73b67dbdf88ab895d882b27fd399de00a4cdcbd9665c56edae1291390664da2c"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_executed_arcs.csv",
-      "bytes": 588,
-      "sha256": "c5c9a7415141954e7068b0fcdc86bb449bfd8dbe039f790077696ceb374763a7"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_agadir_soc.csv",
-      "bytes": 440,
-      "sha256": "41fd80e268d6833279475a424e2d152272b14c6e5c29d6e5903bc4fe9a62a63c"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_elevation.csv",
-      "bytes": 153496,
-      "sha256": "873e4a35b4de6148b2d80926367b3f08f375b050d0d7ff85de9244326b6b4460"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_elevation_executed.csv",
-      "bytes": 207062,
-      "sha256": "99593f7b3613ab781d8e4cdf55221f1a2e743dfcf5b2d5c582ffd476e5856f74"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_executed_arcs.csv",
-      "bytes": 404,
-      "sha256": "4d3853b9dfc38f3215c0afc3cf7fcd70dade6b4c4013edc6216f254e7e39a5bc"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_casa_marrakech_soc.csv",
-      "bytes": 326,
-      "sha256": "f3a27cc99190a784a556fd7112c3b6e1469da944eb03c93c7a5ccb1147ff5261"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig5_operating_margins_unique.csv",
-      "bytes": 69368,
-      "sha256": "f19b87e674503e2092e0f943bf3f46b9da9a8653832cb49d77d6983747702344"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig6_closeout_agadir_mechanism.csv",
-      "bytes": 499,
-      "sha256": "986975950733633b2d3fb6f2d1c9efe6a4c5cbb7034ea97b45bff411f66728f3"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig6_energy_decomposition.csv",
-      "bytes": 999,
-      "sha256": "5ffaad68c329ab6cd365527925f1f5b857f2853ad49be8365b81a29dca418a3a"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig7_closeout_matched_terrain.csv",
-      "bytes": 240,
-      "sha256": "184fd64f7e9ed86b5e79bb4396ce162b0fa448de71300acdcb8ba71f5d6ad61f"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig7_settat_benguerir.csv",
-      "bytes": 428,
-      "sha256": "101b85a21f70f4d9e68db15723d7433218b65bda58c8c76169a2e5f0d8f53cdb"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig8_closeout_math_verification.csv",
-      "bytes": 119,
-      "sha256": "b20b3bee562345b890cc600b98a31b3f8fa136bdf869d99991153f2d61d55fc0"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig8_sensitivity_deltas.csv",
-      "bytes": 2402,
-      "sha256": "34958a0c5b8fc2e188c3a42960dbb667e7120fc281cc31253e9960be14887aa8"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig9_dem_flat.csv",
-      "bytes": 4314,
-      "sha256": "a1715ee3768ef3ff2aec3caad340cd86a64ab689a770c61806f2fe85ecd0e333"
-    },
-    {
-      "path": "results/final_evidence/figures/results/source_data/R-Fig9b_casa_marrakech_triptych.csv",
-      "bytes": 438,
-      "sha256": "31bfefb58609e16beb90a76cc18dcc699f0e020713287be71a6223d97ef45e33"
     },
     {
       "path": "results/final_evidence/literature/P9_literature_comparison_matrix.csv",
