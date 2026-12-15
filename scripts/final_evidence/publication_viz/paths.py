@@ -63,23 +63,33 @@ OUJDA_ODS = {"fes_oujda", "oujda_fes", "casa_oujda", "oujda_casa"}
 MARGIN_KEY = ["vehicle_key", "od_id", "soc_frac", "payload_kg", "infra_config_id"]
 PHYS_KEY_COLS = ["vehicle_key", "od_id", "soc_frac", "payload_kg", "infra_tag"]
 
-# Principal + supplementary figure stems (PNG filenames without .png)
+# Full 25-figure pack (max 2 panels each). No AI architecture schematics.
 PRINCIPAL_FIGURES = [
-    "F01_study_area_charging",
-    "F02_dataset_decision_graph",
-    # F03 vehicle architecture schematic: author-owned — not AI-generated.
-    "F04_infrastructure_coverage",
-    "F05_first_served_matrix",
-    "F06_geographic_unlocks",
-    "F07_operational_trajectories",
-    "F08_reserve_margins",
-    "F09_terrain_mechanism",
-    "F10_refrigeration_thermal",
+    "F01_study_area_map",
+    "F02_directional_candidates",
+    "F03_benguerir_ca_access",
+    "F04_benguerir_ac_access",
+    "F05_od_portfolio",
+    "F06_network_reduction_counts",
+    "F07_elevation_profiles",
+    "F08_charging_taper",
+    "F09_infrastructure_ladder",
+    "F10_coverage_ladders",
+    "F11_first_served_common80",
+    "F12_first_served_stressed",
+    "F13_geographic_unlocks",
+    "F14_unlock_mechanism",
+    "F15_coverage_gains",
+    "F16_reciprocity",
+    "F17_soc_trajectory_eactros",
+    "F18_soc_trajectory_volvo",
+    "F19_operational_schedules",
+    "F20_reserve_margins",
+    "F21_terrain_location_elevation",
+    "F22_terrain_power_limit",
+    "F23_terrain_robustness",
+    "F24_refrigeration_thermal",
+    "F25_negative_outcomes",
 ]
-SUPPLEMENTARY_FIGURES = [
-    "S01_od_characterization",
-    "S02_environmental_characterization",
-    "S03_payload_soc_matrix",
-    "S04_benguerir_access_topology",
-]
+SUPPLEMENTARY_FIGURES: list[str] = []
 FIGURE_IDS = PRINCIPAL_FIGURES + SUPPLEMENTARY_FIGURES

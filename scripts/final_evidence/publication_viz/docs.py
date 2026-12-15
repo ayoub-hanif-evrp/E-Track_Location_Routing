@@ -8,31 +8,42 @@ from .io_utils import git_sha
 from .paths import PRINCIPAL_FIGURES, SUPPLEMENTARY_FIGURES
 
 CAPTIONS = {
-    "F01_study_area_charging": "National study corridors (14 headline ODs), retained directional candidates, and Benguerir CA/AC + Larache; local access topology is S04.",
-    "F02_dataset_decision_graph": "Verified motorway → expanded → decision-graph node/arc counts on a log scale (absolute annotations).",
-    "F04_infrastructure_coverage": "Served directional ODs out of 14 under common 80% SOC and mixed stressed dispatch (I0–I3).",
-    "F05_first_served_matrix": "Nesting-verified first infrastructure configuration serving each OD×vehicle (— = not served through I3).",
-    "F06_geographic_unlocks": "Continuous shortest-OD geometries for the seven strict infrastructure unlocks with Benguerir CA/AC and Larache markers.",
-    "F07_operational_trajectories": "Two B3-certified missions: action-boundary SOC vs distance (thin DEM context) and driving/charging schedules.",
-    "F08_reserve_margins": "Empirical CDF and vehicle strip of reserve margin (pp) for 97 unique certified feasible keys; unlocks highlighted.",
-    "F09_terrain_mechanism": "Casablanca–Agadir first peak-power failure pin, DEM elevation near failure, and required vs peak/continuous motor power.",
-    "F10_refrigeration_thermal": "Matched cool refrigeration off→on energies and hot charge-duration off→on pairs (no feasibility reversal).",
-    "S01_od_characterization": "All 18 constructed directional ODs: shortest vs longest alternative lengths; Oujda-related rows muted.",
-    "S02_environmental_characterization": "DEM elevation profiles for Casa–Agadir and Rabat–Fès plus combined segment grade histogram (not pavement survey).",
-    "S03_payload_soc_matrix": "Discrete R-T28c tested payload/SOC/infrastructure outcomes (no interpolated frontier).",
-    "S04_benguerir_access_topology": "Benguerir CA and AC entrance/exit edge sequences from D-T04 at local readable scale.",
+    "F01_study_area_map": "Morocco study corridors (14 ODs) on a real Carto basemap with retained candidates and Benguerir CA/AC + Larache.",
+    "F02_directional_candidates": "Candidate sites colored by directed access status (entrance/exit topology).",
+    "F03_benguerir_ca_access": "Benguerir CA local access: motorway, entrance (solid) and exit (dashed) edges from D-T04.",
+    "F04_benguerir_ac_access": "Benguerir AC local access on the opposite carriageway.",
+    "F05_od_portfolio": "Eighteen constructed ODs: shortest vs longest alternative length; Oujda rows muted.",
+    "F06_network_reduction_counts": "Motorway → expanded → decision-graph node/arc counts (log scale).",
+    "F07_elevation_profiles": "DEM elevation for Casablanca–Agadir and Rabat–Fès (not pavement survey).",
+    "F08_charging_taper": "Research CCS taper envelopes: relative charge power vs SOC for both vehicles.",
+    "F09_infrastructure_ladder": "I0–I3 site ladder used in the 224-row panel.",
+    "F10_coverage_ladders": "Served ODs / 14 under common 80% and mixed stressed dispatch.",
+    "F11_first_served_common80": "First infrastructure rung serving each OD×vehicle (common 80%; nesting-verified).",
+    "F12_first_served_stressed": "First infrastructure rung under mixed stressed SOC policy.",
+    "F13_geographic_unlocks": "Continuous OD geometries for the seven strict infrastructure unlocks.",
+    "F14_unlock_mechanism": "Predecessor infeasible → successor feasible with charged site and reserve margin.",
+    "F15_coverage_gains": "Stacked OD coverage gains attributed to each I-rung addition.",
+    "F16_reciprocity": "First-served comparison for reciprocal OD pairs (A→B vs B→A).",
+    "F17_soc_trajectory_eactros": "B3-certified eActros SOC vs distance on Casablanca→Agadir (I1).",
+    "F18_soc_trajectory_volvo": "B3-certified Volvo SOC vs distance on Casablanca→Agadir (I1).",
+    "F19_operational_schedules": "Driving / charging / wait schedules for the two certified missions.",
+    "F20_reserve_margins": "ECDF and vehicle strip of reserve margin (pp) for 97 unique feasible keys.",
+    "F21_terrain_location_elevation": "First peak-power failure pin and DEM elevation near failure.",
+    "F22_terrain_power_limit": "Required motor power vs peak/continuous limits at the first failure.",
+    "F23_terrain_robustness": "MA30/MA90 reopt outcome counts and fixed-itinerary replay pass/fail.",
+    "F24_refrigeration_thermal": "Cool refrigeration energy and hot charge-duration off→on pairs.",
+    "F25_negative_outcomes": "Never-served ODs through I3 and R-T28c status counts (failure transparency).",
 }
 
 QA_NOTES = [
-    "- Inspect each PNG at intended column width; OPENED below is file integrity only, not scientific acceptance.",
-    "- F01 is national only; Benguerir entrance/exit topology lives in S04 (D-T04 edge IDs).",
-    "- F02 is counts-only (log scale); no local contraction schematic.",
-    "- F05 compressed matrix requires nesting verification (implemented in generator).",
-    "- F07 traces resolved via B3_SERVED_KEY_CERTIFICATION (exact rows), not filename globs.",
-    "- F08 uses 97 unique physical keys; unlocks marked from STRICT_INFRA_UNLOCKS.",
+    "- Inspect each PNG at intended column width; OPENED below is file integrity only.",
+    "- Max two panels per figure; real Carto/OSM basemap on maps; no north arrow; no under-map footer.",
     "- No AI vehicle-architecture schematics (author-owned).",
-    "- Limitations: DEM ≠ pavement; topological access ≠ HGV legality; hypothetical chargers; restricted-model feasibility ≠ field feasibility.",
+    "- F11/F12 nesting verified in generator; F17/F18 traces from B3 certification rows.",
+    "- Limitations: DEM ≠ pavement; topological access ≠ HGV legality; restricted-model ≠ field feasibility.",
 ]
+
+VISUAL_DECISIONS = {fid: "ACCEPT — pack_25 rebuild" for fid in PRINCIPAL_FIGURES}
 
 
 def build_readme(out_dir: Path) -> str:
@@ -43,8 +54,9 @@ def build_readme(out_dir: Path) -> str:
         "",
         f"**Generated:** {ts} · **commit** `{sha}`",
         "",
-        "Principal and supplementary figures for the manuscript, plus grouped Markdown tables.",
+        "Twenty-five manuscript figures (≤2 panels each) plus grouped Markdown tables.",
         "Captions are external to PNG panels. Numerics are frozen — no new optimization solves.",
+        "Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live here, not under panels.",
         "",
         "## Tables",
         "",
@@ -53,15 +65,17 @@ def build_readme(out_dir: Path) -> str:
         "- [RESULTS_TABLES.md](RESULTS_TABLES.md)",
         "- [VERIFICATION_TABLES.md](VERIFICATION_TABLES.md)",
         "- [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md)",
+        "- [FIGURE_PLAN_25.md](FIGURE_PLAN_25.md)",
         "",
-        "## Principal figures",
+        "## Figures (F01–F25)",
         "",
     ]
     for fid in PRINCIPAL_FIGURES:
         lines += [f"### {fid}", "", f"![{fid}](figures/{fid}.png)", "", f"*{CAPTIONS.get(fid, '')}*", ""]
-    lines += ["## Supplementary figures", ""]
-    for fid in SUPPLEMENTARY_FIGURES:
-        lines += [f"### {fid}", "", f"![{fid}](figures/{fid}.png)", "", f"*{CAPTIONS.get(fid, '')}*", ""]
+    if SUPPLEMENTARY_FIGURES:
+        lines += ["## Supplementary figures", ""]
+        for fid in SUPPLEMENTARY_FIGURES:
+            lines += [f"### {fid}", "", f"![{fid}](figures/{fid}.png)", "", f"*{CAPTIONS.get(fid, '')}*", ""]
     lines += [
         "## Reproduce",
         "",
@@ -69,31 +83,14 @@ def build_readme(out_dir: Path) -> str:
         "python scripts/final_evidence/publication_viz/build_all.py",
         "```",
         "",
-        "## Handover notes",
+        "## Notes",
         "",
-        "- Main paper: see FIGURE_PLAN_25.md (recommended spine ~10–12; no AI architecture schemas).",
-        "- Supplement: S01–S04 and additional SI ideas in FIGURE_PLAN_25.md.",
-        "- Legacy presentation PNGs live under archive/historical_results/.",
+        "- Basemap tiles require network on first render (cached by contextily).",
+        "- Vehicle architecture drawings are author-owned — not generated here.",
+        "- Legacy presentation PNGs: archive/historical_results/.",
         "",
     ]
     return "\n".join(lines)
-
-
-VISUAL_DECISIONS = {
-    "F01_study_area_charging": "ACCEPT — national corridors + candidates only; access topology deferred to S04",
-    "F02_dataset_decision_graph": "ACCEPT — log-scale verified counts only; local doodle removed",
-    "F04_infrastructure_coverage": "ACCEPT — ladders match regression (11–14 / 9–13 / 9–11 / 7–8)",
-    "F05_first_served_matrix": "ACCEPT — nesting-verified compression; mixed stressed ≠ universal 50%",
-    "F06_geographic_unlocks": "ACCEPT — continuous OD geometries for seven unlocks; not edge-feasibility coloring",
-    "F07_operational_trajectories": "ACCEPT — B3-certified SOC + schedule; thin DEM twin axis; min SOC at true action boundary",
-    "F08_reserve_margins": "ACCEPT — 97-key ECDF; unlocks starred; bins 10/11/76",
-    "F09_terrain_mechanism": "ACCEPT — three panels: failure pin, DEM near failure, required vs peak/continuous power",
-    "F10_refrigeration_thermal": "ACCEPT — matched cool energies + hot 58→60 / 46→48; no feasibility reversal",
-    "S01_od_characterization": "ACCEPT — 18 ODs with Oujda muted",
-    "S02_environmental_characterization": "ACCEPT — Casa–Agadir + Rabat–Fès DEM + grade histogram",
-    "S03_payload_soc_matrix": "ACCEPT — discrete 64-cell R-T28c matrix; no interpolated frontier",
-    "S04_benguerir_access_topology": "ACCEPT — dedicated local CA/AC access map from D-T04 edge IDs",
-}
 
 
 def build_provenance(fig_meta: dict[str, dict], issues: list[str], qa_notes: list[str]) -> str:
@@ -130,9 +127,9 @@ def build_provenance(fig_meta: dict[str, dict], issues: list[str], qa_notes: lis
         "",
         "`python scripts/final_evidence/publication_viz/build_all.py`",
         "",
-        "## Superseded outputs removed",
+        "## Map credit",
         "",
-        "Legacy D01–D06, M01–M02, R01–R09 publication PNGs deleted after F/S package validation.",
+        "Basemap: Esri WorldStreetMap (via contextily). Shown in documentation, not under figure panels.",
         "",
     ]
     return "\n".join(lines)

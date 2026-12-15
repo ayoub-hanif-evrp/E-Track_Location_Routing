@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build author-facing publication package: F01–F10 + S01–S04 PNG and Markdown tables."""
+"""Build author-facing publication package: F01–F25 PNG and Markdown tables."""
 from __future__ import annotations
 
 import argparse
@@ -13,9 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts" / "final_evidence"))
 
 from publication_viz.docs import build_provenance, build_readme  # noqa: E402
-from publication_viz.fig_f01_f05 import render_f01_f05  # noqa: E402
-from publication_viz.fig_f06_f10 import render_f06_f10  # noqa: E402
-from publication_viz.fig_supp import render_supp  # noqa: E402
+from publication_viz.fig_pack_25 import render_pack_25  # noqa: E402
 from publication_viz.io_utils import git_sha  # noqa: E402
 from publication_viz.paths import DEFAULT_OUT, FC, FE, FIGURE_IDS, PANEL  # noqa: E402
 from publication_viz.tables import load_all_tables  # noqa: E402
@@ -36,7 +34,7 @@ def visual_qa_read(fig_path: Path) -> str:
 
 
 def delete_superseded(fig_dir: Path) -> list[str]:
-    """Remove legacy D/M/R publication PNGs after F/S package exists."""
+    """Remove PNGs that are not part of the current F01–F25 pack."""
     removed = []
     keep = {f"{x}.png" for x in FIGURE_IDS}
     for p in fig_dir.glob("*.png"):
@@ -62,9 +60,7 @@ def main() -> int:
 
     fig_meta: dict[str, dict] = {}
     if not args.skip_figures:
-        fig_meta.update(render_f01_f05(fig_dir, panel))
-        fig_meta.update(render_f06_f10(fig_dir))
-        fig_meta.update(render_supp(fig_dir))
+        fig_meta.update(render_pack_25(fig_dir, panel))
         if not args.keep_legacy_png and args.out == DEFAULT_OUT:
             removed = delete_superseded(fig_dir)
             fig_meta["_removed_legacy"] = {"count": len(removed), "files": removed}
@@ -76,7 +72,10 @@ def main() -> int:
     (out / "README.md").write_text(build_readme(out), encoding="utf-8")
 
     margins = pd.read_csv(FE / "tables/results/R-T44_operating_margins.csv")
-    unlocks = pd.read_csv(FE / "experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/STRICT_INFRA_UNLOCKS.csv")
+    unlocks = pd.read_csv(
+        FE
+        / "experiments/publication_validation_2026_12_13/focused_closure_2026_12_14/g2_unlocks/STRICT_INFRA_UNLOCKS.csv"
+    )
     terrain = pd.read_csv(FC / "g3_terrain/TERRAIN_MATCHED_REOPT.csv")
     fixed = pd.read_csv(FC / "g3_terrain/TERRAIN_FIXED_ITINERARY_MATRIX.csv")
     energy = pd.read_csv(FC / "g5_energy/INDEPENDENT_ANALYTICAL_CHECKS.csv")

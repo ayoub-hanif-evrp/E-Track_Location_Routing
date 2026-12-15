@@ -1,9 +1,10 @@
 # E-Track Morocco — author-facing publication package
 
-**Generated:** 2026-12-15 17:42 UTC · **commit** `b371249b1445c3dd0abbc9b90dd4c72f1b743a1f`
+**Generated:** 2026-12-15 17:58 UTC · **commit** `b5cbca6f93ccb2a4f79a02f4846cfb50e14f47b7`
 
-Principal and supplementary figures for the manuscript, plus grouped Markdown tables.
+Twenty-five manuscript figures (≤2 panels each) plus grouped Markdown tables.
 Captions are external to PNG panels. Numerics are frozen — no new optimization solves.
+Map basemap: Esri WorldStreetMap via contextily. Attribution and caveats live here, not under panels.
 
 ## Tables
 
@@ -12,88 +13,159 @@ Captions are external to PNG panels. Numerics are frozen — no new optimization
 - [RESULTS_TABLES.md](RESULTS_TABLES.md)
 - [VERIFICATION_TABLES.md](VERIFICATION_TABLES.md)
 - [PROVENANCE_AND_QA.md](PROVENANCE_AND_QA.md)
+- [FIGURE_PLAN_25.md](FIGURE_PLAN_25.md)
 
-## Principal figures
+## Figures (F01–F25)
 
-### F01_study_area_charging
+### F01_study_area_map
 
-![F01_study_area_charging](figures/F01_study_area_charging.png)
+![F01_study_area_map](figures/F01_study_area_map.png)
 
-*National study corridors (14 headline ODs), retained directional candidates, and Benguerir CA/AC + Larache; local access topology is S04.*
+*Morocco study corridors (14 ODs) on a real Carto basemap with retained candidates and Benguerir CA/AC + Larache.*
 
-### F02_dataset_decision_graph
+### F02_directional_candidates
 
-![F02_dataset_decision_graph](figures/F02_dataset_decision_graph.png)
+![F02_directional_candidates](figures/F02_directional_candidates.png)
 
-*Verified motorway → expanded → decision-graph node/arc counts on a log scale (absolute annotations).*
+*Candidate sites colored by directed access status (entrance/exit topology).*
 
-### F04_infrastructure_coverage
+### F03_benguerir_ca_access
 
-![F04_infrastructure_coverage](figures/F04_infrastructure_coverage.png)
+![F03_benguerir_ca_access](figures/F03_benguerir_ca_access.png)
 
-*Served directional ODs out of 14 under common 80% SOC and mixed stressed dispatch (I0–I3).*
+*Benguerir CA local access: motorway, entrance (solid) and exit (dashed) edges from D-T04.*
 
-### F05_first_served_matrix
+### F04_benguerir_ac_access
 
-![F05_first_served_matrix](figures/F05_first_served_matrix.png)
+![F04_benguerir_ac_access](figures/F04_benguerir_ac_access.png)
 
-*Nesting-verified first infrastructure configuration serving each OD×vehicle (— = not served through I3).*
+*Benguerir AC local access on the opposite carriageway.*
 
-### F06_geographic_unlocks
+### F05_od_portfolio
 
-![F06_geographic_unlocks](figures/F06_geographic_unlocks.png)
+![F05_od_portfolio](figures/F05_od_portfolio.png)
 
-*Continuous shortest-OD geometries for the seven strict infrastructure unlocks with Benguerir CA/AC and Larache markers.*
+*Eighteen constructed ODs: shortest vs longest alternative length; Oujda rows muted.*
 
-### F07_operational_trajectories
+### F06_network_reduction_counts
 
-![F07_operational_trajectories](figures/F07_operational_trajectories.png)
+![F06_network_reduction_counts](figures/F06_network_reduction_counts.png)
 
-*Two B3-certified missions: action-boundary SOC vs distance (thin DEM context) and driving/charging schedules.*
+*Motorway → expanded → decision-graph node/arc counts (log scale).*
 
-### F08_reserve_margins
+### F07_elevation_profiles
 
-![F08_reserve_margins](figures/F08_reserve_margins.png)
+![F07_elevation_profiles](figures/F07_elevation_profiles.png)
 
-*Empirical CDF and vehicle strip of reserve margin (pp) for 97 unique certified feasible keys; unlocks highlighted.*
+*DEM elevation for Casablanca–Agadir and Rabat–Fès (not pavement survey).*
 
-### F09_terrain_mechanism
+### F08_charging_taper
 
-![F09_terrain_mechanism](figures/F09_terrain_mechanism.png)
+![F08_charging_taper](figures/F08_charging_taper.png)
 
-*Casablanca–Agadir first peak-power failure pin, DEM elevation near failure, and required vs peak/continuous motor power.*
+*Research CCS taper envelopes: relative charge power vs SOC for both vehicles.*
 
-### F10_refrigeration_thermal
+### F09_infrastructure_ladder
 
-![F10_refrigeration_thermal](figures/F10_refrigeration_thermal.png)
+![F09_infrastructure_ladder](figures/F09_infrastructure_ladder.png)
 
-*Matched cool refrigeration off→on energies and hot charge-duration off→on pairs (no feasibility reversal).*
+*I0–I3 site ladder used in the 224-row panel.*
 
-## Supplementary figures
+### F10_coverage_ladders
 
-### S01_od_characterization
+![F10_coverage_ladders](figures/F10_coverage_ladders.png)
 
-![S01_od_characterization](figures/S01_od_characterization.png)
+*Served ODs / 14 under common 80% and mixed stressed dispatch.*
 
-*All 18 constructed directional ODs: shortest vs longest alternative lengths; Oujda-related rows muted.*
+### F11_first_served_common80
 
-### S02_environmental_characterization
+![F11_first_served_common80](figures/F11_first_served_common80.png)
 
-![S02_environmental_characterization](figures/S02_environmental_characterization.png)
+*First infrastructure rung serving each OD×vehicle (common 80%; nesting-verified).*
 
-*DEM elevation profiles for Casa–Agadir and Rabat–Fès plus combined segment grade histogram (not pavement survey).*
+### F12_first_served_stressed
 
-### S03_payload_soc_matrix
+![F12_first_served_stressed](figures/F12_first_served_stressed.png)
 
-![S03_payload_soc_matrix](figures/S03_payload_soc_matrix.png)
+*First infrastructure rung under mixed stressed SOC policy.*
 
-*Discrete R-T28c tested payload/SOC/infrastructure outcomes (no interpolated frontier).*
+### F13_geographic_unlocks
 
-### S04_benguerir_access_topology
+![F13_geographic_unlocks](figures/F13_geographic_unlocks.png)
 
-![S04_benguerir_access_topology](figures/S04_benguerir_access_topology.png)
+*Continuous OD geometries for the seven strict infrastructure unlocks.*
 
-*Benguerir CA and AC entrance/exit edge sequences from D-T04 at local readable scale.*
+### F14_unlock_mechanism
+
+![F14_unlock_mechanism](figures/F14_unlock_mechanism.png)
+
+*Predecessor infeasible → successor feasible with charged site and reserve margin.*
+
+### F15_coverage_gains
+
+![F15_coverage_gains](figures/F15_coverage_gains.png)
+
+*Stacked OD coverage gains attributed to each I-rung addition.*
+
+### F16_reciprocity
+
+![F16_reciprocity](figures/F16_reciprocity.png)
+
+*First-served comparison for reciprocal OD pairs (A→B vs B→A).*
+
+### F17_soc_trajectory_eactros
+
+![F17_soc_trajectory_eactros](figures/F17_soc_trajectory_eactros.png)
+
+*B3-certified eActros SOC vs distance on Casablanca→Agadir (I1).*
+
+### F18_soc_trajectory_volvo
+
+![F18_soc_trajectory_volvo](figures/F18_soc_trajectory_volvo.png)
+
+*B3-certified Volvo SOC vs distance on Casablanca→Agadir (I1).*
+
+### F19_operational_schedules
+
+![F19_operational_schedules](figures/F19_operational_schedules.png)
+
+*Driving / charging / wait schedules for the two certified missions.*
+
+### F20_reserve_margins
+
+![F20_reserve_margins](figures/F20_reserve_margins.png)
+
+*ECDF and vehicle strip of reserve margin (pp) for 97 unique feasible keys.*
+
+### F21_terrain_location_elevation
+
+![F21_terrain_location_elevation](figures/F21_terrain_location_elevation.png)
+
+*First peak-power failure pin and DEM elevation near failure.*
+
+### F22_terrain_power_limit
+
+![F22_terrain_power_limit](figures/F22_terrain_power_limit.png)
+
+*Required motor power vs peak/continuous limits at the first failure.*
+
+### F23_terrain_robustness
+
+![F23_terrain_robustness](figures/F23_terrain_robustness.png)
+
+*MA30/MA90 reopt outcome counts and fixed-itinerary replay pass/fail.*
+
+### F24_refrigeration_thermal
+
+![F24_refrigeration_thermal](figures/F24_refrigeration_thermal.png)
+
+*Cool refrigeration energy and hot charge-duration off→on pairs.*
+
+### F25_negative_outcomes
+
+![F25_negative_outcomes](figures/F25_negative_outcomes.png)
+
+*Never-served ODs through I3 and R-T28c status counts (failure transparency).*
 
 ## Reproduce
 
@@ -101,8 +173,8 @@ Captions are external to PNG panels. Numerics are frozen — no new optimization
 python scripts/final_evidence/publication_viz/build_all.py
 ```
 
-## Handover notes
+## Notes
 
-- Main paper: see FIGURE_PLAN_25.md (recommended spine ~10–12; no AI architecture schemas).
-- Supplement: S01–S04 and additional SI ideas in FIGURE_PLAN_25.md.
-- Legacy presentation PNGs live under archive/historical_results/.
+- Basemap tiles require network on first render (cached by contextily).
+- Vehicle architecture drawings are author-owned — not generated here.
+- Legacy presentation PNGs: archive/historical_results/.

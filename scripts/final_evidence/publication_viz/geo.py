@@ -283,13 +283,58 @@ def merge_lines_for_plot(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
     return gdf
 
 
-def draw_basemap(ax, *, clip: bool = True) -> None:
-    """Soft land/ocean basemap in Morocco projected CRS."""
+def draw_basemap(
+    ax,
+    *,
+    clip: bool = True,
+    real_tiles: bool = True,
+    provider: str = "esri",
+    zoom: int | str | None = "auto",
+) -> None:
+    """Publication basemap in Morocco projected CRS.
+
+    Prefers Esri WorldStreetMap tiles (contextily). OSM volunteer tiles are
+    often blocked without a custom User-Agent; CartoDB requires an API key.
+    Falls back to Natural-Earth land fill when tiles are unavailable.
+    """
     bounds = study_bounds().to_crs(CRS_MOROCCO)
     xmin, ymin, xmax, ymax = bounds.total_bounds
-    clip_poly = box(xmin, ymin, xmax, ymax)
+    # Caller may already have set a tighter zoom; only expand if unset.
+    cur = ax.get_xlim()
+    if cur == (0.0, 1.0):
+        ax.set_xlim(xmin, xmax)
+        ax.set_ylim(ymin, ymax)
+    ax.set_facecolor("#e8eef3")
+
+    if real_tiles:
+        try:
+            import contextily as ctx  # noqa: PLC0415
+
+            sources = {
+                # Gray canvas: real geography, sparse labels → our city tags stay readable
+                "esri": ctx.providers.Esri.WorldGrayCanvas,
+                "esri_street": ctx.providers.Esri.WorldStreetMap,
+                "esri_topo": ctx.providers.Esri.WorldTopoMap,
+                "esri_imagery": ctx.providers.Esri.WorldImagery,
+                "esri_relief": ctx.providers.Esri.WorldShadedRelief,
+                "osm": ctx.providers.Esri.WorldGrayCanvas,
+                "positron": ctx.providers.Esri.WorldGrayCanvas,
+                "positron_nolabels": ctx.providers.Esri.WorldGrayCanvas,
+                "voyager": ctx.providers.Esri.WorldGrayCanvas,
+            }
+            src = sources.get(provider, ctx.providers.Esri.WorldGrayCanvas)
+            kwargs = dict(crs=CRS_MOROCCO, source=src, attribution=False, zorder=0)
+            if zoom is not None:
+                kwargs["zoom"] = zoom
+            ctx.add_basemap(ax, **kwargs)
+            return
+        except Exception as exc:  # noqa: BLE001
+            print(f"[geo] tile basemap unavailable ({exc}); using NE fallback")
+
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    clip_poly = box(x0, y0, x1, y1)
     ma = morocco_outline(resolution="50m").to_crs(CRS_MOROCCO)
-    ax.set_facecolor("#dceaf3")
     try:
         land = ma.geometry.intersection(clip_poly) if clip else ma.geometry
         land_gdf = gpd.GeoDataFrame(geometry=land, crs=CRS_MOROCCO)
@@ -305,17 +350,15 @@ def draw_basemap(ax, *, clip: bool = True) -> None:
     except Exception:  # noqa: BLE001
         ax.add_patch(
             mpatches.Rectangle(
-                (xmin, ymin),
-                xmax - xmin,
-                ymax - ymin,
+                (x0, y0),
+                x1 - x0,
+                y1 - y0,
                 facecolor="#f7f4ef",
                 edgecolor="none",
                 zorder=0,
                 transform=ax.transData,
             )
         )
-    ax.set_xlim(xmin, xmax)
-    ax.set_ylim(ymin, ymax)
 
 
 def plot_road_layers(
@@ -407,40 +450,23 @@ def plot_network_context(
     overlay_study_corridors: bool = True,
     fit_to: str = "corridors",
     pad_m: float = 45000.0,
+    real_tiles: bool = True,
+    tile_provider: str = "esri",
 ) -> tuple[gpd.GeoDataFrame, gpd.GeoDataFrame]:
-    if coastline:
-        draw_basemap(ax)
-    else:
-        bounds = study_bounds().to_crs(CRS_MOROCCO)
-        ax.set_xlim(bounds.total_bounds[0], bounds.total_bounds[2])
-        ax.set_ylim(bounds.total_bounds[1], bounds.total_bounds[3])
-        ax.set_facecolor("#fafafa")
-
     clip = study_bounds()
-    plot_road_layers(
-        ax,
-        motorway=motorway,
-        trunk=True,
-        primary=primary,
-        include_motorway_links=include_motorway_links,
-        mw_sample=1,
-        trunk_sample=trunk_sample,
-        clip_gdf=clip,
-    )
-    corridors = None
-    if overlay_study_corridors:
-        from .paths import HEADLINE_ODS  # local import avoids cycle at module load
-
-        corridors = plot_study_corridors(
-            ax, HEADLINE_ODS, color="#1f4e79", linewidth=2.0, zorder=5, alpha=0.96
-        )
-    ax.set_axis_off()
     mw = _edge_gdf_cached("motorway_core", 1)
     tr = _edge_gdf_cached("trunk", max(1, int(trunk_sample)))
 
+    # Fit extent BEFORE tiles so contextily downloads the right window.
+    corridors_preview = None
+    if overlay_study_corridors or fit_to == "corridors":
+        from .paths import HEADLINE_ODS  # local import avoids cycle at module load
+
+        corridors_preview = headline_od_routes(HEADLINE_ODS)
+
     fit_gdf = None
-    if fit_to == "corridors" and corridors is not None and len(corridors):
-        fit_gdf = corridors
+    if fit_to == "corridors" and corridors_preview is not None and len(corridors_preview):
+        fit_gdf = corridors_preview.to_crs(CRS_MOROCCO)
     elif motorway and mw is not None and len(mw):
         fit_gdf = mw.to_crs(CRS_MOROCCO)
         try:
@@ -454,6 +480,30 @@ def plot_network_context(
         ax.set_xlim(xmin - pad_m, xmax + pad_m)
         ax.set_ylim(ymin - pad_m, ymax + pad_m)
         ax.set_aspect("equal", adjustable="box")
+
+    if coastline:
+        draw_basemap(ax, real_tiles=real_tiles, provider=tile_provider)
+    else:
+        ax.set_facecolor("#fafafa")
+
+    plot_road_layers(
+        ax,
+        motorway=motorway,
+        trunk=True,
+        primary=primary,
+        include_motorway_links=include_motorway_links,
+        mw_sample=1,
+        trunk_sample=trunk_sample,
+        clip_gdf=clip,
+    )
+    corridors = None
+    if overlay_study_corridors:
+        from .paths import HEADLINE_ODS  # noqa: PLC0415
+
+        corridors = plot_study_corridors(
+            ax, HEADLINE_ODS, color="#1f4e79", linewidth=2.0, zorder=5, alpha=0.96
+        )
+    ax.set_axis_off()
     return mw, tr
 
 
@@ -506,19 +556,8 @@ def plot_study_locator_inset(fig, parent_ax, *, rect=(0.015, 0.55, 0.22, 0.40)) 
 
 
 def add_north_arrow(ax, *, x_frac: float = 0.93, y_frac: float = 0.88) -> None:
-    xmin, xmax = ax.get_xlim()
-    ymin, ymax = ax.get_ylim()
-    x = xmin + (xmax - xmin) * x_frac
-    y = ymin + (ymax - ymin) * y_frac
-    dy = (ymax - ymin) * 0.06
-    ax.annotate(
-        "",
-        xy=(x, y + dy),
-        xytext=(x, y),
-        arrowprops=dict(arrowstyle="-|>", color="k", lw=1.2),
-        zorder=25,
-    )
-    ax.text(x, y + dy * 1.15, "N", ha="center", va="bottom", fontsize=8, fontweight="bold", zorder=25)
+    """No-op: north arrows omitted from publication maps by design."""
+    return None
 
 
 def add_scale_bar_km(ax, length_km: float = 100.0, y_frac: float = 0.07) -> None:
@@ -531,12 +570,15 @@ def add_scale_bar_km(ax, length_km: float = 100.0, y_frac: float = 0.07) -> None
     tick = (ymax - ymin) * 0.012
     for xx in (x0, x0 + length_m / 2, x0 + length_m):
         ax.plot([xx, xx], [y0 - tick, y0 + tick], color="k", lw=1.2, zorder=20)
+    # Rounding must scale with the map window — a fixed 2000 m radius
+    # explodes into a white wing on ~1 km local access maps.
+    round_r = max(min(length_m * 0.08, (xmax - xmin) * 0.01), 5.0)
     ax.add_patch(
         mpatches.FancyBboxPatch(
             (x0 - (xmax - xmin) * 0.01, y0 - tick * 2.2),
             length_m + (xmax - xmin) * 0.02,
             tick * 5.5,
-            boxstyle="round,pad=0.0,rounding_size=2000",
+            boxstyle=f"round,pad=0.0,rounding_size={round_r}",
             facecolor="white",
             edgecolor="none",
             alpha=0.75,
@@ -562,21 +604,8 @@ def add_scale_bar_km(ax, length_km: float = 100.0, y_frac: float = 0.07) -> None
 
 
 def attribution(ax, extra: str = "") -> None:
-    txt = "© OpenStreetMap contributors (ODbL) · Hypothetical chargers · HGV access not field-verified"
-    if extra:
-        txt += " · " + extra
-    ax.text(
-        0.01,
-        0.015,
-        txt,
-        transform=ax.transAxes,
-        fontsize=5.5,
-        va="bottom",
-        ha="left",
-        zorder=30,
-        color="#444444",
-        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="none", alpha=0.85),
-    )
+    """No-op: map footers omitted from panels (credit lives in captions/README)."""
+    return None
 
 
 def access_arrow(
