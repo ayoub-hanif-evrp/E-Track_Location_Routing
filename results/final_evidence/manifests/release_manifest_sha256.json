@@ -1,6 +1,6 @@
 {
   "manifest_version": "2026-12-06-step10",
-  "generated_from_commit": "ad54b850c7f826bc7031b04e43a60024c03b3c9e",
+  "generated_from_commit": "dcf6e08e019b847ae424cc01a45f70e6a487336b",
   "generator": "scripts/final_evidence/generate_release_manifest.py",
   "verifier": "scripts/final_evidence/verify_release_manifest.py (read-only)",
   "hash_source": "committed blobs at generated_from_commit (git cat-file)",
@@ -11141,12 +11141,12 @@
     {
       "path": "results/final_evidence/publication/PROVENANCE_AND_QA.md",
       "bytes": 4144,
-      "sha256": "f7665bc67e895c14e023247237534b9557a464ede16cad13704e997edb2f8566"
+      "sha256": "a4878b29743aebf078e6135652f241045aa30ef01741f20b009bebb8b5454a66"
     },
     {
       "path": "results/final_evidence/publication/README.md",
       "bytes": 3596,
-      "sha256": "871e9c7941057a388538cb72922059a1cddfe1e5850388155aac8a02a61bec9c"
+      "sha256": "09a6427e89926ce3785d32ca0beb361f448fa1a404b7a01188dff8c1fe9e4815"
     },
     {
       "path": "results/final_evidence/publication/RESULTS_TABLES.md",
@@ -11160,13 +11160,13 @@
     },
     {
       "path": "results/final_evidence/publication/figures/F01_study_area_charging.png",
-      "bytes": 732916,
-      "sha256": "a97190deb6a77c4b414368a224239b733fca2fc7959ec6d99254dc0396c79916"
+      "bytes": 648356,
+      "sha256": "fc4a2a6b6994aaab12ecc59c9088a4e45b467e5b10ef912c137b4af1e940253e"
     },
     {
       "path": "results/final_evidence/publication/figures/F02_dataset_decision_graph.png",
-      "bytes": 228806,
-      "sha256": "34bf0867908b6c33ed6b19f1970ee1f8f4fe2de11cc0cb13b22273147f0be091"
+      "bytes": 235837,
+      "sha256": "2326836f5d7b40c1f6c5f75541539928e6f4182f41c7b0fe46e72be8e7b1e8ba"
     },
     {
       "path": "results/final_evidence/publication/figures/F03_vehicle_architecture.png",
@@ -11185,8 +11185,8 @@
     },
     {
       "path": "results/final_evidence/publication/figures/F06_geographic_unlocks.png",
-      "bytes": 660472,
-      "sha256": "c1079c8b3dc159bd1dacdddaad614c5e599f4522383ff6d60cd4627d9b13c4ef"
+      "bytes": 421991,
+      "sha256": "13cdef3c602af3c72623c6c31ef47017f237d91c1f73a5127fb7359a21d46876"
     },
     {
       "path": "results/final_evidence/publication/figures/F07_operational_trajectories.png",
@@ -11200,8 +11200,8 @@
     },
     {
       "path": "results/final_evidence/publication/figures/F09_terrain_mechanism.png",
-      "bytes": 655719,
-      "sha256": "a28789cf70d465f5826e9ac958afe7bf2b703002f95c958c936925e3511343be"
+      "bytes": 596069,
+      "sha256": "6e68a083b6db28864c2ec264b081bbc06347172f843b0a3a7a860f137307a84e"
     },
     {
       "path": "results/final_evidence/publication/figures/F10_refrigeration_thermal.png",
@@ -12120,8 +12120,8 @@
     },
     {
       "path": "scripts/final_evidence/publication_viz/access_geom.py",
-      "bytes": 3333,
-      "sha256": "2f6f3a69566a6b2527bccb651a56f8c8e33853fa96458257182c19b27ac8ca39"
+      "bytes": 4493,
+      "sha256": "295e0bbe2919c77d290b68d28006953a82eb6f893b5c9774187adc2602c288f5"
     },
     {
       "path": "scripts/final_evidence/publication_viz/build_all.py",
@@ -12140,13 +12140,13 @@
     },
     {
       "path": "scripts/final_evidence/publication_viz/fig_f01_f05.py",
-      "bytes": 19935,
-      "sha256": "504cc1ec1f22f8b9db3e0f9dd1a89e5a97c61b0827cf521faca2d20d1aceb626"
+      "bytes": 21702,
+      "sha256": "a56cb3631cf44901e5d043c4fbf6d54c10c1706f1aedcdaa16097b831c53644d"
     },
     {
       "path": "scripts/final_evidence/publication_viz/fig_f06_f10.py",
-      "bytes": 26177,
-      "sha256": "b6959e169c615d2dd33512595712ca41f0be5e5c32845cc2836dab3e8f236bf2"
+      "bytes": 25707,
+      "sha256": "d390aba2afd9bc8ed408b93537b568ef38f9e6bead7eee355320ddfd5aac5644"
     },
     {
       "path": "scripts/final_evidence/publication_viz/fig_method.py",
@@ -12165,8 +12165,8 @@
     },
     {
       "path": "scripts/final_evidence/publication_viz/geo.py",
-      "bytes": 12590,
-      "sha256": "0f53692d6c705718d8564cadd70eb9b95e7cfdc478af8ec5ecf3a6e851bd3e30"
+      "bytes": 20966,
+      "sha256": "c42c9a001f802602ad1f4840f347d4f56ee73b88df9ba0a11f4e023cf23b668b"
     },
     {
       "path": "scripts/final_evidence/publication_viz/io_utils.py",
