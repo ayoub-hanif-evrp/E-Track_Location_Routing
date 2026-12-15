@@ -477,7 +477,7 @@ def render_f01_f05(fig_dir: Path, panel: pd.DataFrame) -> dict[str, dict]:
     return {
         "F01_study_area_charging.png": fig_f01(fig_dir / "F01_study_area_charging.png"),
         "F02_dataset_decision_graph.png": fig_f02(fig_dir / "F02_dataset_decision_graph.png"),
-        "F03_vehicle_architecture.png": fig_f03(fig_dir / "F03_vehicle_architecture.png"),
+        # F03 architecture schematic intentionally omitted (author-drawn).
         "F04_infrastructure_coverage.png": fig_f04(fig_dir / "F04_infrastructure_coverage.png", panel),
         "F05_first_served_matrix.png": fig_f05(fig_dir / "F05_first_served_matrix.png", panel),
     }

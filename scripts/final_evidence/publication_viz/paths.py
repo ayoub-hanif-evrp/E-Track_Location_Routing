@@ -63,7 +63,7 @@ PHYS_KEY_COLS = ["vehicle_key", "od_id", "soc_frac", "payload_kg", "infra_tag"]
 PRINCIPAL_FIGURES = [
     "F01_study_area_charging",
     "F02_dataset_decision_graph",
-    "F03_vehicle_architecture",
+    # F03 vehicle architecture schematic: author-owned — not AI-generated.
     "F04_infrastructure_coverage",
     "F05_first_served_matrix",
     "F06_geographic_unlocks",

@@ -10,7 +10,6 @@ from .paths import PRINCIPAL_FIGURES, SUPPLEMENTARY_FIGURES
 CAPTIONS = {
     "F01_study_area_charging": "Moroccan study corridors with retained directional charging candidates; Benguerir CA/AC insets show inventory coordinates and entrance/exit edge sequences.",
     "F02_dataset_decision_graph": "Verified network-stage counts and a local contraction example from OSM nodes to retained decision endpoints.",
-    "F03_vehicle_architecture": "Configuration A energy architecture and research CCS taper envelopes (manufacturer vs assumed parameters tabulated separately).",
     "F04_infrastructure_coverage": "Served directional ODs out of 14 under common 80% SOC and mixed stressed dispatch (I0–I3).",
     "F05_first_served_matrix": "Nesting-verified first infrastructure configuration serving each OD×vehicle (— = not served through I3).",
     "F06_geographic_unlocks": "Three added directional sites and schematic offset OD arrows for the seven strict infrastructure unlocks.",
@@ -69,9 +68,9 @@ def build_readme(out_dir: Path) -> str:
         "",
         "## Handover notes",
         "",
-        "- Main paper: F01–F10.",
-        "- Supplement: S01–S03.",
-        "- Obsolete D/M/R publication PNGs are deleted by the builder once F/S outputs exist.",
+        "- Main paper: see FIGURE_PLAN_25.md (recommended spine ~10–12; no AI architecture schemas).",
+        "- Supplement: S01–S03 and additional SI ideas in the plan.",
+        "- Legacy presentation PNGs live under archive/historical_results/.",
         "",
     ]
     return "\n".join(lines)
@@ -80,7 +79,6 @@ def build_readme(out_dir: Path) -> str:
 VISUAL_DECISIONS = {
     "F01_study_area_charging": "ACCEPT — separate Benguerir CA/AC coords; entrance/exit edge sequences in tight insets; retained candidates neutral",
     "F02_dataset_decision_graph": "ACCEPT — verified counts + local contraction example (not triplicate national maps)",
-    "F03_vehicle_architecture": "ACCEPT — config-A schematic + research taper envelopes; parameters in methodology tables",
     "F04_infrastructure_coverage": "ACCEPT — ladders match regression (11–14 / 9–13 / 9–11 / 7–8)",
     "F05_first_served_matrix": "ACCEPT — nesting-verified compression; mixed stressed ≠ universal 50%",
     "F06_geographic_unlocks": "ACCEPT — schematic offset OD arrows for seven unlocks; not edge-feasibility coloring",

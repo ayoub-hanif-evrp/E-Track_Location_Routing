@@ -1,6 +1,6 @@
 # E-Track Morocco — author-facing publication package
 
-**Generated:** 2026-12-15 16:42 UTC · **commit** `299601a57c28292d81b249812eeaa2bfcdca923c`
+**Generated:** 2026-12-15 17:36 UTC · **commit** `7b0410f691def896f7f91967d0d8284f202318a2`
 
 Principal and supplementary figures for the manuscript, plus grouped Markdown tables.
 Captions are external to PNG panels. Numerics are frozen — no new optimization solves.
@@ -26,12 +26,6 @@ Captions are external to PNG panels. Numerics are frozen — no new optimization
 ![F02_dataset_decision_graph](figures/F02_dataset_decision_graph.png)
 
 *Verified network-stage counts and a local contraction example from OSM nodes to retained decision endpoints.*
-
-### F03_vehicle_architecture
-
-![F03_vehicle_architecture](figures/F03_vehicle_architecture.png)
-
-*Configuration A energy architecture and research CCS taper envelopes (manufacturer vs assumed parameters tabulated separately).*
 
 ### F04_infrastructure_coverage
 
@@ -103,6 +97,6 @@ python scripts/final_evidence/publication_viz/build_all.py
 
 ## Handover notes
 
-- Main paper: F01–F10.
-- Supplement: S01–S03.
-- Obsolete D/M/R publication PNGs are deleted by the builder once F/S outputs exist.
+- Main paper: see FIGURE_PLAN_25.md (recommended spine ~10–12; no AI architecture schemas).
+- Supplement: S01–S03 and additional SI ideas in the plan.
+- Legacy presentation PNGs live under archive/historical_results/.
