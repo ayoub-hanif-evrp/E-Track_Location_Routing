@@ -1,4 +1,8 @@
-"""Geospatial helpers for publication maps (projected Morocco CRS)."""
+"""Geospatial helpers for publication maps (projected Morocco CRS).
+
+Motorways and trunks are drawn from OSM ``geometry_wkt`` (not node–node chords)
+so carriageways stay continuous. Sampling is never applied to motorways.
+"""
 from __future__ import annotations
 
 import json
@@ -11,9 +15,11 @@ import matplotlib.patches as mpatches
 import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
+from shapely import wkt as shapely_wkt
 from shapely.geometry import LineString, Point, box
+from shapely.ops import linemerge, unary_union
 
-from .io_utils import load_road_edges, load_road_nodes
+from .io_utils import load_road_edges, load_road_nodes, parse_node_path
 from .paths import MR
 from .style import PAL
 
@@ -24,7 +30,8 @@ NE_110M = "https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_count
 
 
 def study_bounds() -> gpd.GeoDataFrame:
-    return gpd.GeoDataFrame(geometry=[box(-9.85, 30.15, -1.55, 36.05)], crs=CRS_GEO)
+    # Tight around headline corridors (Atlantic + Tangier–Oujda axis); not full Sahara.
+    return gpd.GeoDataFrame(geometry=[box(-9.95, 30.05, -1.45, 36.15)], crs=CRS_GEO)
 
 
 @lru_cache(maxsize=1)
@@ -62,12 +69,86 @@ def load_city_anchors() -> gpd.GeoDataFrame:
     return gpd.GeoDataFrame(df, geometry=[Point(xy) for xy in zip(df.lon, df.lat)], crs=CRS_GEO)
 
 
+def _parse_wkt_series(series: pd.Series) -> list:
+    out = []
+    for s in series.astype(str):
+        try:
+            out.append(shapely_wkt.loads(s))
+        except Exception:  # noqa: BLE001
+            out.append(None)
+    return out
+
+
+def edges_to_gdf(
+    nodes: pd.DataFrame,
+    edges: pd.DataFrame,
+    *,
+    highway_in: set[str] | None = None,
+    sample_every: int = 1,
+    prefer_wkt: bool = True,
+) -> gpd.GeoDataFrame:
+    """Build edge GeoDataFrame. Prefer OSM WKT polylines for continuous roads."""
+    e = edges if highway_in is None else edges[edges["highway"].isin(highway_in)].copy()
+    if sample_every > 1:
+        e = e.iloc[::sample_every].copy()
+    if prefer_wkt and "geometry_wkt" in e.columns and len(e):
+        geoms = _parse_wkt_series(e["geometry_wkt"])
+        g = e.copy()
+        gdf = gpd.GeoDataFrame(g, geometry=geoms, crs=CRS_GEO)
+        gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
+        return gdf
+
+    # Fallback: node–node chords (last resort only)
+    id_col = "osm_node_id" if "osm_node_id" in nodes.columns else "node_id"
+    xy = nodes.set_index(id_col)[["lon", "lat"]]
+    geoms, keep = [], []
+    for i, r in e.iterrows():
+        try:
+            pa = xy.loc[int(r.u)]
+            pb = xy.loc[int(r.v)]
+        except (KeyError, ValueError, TypeError):
+            continue
+        geoms.append(LineString([(float(pa.lon), float(pa.lat)), (float(pb.lon), float(pb.lat))]))
+        keep.append(i)
+    g = e.loc[keep].copy()
+    return gpd.GeoDataFrame(g, geometry=geoms, crs=CRS_GEO)
+
+
+def _merge_by_osm_way(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Merge consecutive edge pieces that share ``osm_way_id`` into continuous polylines."""
+    if gdf is None or gdf.empty or "osm_way_id" not in gdf.columns:
+        return gdf
+    rows = []
+    for wid, grp in gdf.groupby("osm_way_id", sort=False):
+        geoms = [g for g in grp.geometry if g is not None and not g.is_empty]
+        if not geoms:
+            continue
+        try:
+            merged = linemerge(geoms)
+        except Exception:  # noqa: BLE001
+            merged = unary_union(geoms)
+        if merged is None or merged.is_empty:
+            continue
+        if merged.geom_type == "LineString":
+            rows.append({"osm_way_id": wid, "geometry": merged})
+        elif merged.geom_type == "MultiLineString":
+            for part in merged.geoms:
+                rows.append({"osm_way_id": wid, "geometry": part})
+        else:
+            rows.append({"osm_way_id": wid, "geometry": merged})
+    if not rows:
+        return gdf
+    return gpd.GeoDataFrame(rows, crs=gdf.crs)
+
+
 @lru_cache(maxsize=8)
 def _edge_gdf_cached(highway_key: str, sample_every: int) -> gpd.GeoDataFrame:
     nodes = load_road_nodes()
     edges = load_road_edges()
     classes = {
         "motorway": {"motorway", "motorway_link"},
+        "motorway_core": {"motorway"},
+        "motorway_link": {"motorway_link"},
         "trunk": {"trunk", "trunk_link"},
         "primary": {"primary", "primary_link"},
         "expanded": {
@@ -79,50 +160,13 @@ def _edge_gdf_cached(highway_key: str, sample_every: int) -> gpd.GeoDataFrame:
             "primary_link",
         },
     }[highway_key]
-    return edges_to_gdf(nodes, edges, highway_in=classes, sample_every=sample_every)
-
-
-def edges_to_gdf(
-    nodes: pd.DataFrame,
-    edges: pd.DataFrame,
-    *,
-    highway_in: set[str] | None = None,
-    sample_every: int = 1,
-) -> gpd.GeoDataFrame:
-    id_col = "osm_node_id" if "osm_node_id" in nodes.columns else "node_id"
-    xy = nodes.set_index(id_col)[["lon", "lat"]]
-    e = edges if highway_in is None else edges[edges["highway"].isin(highway_in)]
-    if sample_every > 1:
-        e = e.iloc[::sample_every]
-    u = e["u"].astype(int).to_numpy()
-    v = e["v"].astype(int).to_numpy()
-    try:
-        a = xy.loc[u]
-        b = xy.loc[v]
-        ok = np.ones(len(e), dtype=bool)
-    except KeyError:
-        # fall back to row loop when some node ids missing
-        geoms, keep = [], []
-        for i, r in e.iterrows():
-            try:
-                pa = xy.loc[int(r.u)]
-                pb = xy.loc[int(r.v)]
-            except (KeyError, ValueError, TypeError):
-                continue
-            geoms.append(LineString([(float(pa.lon), float(pa.lat)), (float(pb.lon), float(pb.lat))]))
-            keep.append(i)
-        g = e.loc[keep].copy()
-        return gpd.GeoDataFrame(g, geometry=geoms, crs=CRS_GEO)
-
-    # vectorized where possible — still build LineStrings
-    geoms = [
-        LineString([(float(lon1), float(lat1)), (float(lon2), float(lat2))])
-        for lon1, lat1, lon2, lat2 in zip(
-            a["lon"].to_numpy(), a["lat"].to_numpy(), b["lon"].to_numpy(), b["lat"].to_numpy()
-        )
-    ]
-    g = e.copy()
-    return gpd.GeoDataFrame(g, geometry=geoms, crs=CRS_GEO)
+    # Never thin motorways — sampling creates false gaps.
+    if highway_key.startswith("motorway"):
+        sample_every = 1
+    gdf = edges_to_gdf(nodes, edges, highway_in=classes, sample_every=sample_every, prefer_wkt=True)
+    if highway_key in {"motorway", "motorway_core", "trunk"}:
+        gdf = _merge_by_osm_way(gdf)
+    return gdf
 
 
 def path_nodes_to_line(nodes: pd.DataFrame, npath: Iterable[int]) -> LineString | None:
@@ -140,14 +184,112 @@ def path_nodes_to_line(nodes: pd.DataFrame, npath: Iterable[int]) -> LineString 
     return LineString(coords)
 
 
+def decision_arc_lines() -> gpd.GeoDataFrame:
+    """Continuous decision-graph arcs (restricted optimization network)."""
+    dg = json.loads((MR / "decision_graph.json").read_text(encoding="utf-8"))
+    nodes = load_road_nodes()
+    geoms = []
+    for arc in dg.get("arcs", []):
+        pn = arc.get("path_nodes") or []
+        line = path_nodes_to_line(nodes, pn)
+        if line is not None:
+            geoms.append(line)
+    return gpd.GeoDataFrame(geometry=geoms, crs=CRS_GEO)
+
+
+@lru_cache(maxsize=1)
+def _directed_edge_wkt() -> dict[tuple[int, int], object]:
+    edges = load_road_edges()
+    out: dict[tuple[int, int], object] = {}
+    for u, v, raw in zip(
+        edges["u"].astype(int).to_numpy(),
+        edges["v"].astype(int).to_numpy(),
+        edges["geometry_wkt"].astype(str).to_numpy(),
+    ):
+        try:
+            out[(int(u), int(v))] = shapely_wkt.loads(raw)
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def path_nodes_to_road_line(npath: Iterable[int]) -> LineString | None:
+    """Build a continuous OD polyline from consecutive OSM edge WKTs (not node chords)."""
+    nodes = [int(n) for n in npath]
+    if len(nodes) < 2:
+        return None
+    idx = _directed_edge_wkt()
+    geoms = []
+    for u, v in zip(nodes[:-1], nodes[1:]):
+        g = idx.get((u, v))
+        if g is None:
+            g = idx.get((v, u))
+        if g is not None:
+            geoms.append(g)
+    if not geoms:
+        # last resort: node chords
+        return path_nodes_to_line(load_road_nodes(), nodes)
+    try:
+        merged = linemerge(geoms)
+        if merged.geom_type == "LineString":
+            return merged
+        if merged.geom_type == "MultiLineString":
+            # Keep as MultiLineString; GeoPandas will plot all parts continuously enough
+            return merged
+    except Exception:  # noqa: BLE001
+        return unary_union(geoms)
+    return None
+
+
+def od_route_line(od_id: str, *, method_contains: str = "shortest") -> LineString | None:
+    paths = pd.read_csv(MR / "path_alternatives.csv")
+    hit = paths[
+        (paths.od_id == od_id)
+        & (paths.method.astype(str).str.contains(method_contains, case=False, na=False))
+    ]
+    if not len(hit):
+        hit = paths[paths.od_id == od_id]
+    if not len(hit):
+        return None
+    return path_nodes_to_road_line(parse_node_path(hit.iloc[0]["node_path_json"]))
+
+
+def headline_od_routes(od_ids: Iterable[str] | None = None) -> gpd.GeoDataFrame:
+    paths = pd.read_csv(MR / "path_alternatives.csv")
+    if od_ids is not None:
+        paths = paths[paths.od_id.isin(set(od_ids))]
+    rows = []
+    for od, grp in paths.groupby("od_id"):
+        short = grp[grp.method.astype(str).str.contains("shortest", case=False, na=False)]
+        row = short.iloc[0] if len(short) else grp.iloc[0]
+        line = path_nodes_to_road_line(parse_node_path(row["node_path_json"]))
+        if line is not None and not line.is_empty:
+            rows.append({"od_id": od, "length_m": float(row["length_m"]), "geometry": line})
+    return gpd.GeoDataFrame(rows, crs=CRS_GEO) if rows else gpd.GeoDataFrame(geometry=[], crs=CRS_GEO)
+
+
+def merge_lines_for_plot(gdf: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+    """Optional visual merge of touching segments (does not alter topology claim)."""
+    if gdf is None or gdf.empty:
+        return gdf
+    try:
+        merged = linemerge(unary_union(list(gdf.geometry)))
+        if merged.geom_type == "LineString":
+            return gpd.GeoDataFrame(geometry=[merged], crs=gdf.crs)
+        if merged.geom_type == "MultiLineString":
+            return gpd.GeoDataFrame(geometry=list(merged.geoms), crs=gdf.crs)
+    except Exception:  # noqa: BLE001
+        pass
+    return gdf
+
+
 def draw_basemap(ax, *, clip: bool = True) -> None:
     """Soft land/ocean basemap in Morocco projected CRS."""
     bounds = study_bounds().to_crs(CRS_MOROCCO)
     xmin, ymin, xmax, ymax = bounds.total_bounds
     clip_poly = box(xmin, ymin, xmax, ymax)
     ma = morocco_outline(resolution="50m").to_crs(CRS_MOROCCO)
-    # Ocean first
-    ax.set_facecolor("#e8f2f8")
+    ax.set_facecolor("#dceaf3")
     try:
         land = ma.geometry.intersection(clip_poly) if clip else ma.geometry
         land_gdf = gpd.GeoDataFrame(geometry=land, crs=CRS_MOROCCO)
@@ -155,9 +297,9 @@ def draw_basemap(ax, *, clip: bool = True) -> None:
         if len(land_gdf):
             land_gdf.plot(
                 ax=ax,
-                facecolor="#f4f1ea",
-                edgecolor="#9aa3a8",
-                linewidth=0.45,
+                facecolor="#f7f4ef",
+                edgecolor="#6f7b82",
+                linewidth=0.55,
                 zorder=0,
             )
     except Exception:  # noqa: BLE001
@@ -166,7 +308,7 @@ def draw_basemap(ax, *, clip: bool = True) -> None:
                 (xmin, ymin),
                 xmax - xmin,
                 ymax - ymin,
-                facecolor="#f4f1ea",
+                facecolor="#f7f4ef",
                 edgecolor="none",
                 zorder=0,
                 transform=ax.transData,
@@ -182,34 +324,89 @@ def plot_road_layers(
     motorway: bool = True,
     trunk: bool = True,
     primary: bool = False,
+    include_motorway_links: bool = False,
     mw_sample: int = 1,
-    trunk_sample: int = 8,
-    primary_sample: int = 40,
+    trunk_sample: int = 1,
+    primary_sample: int = 20,
+    clip_gdf: gpd.GeoDataFrame | None = None,
 ) -> None:
-    """Visual hierarchy: pale primary → trunk → motorway casing + core."""
+    """Visual hierarchy from OSM WKT.
+
+    National maps use ``motorway`` core only by default. Including ``motorway_link``
+    adds interchange ramps that read as broken stubs at publication scale.
+    """
+
+    def _clip(g: gpd.GeoDataFrame) -> gpd.GeoDataFrame:
+        if g is None or g.empty:
+            return g
+        g = g.to_crs(CRS_MOROCCO)
+        if clip_gdf is not None:
+            try:
+                clipped = gpd.clip(g, clip_gdf.to_crs(CRS_MOROCCO))
+                if clipped is not None and len(clipped) and not clipped.empty:
+                    return clipped
+            except Exception:  # noqa: BLE001
+                pass
+        return g
+
     if primary:
-        pr = _edge_gdf_cached("primary", primary_sample).to_crs(CRS_MOROCCO)
-        if len(pr) and not pr.empty:
-            pr.plot(ax=ax, color="#d9d4cc", linewidth=0.22, zorder=1)
+        pr = _clip(_edge_gdf_cached("primary", primary_sample))
+        if pr is not None and len(pr) and not pr.empty:
+            pr.plot(ax=ax, color="#cfc8bf", linewidth=0.25, zorder=1)
     if trunk:
-        tr = _edge_gdf_cached("trunk", trunk_sample).to_crs(CRS_MOROCCO)
-        if len(tr) and not tr.empty:
-            tr.plot(ax=ax, color="#b8b0a4", linewidth=0.35, zorder=2)
+        tr = _clip(_edge_gdf_cached("trunk", max(1, int(trunk_sample))))
+        if tr is not None and len(tr) and not tr.empty:
+            tr.plot(ax=ax, color="#a8b0b7", linewidth=0.65, zorder=2)
     if motorway:
-        mw = _edge_gdf_cached("motorway", mw_sample).to_crs(CRS_MOROCCO)
-        if len(mw) and not mw.empty:
-            # casing then core for journal look
-            mw.plot(ax=ax, color="#ffffff", linewidth=1.55, zorder=3)
-            mw.plot(ax=ax, color="#1f4e79", linewidth=0.85, zorder=4)
+        key = "motorway" if include_motorway_links else "motorway_core"
+        mw = _clip(_edge_gdf_cached(key, 1))
+        if mw is not None and len(mw) and not mw.empty:
+            mw.plot(ax=ax, color="#ffffff", linewidth=2.35, zorder=3)
+            mw.plot(ax=ax, color="#1f4e79", linewidth=1.25, zorder=4)
+
+
+def _undirected_od_key(od_id: str) -> str:
+    a, b = str(od_id).split("_", 1)
+    return "|".join(sorted([a, b]))
+
+
+def plot_study_corridors(
+    ax,
+    od_ids: Iterable[str] | None = None,
+    *,
+    color: str = "#1f4e79",
+    linewidth: float = 2.4,
+    zorder: int = 5,
+    alpha: float = 1.0,
+    casing: bool = True,
+) -> gpd.GeoDataFrame:
+    """Overlay continuous headline OD routes (one line per undirected city pair)."""
+    routes = headline_od_routes(od_ids)
+    if routes is None or routes.empty:
+        return routes
+    routes = routes.copy()
+    routes["_pair"] = routes["od_id"].map(_undirected_od_key)
+    # Keep the longer directional record per city pair (usually more complete geometry).
+    routes = routes.sort_values("length_m", ascending=False).drop_duplicates("_pair", keep="first")
+    g = routes.to_crs(CRS_MOROCCO)
+    if casing:
+        g.plot(ax=ax, color="#ffffff", linewidth=linewidth + 1.4, zorder=zorder, alpha=1.0)
+    g.plot(ax=ax, color=color, linewidth=linewidth, zorder=zorder + 1, alpha=alpha)
+    return g
 
 
 def plot_network_context(
     ax,
     *,
     mw_sample: int = 1,
-    trunk_sample: int = 8,
+    trunk_sample: int = 1,
     coastline: bool = True,
     primary: bool = False,
+    motorway: bool = True,
+    include_motorway_links: bool = False,
+    overlay_study_corridors: bool = True,
+    fit_to: str = "corridors",
+    pad_m: float = 45000.0,
 ) -> tuple[gpd.GeoDataFrame, gpd.GeoDataFrame]:
     if coastline:
         draw_basemap(ax)
@@ -218,28 +415,56 @@ def plot_network_context(
         ax.set_xlim(bounds.total_bounds[0], bounds.total_bounds[2])
         ax.set_ylim(bounds.total_bounds[1], bounds.total_bounds[3])
         ax.set_facecolor("#fafafa")
+
+    clip = study_bounds()
     plot_road_layers(
         ax,
-        motorway=True,
+        motorway=motorway,
         trunk=True,
         primary=primary,
-        mw_sample=mw_sample,
+        include_motorway_links=include_motorway_links,
+        mw_sample=1,
         trunk_sample=trunk_sample,
+        clip_gdf=clip,
     )
+    corridors = None
+    if overlay_study_corridors:
+        from .paths import HEADLINE_ODS  # local import avoids cycle at module load
+
+        corridors = plot_study_corridors(
+            ax, HEADLINE_ODS, color="#1f4e79", linewidth=2.0, zorder=5, alpha=0.96
+        )
     ax.set_axis_off()
-    mw = _edge_gdf_cached("motorway", mw_sample)
-    tr = _edge_gdf_cached("trunk", trunk_sample)
+    mw = _edge_gdf_cached("motorway_core", 1)
+    tr = _edge_gdf_cached("trunk", max(1, int(trunk_sample)))
+
+    fit_gdf = None
+    if fit_to == "corridors" and corridors is not None and len(corridors):
+        fit_gdf = corridors
+    elif motorway and mw is not None and len(mw):
+        fit_gdf = mw.to_crs(CRS_MOROCCO)
+        try:
+            clipped = gpd.clip(fit_gdf, clip.to_crs(CRS_MOROCCO))
+            if clipped is not None and len(clipped):
+                fit_gdf = clipped
+        except Exception:  # noqa: BLE001
+            pass
+    if fit_gdf is not None and len(fit_gdf):
+        xmin, ymin, xmax, ymax = fit_gdf.total_bounds
+        ax.set_xlim(xmin - pad_m, xmax + pad_m)
+        ax.set_ylim(ymin - pad_m, ymax + pad_m)
+        ax.set_aspect("equal", adjustable="box")
     return mw, tr
 
 
 _CITY_OFFSETS = {
-    "Tangier": (6, 5),
-    "Rabat": (-36, -4),
-    "Casablanca": (6, -12),
-    "Fès": (6, 6),
-    "Oujda": (6, 6),
-    "Marrakech": (-42, -2),
-    "Agadir": (-6, 14),
+    "Tangier": (8, 8),
+    "Rabat": (-40, -2),
+    "Casablanca": (8, -14),
+    "Fès": (8, 8),
+    "Oujda": (8, 6),
+    "Marrakech": (-48, -2),
+    "Agadir": (-4, 14),
 }
 
 
@@ -274,7 +499,6 @@ def plot_locator(ax) -> None:
 def plot_study_locator_inset(fig, parent_ax, *, rect=(0.015, 0.55, 0.22, 0.40)) -> plt.Axes:
     ax_ins = fig.add_axes(rect)
     plot_locator(ax_ins)
-    ax_ins.text(0.06, 0.94, "(a)", transform=ax_ins.transAxes, fontsize=10, fontweight="bold", va="top")
     for spine in ax_ins.spines.values():
         spine.set_edgecolor("#888888")
         spine.set_linewidth(0.6)
@@ -303,7 +527,6 @@ def add_scale_bar_km(ax, length_km: float = 100.0, y_frac: float = 0.07) -> None
     x0 = xmin + (xmax - xmin) * 0.07
     y0 = ymin + (ymax - ymin) * y_frac
     length_m = length_km * 1000.0
-    # bar with end ticks
     ax.plot([x0, x0 + length_m], [y0, y0], color="k", lw=2.2, solid_capstyle="butt", zorder=20)
     tick = (ymax - ymin) * 0.012
     for xx in (x0, x0 + length_m / 2, x0 + length_m):
@@ -378,6 +601,6 @@ def access_arrow(
 def road_legend_handles() -> list:
     return [
         Line2D([0], [0], color="#1f4e79", lw=2.0, label="Motorway"),
-        Line2D([0], [0], color="#b8b0a4", lw=1.2, label="Trunk"),
-        Line2D([0], [0], color="#d9d4cc", lw=0.8, label="Primary"),
+        Line2D([0], [0], color="#9aa3ab", lw=1.2, label="Trunk"),
+        Line2D([0], [0], color="#cfc8bf", lw=0.8, label="Primary"),
     ]

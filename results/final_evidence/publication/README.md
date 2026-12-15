@@ -1,6 +1,6 @@
 # E-Track Morocco — author-facing publication package
 
-**Generated:** 2026-12-15 16:22 UTC · **commit** `bda73a34adb188731c5e06b581b619a8e656f203`
+**Generated:** 2026-12-15 16:42 UTC · **commit** `299601a57c28292d81b249812eeaa2bfcdca923c`
 
 Principal and supplementary figures for the manuscript, plus grouped Markdown tables.
 Captions are external to PNG panels. Numerics are frozen — no new optimization solves.

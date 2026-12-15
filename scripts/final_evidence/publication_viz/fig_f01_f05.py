@@ -72,8 +72,28 @@ def fig_f01(out: Path) -> dict:
 
     fig = plt.figure(figsize=(COL_DOUBLE_IN, 5.4))
     ax = fig.add_axes([0.04, 0.08, 0.58, 0.86])
-    plot_network_context(ax, mw_sample=1, trunk_sample=8, coastline=True, primary=False)
+    # Corridor-first: continuous 14-OD shortest paths as the study network.
+    # Suppress raw OSM motorway dual-carriageway clutter (reads as broken at national scale).
+    plot_network_context(
+        ax,
+        mw_sample=1,
+        trunk_sample=4,  # light context only; corridors carry continuity
+        coastline=True,
+        primary=False,
+        motorway=False,
+        include_motorway_links=False,
+        overlay_study_corridors=True,
+        fit_to="corridors",
+    )
     cities = load_city_anchors().to_crs(CRS_MOROCCO)
+    # Keep Oujda in frame for the exclusion callout even though its ODs are not studied.
+    if len(cities):
+        xmin, xmax = ax.get_xlim()
+        ymin, ymax = ax.get_ylim()
+        cx = float(cities.geometry.x.max())
+        cy = float(cities.geometry.y.max())
+        ax.set_xlim(min(xmin, cities.geometry.x.min() - 40000), max(xmax, cx + 40000))
+        ax.set_ylim(min(ymin, cities.geometry.y.min() - 40000), max(ymax, cy + 40000))
     main_c = cities[cities.name != "Oujda"]
     oujda_c = cities[cities.name == "Oujda"]
     if len(main_c):
@@ -128,7 +148,8 @@ def fig_f01(out: Path) -> dict:
     add_scale_bar_km(ax, 100)
     add_north_arrow(ax, x_frac=0.93, y_frac=0.2)
     handles = [
-        Line2D([0], [0], color="#1f4e79", lw=2, label="Motorway"),
+        Line2D([0], [0], color="#1f4e79", lw=2.4, label="Study corridors (14 ODs)"),
+        Line2D([0], [0], color="#a8b0b7", lw=1.0, label="Trunk context"),
         Line2D([0], [0], marker="o", color="w", markerfacecolor="#888888", markersize=6, label="Retained candidate"),
         Line2D([0], [0], marker="^", color="w", markerfacecolor="#D55E00", markersize=8, label="Benguerir CA"),
         Line2D([0], [0], marker="v", color="w", markerfacecolor="#0072B2", markersize=8, label="Benguerir AC"),
@@ -146,15 +167,16 @@ def fig_f01(out: Path) -> dict:
             ax_i.set_axis_off()
             return
         lon, lat = float(row.lon), float(row.lat)
-        # Tight local window (~800 m) so short entrance/exit edge sequences remain visible.
-        pad = 0.008
+        # Local window (~1.2 km) showing dual carriageways + facility access edges.
+        pad = 0.012
         bbox = box(lon - pad, lat - pad * 1.15, lon + pad, lat + pad * 1.15)
         clip = gpd.GeoDataFrame(geometry=[bbox], crs="EPSG:4326").to_crs(CRS_MOROCCO)
         ax_i.set_facecolor("#e8f2f8")
         mw = _edge_gdf_cached("motorway", 1).to_crs(CRS_MOROCCO)
         clipped = gpd.clip(mw, clip)
         if clipped is not None and len(clipped) and not clipped.empty:
-            clipped.plot(ax=ax_i, color="#1f4e79", linewidth=2.0, zorder=2)
+            clipped.plot(ax=ax_i, color="#ffffff", linewidth=3.2, zorder=2)
+            clipped.plot(ax=ax_i, color="#1f4e79", linewidth=1.8, zorder=3)
         # Also show motorway_link if present in expanded cache context via primary=False motorway only.
         geoms = candidate_access_geoms(row, nodes)
         if geoms["entrance"] is not None:
@@ -198,13 +220,37 @@ def fig_f02(out: Path) -> dict:
     sub = stats.set_index("network").reindex(order)
     x = np.arange(3)
     w = 0.35
-    axes[0].bar(x - w / 2, sub["n_nodes"] / 1e3, width=w, color=PAL["blue"], label="Nodes ×10³")
-    axes[0].bar(x + w / 2, sub["n_edges"] / 1e3, width=w, color=PAL["orange"], label="Arcs ×10³")
+    nodes_k = sub["n_nodes"].astype(float).to_numpy()
+    edges_k = sub["n_edges"].astype(float).to_numpy()
+    axes[0].bar(x - w / 2, nodes_k / 1e3, width=w, color=PAL["blue"], label="Nodes")
+    axes[0].bar(x + w / 2, edges_k / 1e3, width=w, color=PAL["orange"], label="Arcs")
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(labels)
     axes[0].set_ylabel("Count × 10³")
     axes[0].legend(frameon=False, fontsize=7)
-    axes[0].text(0.02, 0.95, "18 OD · 36 path records · 14 headline", transform=axes[0].transAxes, fontsize=6.5, va="top")
+    # Decision graph is tiny vs expanded — annotate absolute counts so it is not invisible.
+    for i, lab in enumerate(labels):
+        n_n = int(nodes_k[i]) if np.isfinite(nodes_k[i]) else 0
+        n_e = int(edges_k[i]) if np.isfinite(edges_k[i]) else 0
+        if lab == "Decision":
+            axes[0].annotate(
+                f"{n_n} nodes\n{n_e} arcs",
+                xy=(i, max(n_n, n_e) / 1e3 + 8),
+                ha="center",
+                va="bottom",
+                fontsize=6.5,
+                color="#333",
+            )
+    axes[0].text(
+        0.02,
+        0.97,
+        "18 OD · 36 path records · 14 headline",
+        transform=axes[0].transAxes,
+        fontsize=6.5,
+        va="top",
+    )
+    axes[0].spines["top"].set_visible(False)
+    axes[0].spines["right"].set_visible(False)
     panel_label(axes[0], "(a)")
 
     # Local contraction near Rabat using one decision arc with many OSM edges

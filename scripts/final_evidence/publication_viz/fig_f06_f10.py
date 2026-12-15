@@ -78,83 +78,91 @@ def _resolve_b3_trace(vehicle: str, od: str, soc: float, infra: str) -> pd.Serie
 
 
 def fig_f06(out: Path) -> dict:
-    """Geographic infrastructure unlocks — sites + seven unlock missions as schematic OD links."""
+    """Geographic infrastructure unlocks — continuous motorways + actual OD route geometries."""
+    from .access_geom import benguerir_ca_ac_rows
+    from .geo import od_route_line
+
     unlocks = pd.read_csv(UNLOCKS)
     cand = pd.read_csv(DT04)
-    nodes = load_road_nodes()
     cities = load_city_anchors().to_crs(CRS_MOROCCO)
-    city_xy = {r["name"].lower().replace("ès", "es").replace("fes", "fes"): (r.geometry.x, r.geometry.y) for _, r in cities.iterrows()}
-    # map od tokens
-    alias = {"casa": "casablanca", "fes": "fes", "marrakech": "marrakech", "agadir": "agadir", "tangier": "tangier", "rabat": "rabat"}
+    ca, ac = benguerir_ca_ac_rows(cand)
+    lara = cand[
+        (cand.name_token.astype(str).str.lower() == "larache")
+        & pd.to_numeric(cand.lon, errors="coerce").notna()
+    ]
 
-    fig, ax = plt.subplots(figsize=(COL_DOUBLE_IN, 5.0))
-    plot_network_context(ax, mw_sample=1, trunk_sample=10, coastline=True, primary=False)
-    cities.plot(ax=ax, color="#222", markersize=22, zorder=6, edgecolor="white", linewidth=0.4)
+    fig, ax = plt.subplots(figsize=(COL_DOUBLE_IN, 5.2))
+    from .geo import headline_od_routes, plot_study_corridors
+    from .paths import HEADLINE_ODS
+
+    plot_network_context(
+        ax,
+        mw_sample=1,
+        trunk_sample=4,
+        coastline=True,
+        primary=False,
+        motorway=False,
+        overlay_study_corridors=False,
+        fit_to="corridors",
+    )
+    # Neutral continuous study network under unlock highlights
+    base = plot_study_corridors(ax, HEADLINE_ODS, color="#7a8690", linewidth=1.7, zorder=4, casing=True)
+    if base is not None and len(base):
+        xmin, ymin, xmax, ymax = base.total_bounds
+        pad = 45000.0
+        ax.set_xlim(xmin - pad, xmax + pad)
+        ax.set_ylim(ymin - pad, ymax + pad)
+        ax.set_aspect("equal", adjustable="box")
+    if len(cities):
+        cities.plot(ax=ax, color="#222", markersize=22, zorder=6, edgecolor="white", linewidth=0.4)
     annotate_cities(ax, cities, fontsize=7)
 
-    # three added sites
-    site_specs = [
-        ("y_benguerir_ca", "#D55E00", "^"),
-        ("y_benguerir_ac", "#0072B2", "v"),
-        ("y_larache_rt", "#009E73", "s"),
-    ]
-    for token, color, marker in site_specs:
-        # locate from unlocks / candidates
-        if "benguerir" in token:
-            rows = cand[cand.name_token.astype(str).str.lower() == "benguerir"]
-            # CA = Casa→Agadir, AC = Agadir→Casa
-            if token.endswith("_ca"):
-                rows = rows[rows.travel_direction.astype(str).str.contains("Casablanca→Agadir|Casablanca", regex=True)]
-                # prefer CA direction name
-                rows = cand[(cand.name_token.str.lower() == "benguerir") & (cand.official_name.astype(str).str.contains("de Casablanca", case=False, na=False))]
-            else:
-                rows = cand[(cand.name_token.str.lower() == "benguerir") & (cand.official_name.astype(str).str.contains("de Agadir", case=False, na=False))]
-        else:
-            rows = cand[cand.name_token.astype(str).str.lower() == "larache"]
-        rows = rows[pd.to_numeric(rows.lon, errors="coerce").notna()]
-        if len(rows):
-            g = gpd.GeoDataFrame(geometry=gpd.points_from_xy(rows.lon.astype(float), rows.lat.astype(float)), crs="EPSG:4326")
-            g.to_crs(CRS_MOROCCO).plot(ax=ax, color=color, marker=marker, markersize=70, zorder=8, edgecolor="white", linewidth=0.5)
-
-    # schematic OD chords for unlocks (offset so shared motorways don't hide direction)
-    for i, r in unlocks.iterrows():
-        o, d = str(r.od_id).split("_", 1)
-        o = alias.get(o, o)
-        d = alias.get(d, d)
-        # city name keys in load_city_anchors
-        name_map = {"casablanca": "Casablanca", "agadir": "Agadir", "marrakech": "Marrakech", "tangier": "Tangier", "rabat": "Rabat", "fes": "Fès"}
-        c0 = cities[cities.name == name_map.get(o, o.title())]
-        c1 = cities[cities.name == name_map.get(d, d.title())]
-        if not len(c0) or not len(c1):
-            continue
-        x0, y0 = c0.geometry.x.iloc[0], c0.geometry.y.iloc[0]
-        x1, y1 = c1.geometry.x.iloc[0], c1.geometry.y.iloc[0]
-        # small perpendicular offset by index
-        dx, dy = x1 - x0, y1 - y0
-        L = max((dx * dx + dy * dy) ** 0.5, 1.0)
-        ox, oy = -dy / L * (4000 + i * 2500), dx / L * (4000 + i * 2500)
-        color = PAL["eactros"] if "eactros" in str(r.vehicle_key) else PAL["volvo"]
-        ls = "-" if float(r.soc_frac) >= 0.75 else "--"
-        ax.annotate(
-            "",
-            xy=(x1 + ox, y1 + oy),
-            xytext=(x0 + ox, y0 + oy),
-            arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4, linestyle=ls, mutation_scale=10),
-            zorder=5,
+    # Three added directional sites (inventory coordinates)
+    for row, color, marker in [
+        (ca, "#D55E00", "^"),
+        (ac, "#0072B2", "v"),
+    ]:
+        if row is not None and pd.notna(row.get("lon")):
+            g = gpd.GeoDataFrame(
+                geometry=gpd.points_from_xy([float(row.lon)], [float(row.lat)]), crs="EPSG:4326"
+            )
+            g.to_crs(CRS_MOROCCO).plot(
+                ax=ax, color=color, marker=marker, markersize=75, zorder=8, edgecolor="white", linewidth=0.5
+            )
+    if len(lara):
+        g = gpd.GeoDataFrame(
+            geometry=gpd.points_from_xy(lara.lon.astype(float), lara.lat.astype(float)), crs="EPSG:4326"
         )
+        g.to_crs(CRS_MOROCCO).plot(
+            ax=ax, color="#009E73", marker="s", markersize=50, zorder=8, edgecolor="white", linewidth=0.5
+        )
+
+    # Actual shortest-path geometries for unlock ODs (not schematic chords).
+    # Draw eActros then Volvo with distinct widths so shared corridors remain readable.
+    for i, r in unlocks.iterrows():
+        line = od_route_line(str(r.od_id))
+        if line is None:
+            continue
+        plot_g = gpd.GeoDataFrame(geometry=[line], crs="EPSG:4326").to_crs(CRS_MOROCCO)
+        is_e = "eactros" in str(r.vehicle_key)
+        color = PAL["eactros"] if is_e else PAL["volvo"]
+        ls = "-" if float(r.soc_frac) >= 0.75 else (0, (2.5, 1.4))
+        lw = 2.4 if is_e else 1.7
+        plot_g.plot(ax=ax, color=color, linewidth=lw, linestyle=ls, zorder=5 + (0 if is_e else 1), alpha=0.9)
 
     add_scale_bar_km(ax, 100)
     add_north_arrow(ax)
     handles = [
+        Line2D([0], [0], color="#7a8690", lw=2.0, label="Study corridors"),
         Line2D([0], [0], marker="^", color="w", markerfacecolor="#D55E00", markersize=8, label="Benguerir CA (I1+)"),
         Line2D([0], [0], marker="v", color="w", markerfacecolor="#0072B2", markersize=8, label="Benguerir AC (I3)"),
         Line2D([0], [0], marker="s", color="w", markerfacecolor="#009E73", markersize=7, label="Larache RT (I2+)"),
-        Line2D([0], [0], color=PAL["eactros"], lw=1.5, label="eActros unlock OD"),
-        Line2D([0], [0], color=PAL["volvo"], lw=1.5, label="Volvo unlock OD"),
+        Line2D([0], [0], color=PAL["eactros"], lw=2.2, label="eActros unlock route"),
+        Line2D([0], [0], color=PAL["volvo"], lw=1.8, label="Volvo unlock route"),
         Line2D([0], [0], color="#333", lw=1.2, ls="--", label="50% departure SOC"),
     ]
     ax.legend(handles=handles, loc="lower right", fontsize=6, framealpha=0.92)
-    attribution(ax, "Schematic OD arrows (offset); not edge-feasibility coloring")
+    attribution(ax, "Unlock routes = continuous shortest-OD geometries; not edge-feasibility coloring")
     panel_label(ax, "(a)")
     return save_figure(fig, out, width_mm=180)
 
@@ -364,7 +372,7 @@ def fig_f09(out: Path) -> dict:
 
     # (a) map of corridor + first-failure location if coordinates exist
     ax = axes[0, 0]
-    plot_network_context(ax, mw_sample=1, trunk_sample=12, coastline=True)
+    plot_network_context(ax, mw_sample=1, trunk_sample=1, coastline=True)
     cities = load_city_anchors().to_crs(CRS_MOROCCO)
     if len(cities):
         cities.plot(ax=ax, color="#222", markersize=14, zorder=5)
