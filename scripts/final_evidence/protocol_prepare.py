@@ -457,11 +457,21 @@ def prepare_mission(
         graph_prov = graph_member_provenance(root=ROOT, require_present=True)
         eff_vehicle_digest = effective_params_digest(getattr(ctx, "vehicle", None))
         eff_fridge_digest = effective_params_digest(getattr(ctx, "fridge", None))
-        spd_digest = speed_policy_digest(
-            getattr(getattr(ctx, "cfg", None), "speed_policy", None)
-            if getattr(ctx, "cfg", None) is not None
-            else None
-        )
+        live_sp = getattr(ctx, "speed_policy", None)
+        if not live_sp:
+            raise ValueError("INPUT_FAILED: live ctx.speed_policy is missing")
+        live_peak = bool(live_sp.get("adapt_speed_to_peak_power", False))
+        live_cont = bool(live_sp.get("adapt_speed_to_continuous_power", False))
+        if live_peak != bool(getattr(ctx, "adapt_speed_to_peak_power", False)):
+            raise ValueError("INPUT_FAILED: contradictory peak speed-adaptation flags")
+        if live_cont != bool(getattr(ctx, "adapt_speed_to_continuous_power", False)):
+            raise ValueError(
+                "INPUT_FAILED: contradictory continuous speed-adaptation flags"
+            )
+        # Hash the live policy actually stored on the mission context.
+        # Historical closeout-a3-v1 digests that looked up ctx.cfg remain frozen
+        # in results/final_evidence and must not be rewritten.
+        spd_digest = speed_policy_digest(live_sp)
         physical_id = build_physical_preparation_identity(
             graph=graph_prov,
             terrain=terrain_prov,

@@ -1,0 +1,20 @@
+# ASTRA primary protocol (frozen before new coverage comparison)
+run_id: astra_primary_v1
+payload_kg: 5300
+q_kwh: 2
+time_step_min: 2
+soc_min: 0.10
+refrigeration_on: true
+weather_id: cool
+terrain_profile_version: stored
+init_energy_policy: legacy_round
+speed_patch: true
+eval_max_seconds: 300
+eval_max_expansions: 1000000
+escalation_max_seconds: 600
+escalation_max_expansions: 5000000
+geometry_version_legacy: legacy_asin_horizontal
+geometry_version_candidate: astra_atan2_horizontal
+charger_power_kw_stage_c: 350.0
+pilot_charger_eta: 0.95
+pilot_price_cents_per_grid_kwh: 20

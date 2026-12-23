@@ -42,14 +42,40 @@ class SegmentTractionEnergy:
     """Regen energy actually accepted after power/SOC caps (≤0)."""
 
 
+GEOMETRY_LEGACY_ASIN_HORIZONTAL = "legacy_asin_horizontal"
+GEOMETRY_ASTRA_ATAN2_HORIZONTAL = "astra_atan2_horizontal"
+
+
 def grade_angle_rad(dz_m: float, length_m: float) -> float:
-    """Grade angle from elevation change over path length."""
+    """Legacy grade angle: asin(clamp(dz / length)).
+
+    Production drive currently passes WGS84 horizontal geodesic length, so this
+    is *not* identical to atan2(dz, dx). Keep this named legacy path available.
+    """
     if length_m <= 0:
         raise ValueError("length_m must be positive for grade_angle_rad")
     if not math.isfinite(dz_m):
         raise ValueError("dz_m must be finite for grade_angle_rad")
     ratio = max(-1.0, min(1.0, dz_m / length_m))
     return math.asin(ratio)
+
+
+def grade_angle_rad_horizontal(dz_m: float, dx_m: float) -> float:
+    """Consistent horizontal-input grade angle: atan2(dz, dx)."""
+    if dx_m <= 0:
+        raise ValueError("dx_m must be positive for grade_angle_rad_horizontal")
+    if not math.isfinite(dz_m) or not math.isfinite(dx_m):
+        raise ValueError("dz_m and dx_m must be finite")
+    return math.atan2(dz_m, dx_m)
+
+
+def travel_distance_m(dx_m: float, dz_m: float, *, geometry_version: str) -> float:
+    """Along-path distance used for work and travel time."""
+    if geometry_version == GEOMETRY_ASTRA_ATAN2_HORIZONTAL:
+        return math.hypot(float(dx_m), float(dz_m))
+    if geometry_version == GEOMETRY_LEGACY_ASIN_HORIZONTAL:
+        return float(dx_m)
+    raise ValueError(f"unknown geometry_version {geometry_version!r}")
 
 
 def relative_air_speed_mps(v_mps: float, wind_along_travel_mps: float) -> float:

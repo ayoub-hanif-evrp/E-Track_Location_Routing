@@ -26,11 +26,38 @@ I_MAP = {
     "I3": {"y_benguerir_ca", "y_larache_rt", "y_benguerir_ac"},
 }
 
+NINE_SITE_IDS = frozenset(
+    {
+        "y_settat_ca",
+        "y_benguerir_ca",
+        "y_amskroud_ca",
+        "y_settat_ac",
+        "y_benguerir_ac",
+        "y_bouznika_cr",
+        "y_bouznika_rc",
+        "y_larache_rt",
+        "y_assilah_tr",
+    }
+)
+
 REUSE_SCHEMA = "closeout-a4-v1"
 
 
 def installed_ids_for_infra(infra_tag: str) -> set[str]:
-    return set(I_MAP.get(str(infra_tag), set()))
+    key = str(infra_tag)
+    if key not in I_MAP:
+        raise ValueError(f"unknown infra_tag {infra_tag!r}; expected I0–I3")
+    return set(I_MAP[key])
+
+
+def installed_ids_for_declared(installed: set[str] | list[str] | tuple[str, ...]) -> set[str]:
+    """Explicit global installation IDs. Unknown ``y_*`` labels are rejected."""
+    known = set(NINE_SITE_IDS)
+    out = {str(x) for x in installed if str(x)}
+    unknown = sorted(x for x in out if x not in known)
+    if unknown:
+        raise ValueError(f"unknown installation ids: {unknown}")
+    return out
 
 
 def effective_permitted_stations(pack: Mapping[str, Any], installed: set[str]) -> set[str]:
@@ -94,6 +121,24 @@ def certify_witness(
     inst = clone_physics_instance_for_subset(
         tmpl, active_stations=set(permitted), name=f"b3_cert_{case_id}"
     )
+    # Match solver operational admissibility: HOS-on search/replay rules.
+    inst.hos_in_search = True
+    ts = max(1, int(getattr(inst, "time_step_min", 5) or 5))
+    from morocco_etruck.optimization.resource_transitions import hos_step_limits_from_minutes
+
+    max_d, min_b, max_day = hos_step_limits_from_minutes(ts)
+    if getattr(inst, "hos_max_continuous_driving_steps", None) is None:
+        inst.hos_max_continuous_driving_steps = int(max_d)
+    if getattr(inst, "hos_min_break_steps", None) is None:
+        inst.hos_min_break_steps = int(min_b)
+    if getattr(inst, "hos_max_daily_driving_steps", None) is None:
+        inst.hos_max_daily_driving_steps = int(max_day)
+    if int(getattr(inst, "wait_max_steps", 0) or 0) < int(min_b):
+        inst.wait_max_steps = int(min_b)
+    if getattr(inst, "hos_rest_nodes", None) is None:
+        inst.hos_rest_nodes = frozenset(inst.stations.keys()) | frozenset(
+            inst.active_stations
+        )
 
     discrete_ok = None
     discrete_reason = None
