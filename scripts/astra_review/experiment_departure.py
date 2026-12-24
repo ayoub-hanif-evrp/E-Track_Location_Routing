@@ -2,6 +2,12 @@
 """Six-case depot-SOC vs site intervention table from the primary panel."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import csv
 import json
 
@@ -9,7 +15,7 @@ from astra_review.bootstrap import ensure_paths
 
 ensure_paths()
 
-from astra_review.paths import ART  # noqa: E402
+from astra_review.paths import ART, RUN, primary_panel_csv  # noqa: E402
 
 LOW = [
     ("eactros_600", "casa_agadir"),
@@ -62,7 +68,7 @@ def classify(i0_50, i3_50, i0_80, i3_80) -> str:
 
 
 def main() -> int:
-    panel = rows(ART / "phase2" / "panel_results.csv")
+    panel = rows(primary_panel_csv())
     idx = {(r["vehicle_key"], r["od_id"], float(r["soc_frac"]), r["infra_tag"]): r for r in panel}
     out_rows = []
     for veh, od in LOW:
@@ -80,12 +86,13 @@ def main() -> int:
         rec["kwh_added_50_to_80"] = init[80] - init[50]
         rec["kwh_source"] = "legacy_round discrete init; eActros 600 kWh usable, Volvo 475 kWh usable"
         out_rows.append(rec)
-    out = ART / "phase3" / "departure"
-    out.mkdir(parents=True, exist_ok=True)
-    with (out / "six_case_interventions.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(out_rows[0].keys()))
-        w.writeheader()
-        w.writerows(out_rows)
+    outs = [RUN / "phase3" / "departure", ART / "phase3" / "departure"]
+    for out in outs:
+        out.mkdir(parents=True, exist_ok=True)
+        with (out / "six_case_interventions.csv").open("w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(out_rows[0].keys()))
+            w.writeheader()
+            w.writerows(out_rows)
     n80_i0 = sum(1 for r in out_rows if r["I0_80"] == "served")
     n80_i3 = sum(1 for r in out_rows if r["I3_80"] == "served")
     n50_i0 = sum(1 for r in out_rows if r["I0_50"] == "served")
@@ -98,7 +105,8 @@ def main() -> int:
         "I3_50": n50_i3,
         "rows": out_rows,
     }
-    (out / "departure_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    for out in outs:
+        (out / "departure_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("n", "I0_80", "I3_80", "I0_50", "I3_50")}, indent=2))
     return 0
 

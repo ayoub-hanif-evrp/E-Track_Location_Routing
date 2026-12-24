@@ -294,15 +294,6 @@ def clone_physics_instance_for_subset(
         notes=template.notes,
         allowed_arc_ids=mask,
         apply_charge_taper=bool(getattr(template, "apply_charge_taper", True)),
-        hos_in_search=bool(getattr(template, "hos_in_search", False)),
-        hos_max_continuous_driving_steps=getattr(
-            template, "hos_max_continuous_driving_steps", None
-        ),
-        hos_min_break_steps=getattr(template, "hos_min_break_steps", None),
-        hos_max_daily_driving_steps=getattr(
-            template, "hos_max_daily_driving_steps", None
-        ),
-        hos_rest_nodes=getattr(template, "hos_rest_nodes", None),
     )
 
 

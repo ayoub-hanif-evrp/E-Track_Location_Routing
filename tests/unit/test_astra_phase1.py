@@ -8,28 +8,23 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts"))
-sys.path.insert(0, str(ROOT / "scripts" / "final_evidence"))
-sys.path.insert(0, str(ROOT / "scripts" / "astra_review"))
 
-from morocco_etruck.energy.traction import (  # noqa: E402
-    GEOMETRY_ASTRA_ATAN2_HORIZONTAL,
-    GEOMETRY_LEGACY_ASIN_HORIZONTAL,
-    grade_angle_rad,
-    grade_angle_rad_horizontal,
-    travel_distance_m,
-)
-from morocco_etruck.energy.vehicle import conservative_ccs_taper_factor  # noqa: E402
-from morocco_etruck.optimization.multiroute_adapter import (  # noqa: E402
-    clone_physics_instance_for_subset,
-)
-from morocco_etruck.optimization.problem import ArcData, RoutingInstance, StationData  # noqa: E402
-from morocco_etruck.optimization.replay import replay_solution  # noqa: E402
-from witness_certify_declared_infra import (  # noqa: E402
+from astra_review.clone_instance import clone_with_hos  # noqa: E402
+from astra_review.declared_infra import (  # noqa: E402
     installed_ids_for_declared,
     installed_ids_for_infra,
 )
+from astra_review.geometry import (  # noqa: E402
+    GEOMETRY_ASTRA_ATAN2_HORIZONTAL,
+    GEOMETRY_LEGACY_ASIN_HORIZONTAL,
+    grade_angle_rad_horizontal,
+    travel_distance_m,
+)
+from astra_review.replay_guard import replay_solution_checked  # noqa: E402
+from morocco_etruck.energy.traction import grade_angle_rad  # noqa: E402
+from morocco_etruck.energy.vehicle import conservative_ccs_taper_factor  # noqa: E402
+from morocco_etruck.optimization.problem import ArcData, RoutingInstance, StationData  # noqa: E402
+from morocco_etruck.optimization.replay import replay_solution  # noqa: E402
 
 
 def test_taper_breakpoints_and_just_above_95():
@@ -42,8 +37,7 @@ def test_taper_breakpoints_and_just_above_95():
 
 
 def test_u2_net_soc_matches_rt23b_minutes_not_gross():
-    sys.path.insert(0, str(ROOT / "scripts" / "astra_review"))
-    from charge_check import piecewise_taper_minutes
+    from astra_review.charge_check import piecewise_taper_minutes
 
     soc0 = 0.45211441616457204
     usable = 600.0
@@ -78,11 +72,8 @@ def test_grade_horizontal_worked_example():
         travel_distance_m(dx, dz, geometry_version=GEOMETRY_ASTRA_ATAN2_HORIZONTAL)
         - math.hypot(dx, dz)
     ) < 1e-12
-    # Reversed geometry
     assert grade_angle_rad_horizontal(-dz, dx) == -grade_angle_rad_horizontal(dz, dx)
-    # Zero elevation
     assert grade_angle_rad_horizontal(0.0, dx) == 0.0
-    # Grade work identity with unit mass: m g sin(theta) ds = m g dz
     theta = grade_angle_rad_horizontal(dz, dx)
     ds = math.hypot(dx, dz)
     assert abs(math.sin(theta) * ds - dz) < 1e-12
@@ -135,7 +126,7 @@ def _hos_template() -> RoutingInstance:
 
 def test_clone_copies_hos_fields():
     tmpl = _hos_template()
-    cloned = clone_physics_instance_for_subset(tmpl, active_stations={"S"})
+    cloned = clone_with_hos(tmpl, active_stations={"S"}, name="clone")
     assert cloned.hos_in_search is True
     assert cloned.hos_max_continuous_driving_steps == 9
     assert cloned.hos_min_break_steps == 2
@@ -148,12 +139,6 @@ def test_shortened_charge_steps_fail_replay():
     tmpl.hos_in_search = False
     tmpl.active_stations = {"S"}
     tmpl.apply_charge_taper = False
-    actions = [
-        {"type": "DRIVE", "u": "O", "v": "S", "arc_id": "os", "road_cost": 5, "dt_steps": 1},
-        {"type": "CHARGE", "node": "S", "delta_e_kwh": 10, "steps": 1},
-        {"type": "DRIVE", "u": "S", "v": "D", "arc_id": "sd", "road_cost": 5, "dt_steps": 1},
-    ]
-    # First discover the derived duration, then shorten it.
     probe = [
         {"type": "DRIVE", "u": "O", "v": "S", "arc_id": "os", "road_cost": 5, "dt_steps": 1},
         {"type": "CHARGE", "node": "S", "delta_e_kwh": 10},
@@ -161,21 +146,16 @@ def test_shortened_charge_steps_fail_replay():
     ]
     ok = replay_solution(tmpl, probe)
     assert ok.ok
-    # Reconstruct stored steps from a successful unstored replay by solving duration.
-    from morocco_etruck.optimization.resource_transitions import apply_drive, apply_charge, Label
-
-    # Use instance charge_duration_steps from start-of-charge energy after first drive.
-    # Drive O->S consumes 10, so E=40. Charge +10.
     steps = tmpl.charge_duration_steps(tmpl.stations["S"], 10, soc_start=0.4, apply_taper=False)
     good = [
         {"type": "DRIVE", "u": "O", "v": "S", "arc_id": "os", "road_cost": 5, "dt_steps": 1},
         {"type": "CHARGE", "node": "S", "delta_e_kwh": 10, "steps": steps},
         {"type": "DRIVE", "u": "S", "v": "D", "arc_id": "sd", "road_cost": 5, "dt_steps": 1},
     ]
-    assert replay_solution(tmpl, good).ok
+    assert replay_solution_checked(tmpl, good).ok
     bad = [dict(a) for a in good]
     bad[1] = dict(bad[1])
     bad[1]["steps"] = max(0, steps - 1)
-    rep = replay_solution(tmpl, bad)
+    rep = replay_solution_checked(tmpl, bad)
     assert not rep.ok
     assert rep.reason and "charge_steps_mismatch" in rep.reason

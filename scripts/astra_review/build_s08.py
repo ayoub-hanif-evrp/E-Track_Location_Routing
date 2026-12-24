@@ -2,6 +2,12 @@
 """S08 primary-panel runtime, evidence level and termination."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -16,12 +22,12 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.figure_style import BLUE, GREY, INK, VERM, apply_style, mm_figsize, save_asset, write_sidecar
-from astra_review.paths import ART
+from astra_review.paths import ART, primary_panel_csv
 
 
 def main() -> int:
     apply_style()
-    panel = pd.read_csv(ART / "phase2" / "panel_results.csv")
+    panel = pd.read_csv(primary_panel_csv())
     out = ART / "phase4" / "figures"
     data = ART / "phase4" / "plot_data"
     out.mkdir(parents=True, exist_ok=True)
@@ -31,11 +37,31 @@ def main() -> int:
     ax = fig.add_subplot(gs[0, 0])
     ax2 = fig.add_subplot(gs[0, 1])
 
-    replay = panel[panel.evidence_level == "fresh_replay"].eval_s.astype(float)
-    reuse = panel[panel.evidence_level == "proven_equivalent_reuse"].eval_s.astype(float)
-    bins = np.linspace(0, max(panel.eval_s.astype(float).max(), 1.0), 16)
-    ax.hist(replay, bins=bins, color=BLUE, alpha=0.85, label=f"Fresh replay, n={len(replay)}")
-    ax.hist(reuse, bins=bins, color=GREY, alpha=0.75, label=f"Equivalent negative reuse, n={len(reuse)}")
+    replay = (
+        panel.loc[panel.evidence_level == "fresh_replay", "eval_s"].astype(float)
+        if "eval_s" in panel.columns
+        else pd.Series(dtype=float)
+    )
+    finite = replay.dropna()
+    solves = (
+        panel.loc[panel.disposition == "I", "eval_s"].astype(float)
+        if "eval_s" in panel.columns
+        else pd.Series(dtype=float)
+    )
+    solve_finite = solves.dropna()
+    xmax = max(
+        float(finite.max()) if len(finite) else 1.0,
+        float(solve_finite.max()) if len(solve_finite) else 1.0,
+        1.0,
+    )
+    bins = np.linspace(0, xmax, 18)
+    if len(finite):
+        ax.hist(finite, bins=bins, color=BLUE, alpha=0.85, label=f"Fresh replay, n={len(finite)}")
+    if len(solve_finite):
+        ax.hist(solve_finite, bins=bins, color=GREY, alpha=0.55, histtype="step", lw=1.4, label=f"Fresh I solve, n={len(solve_finite)}")
+    n_i = int((panel.disposition == "I").sum())
+    if n_i and not len(solve_finite):
+        ax.plot([], [], color=GREY, label=f"Fresh I solve, n={n_i}; times not stored")
     ax.set_xlabel("Recorded evaluation time (s)")
     ax.set_ylabel("Physical keys")
     ax.legend(frameon=False, loc="upper right", fontsize=8)
@@ -48,9 +74,10 @@ def main() -> int:
     x = np.arange(len(labels))
     ax2.bar(x, f_counts, color=BLUE, label="F")
     ax2.bar(x, i_counts, bottom=f_counts, color=GREY, hatch="///", edgecolor=INK, label="I")
-    ax2.bar(x, u_counts, bottom=np.array(f_counts) + np.array(i_counts), color=VERM, label="U")
+    ax2.bar(x, u_counts, bottom=np.array(f_counts) + np.array(i_counts), color=VERM, hatch="xx", edgecolor=INK, label="U")
     ax2.set_xticks(x)
-    ax2.set_xticklabels(["No additions", "+ Benguerir\ntoward Agadir", "+ Larache\ntoward Tangier", "+ Benguerir\ntoward Casablanca"], fontsize=7.5)
+    ax2.set_xticklabels(["I0", "I1", "I2", "I3"], fontsize=8.5)
+    ax2.set_xlabel("Infrastructure ladder")
     ax2.set_ylabel("Physical keys out of 34")
     ax2.set_ylim(0, 40)
     ax2.legend(frameon=False, loc="upper left", fontsize=8, ncol=3)
@@ -66,10 +93,14 @@ def main() -> int:
         "answer": (
             f"F={int((panel.disposition=='F').sum())}, I={int((panel.disposition=='I').sum())}, "
             f"U={int((panel.disposition=='U').sum())}. "
-            f"Median evaluation time {float(panel.eval_s.astype(float).median()):.3f} s."
+            + (
+                f" Median evaluation time {float(panel.eval_s.astype(float).median()):.3f} s."
+                if "eval_s" in panel.columns and panel.eval_s.notna().any()
+                else " Solve times for I rows were not stored on this panel."
+            )
         ),
         "denominator": "136 physical keys",
-        "limitation": "Negative keys reused exhausted historical searches after identity checks. They are not new optimizations.",
+        "limitation": "I rows are fresh corrected-geometry solves with raw exhaustive termination. Historical equivalent-reuse labels are obsolete.",
         "export": meta,
         "rebuild": "python scripts/astra_review/build_s08.py",
         "alt_text": "Primary-panel evaluation times and F/I/U counts by infrastructure ladder.",

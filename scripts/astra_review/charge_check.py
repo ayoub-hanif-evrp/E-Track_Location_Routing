@@ -1,6 +1,12 @@
 """Independent charging deliverability and R-T23b interval reconstruction."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import csv
 import json
 from pathlib import Path
@@ -174,6 +180,159 @@ def u2_declared_interval() -> dict:
         "load_coupled_30min_delivery": coupled,
         "gross_inflow_fits_30min": min4000_gross <= planned_min + 1e-6,
         "requested_inflow_vs_headroom_ok": (soc0 + gross / usable) <= 1.0 + 1e-12,
+    }
+
+
+def check_charge_action(
+    *,
+    nameplate_kw: float,
+    eta: float,
+    soc_start: float,
+    delta_e_batt_kwh: float,
+    usable_kwh: float,
+    stored_steps: int | None,
+    time_step_min: float,
+    p_aux_w: float,
+    p_tru_w: float,
+) -> dict:
+    """Independent charge-action audit from actual pre-charge energy."""
+    if nameplate_kw <= 0 or conservative_ccs_taper_factor(soc_start) <= 0:
+        return {
+            "ok": False,
+            "reason": "zero_effective_power",
+            "soc_start": soc_start,
+            "delta_e_batt_kwh": delta_e_batt_kwh,
+        }
+    headroom = usable_kwh * (1.0 - soc_start)
+    physical_min = analytic_piecewise_minutes(
+        nameplate_kw=nameplate_kw,
+        eta=eta,
+        soc_start=soc_start,
+        delta_e_batt_kwh=delta_e_batt_kwh,
+        usable_kwh=usable_kwh,
+    )
+    planned = None if stored_steps is None else float(stored_steps) * float(time_step_min)
+    delivered = None
+    if planned is not None:
+        delivered = deliver_in_duration(
+            nameplate_kw=nameplate_kw,
+            eta=eta,
+            soc_start=soc_start,
+            duration_min=planned,
+            usable_kwh=usable_kwh,
+            p_aux_w=p_aux_w,
+            p_tru_w=p_tru_w,
+            load_coupled=True,
+        )
+    shortened = None
+    if stored_steps is not None and stored_steps > 0:
+        shortened = deliver_in_duration(
+            nameplate_kw=nameplate_kw,
+            eta=eta,
+            soc_start=soc_start,
+            duration_min=max(0.0, (stored_steps - 1) * time_step_min),
+            usable_kwh=usable_kwh,
+            p_aux_w=p_aux_w,
+            p_tru_w=p_tru_w,
+            load_coupled=True,
+        )
+    batt_in = None
+    grid = None
+    net = None
+    loads = None
+    if delivered is not None:
+        loads = (float(p_aux_w) + float(p_tru_w)) * float(planned) / 60.0 / 1000.0
+        net = float(delivered["net_kwh"])
+        grid = float(delivered["grid_kwh"])
+        batt_in = net + loads
+    duration_ok = planned is None or planned + 1e-9 >= physical_min
+    headroom_ok = headroom + 1e-9 >= delta_e_batt_kwh
+    inflow_ok = batt_in is None or batt_in + 1e-6 >= float(delta_e_batt_kwh)
+    ok = headroom_ok and duration_ok and inflow_ok
+    reason = None
+    if not ok:
+        if not headroom_ok:
+            reason = "headroom"
+        elif not duration_ok:
+            reason = "duration"
+        else:
+            reason = "inflow"
+    return {
+        "ok": bool(ok),
+        "reason": reason,
+        "soc_start": soc_start,
+        "delta_e_batt_kwh": delta_e_batt_kwh,
+        "headroom_kwh": headroom,
+        "physical_min_min": physical_min,
+        "stored_steps": stored_steps,
+        "planned_min": planned,
+        "delivered": delivered,
+        "shortened_one_step": shortened,
+        "grid_kwh": grid,
+        "battery_inflow_kwh": batt_in,
+        "stationary_load_kwh": loads,
+        "net_soc_kwh": net,
+        "near_full": soc_start >= 0.95,
+        "crosses_95": soc_start < 0.95 <= (soc_start + delta_e_batt_kwh / usable_kwh),
+        "headroom_before_clamp": headroom,
+    }
+
+
+def audit_witness_charges(inst, solver_actions: list[dict], physical_actions: list[dict]) -> dict:
+    """Apply the independent charge check to every CHARGE in an accepted witness."""
+    phys_charges = [a for a in physical_actions if str(a.get("action_type")) == "CHARGE"]
+    sol_charges = [a for a in solver_actions if str(a.get("type")) == "CHARGE"]
+    if len(phys_charges) != len(sol_charges):
+        return {
+            "ok": False,
+            "reason": "charge_count_mismatch",
+            "n_solver": len(sol_charges),
+            "n_physical": len(phys_charges),
+            "charges": [],
+        }
+    rows = []
+    all_ok = True
+    usable = float(inst.E_truck_cap)
+    ts = float(getattr(inst, "time_step_min", 2) or 2)
+    p_aux = float(getattr(inst, "aux_w", 0.0) or 0.0)
+    p_tru = float(getattr(inst, "tru_mean_w", 0.0) or 0.0) if bool(getattr(inst, "refrigeration_on", False)) else 0.0
+    for sol, phys in zip(sol_charges, phys_charges):
+        node = str(sol.get("node") or phys.get("node") or "")
+        st = (getattr(inst, "stations", {}) or {}).get(node)
+        if st is None:
+            rec = {"ok": False, "reason": "unknown_station", "node": node}
+            rows.append(rec)
+            all_ok = False
+            continue
+        soc_start = phys.get("soc_before")
+        if soc_start is None:
+            rec = {"ok": False, "reason": "missing_precharge_soc", "node": node}
+            rows.append(rec)
+            all_ok = False
+            continue
+        rec = check_charge_action(
+            nameplate_kw=float(st.power_kw),
+            eta=float(st.eta),
+            soc_start=float(soc_start),
+            delta_e_batt_kwh=float(sol.get("delta_e_kwh") or 0.0),
+            usable_kwh=usable,
+            stored_steps=None if sol.get("steps") is None else int(sol["steps"]),
+            time_step_min=ts,
+            p_aux_w=p_aux,
+            p_tru_w=p_tru,
+        )
+        rec["node"] = node
+        rec["physical_dt_s"] = phys.get("dt_s")
+        rec["physical_soc_after"] = phys.get("soc_after")
+        rec["solver_grid_kwh"] = sol.get("grid_kwh")
+        rows.append(rec)
+        if rec.get("ok") is not True:
+            all_ok = False
+    return {
+        "ok": bool(all_ok),
+        "reason": None if all_ok else "charge_audit_failed",
+        "n_charges": len(rows),
+        "charges": rows,
     }
 
 

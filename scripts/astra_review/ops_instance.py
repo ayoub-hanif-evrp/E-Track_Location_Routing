@@ -1,17 +1,23 @@
 """Single operational-instance factory for solver and certificate."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 from typing import Any
 
 from astra_review.bootstrap import ensure_paths
 
 ensure_paths()
 
-from morocco_etruck.optimization.multiroute_adapter import clone_physics_instance_for_subset
 from morocco_etruck.optimization.multiroute_placement_evaluation import (
     active_keys_for_installed,
 )
 from morocco_etruck.optimization.resource_transitions import hos_step_limits_from_minutes
+from astra_review.clone_instance import clone_with_hos
 
 
 def operational_instance(
@@ -26,7 +32,10 @@ def operational_instance(
     mid = meta["mission_id"]
     tmpl = pack["context"]["prepared"][mid].template
     permitted = set(active_keys_for_installed(list(pack["cfg"].sites), set(installed), tmpl))
-    inst = clone_physics_instance_for_subset(
+    if allowed_arc_ids is None:
+        mask = ((pack.get("masks") or {}).get(mid) or {}).get("all")
+        allowed_arc_ids = None if mask is None else frozenset(mask)
+    inst = clone_with_hos(
         tmpl,
         active_stations=permitted,
         name=name,

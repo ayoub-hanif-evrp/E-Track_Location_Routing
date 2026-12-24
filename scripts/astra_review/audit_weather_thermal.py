@@ -2,6 +2,12 @@
 """Export cool/hot fixture weather and the stationary temperature convention."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 from astra_review.bootstrap import ensure_paths

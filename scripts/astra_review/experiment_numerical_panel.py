@@ -2,6 +2,12 @@
 """(1 kWh, 1 min) numerical check on the primary panel. Witness replay before a new search."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import time
 
@@ -10,6 +16,7 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.eval_ops import (  # noqa: E402
+    case_identity,
     load_ckpt,
     prepare_protocol,
     read_csv,
@@ -18,23 +25,36 @@ from astra_review.eval_ops import (  # noqa: E402
     solve_installed,
     write_csv,
 )
-from astra_review.paths import ART, ROOT  # noqa: E402
-from astra_review.session import load_solver_actions  # noqa: E402
-from witness_certify_declared_infra import installed_ids_for_infra  # noqa: E402
+from astra_review.paths import PRIMARY_GEOMETRY, ROOT, RUN, panel_index_csv, primary_panel_csv  # noqa: E402
+from astra_review.session import load_solver_actions, parse_action_blob  # noqa: E402
+from astra_review.declared_infra import installed_ids_for_infra  # noqa: E402
+
+
+def _ident(key: str, infra: str):
+    return case_identity(
+        case_key=key,
+        settings={
+            "payload": 5300.0,
+            "q": 1,
+            "time_step_min": 1,
+            "soc_min": 0.10,
+            "weather_id": "cool",
+            "refrigeration_on": True,
+            "geometry": PRIMARY_GEOMETRY,
+            "infra_tag": infra,
+        },
+    )
 
 
 def main() -> int:
-    out = ART / "phase3" / "numerical_panel"
+    out = RUN / "phase3" / "numerical_panel"
     ckpt = out / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
-    panel = read_csv(ART / "phase2" / "panel_results.csv")
-    index = {r["physical_key"]: r for r in read_csv(ART / "phase2" / "panel_index.csv")}
+    panel = read_csv(primary_panel_csv())
+    index = {r["physical_key"]: r for r in read_csv(panel_index_csv())}
     trans = {}
-    tpath = ART / "phase3" / "numerical" / "numerical_resolution.csv"
-    if tpath.is_file():
-        for r in read_csv(tpath):
-            if str(r["q_kwh"]) in {"1", "1.0"} and str(r["time_step_min"]) in {"1", "1.0"}:
-                trans[(r["vehicle_key"], r["od_id"], str(float(r["soc_frac"])), r["infra_tag"])] = r
+    sensitive_path = RUN / "phase3" / "numerical" / "numerical_sensitive_report.json"
+    sensitive = json.loads(sensitive_path.read_text(encoding="utf-8")) if sensitive_path.is_file() else {}
     rows = []
     n_prep = n_replay = n_solve = n_reuse = 0
     t0 = time.perf_counter()
@@ -42,34 +62,22 @@ def main() -> int:
     for rec in panel:
         key = rec["physical_key"]
         path = ckpt / f"{key.replace('|', '_')}.json"
-        cached = load_ckpt(path)
+        ident = _ident(key, rec["infra_tag"])
+        cached = load_ckpt(path, ident)
         if cached:
             rows.append(cached)
             continue
         tkey = (rec["vehicle_key"], rec["od_id"], str(float(rec["soc_frac"])), rec["infra_tag"])
-        if tkey in trans and trans[tkey]["disposition"] in {"F", "I"}:
-            src = trans[tkey]
-            row = {
-                "physical_key": key,
-                "vehicle_key": rec["vehicle_key"],
-                "od_id": rec["od_id"],
-                "soc_frac": rec["soc_frac"],
-                "infra_tag": rec["infra_tag"],
-                "q_kwh": 1,
-                "time_step_min": 1,
-                "disposition": src["disposition"],
-                "reason": "reused_transition_grid",
-                "evidence_level": "proven_equivalent_reuse",
-                "min_soc": src.get("min_soc"),
-                "primary_disposition": rec["disposition"],
-            }
-            n_reuse += 1
-            save_ckpt(path, row)
-            rows.append(row)
-            continue
         setup = (rec["vehicle_key"], rec["od_id"], float(rec["soc_frac"]))
         if setup not in packs:
-            packs[setup] = prepare_protocol(vehicle_key=setup[0], od_id=setup[1], soc=setup[2], q=1, time_step_min=1)
+            packs[setup] = prepare_protocol(
+                vehicle_key=setup[0],
+                od_id=setup[1],
+                soc=setup[2],
+                q=1,
+                time_step_min=1,
+                geometry_version=PRIMARY_GEOMETRY,
+            )
             n_prep += 1
         pack = packs[setup]
         installed = installed_ids_for_infra(rec["infra_tag"])
@@ -94,32 +102,68 @@ def main() -> int:
                     name=f"q11|{key}",
                 )
                 n_replay += 1
-                if fx.get("replay_ok"):
+                if fx.get("replay_ok") and fx.get("charge_ok") is True and fx.get("hos_ok") is True:
                     row.update(
                         {
                             "disposition": "F",
                             "reason": "primary_witness_replays_on_1kwh_1min",
                             "evidence_level": "fresh_replay",
                             "min_soc": fx.get("min_soc"),
+                            "charge_ok": fx.get("charge_ok"),
+                            "hos_ok": fx.get("hos_ok"),
+                            "discrete_ok": fx.get("discrete_ok"),
+                            "continuous_ok": fx.get("continuous_ok"),
                         }
                     )
-                    save_ckpt(path, row)
+                    row["geometry"] = PRIMARY_GEOMETRY
+                    save_ckpt(path, row, ident)
                     rows.append(row)
                     print("F", key, row["reason"], flush=True)
                     continue
             except Exception as exc:  # noqa: BLE001
                 row["replay_error"] = str(exc)
-        # Do not repeat the unchanged U5 timeout. Search remaining keys.
-        if tkey in trans and trans[tkey]["disposition"] == "U":
+        # Do not repeat the unchanged U5 I2 timeout. Accept the I3 witness if it is legal under I2.
+        u5 = (sensitive.get("u5") or {})
+        if key == "eactros_600|casa_tangier|0.8|I2" and u5.get("i2_disposition") == "F":
+            acts_path = RUN / "phase3" / "numerical" / "u5_i3_actions.json"
+            if acts_path.is_file():
+                blob = json.loads(acts_path.read_text(encoding="utf-8"))
+                if isinstance(blob, list):
+                    acts = blob
+                else:
+                    acts = blob.get("solver_actions") or blob.get("actions") or blob.get("solver_action_trace_json") or []
+                if isinstance(acts, str):
+                    acts = parse_action_blob(acts)
+                fx = replay_actions(pack, installed, acts, refrigeration_on=True, name=f"q11|{key}|i3witness")
+                n_replay += 1
+                if fx.get("replay_ok") and fx.get("charge_ok") is True and fx.get("hos_ok") is True:
+                    row.update(
+                        {
+                            "disposition": "F",
+                            "reason": "i3_witness_legal_under_i2",
+                            "evidence_level": "fresh_replay",
+                            "min_soc": fx.get("min_soc"),
+                            "charge_ok": fx.get("charge_ok"),
+                            "hos_ok": fx.get("hos_ok"),
+                            "discrete_ok": fx.get("discrete_ok"),
+                            "continuous_ok": fx.get("continuous_ok"),
+                            "geometry": PRIMARY_GEOMETRY,
+                        }
+                    )
+                    save_ckpt(path, row, ident)
+                    rows.append(row)
+                    print("F", key, row["reason"], flush=True)
+                    continue
             row.update(
                 {
                     "disposition": "U",
                     "reason": "kept_unresolved_transition_timeout",
                     "evidence_level": "unresolved",
                     "min_soc": None,
+                    "geometry": PRIMARY_GEOMETRY,
                 }
             )
-            save_ckpt(path, row)
+            save_ckpt(path, row, ident)
             rows.append(row)
             print("U", key, row["reason"], flush=True)
             continue
@@ -135,9 +179,14 @@ def main() -> int:
                 "solver_status": solved.get("solver_status"),
                 "termination_reason": solved.get("termination_reason"),
                 "n_expansions": solved.get("n_expansions"),
+                "charge_ok": solved.get("charge_ok"),
+                "hos_ok": solved.get("hos_ok"),
+                "discrete_ok": solved.get("discrete_ok"),
+                "continuous_ok": solved.get("continuous_ok"),
             }
         )
-        save_ckpt(path, row)
+        row["geometry"] = PRIMARY_GEOMETRY
+        save_ckpt(path, row, ident)
         rows.append(row)
         print(row["disposition"], key, row["reason"], flush=True)
 

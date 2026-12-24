@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""15% reserve panel: reuse tighter negatives and already-safe witnesses; reoptimize the rest."""
+"""15% reserve panel: replay tighter witnesses, then solve remaining eligible keys."""
 from __future__ import annotations
+
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
 
 import json
 import time
@@ -9,17 +15,43 @@ from astra_review.bootstrap import ensure_paths
 
 ensure_paths()
 
-from astra_review.eval_ops import load_ckpt, prepare_protocol, read_csv, replay_actions, save_ckpt, solve_installed, write_csv
-from astra_review.paths import ART, ROOT
-from astra_review.session import load_solver_actions
-from witness_certify_declared_infra import installed_ids_for_infra
+from astra_review.charge_check import audit_witness_charges
+from astra_review.eval_ops import (
+    case_identity,
+    load_ckpt,
+    prepare_protocol,
+    read_csv,
+    replay_actions,
+    save_ckpt,
+    solve_installed,
+    write_csv,
+)
+from astra_review.ops_instance import operational_instance
+from astra_review.paths import ART, PRIMARY_GEOMETRY, ROOT, RUN, primary_panel_csv
+from astra_review.session import load_solver_actions, parse_action_blob
+from astra_review.declared_infra import installed_ids_for_infra
+
+
+def _ident(key: str) -> dict:
+    return case_identity(
+        case_key=key,
+        settings={
+            "payload": 5300.0,
+            "q": 2,
+            "time_step_min": 2,
+            "soc_min": 0.15,
+            "weather_id": "cool",
+            "refrigeration_on": True,
+            "geometry": PRIMARY_GEOMETRY,
+        },
+    )
 
 
 def main() -> int:
-    out = ART / "phase3" / "reserve15"
+    out = RUN / "phase3" / "reserve15"
     ckpt = out / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
-    panel = read_csv(ART / "phase2" / "panel_results.csv")
+    panel = read_csv(primary_panel_csv())
     index = {r["physical_key"]: r for r in read_csv(ART / "phase2" / "panel_index.csv")}
     rows = []
     n_prep = n_replay = n_solve = n_reuse = 0
@@ -28,7 +60,7 @@ def main() -> int:
     for rec in panel:
         key = rec["physical_key"]
         cpath = ckpt / f"{key.replace('|', '_')}.json"
-        cached = load_ckpt(cpath)
+        cached = load_ckpt(cpath, _ident(key))
         if cached:
             rows.append(cached)
             continue
@@ -41,24 +73,16 @@ def main() -> int:
             "primary_disposition": rec["disposition"],
             "primary_min_soc": rec.get("min_soc"),
         }
-        if rec["disposition"] == "I":
+        # A 10% exhausted negative is not a 15% proof. A continuous minimum
+        # above 15% is not a tighter discrete-search certificate.
+        if rec["disposition"] == "U":
             row = {
                 **base,
-                "disposition": "I",
-                "reason": "reused_10pct_exhausted_negative_under_tighter_reserve",
-                "evidence_level": "proven_equivalent_reuse",
-                "min_soc": None,
-            }
-            n_reuse += 1
-        elif rec["disposition"] == "F" and rec.get("min_soc") not in {None, ""} and float(rec["min_soc"]) + 1e-12 >= 0.15:
-            row = {
-                **base,
-                "disposition": "F",
-                "reason": "reused_primary_witness_already_at_or_above_15pct",
-                "evidence_level": "proven_equivalent_reuse",
+                "disposition": "U",
+                "reason": "primary_unresolved",
+                "evidence_level": "unresolved",
                 "min_soc": rec.get("min_soc"),
             }
-            n_reuse += 1
         else:
             setup = (rec["vehicle_key"], rec["od_id"], float(rec["soc_frac"]))
             if setup not in packs:
@@ -67,6 +91,7 @@ def main() -> int:
                     od_id=setup[1],
                     soc=setup[2],
                     soc_min=0.15,
+                    geometry_version=PRIMARY_GEOMETRY,
                 )
                 n_prep += 1
             pack = packs[setup]
@@ -102,9 +127,25 @@ def main() -> int:
                     "objective": solved.get("objective"),
                     "termination_reason": solved.get("termination_reason"),
                     "n_expansions": solved.get("n_expansions"),
+                    "solver_action_trace_json": solved.get("solver_action_trace_json"),
+                    "action_trace_json": solved.get("action_trace_json"),
                 }
+                if row["disposition"] == "F":
+                    inst, _ = operational_instance(pack, installed=installed, name=f"r15solve|{key}")
+                    solver = parse_action_blob(solved.get("solver_action_trace_json"))
+                    physical = parse_action_blob(solved.get("action_trace_json"))
+                    charges = (
+                        audit_witness_charges(inst, solver, physical)
+                        if solver and physical
+                        else {"ok": False, "reason": "missing_action_trace"}
+                    )
+                    row["charge_ok"] = charges.get("ok")
+                    if charges.get("ok") is not True:
+                        row["disposition"] = "U"
+                        row["reason"] = "solve_charge_audit_failed"
+                        row["evidence_level"] = "unresolved"
             print(row["disposition"], key, row["reason"], flush=True)
-        save_ckpt(cpath, row)
+        save_ckpt(cpath, row, _ident(key))
         rows.append(row)
     write_csv(out / "reserve15_panel.csv", rows)
     summary = {
@@ -129,7 +170,7 @@ def main() -> int:
         }
     (out / "reserve15_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
-    return 0
+    return 0 if summary["U"] == 0 else 2
 
 
 if __name__ == "__main__":

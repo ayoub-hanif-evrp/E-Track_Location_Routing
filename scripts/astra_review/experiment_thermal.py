@@ -2,6 +2,12 @@
 """Cooling, hot one-minute, and respiration contrasts with complete TRU totals."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import time
 from pathlib import Path
@@ -11,9 +17,9 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from morocco_etruck.energy.refrigeration import respiration_heat_w
-from astra_review.eval_ops import load_ckpt, prepare_protocol, replay_actions, save_ckpt, solve_installed, write_csv
-from astra_review.paths import ART
-from witness_certify_declared_infra import installed_ids_for_infra
+from astra_review.eval_ops import case_identity, load_ckpt, prepare_protocol, replay_actions, save_ckpt, solve_installed, write_csv
+from astra_review.paths import PRIMARY_GEOMETRY, RUN
+from astra_review.declared_infra import installed_ids_for_infra
 
 RESP_W = respiration_heat_w(rate_ml_co2_per_kg_h=7.5, payload_t=5.3)
 
@@ -51,7 +57,21 @@ def cell_id(*parts) -> str:
 def run_cell(out_ckpt: Path, spec: dict) -> dict:
     cid = spec["cell_id"]
     path = out_ckpt / f"{cid.replace('|', '_')}.json"
-    cached = load_ckpt(path)
+    ident = case_identity(
+        case_key=cid,
+        settings={
+            "payload": 5300.0,
+            "q": 2,
+            "time_step_min": int(spec["time_step_min"]),
+            "soc_min": 0.10,
+            "weather_id": spec["weather_id"],
+            "refrigeration_on": bool(spec["refrigeration_on"]),
+            "respiration_w": spec.get("respiration_w"),
+            "geometry": PRIMARY_GEOMETRY,
+            "infra_tag": spec["infra_tag"],
+        },
+    )
+    cached = load_ckpt(path, ident)
     if cached:
         return cached
     pack = prepare_protocol(
@@ -62,6 +82,7 @@ def run_cell(out_ckpt: Path, spec: dict) -> dict:
         weather_id=spec["weather_id"],
         time_step_min=int(spec["time_step_min"]),
         respiration_w=spec.get("respiration_w"),
+        geometry_version=PRIMARY_GEOMETRY,
     )
     installed = installed_ids_for_infra(spec["infra_tag"])
     solved = solve_installed(pack, installed, refrigeration_on=bool(spec["refrigeration_on"]))
@@ -83,7 +104,14 @@ def run_cell(out_ckpt: Path, spec: dict) -> dict:
         row["charge_min_phys"] = fx.get("charge_min_phys")
         row["wait_min_phys"] = fx.get("wait_min_phys")
         row["drive_min_phys"] = fx.get("drive_min_phys")
-        if spec["refrigeration_on"] and fx.get("E_refrig_total_kwh") is None:
+        row["charge_ok"] = fx.get("charge_ok")
+        row["hos_ok"] = fx.get("hos_ok")
+        row["discrete_ok"] = fx.get("discrete_ok")
+        row["continuous_ok"] = fx.get("continuous_ok")
+        if fx.get("replay_ok") is not True or fx.get("charge_ok") is not True or fx.get("hos_ok") is not True:
+            row["disposition"] = "U"
+            row["reason"] = f"thermal_replay_audit_failed:{fx.get('first_violation')}"
+        elif spec["refrigeration_on"] and fx.get("E_refrig_total_kwh") is None:
             row["disposition"] = "U"
             row["reason"] = "tru_total_unavailable"
         trace_path = path.with_suffix(".actions.json")
@@ -100,13 +128,14 @@ def run_cell(out_ckpt: Path, spec: dict) -> dict:
     elif solved.get("disposition") != "F":
         row["E_refrig_total_kwh"] = None
         row["missing_reason"] = "not_served"
-    save_ckpt(path, row)
+    row["geometry"] = PRIMARY_GEOMETRY
+    save_ckpt(path, row, ident)
     print(row.get("disposition"), cid, row.get("reason"), flush=True)
     return row
 
 
 def main() -> int:
-    out = ART / "phase3" / "thermal"
+    out = RUN / "phase3" / "thermal"
     ckpt = out / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
     (out / "respiration_proxy.json").write_text(

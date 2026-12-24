@@ -2,6 +2,12 @@
 """S05 historical higher-payload tested-cell matrix."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -10,6 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
 
 from astra_review.bootstrap import ensure_paths
 
@@ -42,20 +49,12 @@ def cell_status(row) -> str:
     return "not_served"
 
 
-def main() -> int:
-    apply_style()
-    src = FE / "tables/results/R-T28c_authoritative_payload_envelope.csv"
-    df = pd.read_csv(src)
-    df["cell_status"] = df.apply(cell_status, axis=1)
-    out = ART / "phase4" / "figures"
-    data = ART / "phase4" / "plot_data"
-    out.mkdir(parents=True, exist_ok=True)
-    data.mkdir(parents=True, exist_ok=True)
-
+def _panel(ax, df: pd.DataFrame, vehicle: str) -> list[dict]:
+    sub = df[df.vehicle_key == vehicle]
     row_keys = (
-        df[["vehicle_key", "od_id", "infra_tag"]]
+        sub[["od_id", "infra_tag"]]
         .drop_duplicates()
-        .sort_values(["vehicle_key", "od_id", "infra_tag"])
+        .sort_values(["od_id", "infra_tag"])
         .itertuples(index=False)
     )
     rows = list(row_keys)
@@ -63,16 +62,15 @@ def main() -> int:
     grid = []
     labels = []
     plot_rows = []
-    for veh, od, infra in rows:
-        labels.append(f"{VEH_LABEL[veh]} {OD_LABEL[od]} · {INFRA_LABEL[infra]}")
+    for od, infra in rows:
+        labels.append(f"{OD_LABEL.get(od, od)} · {INFRA_LABEL.get(infra, infra)}")
         line = []
         for payload, soc in cols:
-            hit = df[
-                (df.vehicle_key == veh)
-                & (df.od_id == od)
-                & (df.infra_tag == infra)
-                & (df.payload_kg == payload)
-                & (df.soc_frac == soc)
+            hit = sub[
+                (sub.od_id == od)
+                & (sub.infra_tag == infra)
+                & (sub.payload_kg == payload)
+                & (sub.soc_frac == soc)
             ]
             if len(hit) != 1:
                 status = "untested"
@@ -83,7 +81,7 @@ def main() -> int:
             line.append(code)
             plot_rows.append(
                 {
-                    "vehicle_key": veh,
+                    "vehicle_key": vehicle,
                     "od_id": od,
                     "infra_tag": infra,
                     "payload_kg": payload,
@@ -92,23 +90,57 @@ def main() -> int:
                 }
             )
         grid.append(line)
-
-    fig = plt.figure(figsize=mm_figsize(180, 150), layout="constrained")
-    ax = fig.add_subplot(111)
     cmap = ListedColormap(["#F4F6F7", "#F4C7A8", "#9ECAE1"])
     ax.imshow(grid, cmap=cmap, vmin=0, vmax=2, aspect="auto")
+    ax.grid(False)
     text = {0: "×", 1: "?", 2: "S", -1: "N/A"}
     for i, line in enumerate(grid):
         for j, code in enumerate(line):
             ax.text(j, i, text[code], ha="center", va="center", color=INK, fontsize=8)
     ax.set_xticks(range(4))
-    ax.set_xticklabels(["10 t, 50%", "10 t, 80%", "15 t, 50%", "15 t, 80%"])
+    ax.set_xticklabels(["50", "80", "50", "80"], fontsize=8)
+    ax.set_xlabel("Departure SOC", fontsize=8.5, labelpad=8)
+    ax.tick_params(axis="x", pad=2)
+    ax.set_xlim(-0.6, 3.6)
+    ax.text(0.5, -1.35, "10 t", ha="center", va="top", fontsize=8.5, color=INK, clip_on=False)
+    ax.text(2.5, -1.35, "15 t", ha="center", va="top", fontsize=8.5, color=INK, clip_on=False)
     ax.set_yticks(range(len(labels)))
     ax.set_yticklabels(labels, fontsize=7.5)
-    ax.set_xlabel("Tested payload and departure. S served, × not served, ? historical limit.")
+    ax.set_title(VEH_LABEL[vehicle], loc="left", fontsize=10, color=INK)
     for spine in ax.spines.values():
         spine.set_visible(False)
     ax.tick_params(length=0)
+    return plot_rows
+
+
+def main() -> int:
+    apply_style()
+    src = FE / "tables/results/R-T28c_authoritative_payload_envelope.csv"
+    df = pd.read_csv(src)
+    df["cell_status"] = df.apply(cell_status, axis=1)
+    out = ART / "phase4" / "figures"
+    data = ART / "phase4" / "plot_data"
+    out.mkdir(parents=True, exist_ok=True)
+    data.mkdir(parents=True, exist_ok=True)
+
+    fig = plt.figure(figsize=mm_figsize(180, 168), layout="constrained")
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.10])
+    ax0 = fig.add_subplot(gs[0, 0])
+    ax1 = fig.add_subplot(gs[0, 1])
+    ax_key = fig.add_subplot(gs[1, :])
+    ax_key.axis("off")
+    plot_rows = _panel(ax0, df, "eactros_600") + _panel(ax1, df, "volvo_475")
+    ax_key.legend(
+        handles=[
+            Patch(facecolor="#9ECAE1", edgecolor="none", label="S served"),
+            Patch(facecolor="#F4F6F7", edgecolor="none", label="× not served"),
+            Patch(facecolor="#F4C7A8", edgecolor="none", label="? historical limit"),
+        ],
+        frameon=False,
+        loc="center",
+        ncol=3,
+        fontsize=8,
+    )
     stem = out / "S05_payload_matrix"
     meta = save_asset(fig, stem, width_mm=180)
     plt.close(fig)
@@ -127,7 +159,7 @@ def main() -> int:
         "limitation": "These are historical payload-envelope records. Primary 5,300 kg physics were retained, so the matrix is an audit of the saved study rather than a new payload campaign. I1_ac is Benguerir toward Casablanca, not the three-site I3 ladder.",
         "export": meta,
         "rebuild": "python scripts/astra_review/build_s05.py",
-        "alt_text": "Historical higher-payload tested-cell matrix with served, not served and limit marks.",
+        "alt_text": "Historical higher-payload tested-cell matrix split by vehicle.",
     }
     write_sidecar(stem, sidecar)
     print(json.dumps({"counts": counts, "export": meta}, indent=2))

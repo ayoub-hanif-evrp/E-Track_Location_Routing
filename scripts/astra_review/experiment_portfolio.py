@@ -2,6 +2,12 @@
 """Nine-site portfolio enumeration with local-equivalence reuse."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import itertools
 import json
 import time
@@ -12,12 +18,12 @@ from astra_review.bootstrap import ensure_paths
 
 ensure_paths()
 
-from astra_review.eval_ops import load_ckpt, prepare_protocol, read_csv, replay_actions, save_ckpt, solve_installed, write_csv
+from astra_review.eval_ops import case_identity, load_ckpt, prepare_protocol, read_csv, replay_actions, save_ckpt, solve_installed, write_csv
 from astra_review.ops_instance import operational_instance
-from astra_review.paths import ART, FE, ROOT
+from astra_review.paths import FE, PRIMARY_GEOMETRY, ROOT, RUN, panel_index_csv, primary_panel_csv
 from astra_review.session import load_solver_actions, prepared_parts
 from morocco_etruck.optimization.multiroute_placement_evaluation import active_keys_for_installed
-from witness_certify_declared_infra import I_MAP, NINE_SITE_IDS, installed_ids_for_declared, installed_ids_for_infra
+from astra_review.declared_infra import I_MAP, NINE_SITE_IDS, installed_ids_for_declared, installed_ids_for_infra
 
 SITES = sorted(NINE_SITE_IDS)
 
@@ -113,23 +119,27 @@ def nested_witness(pack, installed, local: frozenset[str], prior: list[dict], in
             refrigeration_on=True,
             name=f"nested|{rec['local_id']}",
         )
-        if fx.get("replay_ok"):
+        if fx.get("replay_ok") and fx.get("charge_ok") is True and fx.get("hos_ok") is True:
             return {
                 "disposition": "F",
                 "reason": f"nested_witness_from:{rec['local_id']}",
                 "evidence_level": "fresh_replay",
                 "min_soc": fx.get("min_soc"),
                 "nested_from": rec["local_id"],
+                "charge_ok": fx.get("charge_ok"),
+                "hos_ok": fx.get("hos_ok"),
+                "discrete_ok": fx.get("discrete_ok"),
+                "continuous_ok": fx.get("continuous_ok"),
             }
     return None
 
 
 def main() -> int:
-    out = ART / "phase3" / "portfolio"
+    out = RUN / "phase3" / "portfolio"
     ckpt = out / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
-    panel = read_csv(ART / "phase2" / "panel_results.csv")
-    index_rows = read_csv(ART / "phase2" / "panel_index.csv")
+    panel = read_csv(primary_panel_csv())
+    index_rows = read_csv(panel_index_csv())
     cases = sorted({(r["vehicle_key"], r["od_id"], float(r["soc_frac"])) for r in panel})
     keys_csv = {r["od_id"]: set(filter(None, (r["station_keys_on_union"] or "").split(","))) for r in read_csv(FE / "dataset/od_station_keys_on_union.csv")}
     subsets = all_subsets(SITES)
@@ -142,7 +152,7 @@ def main() -> int:
     primary_local = {}
 
     for vehicle, od, soc in cases:
-        pack = prepare_protocol(vehicle_key=vehicle, od_id=od, soc=soc)
+        pack = prepare_protocol(vehicle_key=vehicle, od_id=od, soc=soc, geometry_version=PRIMARY_GEOMETRY)
         n_prep += 1
         ctx, tmpl, cfg, meta = prepared_parts(pack)
         csv_keys = keys_csv.get(od, set())
@@ -178,7 +188,20 @@ def main() -> int:
             local_id = f"{vehicle}|{od}|{soc}|{','.join(sorted(local)) or 'none'}"
             stem = ckpt_stem(vehicle, od, soc, local)
             cpath = ckpt / f"{stem}.json"
-            cached = load_ckpt(cpath)
+            ident = case_identity(
+                case_key=local_id,
+                settings={
+                    "payload": 5300.0,
+                    "q": 2,
+                    "time_step_min": 2,
+                    "soc_min": 0.10,
+                    "weather_id": "cool",
+                    "refrigeration_on": True,
+                    "geometry": PRIMARY_GEOMETRY,
+                    "local_keys": ",".join(sorted(local)),
+                },
+            )
+            cached = load_ckpt(cpath, ident)
             installed = installed_ids_for_declared(members[0])
             if cached and cached.get("disposition") in {"F", "I"}:
                 rec = cached
@@ -196,9 +219,12 @@ def main() -> int:
                     "min_soc": prow.get("min_soc"),
                     "n_portfolios": len(members),
                     "reuse_tag": reuse_tag,
+                    "charge_ok": prow.get("charge_ok"),
+                    "hos_ok": prow.get("hos_ok"),
+                    "geometry": prow.get("geometry") or PRIMARY_GEOMETRY,
                 }
                 n_reuse += 1
-                save_ckpt(cpath, rec)
+                save_ckpt(cpath, rec, ident)
             else:
                 nested = nested_witness(pack, installed, local, prior, index_rows, ckpt, groups)
                 if nested is not None:
@@ -215,7 +241,7 @@ def main() -> int:
                         "reuse_tag": None,
                         **nested,
                     }
-                    save_ckpt(cpath, rec)
+                    save_ckpt(cpath, rec, ident)
                     print(rec["disposition"], local_id, rec["reason"], flush=True)
                 elif cached and cached.get("disposition") == "U":
                     # Do not repeat an unchanged timeout. Keep the unresolved bound.
@@ -241,10 +267,14 @@ def main() -> int:
                         "n_portfolios": len(members),
                         "representative": subset_id(members[0]),
                         "reuse_tag": None,
+                        "charge_ok": solved.get("charge_ok"),
+                        "hos_ok": solved.get("hos_ok"),
+                        "discrete_ok": solved.get("discrete_ok"),
+                        "continuous_ok": solved.get("continuous_ok"),
                     }
                     if solved.get("disposition") == "F":
                         rec["action_path"] = save_actions(ckpt / f"{stem}.actions.json", solved)
-                    save_ckpt(cpath, rec)
+                    save_ckpt(cpath, rec, ident)
                     print(rec["disposition"], local_id, rec["reason"], flush=True)
             local_rows.append(rec)
             prior.append(rec)

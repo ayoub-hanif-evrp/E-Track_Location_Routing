@@ -2,6 +2,12 @@
 """S07 paired gains and losses for one-change model ablations."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -59,7 +65,7 @@ def main() -> int:
         ax.bar(x, vals, bottom=bottom, color=color, width=0.72, label=label)
         bottom += np.array(vals)
     ax.set_xticks(x)
-    ax.set_xticklabels([LABELS[c] for c in contrasts], fontsize=7.5, rotation=18, ha="right")
+    ax.set_xticklabels(["Cooling\noff", "Prescribed\nspeed", "Taper\noff", "HOS\noff"][: len(contrasts)], fontsize=7.5)
     ax.set_ylabel("Transition missions out of 7")
     ax.set_ylim(0, 8.8)
     ax.legend(frameon=False, fontsize=7.5, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0))
@@ -91,11 +97,11 @@ def main() -> int:
             rec.alt_disposition,
             ha="center",
             va="center",
-            fontsize=6.5,
+            fontsize=7.5,
             color="white" if rec.category in {"both", "full_only", "alt_only"} else INK,
         )
     ax2.set_xticks(range(len(contrasts)))
-    ax2.set_xticklabels([LABELS[c] for c in contrasts], fontsize=7.5, rotation=18, ha="right")
+    ax2.set_xticklabels(["Cooling\noff", "Prescribed\nspeed", "Taper\noff", "HOS\noff"][: len(contrasts)], fontsize=7.5)
     ax2.set_yticks(range(len(pair_ids)))
     ax2.set_yticklabels([label_map[pid] for pid in pair_ids], fontsize=7.5)
     ax2.set_xlim(-0.5, len(contrasts) - 0.5)
@@ -122,7 +128,7 @@ def main() -> int:
         "export": meta,
         "rebuild": "python scripts/astra_review/build_s07.py",
         "alt_text": "Paired ablation categories and alternative dispositions for seven transition missions.",
-        "limitations": "Unresolved searches are not counted as coverage losses. Direction-blind topology is non-executable.",
+        "limitations": "Unresolved searches are not counted as coverage losses. Direction-blind topology is non-executable. Ablation tables are from the previous-geometry campaign and are not yet recomputed under astra_atan2_horizontal.",
     }
     write_sidecar(stem, sidecar)
     print(json.dumps({"answer": sidecar["answer"], "export": meta}, indent=2))

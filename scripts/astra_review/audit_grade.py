@@ -2,6 +2,12 @@
 """Worked grade-geometry audit: horizontal geodesic length vs asin/atan2."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import math
 from pathlib import Path

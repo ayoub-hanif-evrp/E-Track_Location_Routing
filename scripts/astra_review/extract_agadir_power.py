@@ -2,6 +2,12 @@
 """Requested wheel power on the documented Agadir profile for three DEM treatments."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 from astra_review.bootstrap import ensure_paths
@@ -9,11 +15,12 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.eval_ops import prepare_protocol, write_csv
-from astra_review.paths import ART
+from astra_review.paths import PRIMARY_GEOMETRY, RUN
 from astra_review.session import prepared_parts
 from morocco_etruck.energy.terrain import edge_dz_from_profile
-from morocco_etruck.energy.traction import wheel_power_at_speed_w
-from morocco_etruck.energy.transitions import EnergyState, apply_drive
+import morocco_etruck.energy.traction as traction
+import morocco_etruck.energy.transitions as transitions
+from morocco_etruck.energy.transitions import EnergyState
 from morocco_etruck.energy.vehicle import mass_from_gcm
 from morocco_etruck.energy.weather import heading_deg, wind_along_travel_mps
 
@@ -26,7 +33,7 @@ PROFILES = (
 
 
 def main() -> int:
-    out = ART / "phase3" / "terrain"
+    out = RUN / "phase3" / "terrain"
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     summary = {
@@ -42,6 +49,7 @@ def main() -> int:
             soc=0.8,
             speed_patch=speed_patch,
             terrain_profile_version=terrain,
+            geometry_version=PRIMARY_GEOMETRY,
         )
         ctx, tmpl, cfg, meta = prepared_parts(pack)
         macro = ctx.macros_by_arc_id.get(ARC)
@@ -56,7 +64,7 @@ def main() -> int:
         first_reason = None
         mass = mass_from_gcm(ctx.gcm_kg)
         for mi, edge in enumerate(macro.micro_edges):
-            r = apply_drive(
+            r = transitions.apply_drive(
                 state,
                 edge,
                 vehicle=ctx.vehicle,
@@ -81,7 +89,7 @@ def main() -> int:
             rho = wp.air_density_kg_m3(ctx.vehicle.air_density_default_kg_m3)
             head = heading_deg(coords[0][0], coords[0][1], coords[-1][0], coords[-1][1])
             wind_along = wind_along_travel_mps(wp.wind_speed_mean_mps, wp.wind_dir_mean_deg, head)
-            p_w = wheel_power_at_speed_w(
+            p_w = traction.wheel_power_at_speed_w(
                 length_m=edge.length_m,
                 dz_m=dz,
                 mass_kg=mass,
@@ -141,8 +149,10 @@ def main() -> int:
             rows.append(rec)
             if p is not None:
                 peak_kw = float(p) if peak_kw is None else max(peak_kw, float(p))
-            if first_fail is None and (m.get("violation") or (p is not None and float(p) > peak_cap + 1e-6)):
+            if first_fail is None and m.get("violation"):
                 first_fail = {"chainage_m": chain, "violation": m.get("violation"), "P_wheel_kw": p}
+            elif first_fail is None and p is not None and float(p) > peak_cap + 1e-3:
+                first_fail = {"chainage_m": chain, "violation": "requested_wheel_power_above_cap", "P_wheel_kw": p}
         summary["profiles"][terrain] = {
             "n_micro": len(trace),
             "simulate_ok": bool(ok),

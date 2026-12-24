@@ -2,6 +2,12 @@
 """A01 directional access map from local graph and candidate inventory."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 from pathlib import Path
 
@@ -228,6 +234,22 @@ def main() -> int:
             ax.plot(r.lon, r.lat, "o", color=GREY, ms=3.6, zorder=3)
         site_rows.append({"name": r.official_name, "lon": r.lon, "lat": r.lat, "addition_key": key})
 
+    beng_preview = retained[retained["official_name"].str.contains("BENGUERIR", case=False, na=False)]
+    if len(beng_preview):
+        cx = float(beng_preview.lon.mean())
+        cy = float(beng_preview.lat.mean())
+        ax.add_patch(
+            plt.Circle((cx, cy), 0.18, fill=False, edgecolor=VERM, lw=0.9, zorder=6)
+        )
+        ax.annotate(
+            "Benguerir inset",
+            (cx, cy),
+            textcoords="offset points",
+            xytext=(14, 12),
+            fontsize=7.5,
+            color=VERM,
+            arrowprops={"arrowstyle": "-", "color": VERM, "lw": 0.6},
+        )
     ax.set_xlabel("Longitude (°)")
     ax.set_ylabel("Latitude (°)")
     mean_lat = float(np.mean([c["lat"] for c in city_rows]))
@@ -302,7 +324,16 @@ def main() -> int:
         ax2.plot(r.lon, r.lat, "D", color=VERM, ms=7.5, zorder=6)
         direction = "Casablanca --> Agadir" if "Casablanca --> Agadir" in str(r.official_name) else "Agadir --> Casablanca"
         text, off = label_for[direction]
-        ax2.annotate(text, (r.lon, r.lat), textcoords="offset points", xytext=off, fontsize=8, color=INK)
+        ax2.annotate(
+            text,
+            (r.lon, r.lat),
+            textcoords="offset points",
+            xytext=(10, 12) if "Agadir" in text else (10, -16),
+            fontsize=8,
+            color=INK,
+            arrowprops={"arrowstyle": "-", "color": INK, "lw": 0.6},
+            annotation_clip=False,
+        )
         for nid, mk in ((int(float(r.entrance_node_id)), "^"), (int(float(r.exit_node_id)), "v")):
             lon, lat = node_xy(nidx, nid)
             ax2.plot(lon, lat, mk, color=BLUE, ms=5.4, zorder=7, markeredgecolor="white", markeredgewidth=0.4)

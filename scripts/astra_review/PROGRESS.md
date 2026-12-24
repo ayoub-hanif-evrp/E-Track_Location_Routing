@@ -1,69 +1,94 @@
 # ASTRA review progress
 
 **Branch:** `astra_review`  
+**HEAD:** `5551922255625fe65481abc5046ee661999a17c5`  
 **Base tip:** `b217ec370e509928e494a627c1a9ada25efeacc5`  
-**Spec:** `prompts/ASTRA_REVIEW_REPO.md`  
-**Status:** brief executed on this branch. Nothing committed or pushed.
+**Run:** `artifacts/astra_review/final_v1`  
+**Spec:** `prompts/ASTRA_FINAL_PROMPT.md` with `prompts/ASTRA_REVIEW_REPO.md`  
+**Status:** local follow-up packaged. Nothing committed or pushed. Not declared ready. GitHub CI on a new SHA remains pending.
 
-## Completed
+## Delivery
 
-- Branch `astra_review` from current tip `b217ec3`. No reset. `paper/` and `results/final_evidence/` unchanged.
-- Phase 0 recount and graph pin. Historical preview in `artifacts/astra_review/historical_preview/`.
-- Phase 1 speed, grade, charging, HOS and refrigeration audits in `artifacts/astra_review/phase1/`.
-- Manufacturer 20–80% fixture: Volvo 54.67 min vs advertised 65; eActros 60.42 min vs about 60 at 400 kW; Stage C 350 kW eActros 69.05 min.
-- Exact-departure audit: Volvo 50% is 237.5 kWh physical, 238 `legacy_round`, 236 `conservative_floor_q`. All 12 Volvo 50% primary keys stayed I under the conservative treatment.
-- Speed modes: prescribed, peak-adaptive and continuous-only are distinct. Floor raise count 0; no 1 km/h fallback; min commanded speed 50 km/h. Prescribed speed loses eActros Agadir→Casablanca 80% I3 and Volvo Casablanca→Agadir 80% I1.
-- Primary 136-key panel: F=97, I=39, U=0; I0–I3 = 20/24/26/27 of 34. Independent HOS audit 97/97.
-- Reserve zero-delay: U2/U5/U7 reach ≥15%; U1/U3/U4/U6 do not. Delay allowances: U1/U4/U6 reach ≥15%; U3 stays at 0.1385 through 20 min.
-- 15% reserve panel: F=87, I=49, U=0; I0–I3 = 19/21/23/24 of 34.
-- Departure six-case table: 50% 0/6→2/6; 80% 4/6→6/6.
-- Balanced 14-direction extension: 224 distinct scenarios, F=121, I=103, U=0. At 50%, I0→I3 is eActros 3→7 of 14 and Volvo 2→3 of 14.
-- Thermal cohort: 88 cells, 26 pairs, both=18, neither=8, no feasibility reversal.
-- Panel-wide cooling-off: 136 keys, both=97, neither=39, no feasibility reversal.
-- Synthetic 10/20/30/40 °C: 28/28 F. Production respiration remains 0 W; UC Davis proxy 234.84 W is a labeled check.
-- Portfolio: original triple 27/34 tied with 15 other triples; 2 unresolved local Volvo Casablanca→Agadir 50% settings, upper bound 28/34.
-- Leave-one-out remaining scores 23/25/26 of 34. Six addition orders all finish at 27/34.
-- Leading triples under stored prescribed and glo30_ma90 peak: original triple 22/34 and 19/34; best verified scores 24/34 and 21/34. Casa–Agadir two-site locals remain unresolved after escalation.
-- Terrain × speed: 816/816 rows, U=0. Stored peak 20→27; stored prescribed 17→22; MA30 peak 8→9; MA30 prescribed 1→1; MA90 peak 17→19; MA90 prescribed 5→6.
-- Ablations on seven transitions: cooling-off 7/7 both; taper-off 7/7 both; HOS-off 7/7 both by relaxation after search limit; prescribed speed loses Volvo Casablanca→Agadir 80% and eActros Agadir→Casablanca 80%. Fixed-route U3 is I while the flexible solve is F. Constant 1.2 kWh/km mean absolute disagreement 33.75 kWh.
-- Numerical grids: transition (1,1) leaves U5 unresolved. Full (1,1) panel F=98, I=37, U=1. Volvo Rabat→Tangier 80% I0 and I1 move from I to F.
-- 85% charger power: 7/7 transitions remain served.
-- Prior payload envelope: 64 cells, 15 served, 48 not served, 1 historical limit. Oracle 38/38.
-- Figures A01–A07 and S01–S08 rebuilt, inspected at print size and in grayscale. Plot-data hashes matched on a second rebuild.
-- Release: `artifacts/astra_review/release/index.html` and `artifacts/astra_review/astra_review_release.zip`.
-- Tests: 542 unit passed, 7 allowlisted skips; 3 integration passed, 0 skips.
+- Gallery: `artifacts/astra_review/release/index.html`
+- Review pack: `artifacts/astra_review/astra_review_review_pack.zip`
+- Release ZIP: `artifacts/astra_review/astra_review_release.zip`
+- Print proof: `artifacts/astra_review/release/print_proof.pdf`
+- Key results: `artifacts/astra_review/release/key_results.csv`
+
+- Release ZIP: 17988559 bytes, SHA-256 `d2e334cdb0898bc9bfadf6a39249e62656d1388d4d1b5a817f4f723acf0187c3`
+- Review pack: 9903921 bytes, SHA-256 `a0139c8a4c16a07370704b3561ffd86029ab5d09b05977631bf4ae848a93da55`
+
+## Verified current-physics results
+
+- Primary 136-key panel, geometry `astra_atan2_horizontal`: F=97, I=39, U=0. I0–I3 = 20/24/26/27 of 34. Nesting holds. All 97 F have `charge_ok` and `hos_ok`. Minimum F `min_soc` is 0.113027.
+- Historical 39 negatives: reuse stayed U because legacy `asin` physics changed. Later fresh solves exhausted all 39 as I. See `negative_audit_after_solve.csv`.
+- Balanced 224-key design: F=121, I=103, U=0. The 136 common keys agree with the primary panel. Extra 88 non-primary keys: F=24, I=64.
+- Six matched cases: 50% 0/6→2/6; 80% 4/6→6/6. Volvo Casa–Agadir 50% remains never served.
+- Zero-delay reserve: 3/7 reach 15%; 6/7 gain; 7/7 same arrival within 1 s.
+- Delay: U1, U4 and U6 reach 15% with allowance; U3 stays at 0.13848 through 20 min.
+- 15% reserve after charge audit: F=80, I=53, U=3. I0 18/34; I1 19–20/34; I2 21–22/34; I3 22–23/34.
+- Grade compare on stored arc `de460fd517a844be`: energy +0.200 MJ, time +2.53 s, grade-work delta ~0, `physics_changed=true`.
+- Terrain/speed, 816 keys, U=0. I0→I3: stored peak 20→27; stored prescribed 17→22; MA30 peak 8→10; MA30 prescribed 1→1; MA90 peak 17→19; MA90 prescribed 5→6. All 316 F have charge and HOS flags after witness replay.
+- Thermal cohort: both=18, neither=8. Cooling-off panel: both=97, neither=39. Cooling-off changes no primary feasibility. One hot respiration cell remains U.
+- Numerical (1,1) panel: F=96, I=37, U=3. U5 I3 witness at q=1 / t=1 is legal under I2 (`min_soc=0.11320`). Volvo Rabat→Tangier 80% I0/I1 are F at (1,1); the same actions fail the (2,2) tractor floor.
+- Portfolio: original I3 27/34 with 4 ties. 49 triples and 384 portfolios remain unresolved. Verified best 27 is not a unique optimum.
+- Leading-triple terrain: stored prescribed original 22/34, two alternatives 23/34; MA90 peak original 19/34, one alternative 20/34. Rankings reverse across treatments.
+
+## Not current physics
+
+Do not quote these as corrected-geometry results:
+
+- S05 historical payload envelope
+- S06 85% charger table
+- S07 ablation table, including HOS-off
+- Speed-mode audit and synthetic thermal if still previous geometry
+- Obsolete 15% reserve F=87 or first-pass F=83
+- Obsolete portfolio claim of two unresolved local cases, 15 ties and a unique 28/34 bound
+- Previous (1,1) numerical panel F=98, I=37, U=1
 
 ## Unresolved
 
-- Two local portfolio settings for Volvo Casablanca→Agadir 50% after 600 s / 5e6 expansions.
-- Leading-triple Casa–Agadir two-site locals under stored prescribed (Volvo 50% and 80%) and glo30_ma90 peak (eActros and Volvo, 50% and 80%).
-- Numerical cell U5 at q=1 kWh, t=1 min. Do not repeat unchanged.
-- HOS-off search optimality on transitions verified by relaxing a HOS-on witness.
-- Pavement grade without a surveyed alignment. No licensed field telemetry.
+- `volvo_475|casa_agadir|0.8|I1/I2/I3` at 15% reserve: charge-duration audit failed. Could change 15% I1–I3 coverage.
+- Same three Volvo Casa–Agadir 80% keys on the (1,1) panel: charge audit failed. Could change (1,1) coverage.
+- `cohort|volvo_475|casa_agadir|0.8|I1|hot|transmission_respiration`: charge-duration audit failed. Off/on transmission pairs for that case remain both F.
+- Portfolio stored-peak local U: `eactros_600|casa_agadir|0.8|settat_ca`, `|amskroud_ca,settat_ca`; `volvo_475|casa_agadir|0.5|benguerir_ca,settat_ca`, `|amskroud_ca,benguerir_ca,settat_ca`; `volvo_475|casa_tangier|0.8|bouznika_cr`, `|bouznika_cr,larache_rt`. These can change ranking if a U local is actually F.
+- Portfolio-terrain: 8 `max_seconds` locals on `benguerir_ca,settat_ca`. These can change stored-prescribed and MA90 scores for `y_benguerir_ca+y_larache_rt+y_settat_ca`.
+- HOS-off search optimality remains unresolved by relaxation. Pavement grade without surveyed alignment; no field telemetry.
+- GitHub CI on a new SHA: push not authorized.
 
-## Resume commands
+Identical timeouts and charge-audit failures were not repeated.
+
+## Checks run locally
+
+- Graph pin check: 3 members OK.
+- Fixture CLI rc 2, single-case replay of `eactros_600|casa_agadir|0.8|I1`.
+- `import astra_review` succeeds after `pip install -e ".[dev]"` with no custom `PYTHONPATH`.
+- Frozen five working-tree sources match `b217ec3`. HEAD blobs of those five still differ from the historical manifest because HEAD is `5551922`.
+- Current source manifest verify and deliberate-mismatch self-test.
+- Scientific validator: 23/23.
+- Unit: 549 passed, 7 allowlisted skips. Integration: 3 passed. Lightweight: 522 passed, 7 skipped.
+- Skip policy: unit and integration passed. Smoke reproduce passed. Adversarial validator/restore tests: 23 passed.
+- Offline figure rebuild: plot-data hashes unchanged, 24/24.
+- Release verifier: 154 checks passed after the latest packaging.
+- Working-tree historical manifest: 82 failures = 41 files × size and hash. 40 files restore after CRLF→LF. Remaining mismatch is `pyproject.toml`. Frozen evidence was not rewritten.
+- Clean venv lightweight workflow: 522 passed, 7 skipped; skip policy passed; historical manifest failed 82.
+- Clean venv full workflow: unit 549/7, integration 3, skip policies passed, adversarial 23, validator 23/23, smoke passed, historical manifest failed 82.
+
+## Still open for acceptance
+
+- GitHub CI on a new SHA.
+- Windows working-tree historical manifest, classified as CRLF plus the permitted `pyproject.toml` difference.
+- Remaining research U cases listed above.
+- Previous-geometry supplements S05/S06/S07.
+
+## Resume
 
 ```powershell
 git switch astra_review
-$env:PYTHONPATH="scripts;src;scripts/final_evidence;scripts/astra_review"
+python -m pip install -e ".[dev]"
 python scripts/astra_review/run.py figures
 python scripts/astra_review/build_release.py
 python scripts/astra_review/verify_release.py
 ```
 
-Do not rerun completed panels unless a checkpoint is missing. `prepare_mission` must not run in parallel. Do not repeat unchanged timeouts.
-
-## Evidence
-
-- `artifacts/astra_review/phase2/panel_results.csv`
-- `artifacts/astra_review/phase3/reserve/reserve_flexibility.csv`
-- `artifacts/astra_review/phase3/departure/six_case_interventions.csv`
-- `artifacts/astra_review/phase3/departure_balanced/balanced_coverage.csv`
-- `artifacts/astra_review/phase3/thermal_panel/cooling_off_panel_summary.json`
-- `artifacts/astra_review/phase3/portfolio/portfolio_summary.json`
-- `artifacts/astra_review/phase3/portfolio_terrain/leading_triples_terrain_scores.csv`
-- `artifacts/astra_review/phase3/terrain/terrain_speed_summary.json`
-- `artifacts/astra_review/phase3/numerical_panel/numerical_panel_summary.json`
-- `artifacts/astra_review/phase4/figures/`
-- `artifacts/astra_review/release/index.html`
-- `artifacts/astra_review/astra_review_release.zip`
+Do not run `prepare_mission` in parallel. Do not repeat unchanged timeouts. Do not run `all --resume` as a blanket campaign. Do not modify `paper/` or `results/final_evidence/`.

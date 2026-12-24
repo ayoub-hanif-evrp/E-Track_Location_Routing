@@ -2,6 +2,12 @@
 """Route-flexibility and labeled constant-kWh/km ablations on the seven transitions."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import time
 
@@ -26,7 +32,7 @@ from morocco_etruck.optimization.multiroute_adapter import shortest_path_allowed
 from morocco_etruck.optimization.label_setting import solve_mrls  # noqa: E402
 from morocco_etruck.optimization.multiroute_replay import continuous_replay_multiroute  # noqa: E402
 from morocco_etruck.optimization.replay import replay_solution  # noqa: E402
-from witness_certify_declared_infra import installed_ids_for_infra  # noqa: E402
+from astra_review.declared_infra import installed_ids_for_infra  # noqa: E402
 
 KWH_PER_KM = 1.2  # labeled legacy Task 05A illustrative constant; not a physics result
 

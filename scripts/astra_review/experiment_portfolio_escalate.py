@@ -2,6 +2,12 @@
 """Escalate the two unresolved Volvo Casa–Agadir 50% local portfolio settings."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import time
 
@@ -22,7 +28,7 @@ from astra_review.eval_ops import (  # noqa: E402
 )
 from astra_review.paths import ART  # noqa: E402
 from protocol_prepare import evaluate_prepared  # noqa: E402
-from witness_certify_declared_infra import installed_ids_for_declared  # noqa: E402
+from astra_review.declared_infra import installed_ids_for_declared  # noqa: E402
 
 TARGETS = [
     ("volvo_475", "casa_agadir", 0.5, frozenset({"benguerir_ca", "settat_ca"}), {"y_benguerir_ca", "y_settat_ca"}),

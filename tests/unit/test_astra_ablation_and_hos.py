@@ -5,9 +5,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "scripts" / "astra_review"))
 
-from experiment_ablation import pair_category  # noqa: E402
+from astra_review.experiment_ablation import pair_category  # noqa: E402
 
 
 def test_unresolved_ablation_is_not_a_loss():
@@ -19,7 +18,7 @@ def test_unresolved_ablation_is_not_a_loss():
 
 
 def test_hos_off_limit_is_stale_until_relaxation():
-    from experiment_ablation import stale_hos_ckpt
+    from astra_review.experiment_ablation import stale_hos_ckpt
 
     assert stale_hos_ckpt({"contrast": "hos_off", "disposition": "U", "reason": "max_seconds", "escalated": True})
     assert not stale_hos_ckpt(

@@ -2,6 +2,12 @@
 """S04 grade diagnostics for the documented Agadir profile."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -16,7 +22,7 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.figure_style import BLUE, GREEN, INK, VERM, apply_style, mm_figsize, save_asset, write_sidecar
-from astra_review.paths import ART, ROOT
+from astra_review.paths import ART, ROOT, family_table
 
 ARC = "de460fd517a844be"
 DIRS = {
@@ -82,7 +88,7 @@ def main() -> int:
     ax2.set_ylabel("Grade (%)")
     ax2.axhline(0, color=INK, lw=0.6)
     ax2.text(0.01, 0.96, "b", transform=ax2.transAxes, fontsize=11, fontweight="bold", va="top", color=INK)
-    power = pd.read_csv(ART / "phase3" / "terrain" / "agadir_wheel_power.csv")
+    power = pd.read_csv(family_table("terrain", "agadir_wheel_power.csv"))
     speed_stats = {}
     for key, (_folder, color, label, ls) in DIRS.items():
         sub = power[power.terrain == key].sort_values("chainage_m")

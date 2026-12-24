@@ -2,6 +2,12 @@
 """Exact-departure audit: physical SOC energy versus legacy_round and conservative_floor_q."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import time
 
@@ -21,7 +27,7 @@ from astra_review.eval_ops import (  # noqa: E402
 )
 from astra_review.paths import ART, ROOT  # noqa: E402
 from astra_review.session import load_solver_actions  # noqa: E402
-from witness_certify_declared_infra import installed_ids_for_infra  # noqa: E402
+from astra_review.declared_infra import installed_ids_for_infra  # noqa: E402
 
 VEHICLES = {
     "eactros_600": 600.0,

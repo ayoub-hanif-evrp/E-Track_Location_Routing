@@ -2,6 +2,12 @@
 """Terrain × speed panel: reuse primary slice; nested witnesses for other slices."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import argparse
 import json
 import time
@@ -12,6 +18,7 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.eval_ops import (  # noqa: E402
+    case_identity,
     load_ckpt,
     prepare_protocol,
     read_csv,
@@ -20,9 +27,9 @@ from astra_review.eval_ops import (  # noqa: E402
     solve_installed,
     write_csv,
 )
-from astra_review.paths import ART, ROOT  # noqa: E402
+from astra_review.paths import PRIMARY_GEOMETRY, ROOT, RUN, panel_index_csv, primary_panel_csv  # noqa: E402
 from astra_review.session import load_solver_actions, parse_action_blob  # noqa: E402
-from witness_certify_declared_infra import installed_ids_for_infra  # noqa: E402
+from astra_review.declared_infra import installed_ids_for_infra  # noqa: E402
 
 SLICES = [
     ("stored", True, "peak"),
@@ -121,20 +128,22 @@ def base_row(rec, terrain, speed_label, pri) -> dict:
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--priority-only", action="store_true")
+    p.add_argument("--resume", action="store_true")
     args = p.parse_args()
 
-    out = ART / "phase3" / "terrain"
+    out = RUN / "phase3" / "terrain"
     ckpt = out / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
-    index = read_csv(ART / "phase2" / "panel_index.csv")
-    panel = {r["physical_key"]: r for r in read_csv(ART / "phase2" / "panel_results.csv")}
+    index = read_csv(panel_index_csv())
+    panel = {r["physical_key"]: r for r in read_csv(primary_panel_csv())}
     pri = priority_keys(index, list(panel.values()))
     design = {
         "n_planned": 136 * len(SLICES),
         "slices": [{"terrain": a, "speed_patch": b, "speed_label": c} for a, b, c in SLICES],
         "priority_n": len(pri),
         "priority_only": bool(args.priority_only),
-        "reuse_primary": "stored+peak reuses phase2 panel; physics unchanged",
+        "reuse_primary": "stored+peak reuses the verified corrected-geometry primary panel",
+        "geometry": PRIMARY_GEOMETRY,
         "nested_reuse": "I3 exhausted implies lower infra I; lower-infra F witness replayed on supersets for feasibility only",
     }
     (out / "design_index.json").write_text(json.dumps(design, indent=2), encoding="utf-8")
@@ -161,6 +170,9 @@ def main() -> int:
             "min_soc": base.get("min_soc"),
             "fixed_replay_ok": True if base["disposition"] == "F" else None,
             "priority": key in pri,
+            "geometry": base.get("geometry") or PRIMARY_GEOMETRY,
+            "charge_ok": base.get("charge_ok"),
+            "hos_ok": base.get("hos_ok"),
         }
 
     ordered = sorted(index, key=lambda r: (0 if r["physical_key"] in pri else 1, r["physical_key"]))
@@ -181,7 +193,22 @@ def main() -> int:
             setup_rows = {}
             for rec in keys:
                 cid = cell_id(rec["physical_key"], terrain, speed_label)
-                cached = load_ckpt(ckpt_path(ckpt, cid))
+                ident = case_identity(
+                    case_key=cid,
+                    settings={
+                        "payload": 5300.0,
+                        "q": 2,
+                        "time_step_min": 2,
+                        "soc_min": 0.10,
+                        "weather_id": "cool",
+                        "refrigeration_on": True,
+                        "geometry": PRIMARY_GEOMETRY,
+                        "terrain": terrain,
+                        "speed": speed_label,
+                        "infra_tag": rec["infra_tag"],
+                    },
+                )
+                cached = load_ckpt(ckpt_path(ckpt, cid), ident)
                 if cached:
                     setup_rows[rec["infra_tag"]] = cached
                     rows_by_id[cid] = cached
@@ -195,6 +222,7 @@ def main() -> int:
                     soc=soc,
                     speed_patch=speed_patch,
                     terrain_profile_version=terrain,
+                    geometry_version=PRIMARY_GEOMETRY,
                 )
                 n_prep += 1
 
@@ -262,7 +290,7 @@ def main() -> int:
                                 name=f"nested|{cid}|{lower}",
                             )
                             n_replay += 1
-                            if fx["replay_ok"]:
+                            if fx["replay_ok"] and fx.get("charge_ok") is True and fx.get("hos_ok") is True:
                                 row.update(
                                     {
                                         "disposition": "F",
@@ -270,6 +298,10 @@ def main() -> int:
                                         "evidence_level": "nested_witness_feasibility",
                                         "min_soc": fx.get("min_soc"),
                                         "solver_action_trace_json": json.dumps(acts),
+                                        "charge_ok": fx.get("charge_ok"),
+                                        "hos_ok": fx.get("hos_ok"),
+                                        "discrete_ok": fx.get("discrete_ok"),
+                                        "continuous_ok": fx.get("continuous_ok"),
                                     }
                                 )
                                 nested_ok = True
@@ -294,12 +326,32 @@ def main() -> int:
                                     "n_expansions": solved.get("n_expansions"),
                                     "escalated": solved.get("escalated"),
                                     "solver_action_trace_json": solved.get("solver_action_trace_json"),
+                                    "charge_ok": solved.get("charge_ok"),
+                                    "hos_ok": solved.get("hos_ok"),
+                                    "discrete_ok": solved.get("discrete_ok"),
+                                    "continuous_ok": solved.get("continuous_ok"),
                                 }
                             )
                 except Exception as exc:  # noqa: BLE001
                     row["disposition"] = "U"
                     row["reason"] = f"exception:{type(exc).__name__}:{exc}"
-                save_ckpt(ckpt_path(ckpt, cid), row)
+                row["geometry"] = PRIMARY_GEOMETRY
+                ident = case_identity(
+                    case_key=cid,
+                    settings={
+                        "payload": 5300.0,
+                        "q": 2,
+                        "time_step_min": 2,
+                        "soc_min": 0.10,
+                        "weather_id": "cool",
+                        "refrigeration_on": True,
+                        "geometry": PRIMARY_GEOMETRY,
+                        "terrain": terrain,
+                        "speed": speed_label,
+                        "infra_tag": rec["infra_tag"],
+                    },
+                )
+                save_ckpt(ckpt_path(ckpt, cid), row, ident)
                 setup_rows[tag] = row
                 rows_by_id[cid] = row
                 print(row["disposition"], cid, row["reason"], flush=True)

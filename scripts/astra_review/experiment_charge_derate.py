@@ -2,6 +2,12 @@
 """Nominal versus 85% charger power on the seven unlock transitions."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import time
 
@@ -9,7 +15,7 @@ from astra_review.bootstrap import ensure_paths
 
 ensure_paths()
 
-from witness_certify_declared_infra import installed_ids_for_infra
+from astra_review.declared_infra import installed_ids_for_infra
 
 from astra_review.eval_ops import prepare_protocol, replay_actions, solve_installed, write_csv
 from astra_review.paths import ART, FE, ROOT

@@ -2,6 +2,12 @@
 """One-change ablations on the seven unlock transitions, then HOS-off on remaining I3 failures."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import csv
 import json
 import time
@@ -30,7 +36,7 @@ from morocco_etruck.optimization.multiroute_adapter import clone_physics_instanc
 from morocco_etruck.optimization.multiroute_placement_evaluation import active_keys_for_installed
 from morocco_etruck.optimization.multiroute_replay import continuous_replay_multiroute
 from morocco_etruck.optimization.replay import replay_solution
-from witness_certify_declared_infra import installed_ids_for_infra
+from astra_review.declared_infra import installed_ids_for_infra
 
 CONTRASTS = (
     ("full", {}),

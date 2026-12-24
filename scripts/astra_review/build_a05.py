@@ -2,6 +2,12 @@
 """A05 terrain × speed coverage and Agadir wheel-power diagnostic."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -15,7 +21,7 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.figure_style import BLUE, GREEN, GREY, INK, VERM, apply_style, mm_figsize, save_asset, write_sidecar
-from astra_review.paths import ART
+from astra_review.paths import ART, RUN, family_table, primary_panel_csv
 
 LABELS = {
     ("stored", "peak"): "Stored, peak-adaptive",
@@ -34,8 +40,12 @@ PROFILE_STYLE = {
 
 def main() -> int:
     apply_style()
-    panel = pd.read_csv(ART / "phase3" / "terrain" / "terrain_speed_panel.csv")
-    summary = json.loads((ART / "phase3" / "terrain" / "terrain_speed_summary.json").read_text(encoding="utf-8"))
+    panel_path = family_table("terrain", "terrain_speed_panel.csv")
+    summary_path = family_table("terrain", "terrain_speed_summary.json")
+    panel = pd.read_csv(panel_path)
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    current_terrain = (RUN / "phase3" / "terrain" / "terrain_speed_panel.csv").is_file()
+    primary = pd.read_csv(primary_panel_csv())
     out = ART / "phase4" / "figures"
     data = ART / "phase4" / "plot_data"
     out.mkdir(parents=True, exist_ok=True)
@@ -67,13 +77,19 @@ def main() -> int:
             )
             continue
         complete_slices += 1
-        i0_cases = grp[grp.infra_tag == "I0"]
-        i3_cases = grp[grp.infra_tag == "I3"]
+        if terrain == "stored" and speed == "peak":
+            i0_cases = primary[primary.infra_tag == "I0"]
+            i3_cases = primary[primary.infra_tag == "I3"]
+            scope = "verified primary stored peak"
+        else:
+            i0_cases = grp[grp.infra_tag == "I0"]
+            i3_cases = grp[grp.infra_tag == "I3"]
+            scope = "corrected-geometry terrain campaign" if current_terrain else "previous-geometry terrain campaign"
         i0 = int((i0_cases.disposition == "F").sum())
         i3 = int((i3_cases.disposition == "F").sum())
         u0 = int((i0_cases.disposition == "U").sum())
         u3 = int((i3_cases.disposition == "U").sum())
-        u = int((grp.disposition == "U").sum())
+        u = int((i0_cases.disposition == "U").sum()) + int((i3_cases.disposition == "U").sum())
         ax.plot([i0, i3], [i, i], color="#C5CED4", lw=1.0)
         # Separate coincident I0/I3 markers so a zero gain remains visible.
         y0 = i - 0.12 if i0 == i3 else i
@@ -84,7 +100,7 @@ def main() -> int:
             ax.plot([i0, i0 + u0], [i, i], color=GREY, lw=4, alpha=0.35, solid_capstyle="butt")
         if u3:
             ax.plot([i3, i3 + u3], [i, i], color=BLUE, lw=4, alpha=0.35, solid_capstyle="butt")
-        ax.text(34.4, i, f"Δ {i3 - i0}; U {u}", va="center", fontsize=7.5, color=INK)
+        ax.text(33.6, i, f"Δ {i3 - i0}; U {u}", va="center", ha="right", fontsize=7.5, color=INK)
         rows.append(
             {
                 "terrain": terrain,
@@ -94,14 +110,22 @@ def main() -> int:
                 "U": u,
                 "delta": i3 - i0,
                 "N": 34,
-                "scope": "full panel",
+                "scope": scope,
                 "n_keys": int(len(grp)),
             }
         )
     ax.set_yticks(range(len(order)))
-    ax.set_yticklabels([LABELS[k] for k in order], fontsize=8)
-    ax.set_xlim(0, 42)
-    ax.set_xlabel("Verified missions out of 34")
+    ax.set_yticklabels(
+        [
+            LABELS[k]
+            if current_terrain or k == ("stored", "peak")
+            else f"{LABELS[k]} (previous geometry)"
+            for k in order
+        ],
+        fontsize=7.5,
+    )
+    ax.set_xlim(0, 34)
+    ax.set_xlabel("Missions out of 34")
     ax.invert_yaxis()
     ax.text(0.02, 1.02, "a", transform=ax.transAxes, fontsize=11, fontweight="bold", color=INK)
     ax.legend(
@@ -114,7 +138,7 @@ def main() -> int:
         fontsize=7.5,
     )
 
-    power_path = ART / "phase3" / "terrain" / "agadir_wheel_power.csv"
+    power_path = family_table("terrain", "agadir_wheel_power.csv")
     power_summary = {}
     if power_path.is_file():
         power = pd.read_csv(power_path)
@@ -128,7 +152,7 @@ def main() -> int:
         if cap is not None:
             ax2.axhline(cap, color=INK, ls="--", lw=0.8)
             ax2.text(0.98, cap, f"peak cap {cap:.0f} kW", transform=ax2.get_yaxis_transform(), ha="right", va="bottom", fontsize=7.5)
-        summary_path = ART / "phase3" / "terrain" / "agadir_wheel_power_summary.json"
+        summary_path = family_table("terrain", "agadir_wheel_power_summary.json")
         if summary_path.is_file():
             power_summary = json.loads(summary_path.read_text(encoding="utf-8"))
             for terrain, rec in (power_summary.get("profiles") or {}).items():
@@ -157,7 +181,12 @@ def main() -> int:
                 for r in rows
                 if r.get("I0_F") is not None and not (r["terrain"] == "stored" and r["speed"] == "peak")
             )
-            + f". {complete_slices}/6 slices have a complete 136-key panel."
+            + (
+                ". All six slices use corrected-geometry tables."
+                if current_terrain
+                else ". Stored peak uses the verified corrected-geometry primary panel. The other five slices are previous-geometry campaign counts and are not yet recomputed under astra_atan2_horizontal."
+            )
+            + f" {complete_slices}/6 slices have a complete 136-key panel."
         ),
         "rows": rows,
         "summary": summary,
@@ -167,7 +196,10 @@ def main() -> int:
         "export": meta,
         "limitations": (
             "Decision arc 4cdd8ccfa29a6839 has no DEM profile file; panel b uses de460fd517a844be "
-            "on the Agadir-to-Casablanca eActros mission. MA30/MA90 traces continue after the first peak-power violation for diagnosis only."
+            "on the Agadir-to-Casablanca eActros mission. MA30/MA90 traces continue after the first peak-power violation for diagnosis only. "
+            "Coverage counts come from the corrected-geometry terrain campaign."
+            if current_terrain
+            else "Coverage counts currently come from the previous-geometry terrain campaign and are not yet recomputed under astra_atan2_horizontal."
         ),
         "rebuild": "python scripts/astra_review/build_a05.py",
         "alt_text": "Terrain and speed coverage with requested wheel power on the documented Agadir profile.",

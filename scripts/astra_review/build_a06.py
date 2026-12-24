@@ -2,6 +2,12 @@
 """A06 complete-trip cooling energy and paired on-minus-off changes."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -16,7 +22,7 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.figure_style import BLUE, GREY, INK, VERM, apply_style, mm_figsize, save_asset, write_sidecar
-from astra_review.paths import ART
+from astra_review.paths import ART, RUN, family_table
 
 OD_LABEL = {
     "casa_agadir": "Casablanca → Agadir",
@@ -74,9 +80,9 @@ def enrich_pairs(cells: pd.DataFrame, pairs: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> int:
     apply_style()
-    cells = pd.read_csv(ART / "phase3" / "thermal" / "thermal_cells.csv")
-    pairs = enrich_pairs(cells, pd.read_csv(ART / "phase3" / "thermal" / "thermal_pairs.csv"))
-    pairs.to_csv(ART / "phase3" / "thermal" / "thermal_pairs.csv", index=False)
+    cells = pd.read_csv(family_table("thermal", "thermal_cells.csv"))
+    pairs = enrich_pairs(cells, pd.read_csv(family_table("thermal", "thermal_pairs.csv")))
+    current_thermal = (RUN / "phase3" / "thermal" / "thermal_cells.csv").is_file()
     out = ART / "phase4" / "figures"
     data = ART / "phase4" / "plot_data"
     out.mkdir(parents=True, exist_ok=True)
@@ -111,43 +117,45 @@ def main() -> int:
     key_ax = fig.add_subplot(gs[0, :])
     key_ax.axis("off")
 
-    conditions = [
-        ("cool", "transmission", "Cool"),
-        ("cool", "transmission_respiration", "Cool +\nrespiration"),
-        ("hot", "transmission", "Hot"),
-        ("hot", "transmission_respiration", "Hot +\nrespiration"),
-    ]
+    match_keys = ["vehicle_key", "od_id", "soc_frac", "infra_tag", "cooling_mode"]
+    cool = unique_on[unique_on.weather_id == "cool"][match_keys + ["E_refrig_total_kwh", "elapsed_min"]].rename(
+        columns={"E_refrig_total_kwh": "cool_kwh", "elapsed_min": "cool_elapsed"}
+    )
+    hot = unique_on[unique_on.weather_id == "hot"][match_keys + ["E_refrig_total_kwh", "elapsed_min"]].rename(
+        columns={"E_refrig_total_kwh": "hot_kwh", "elapsed_min": "hot_elapsed"}
+    )
+    matched = cool.merge(hot, on=match_keys, how="inner")
+    matched = matched[matched.cooling_mode == "transmission"].copy()
+    matched["delta_kwh"] = matched.hot_kwh.astype(float) - matched.cool_kwh.astype(float)
+    plotted = matched.to_dict("records")
     rng = np.random.default_rng(0)
-    plotted = []
-    for i, (weather, mode, _lab) in enumerate(conditions):
-        sub = unique_on[(unique_on.weather_id == weather) & (unique_on.cooling_mode == mode)]
-        vals = sub.E_refrig_total_kwh.astype(float).to_numpy()
-        if len(vals) == 0:
+    for i, veh in enumerate(["eactros_600", "volvo_475"]):
+        sub = matched[matched.vehicle_key == veh]
+        if sub.empty:
             continue
-        jitter = rng.uniform(-0.12, 0.12, size=len(vals))
-        for xj, row in zip(i + jitter, sub.itertuples()):
-            color = BLUE if row.vehicle_key == "eactros_600" else VERM
-            marker = "o" if row.vehicle_key == "eactros_600" else "s"
-            ax.plot(xj, float(row.E_refrig_total_kwh), marker=marker, color=color, ms=5.5, linestyle="none")
-            plotted.append(
-                {
-                    "vehicle_key": row.vehicle_key,
-                    "od_id": row.od_id,
-                    "soc_frac": row.soc_frac,
-                    "weather_id": weather,
-                    "cooling_mode": mode,
-                    "E_refrig_total_kwh": float(row.E_refrig_total_kwh),
-                    "E_refrig_drive_kwh": float(row.E_refrig_drive_kwh),
-                    "E_refrig_stationary_kwh": float(row.E_refrig_stationary_kwh),
-                }
-            )
+        jitter = rng.uniform(-0.12, 0.12, size=len(sub))
+        color = BLUE if veh == "eactros_600" else VERM
+        marker = "o" if veh == "eactros_600" else "s"
+        ax.plot(i + jitter, sub.delta_kwh.astype(float), marker=marker, color=color, ms=5.5, linestyle="none")
+        vals = sub.delta_kwh.astype(float).to_numpy()
         q1, med, q3 = np.percentile(vals, [25, 50, 75])
         ax.plot([i - 0.22, i + 0.22], [med, med], color=INK, lw=1.4)
         ax.plot([i, i], [q1, q3], color=INK, lw=1.0)
-    ax.set_xticks(range(4))
-    ax.set_xticklabels([c[2] for c in conditions])
-    ax.set_ylabel("Complete-trip cooling energy (kWh)")
-    ax.set_ylim(0, max(7.2, float(unique_on.E_refrig_total_kwh.max()) + 0.4))
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(["eActros", "Volvo"])
+    ax.set_ylabel(
+        "Hot minus cool cooling energy (kWh)"
+        if current_thermal
+        else "Hot minus cool cooling energy (kWh)\nprevious geometry"
+    )
+    if len(matched):
+        lo = float(matched.delta_kwh.min())
+        hi = float(matched.delta_kwh.max())
+        pad = max(0.2, 0.08 * max(abs(lo), abs(hi), 1.0))
+        ax.set_ylim(min(0.0, lo) - pad, max(0.0, hi) + pad)
+    else:
+        ax.set_ylim(-0.2, 0.2)
     handles = [
         plt.Line2D([0], [0], marker="o", color="none", markerfacecolor=BLUE, markeredgecolor=BLUE, label="eActros", ms=6),
         plt.Line2D([0], [0], marker="s", color="none", markerfacecolor=VERM, markeredgecolor=VERM, label="Volvo", ms=6),
@@ -199,8 +207,12 @@ def main() -> int:
     )
     ax2.yaxis.tick_right()
     ax2.set_xlabel("On minus off (minutes)")
-    ax2.set_xlim(-2.6, 2.6)
-    ax2.set_xticks([-2, -1, 0, 1, 2])
+    deltas = pd.concat(
+        [both.delta_charge_min.astype(float), both.delta_elapsed_min.astype(float)],
+        ignore_index=True,
+    )
+    span = max(1.0, float(deltas.abs().max()) if len(deltas) else 1.0)
+    ax2.set_xlim(-span - 0.4, span + 0.4)
     ax2.invert_yaxis()
     ax2.text(-0.06, 1.03, "b", transform=ax2.transAxes, fontsize=11, fontweight="bold", color=INK)
     key_handles = handles + [
@@ -225,14 +237,20 @@ def main() -> int:
         ),
         "denominator": (
             f"{len(pairs)} matched off/on pairs; {int((pairs.category == 'both').sum())} comparable both-served pairs; "
-            f"{len(unique_on)} unique complete cooling-on trips after collapsing identical I1/I3 energy rows. "
-            f"Panel b plots {len(both)} unique mission-weather pairs after identical I1/I3 rows were collapsed."
+            f"{len(matched)} matched cool/hot transmission pairs with complete traces. "
+            f"Panel b plots {len(both)} unique mission-weather on/off pairs after identical I1/I3 rows were collapsed. "
+            "The full cooling-off panel is a separate table and is not mixed into these matched weather pairs."
         ),
         "categories": cats,
         "missing_rule": "Infeasible trips have no cooling-energy point. Cooling totals require trace_complete and drive plus stationary components.",
+        "limitation": (
+            "Thermal tables use corrected geometry. Matched weather pairs stay separate from the full cooling-off panel."
+            if current_thermal
+            else "Thermal tables are from the previous-geometry campaign and are not yet recomputed under astra_atan2_horizontal. Matched weather pairs stay separate from the full cooling-off panel."
+        ),
         "export": meta,
         "rebuild": "python scripts/astra_review/build_a06.py",
-        "alt_text": "Complete-trip cooling energy by condition and paired charging and elapsed-time changes.",
+        "alt_text": "Matched hot-minus-cool cooling energy and paired charging and elapsed-time changes.",
     }
     write_sidecar(stem, sidecar)
     feas = pairs[

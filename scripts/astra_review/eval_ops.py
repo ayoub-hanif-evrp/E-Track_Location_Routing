@@ -1,6 +1,12 @@
 """Shared prepare / solve / classify helpers for ASTRA experiments."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import csv
 import json
 from pathlib import Path
@@ -16,7 +22,8 @@ from morocco_etruck.optimization.multiroute_replay import continuous_replay_mult
 from morocco_etruck.optimization.operational_schedule import (  # noqa: E402
     validate_schedule_from_replay_trace,
 )
-from morocco_etruck.optimization.replay import replay_solution  # noqa: E402
+from astra_review.checkpoint import load_matched, make_identity, save_atomic  # noqa: E402
+from astra_review.replay_guard import replay_solution_checked as replay_solution  # noqa: E402
 from astra_review.ops_instance import operational_instance  # noqa: E402
 from astra_review.session import prepared_parts  # noqa: E402
 
@@ -29,7 +36,6 @@ EXHAUSTED = {
     "infeasible_frontier_exhausted",
     "frontier_exhausted",
     "empty_queue",
-    "infeasible",
 }
 
 
@@ -57,20 +63,62 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
-def load_ckpt(path: Path) -> dict | None:
-    if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return None
+def case_identity(
+    *,
+    case_key: str,
+    settings: dict[str, Any] | None = None,
+    solver_budget: dict[str, Any] | None = None,
+    graph: str | None = None,
+) -> dict[str, Any]:
+    from astra_review.paths import ROOT
+
+    code = {}
+    for rel in (
+        "scripts/astra_review/eval_ops.py",
+        "scripts/astra_review/replay_guard.py",
+        "scripts/astra_review/ops_instance.py",
+        "scripts/final_evidence/protocol_prepare.py",
+        "src/morocco_etruck/energy/traction.py",
+        "src/morocco_etruck/optimization/replay.py",
+    ):
+        p = ROOT / rel
+        code[rel] = __import__("hashlib").sha256(p.read_bytes()).hexdigest() if p.is_file() else "missing"
+    return make_identity(
+        case_key=case_key,
+        graph=graph,
+        inputs={"protocol": "astra-primary"},
+        settings=settings
+        or {
+            "payload": 5300.0,
+            "q": 2,
+            "time_step_min": 2,
+            "soc_min": 0.10,
+            "weather_id": "cool",
+            "refrigeration_on": True,
+            "geometry": "astra_atan2_horizontal",
+        },
+        code_hashes=code,
+        solver_budget=solver_budget or {"max_seconds": MAX_SECONDS, "max_expansions": MAX_EXPANSIONS},
+    )
 
 
-def save_ckpt(path: Path, row: dict) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(row, indent=2, default=str), encoding="utf-8")
-    tmp.replace(path)
+def load_ckpt(path: Path, expect: dict[str, Any] | None = None) -> dict | None:
+    """Filename alone never authorizes reuse. Legacy files without astra-ckpt-v2 are rejected."""
+    if expect is None:
+        expect = case_identity(case_key=path.stem)
+    return load_matched(path, expect)
+
+
+def save_ckpt(path: Path, row: dict, identity: dict[str, Any] | None = None) -> None:
+    if identity is None:
+        identity = case_identity(case_key=str(row.get("physical_key") or path.stem))
+    save_atomic(path, row, identity)
 
 
 def prepare_protocol(**kwargs) -> dict[str, Any]:
+    from astra_review.paths import PRIMARY_GEOMETRY
+
+    geometry = kwargs.pop("geometry_version", PRIMARY_GEOMETRY)
     defaults = dict(
         payload=5300.0,
         q=2,
@@ -83,6 +131,10 @@ def prepare_protocol(**kwargs) -> dict[str, Any]:
         init_energy_policy="legacy_round",
     )
     defaults.update(kwargs)
+    if geometry == "astra_atan2_horizontal":
+        from astra_review.geometry_patch import install
+
+        install()
     return prepare_mission(**defaults)
 
 
@@ -170,13 +222,17 @@ def replay_actions(
     inst, permitted = operational_instance(
         pack, installed=installed, name=name, hos_in_search=hos_in_search
     )
+    from astra_review.charge_check import audit_witness_charges
+
     drep = replay_solution(inst, actions)
     crep, extras = continuous_replay_multiroute(ctx, inst, actions, emit_trace=True)
     tru = tru_totals(extras, refrigeration_on=refrigeration_on)
     hos = hos_audit(inst, extras, refrigeration_on=refrigeration_on)
+    charges = audit_witness_charges(inst, actions, list(getattr(extras, "action_trace", []) or []))
     ok = bool(drep.ok and crep.ok and hos["hos_ok"] and (tru["trace_complete"] or not refrigeration_on))
     if refrigeration_on:
         ok = bool(ok and tru["E_refrig_total_kwh"] is not None)
+    ok = bool(ok and charges.get("ok") is True)
     first = None
     if not ok:
         first = (
@@ -184,6 +240,7 @@ def replay_actions(
             or crep.reason
             or (None if hos["hos_ok"] else f"hos_audit:{hos.get('hos_notes')}")
             or tru.get("missing_reason")
+            or charges.get("reason")
         )
     return {
         "discrete_ok": bool(drep.ok),
@@ -205,6 +262,7 @@ def replay_actions(
         **tru,
         **hos,
         "replay_ok": ok,
+        "charge_ok": charges.get("ok"),
         "first_violation": first,
         "permitted": sorted(permitted),
         "action_trace": list(getattr(extras, "action_trace", []) or []),
@@ -214,10 +272,6 @@ def replay_actions(
 def classify_eval(ev: dict, *, refrigeration_on: bool) -> dict[str, Any]:
     status = str(ev.get("status") or ev.get("solver_status") or "")
     term = str(ev.get("termination_reason") or "")
-    served = bool(ev.get("operationally_served"))
-    discrete = bool(ev.get("discrete_replay_valid"))
-    continuous = bool(ev.get("physical_replay_valid"))
-    drive = ev.get("E_refrig_drive_kwh")
     # evaluate_prepared may not export split TRU; require complete trip fields when present.
     tru_total = None
     missing = None
@@ -236,16 +290,15 @@ def classify_eval(ev: dict, *, refrigeration_on: bool) -> dict[str, Any]:
             except Exception:  # noqa: BLE001
                 missing = "tru_parse_failed"
     hos_ok = ev.get("hos_ok")
-    hos_adjusted = bool(ev.get("hos_adjusted"))
-    if (
-        served
-        and discrete
-        and continuous
-        and hos_ok is not False
-        and not hos_adjusted
-        and (not refrigeration_on or tru_total is not None or ev.get("min_soc") is not None)
-    ):
-        # min_soc present after successful continuous replay; TRU filled when traces export it.
+    hos_adjusted = ev.get("hos_adjusted") is True
+    flags_explicit = (
+        ev.get("operationally_served") is True
+        and ev.get("discrete_replay_valid") is True
+        and ev.get("physical_replay_valid") is True
+        and hos_ok is True
+        and ev.get("hos_adjusted") is not True
+    )
+    if flags_explicit and (not refrigeration_on or tru_total is not None):
         return {
             "disposition": "F",
             "reason": "verified_operational_solve",
@@ -253,13 +306,21 @@ def classify_eval(ev: dict, *, refrigeration_on: bool) -> dict[str, Any]:
             "E_refrig_total_kwh": tru_total,
             "missing_reason": missing,
         }
-    exhausted = status in {"INFEASIBLE", "infeasible"} or term in EXHAUSTED
+    exhausted = status in {"INFEASIBLE", "infeasible"} and term in EXHAUSTED
     limited = (
         status in {"TIMEOUT", "LIMIT", "TIME_LIMIT", "LIMIT_REACHED"}
         or "limit" in term.lower()
         or "timeout" in term.lower()
     )
-    if limited and bool(ev.get("feasible_incumbent_verified")) and discrete and continuous:
+    if (
+        limited
+        and ev.get("feasible_incumbent_verified") is True
+        and ev.get("discrete_replay_valid") is True
+        and ev.get("physical_replay_valid") is True
+        and hos_ok is True
+        and not hos_adjusted
+        and (not refrigeration_on or tru_total is not None)
+    ):
         return {
             "disposition": "F",
             "reason": "limit_with_verified_witness",
@@ -267,10 +328,10 @@ def classify_eval(ev: dict, *, refrigeration_on: bool) -> dict[str, Any]:
             "E_refrig_total_kwh": tru_total,
             "missing_reason": missing,
         }
-    if exhausted and not served and not limited:
+    if exhausted and ev.get("operationally_served") is not True and not limited:
         return {
             "disposition": "I",
-            "reason": term or "exhausted_restricted_infeasible",
+            "reason": term,
             "evidence_level": "new_solve",
             "E_refrig_total_kwh": None,
             "missing_reason": "not_served",
@@ -331,4 +392,29 @@ def solve_installed(
             "action_trace_json": ev.get("action_trace_json"),
         }
     )
+    # A solver F still needs the independent charge check on the saved actions.
+    if classified["disposition"] == "F":
+        from astra_review.charge_check import audit_witness_charges
+        from astra_review.ops_instance import operational_instance
+        from astra_review.session import parse_action_blob
+
+        inst, _ = operational_instance(pack, installed=set(installed), name="solve_charge_audit")
+        try:
+            solver = parse_action_blob(classified.get("solver_action_trace_json"))
+            physical = parse_action_blob(classified.get("action_trace_json"))
+        except Exception:  # noqa: BLE001
+            solver, physical = [], []
+        charges = (
+            audit_witness_charges(inst, solver, physical)
+            if solver and physical
+            else {"ok": False, "reason": "missing_action_trace"}
+        )
+        classified["charge_ok"] = charges.get("ok")
+        if charges.get("ok") is not True:
+            classified["disposition"] = "U"
+            classified["reason"] = "solve_charge_audit_failed"
+            classified["evidence_level"] = "unresolved"
+            classified["charge_fail"] = (charges.get("charges") or [])[:3]
+    else:
+        classified["charge_ok"] = None
     return classified

@@ -2,6 +2,12 @@
 """Compare stored, MA30 and MA90 elevation profiles on documented arcs."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import math
 from pathlib import Path
@@ -10,10 +16,8 @@ from astra_review.bootstrap import ensure_paths
 
 ensure_paths()
 
-from morocco_etruck.energy.traction import (  # noqa: E402
-    grade_angle_rad,
-    grade_angle_rad_horizontal,
-)
+from morocco_etruck.energy.traction import grade_angle_rad  # noqa: E402
+from astra_review.geometry import grade_angle_rad_horizontal  # noqa: E402
 from astra_review.paths import ART, ROOT  # noqa: E402
 
 WATCH = ["4cdd8ccfa29a6839", "de460fd517a844be"]

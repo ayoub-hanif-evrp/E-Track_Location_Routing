@@ -5,12 +5,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "scripts" / "astra_review"))
 
+from astra_review.audit_charge_manufacturer import session  # noqa: E402
+from astra_review.reproduce_case import normalize  # noqa: E402
 from morocco_etruck.energy.battery_bounds import declared_init_kwh_from_soc  # noqa: E402
-from audit_charge_manufacturer import session  # noqa: E402
-from reproduce_case import normalize  # noqa: E402
 
 
 def test_volvo_50_departure_identities():

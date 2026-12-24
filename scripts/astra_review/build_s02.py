@@ -2,6 +2,12 @@
 """S02 elapsed-time SOC from stored microsegment traces for U2 and U4."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -15,7 +21,7 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.figure_style import BLUE, GREY, INK, VERM, apply_style, mm_figsize, save_asset, write_sidecar
-from astra_review.paths import ART
+from astra_review.paths import ART, RUN
 
 TITLES = {
     "U2": "eActros Casablanca → Agadir 80%",
@@ -27,7 +33,9 @@ def main() -> int:
     apply_style()
     out = ART / "phase4" / "figures"
     data = ART / "phase4" / "plot_data"
-    micro_dir = ART / "phase3" / "micros"
+    micro_dir = RUN / "phase3" / "micros"
+    if not (micro_dir / "U2_micro_trace.csv").is_file():
+        micro_dir = ART / "phase3" / "micros"
     out.mkdir(parents=True, exist_ok=True)
     data.mkdir(parents=True, exist_ok=True)
     fig = plt.figure(figsize=mm_figsize(180, 120), layout="constrained")

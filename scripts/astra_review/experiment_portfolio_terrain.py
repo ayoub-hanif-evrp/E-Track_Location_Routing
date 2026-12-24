@@ -2,6 +2,13 @@
 """Evaluate the original triple and tied leading triples under alternative terrain/speed."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 import time
 from collections import defaultdict
@@ -11,10 +18,19 @@ from astra_review.bootstrap import ensure_paths
 
 ensure_paths()
 
-from astra_review.eval_ops import load_ckpt, prepare_protocol, read_csv, replay_actions, save_ckpt, solve_installed, write_csv
-from astra_review.paths import ART
-from astra_review.session import parse_action_blob
-from witness_certify_declared_infra import installed_ids_for_declared
+from astra_review.eval_ops import (  # noqa: E402
+    case_identity,
+    load_ckpt,
+    prepare_protocol,
+    read_csv,
+    replay_actions,
+    save_ckpt,
+    solve_installed,
+    write_csv,
+)
+from astra_review.paths import PRIMARY_GEOMETRY, RUN, family_table, primary_panel_csv  # noqa: E402
+from astra_review.session import parse_action_blob  # noqa: E402
+from astra_review.declared_infra import installed_ids_for_declared  # noqa: E402
 
 SLICES = [
     ("stored", False, "prescribed"),
@@ -39,6 +55,24 @@ def cell_stem(cell: str) -> str:
 
 def actions_path(ckpt: Path, cell: str) -> Path:
     return ckpt / f"{cell_stem(cell)}.actions.json"
+
+
+def ident_for(cell: str, terrain: str, speed: str, local_keys: str):
+    return case_identity(
+        case_key=cell,
+        settings={
+            "payload": 5300.0,
+            "q": 2,
+            "time_step_min": 2,
+            "soc_min": 0.10,
+            "weather_id": "cool",
+            "refrigeration_on": True,
+            "geometry": PRIMARY_GEOMETRY,
+            "terrain": terrain,
+            "speed": speed,
+            "local_keys": local_keys,
+        },
+    )
 
 
 def save_actions(path: Path, solved: dict) -> str | None:
@@ -67,6 +101,7 @@ def recover_actions(
     pack: dict,
     members_by_local: dict[str, list[str]],
     ckpt: Path,
+    ident,
 ) -> list[dict] | None:
     existing = load_saved_actions(rec)
     if existing:
@@ -84,7 +119,10 @@ def recover_actions(
     ap = actions_path(ckpt, rec["local_id"])
     rec["action_path"] = save_actions(ap, solved)
     rec["min_soc"] = solved.get("min_soc") if rec.get("min_soc") in (None, "") else rec.get("min_soc")
-    save_ckpt(ckpt / f"{cell_stem(rec['local_id'])}.json", rec)
+    rec["charge_ok"] = solved.get("charge_ok")
+    rec["hos_ok"] = solved.get("hos_ok")
+    rec["solver_action_trace_json"] = solved.get("solver_action_trace_json")
+    save_ckpt(ckpt / f"{cell_stem(rec['local_id'])}.json", rec, ident)
     return load_saved_actions(rec)
 
 
@@ -104,7 +142,8 @@ def nested_witness(
     ]
     candidates.sort(key=lambda r: len(keyset(r.get("local_keys") or "")), reverse=True)
     for rec in candidates:
-        actions = recover_actions(rec, pack, members_by_local, ckpt)
+        ident = ident_for(rec["local_id"], rec["terrain"], rec["speed_label"], rec.get("local_keys") or "")
+        actions = recover_actions(rec, pack, members_by_local, ckpt, ident)
         if not actions:
             continue
         fx = replay_actions(
@@ -114,7 +153,7 @@ def nested_witness(
             refrigeration_on=True,
             name=f"nested|{rec['local_id']}",
         )
-        if fx.get("replay_ok"):
+        if fx.get("replay_ok") and fx.get("charge_ok") is True and fx.get("hos_ok") is True:
             return {
                 "disposition": "F",
                 "reason": f"nested_witness_from:{rec['local_id']}",
@@ -122,19 +161,27 @@ def nested_witness(
                 "min_soc": fx.get("min_soc"),
                 "nested_from": rec["local_id"],
                 "solver_action_trace_json": json.dumps(actions),
+                "charge_ok": fx.get("charge_ok"),
+                "hos_ok": fx.get("hos_ok"),
+                "discrete_ok": fx.get("discrete_ok"),
+                "continuous_ok": fx.get("continuous_ok"),
             }
     return None
 
 
 def main() -> int:
-    port = ART / "phase3" / "portfolio"
-    summary = json.loads((port / "portfolio_summary.json").read_text(encoding="utf-8"))
+    port = RUN / "phase3" / "portfolio"
+    summary_path = port / "portfolio_summary.json"
+    if not summary_path.is_file():
+        print("portfolio summary missing under the versioned run; recompute portfolio first", flush=True)
+        return 1
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
     triples = list(summary["original_I3_ties"])
     if ORIGINAL not in triples:
         triples = [ORIGINAL] + triples
-    panel = read_csv(ART / "phase2" / "panel_results.csv")
+    panel = read_csv(primary_panel_csv())
     cases = sorted({(r["vehicle_key"], r["od_id"], float(r["soc_frac"])) for r in panel})
-    terrain = read_csv(ART / "phase3" / "terrain" / "terrain_speed_panel.csv")
+    terrain = read_csv(family_table("terrain", "terrain_speed_panel.csv"))
     terrain_idx = {
         (r["vehicle_key"], r["od_id"], float(r["soc_frac"]), r.get("terrain"), r.get("speed"), r.get("infra_tag")): r
         for r in terrain
@@ -154,7 +201,7 @@ def main() -> int:
         for tag, pid in flag_id.items():
             ladder_local[(vehicle, od, soc, tag)] = map_index.get((vehicle, od, soc, pid))
 
-    out = ART / "phase3" / "portfolio_terrain"
+    out = RUN / "phase3" / "portfolio_terrain"
     ckpt = out / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -176,7 +223,8 @@ def main() -> int:
             ):
                 cell = f"{terrain_name}|{speed_label}|{vehicle}|{od}|{soc}|{local_keys or 'none'}"
                 path = ckpt / f"{cell_stem(cell)}.json"
-                cached = load_ckpt(path)
+                ident = ident_for(cell, terrain_name, speed_label, local_keys)
+                cached = load_ckpt(path, ident)
                 installed = installed_ids_for_declared(subset_from_id(members[0]))
 
                 def ensure_pack():
@@ -188,6 +236,7 @@ def main() -> int:
                             soc=soc,
                             terrain_profile_version=terrain_name,
                             speed_patch=speed_patch,
+                            geometry_version=PRIMARY_GEOMETRY,
                         )
                         n_prep += 1
                     return pack
@@ -203,6 +252,10 @@ def main() -> int:
                     if ladder_local.get((vehicle, od, soc, tag)) == local_keys:
                         hit = terrain_idx.get((vehicle, od, soc, terrain_name, speed_label, tag))
                         if hit and hit["disposition"] in {"F", "I"}:
+                            if hit["disposition"] == "F" and not (
+                                str(hit.get("charge_ok")).lower() == "true" and str(hit.get("hos_ok")).lower() == "true"
+                            ):
+                                break
                             reuse = hit
                             break
                 if reuse is not None:
@@ -219,9 +272,12 @@ def main() -> int:
                         "evidence_level": "proven_equivalent_reuse",
                         "min_soc": reuse.get("min_soc"),
                         "representative": members[0],
+                        "geometry": PRIMARY_GEOMETRY,
+                        "charge_ok": reuse.get("charge_ok"),
+                        "hos_ok": reuse.get("hos_ok"),
                     }
                     n_reuse += 1
-                    save_ckpt(path, rec)
+                    save_ckpt(path, rec, ident)
                     local_disp[local_keys] = rec
                     local_rows.append(rec)
                     prior.append(rec)
@@ -240,9 +296,10 @@ def main() -> int:
                         "speed_label": speed_label,
                         "local_keys": local_keys,
                         "representative": members[0],
+                        "geometry": PRIMARY_GEOMETRY,
                         **nested,
                     }
-                    save_ckpt(path, rec)
+                    save_ckpt(path, rec, ident)
                     local_disp[local_keys] = rec
                     local_rows.append(rec)
                     prior.append(rec)
@@ -275,8 +332,14 @@ def main() -> int:
                     "termination_reason": solved.get("termination_reason"),
                     "representative": members[0],
                     "action_path": save_actions(actions_path(ckpt, cell), solved),
+                    "geometry": PRIMARY_GEOMETRY,
+                    "charge_ok": solved.get("charge_ok"),
+                    "hos_ok": solved.get("hos_ok"),
+                    "discrete_ok": solved.get("discrete_ok"),
+                    "continuous_ok": solved.get("continuous_ok"),
+                    "solver_action_trace_json": solved.get("solver_action_trace_json"),
                 }
-                save_ckpt(path, rec)
+                save_ckpt(path, rec, ident)
                 local_disp[local_keys] = rec
                 local_rows.append(rec)
                 prior.append(rec)
@@ -296,6 +359,7 @@ def main() -> int:
                         "reason": loc["reason"],
                         "evidence_level": loc["evidence_level"],
                         "min_soc": loc.get("min_soc"),
+                        "geometry": loc.get("geometry") or PRIMARY_GEOMETRY,
                     }
                 )
 
@@ -317,6 +381,7 @@ def main() -> int:
                 }
             )
     write_csv(out / "leading_triples_terrain_scores.csv", scores_out)
+    n_u = sum(1 for r in local_rows if r.get("disposition") == "U")
     summary_out = {
         "n_triples": len(triples),
         "n_rows": len(rows),
@@ -326,14 +391,16 @@ def main() -> int:
         "n_replay": n_replay,
         "n_nested": n_nested,
         "n_reuse": n_reuse,
+        "n_local_U": n_u,
         "wall_s": time.perf_counter() - t0,
         "slices": [f"{a}|{c}" for a, _b, c in SLICES],
         "scores": scores_out,
+        "geometry": PRIMARY_GEOMETRY,
         "note": "Local keys reuse the primary portfolio map. Terrain/speed change physics, not station accessibility. A verified subset witness is replayed on a larger local set before a new search. Unchanged timeouts are kept if nesting fails.",
     }
     (out / "leading_triples_terrain_summary.json").write_text(json.dumps(summary_out, indent=2), encoding="utf-8")
     print(json.dumps({k: summary_out[k] for k in summary_out if k != "scores"}, indent=2))
-    return 0
+    return 2 if n_u else 0
 
 
 if __name__ == "__main__":

@@ -34,9 +34,11 @@ dem = ["rasterio>=1.3"]
 build-pilot = "morocco_etruck.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "scripts"]
+include = ["morocco_etruck*", "astra_review*"]
 
 [tool.pytest.ini_options]
+pythonpath = ["src", "scripts", "scripts/final_evidence"]
 testpaths = ["tests"]
 markers = [
   "integration: tests that require built pilot artifacts or network downloads",

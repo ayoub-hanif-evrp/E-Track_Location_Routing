@@ -2,6 +2,12 @@
 """Reproduce one primary case from its identifier without rebuilding the gallery."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import argparse
 import json
 
@@ -10,9 +16,9 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.eval_ops import prepare_protocol, read_csv, replay_actions, solve_installed  # noqa: E402
-from astra_review.paths import ART, ROOT  # noqa: E402
+from astra_review.paths import ART, ROOT, RUN, primary_panel_csv  # noqa: E402
 from astra_review.session import load_solver_actions  # noqa: E402
-from witness_certify_declared_infra import installed_ids_for_infra  # noqa: E402
+from astra_review.declared_infra import installed_ids_for_infra  # noqa: E402
 
 
 def normalize(case_id: str) -> str:
@@ -29,8 +35,11 @@ def main() -> int:
     p.add_argument("--solve", action="store_true", help="Solve if no stored witness is available")
     args = p.parse_args()
     key = normalize(args.case_id)
-    panel = {r["physical_key"]: r for r in read_csv(ART / "phase2" / "panel_results.csv")}
-    index = {r["physical_key"]: r for r in read_csv(ART / "phase2" / "panel_index.csv")}
+    panel = {r["physical_key"]: r for r in read_csv(primary_panel_csv())}
+    index_path = RUN / "phase2" / "panel_index.csv"
+    if not index_path.is_file():
+        index_path = ART / "phase2" / "panel_index.csv"
+    index = {r["physical_key"]: r for r in read_csv(index_path)}
     if key not in panel:
         raise SystemExit(f"unknown case {key}")
     rec = panel[key]

@@ -2,6 +2,12 @@
 """S06 charge versus wait under nominal and 85% charger power."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -46,13 +52,18 @@ def main() -> int:
         for r in flex.itertuples()
     ]
     ax.barh([i + 0.18 for i in y], flex.nominal_charge_min, height=0.34, color=GREY, label="Nominal charge")
-    ax.barh([i - 0.18 for i in y], flex.derate_charge_min.fillna(0), height=0.34, color=BLUE, label="85% charge")
+    derate_charge = flex.derate_charge_min.astype(float)
+    ax.barh([i - 0.18 for i in y], derate_charge, height=0.34, color=BLUE, label="85% charge")
     ax.set_yticks(y)
     ax.set_yticklabels(labels, fontsize=7.5)
     ax.set_xlabel("Charge duration (min)")
     ax.text(-0.08, 1.03, "a", transform=ax.transAxes, fontsize=11, fontweight="bold", color=INK)
     ax2.barh([i + 0.18 for i in y], flex.nominal_wait_min, height=0.34, color=VERM, label="Nominal wait")
-    ax2.barh([i - 0.18 for i in y], flex.derate_wait_min.fillna(0), height=0.34, color=INK, label="85% wait")
+    derate_wait = flex.derate_wait_min.astype(float)
+    ax2.barh([i - 0.18 for i in y], derate_wait, height=0.34, color=INK, label="85% wait")
+    for i, val in zip(y, derate_wait):
+        if pd.isna(val):
+            ax2.text(0.2, i - 0.18, "missing", va="center", fontsize=7.5, color=INK)
     ax2.set_yticks(y)
     ax2.set_yticklabels([])
     ax2.set_xlabel("Wait (min)")
@@ -84,6 +95,7 @@ def main() -> int:
         "denominator": f"{len(flex)} unlock transitions",
         "export": meta,
         "rebuild": "python scripts/astra_review/build_s06.py",
+        "limitation": "The 85% charger-power table is from the previous-geometry campaign and is not yet recomputed under astra_atan2_horizontal.",
         "alt_text": "Nominal and 85% charge duration and wait minutes for seven transition itineraries.",
     }
     write_sidecar(stem, sidecar)

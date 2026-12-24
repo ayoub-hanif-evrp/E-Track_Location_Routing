@@ -2,6 +2,12 @@
 """Paired solves of representative portfolios that share the same local station keys."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 from pathlib import Path
 
@@ -11,7 +17,7 @@ ensure_paths()
 
 from astra_review.eval_ops import prepare_protocol, read_csv, solve_installed, write_csv
 from astra_review.paths import ART
-from witness_certify_declared_infra import installed_ids_for_declared
+from astra_review.declared_infra import installed_ids_for_declared
 
 CASES = [
     # negative with stations, charged success, no-station OD

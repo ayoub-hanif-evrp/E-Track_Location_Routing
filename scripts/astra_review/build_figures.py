@@ -2,6 +2,12 @@
 """Build ASTRA release figures from validated tables. No solver calls."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 from pathlib import Path
 
@@ -19,7 +25,7 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.figure_style import BLUE, GREY, INK, VERM, apply_style, mm_figsize, save_asset, write_sidecar
-from astra_review.paths import ART
+from astra_review.paths import ART, balanced_panel_csv, primary_panel_csv
 
 OD_LABEL = {
     "casa_agadir": "Casablanca → Agadir",
@@ -97,70 +103,99 @@ def first_served(rows: pd.DataFrame) -> tuple[str, bool]:
 def build_a02() -> dict:
     apply_style()
     fig_dir, data_dir = _out()
-    panel = pd.read_csv(ART / "phase2" / "panel_results.csv")
-    dep = pd.read_csv(ART / "phase3" / "departure" / "six_case_interventions.csv")
-    rows = []
+    panel = pd.read_csv(primary_panel_csv())
+    tags = ["I0", "I1", "I2", "I3"]
+    names = [INFRA_NAMES[t] for t in tags]
     fig = plt.figure(figsize=mm_figsize(180, 94), layout="constrained")
-    gs = fig.add_gridspec(1, 2, width_ratios=[0.92, 1.08])
-    ax = fig.add_subplot(gs[0, 0])
-    ax2 = fig.add_subplot(gs[0, 1])
+    gs = fig.add_gridspec(2, 3, height_ratios=[0.22, 1.0], width_ratios=[1.15, 1.35, 1.05])
+    key_ax = fig.add_subplot(gs[0, :])
+    key_ax.axis("off")
+    ax_lab = fig.add_subplot(gs[1, 0])
+    ax = fig.add_subplot(gs[1, 1])
+    ax2 = fig.add_subplot(gs[1, 2])
     y = np.arange(4)
     counts = []
-    for i, tag in enumerate(["I0", "I1", "I2", "I3"]):
+    pair_rows = []
+    for i, tag in enumerate(tags):
         grp = panel[panel.infra_tag == tag]
-        f = int((grp.disposition == "F").sum())
-        u = int((grp.disposition == "U").sum())
-        n = 34
+        cases = grp.drop_duplicates(["vehicle_key", "od_id", "soc_frac"])
+        n = int(cases.shape[0])
+        if n != 34:
+            raise SystemExit(f"A02 expected 34 primary cases at {tag}, found {n}")
+        f = int((cases.disposition == "F").sum())
+        u = int((cases.disposition == "U").sum())
         counts.append({"infra": tag, "F": f, "U": u, "N": n, "pct": 100.0 * f / n})
+        ax.barh(i, n, color="#E6EBEF", height=0.62, zorder=2)
         ax.barh(i, f, color=BLUE, height=0.62, zorder=3)
         if u:
-            ax.barh(i, u, left=f, color="none", edgecolor=INK, hatch="///", height=0.62, zorder=3)
-        ax.text(f + 0.4, i, f"{f}/34 ({100.0 * f / n:.1f}%)", va="center", fontsize=8.5, color=INK)
-    ax.set_yticks(y)
-    ax.set_yticklabels([INFRA_NAMES[t] for t in ["I0", "I1", "I2", "I3"]])
-    ax.set_xlim(0, 34)
-    ax.set_xlabel("Verified missions out of 34")
-    ax.invert_yaxis()
-    ax.text(0.02, 1.02, "a", transform=ax.transAxes, fontsize=11, fontweight="bold", color=INK)
-
-    # Four aligned pairs: I0–I3, each with 50% and 80% counts out of the same six cases.
-    pair_rows = []
-    x = np.arange(4)
-    for i, tag in enumerate(["I0", "I1", "I2", "I3"]):
-        n50 = n80 = 0
+            ax.barh(i, u, left=f, color="none", edgecolor=INK, hatch="///", height=0.62, zorder=4)
+        label = f"{f}/{n} ({100.0 * f / n:.1f}%)"
+        if f >= 10:
+            ax.text(0.45, i, label, va="center", ha="left", fontsize=8.5, color="white", zorder=5)
+        else:
+            ax.text(f + 0.35, i, label, va="center", ha="left", fontsize=8.5, color=INK, zorder=5)
+        n50 = n80 = u50 = u80 = 0
         for veh, od in LOW:
             for soc, bucket in ((0.5, "50"), (0.8, "80")):
                 hit = panel[
                     (panel.vehicle_key == veh)
                     & (panel.od_id == od)
-                    & (panel.soc_frac == soc)
+                    & (np.isclose(panel.soc_frac.astype(float), soc))
                     & (panel.infra_tag == tag)
-                    & (panel.disposition == "F")
                 ]
+                if len(hit) != 1:
+                    raise SystemExit(f"A02 missing or duplicate six-case row {veh}|{od}|{soc}|{tag}")
+                disp = str(hit.iloc[0].disposition)
                 if bucket == "50":
-                    n50 += int(len(hit) == 1)
+                    n50 += int(disp == "F")
+                    u50 += int(disp == "U")
                 else:
-                    n80 += int(len(hit) == 1)
-        pair_rows.append({"infra": tag, "served_50": n50, "served_80": n80, "N": 6})
-        ax2.plot([i - 0.12, i + 0.12], [n50, n80], color="#C5CED4", lw=1.0, zorder=2)
-        ax2.plot(i - 0.12, n50, marker="s", color=VERM, ms=7, linestyle="none", zorder=3)
-        ax2.plot(i + 0.12, n80, marker="o", color=BLUE, ms=7, linestyle="none", zorder=3)
-        ax2.text(i - 0.12, n50 - 0.28 if n50 >= 5.5 else n50 + 0.22, str(n50), ha="center", va="top" if n50 >= 5.5 else "bottom", fontsize=8, color=INK)
-        ax2.text(i + 0.12, n80 - 0.28 if n80 >= 5.5 else n80 + 0.22, str(n80), ha="center", va="top" if n80 >= 5.5 else "bottom", fontsize=8, color=INK)
-        rows.append(pair_rows[-1])
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(["No additions", "+ Benguerir\ntoward Agadir", "+ Larache\ntoward Tangier", "+ Benguerir\ntoward Casablanca"], fontsize=7.5)
-    ax2.set_ylim(-0.35, 6.55)
-    ax2.set_yticks([0, 1, 2, 3, 4, 5, 6])
-    ax2.set_ylabel("Served cases out of 6")
-    ax2.tick_params(axis="x", pad=2)
-    plt.setp(ax2.get_xticklabels(), rotation=18, ha="right")
-    ax2.text(0.02, 1.02, "b", transform=ax2.transAxes, fontsize=11, fontweight="bold", color=INK)
+                    n80 += int(disp == "F")
+                    u80 += int(disp == "U")
+        pair_rows.append(
+            {
+                "infra": tag,
+                "served_50": n50,
+                "served_80": n80,
+                "U_50": u50,
+                "U_80": u80,
+                "N": 6,
+                "delta_pp_80_minus_50": 100.0 * (n80 - n50) / 6.0,
+            }
+        )
+        ax2.plot([n50, n80], [i, i], color="#C5CED4", lw=1.2, zorder=2)
+        ax2.plot(n50, i, marker="s", color=VERM, ms=7, linestyle="none", zorder=3)
+        ax2.plot(n80, i, marker="o", color=BLUE, ms=7, linestyle="none", zorder=3)
+        if n50 == n80:
+            ax2.text(n50, i - 0.28, str(n50), ha="center", va="top", fontsize=8, color=INK)
+        else:
+            ax2.text(n50 - 0.28, i, str(n50), ha="right", va="center", fontsize=8, color=INK)
+            ax2.text(n80 + 0.28, i, str(n80), ha="left", va="center", fontsize=8, color=INK)
+    ax_lab.set_xlim(0, 1)
+    ax_lab.set_ylim(3.5, -0.5)
+    ax_lab.axis("off")
+    key_ax.text(0.00, 0.78, "Charging sites", fontsize=10, color=INK, ha="left", va="center")
+    key_ax.text(0.00, 0.28, "Each row adds to the one above", fontsize=7.5, color="#5C6B73", ha="left", va="center")
+    key_ax.text(0.36, 0.78, "a   Primary coverage", fontsize=10, color=INK, ha="left", va="center")
+    key_ax.text(0.36, 0.28, "34 truck, route and charge combinations", fontsize=7.5, color="#5C6B73", ha="left", va="center")
+    key_ax.text(0.74, 0.78, "b   Matched departures", fontsize=10, color=INK, ha="left", va="center")
+    for i, name in enumerate(names):
+        ax_lab.text(0.0, i, name, va="center", ha="left", fontsize=8.5, color=INK)
+    ax.set_yticks([])
+    ax.set_xlim(0, 34)
+    ax.set_xticks([0, 10, 20, 30, 34])
+    ax.set_xlabel("Cases served")
+    ax.set_ylim(3.5, -0.5)
+    ax2.set_yticks([])
+    ax2.set_xlim(-0.7, 6.7)
+    ax2.set_xticks([0, 1, 2, 3, 4, 5, 6])
+    ax2.set_xlabel("Cases served out of 6")
+    ax2.set_ylim(3.7, -0.55)
     handles = [
-        Line2D([0], [0], marker="s", color="none", markerfacecolor=VERM, label="50% departure", ms=6),
-        Line2D([0], [0], marker="o", color="none", markerfacecolor=BLUE, label="80% departure", ms=6),
+        Line2D([0], [0], marker="s", color="none", markerfacecolor=VERM, label="50% SOC", ms=6),
+        Line2D([0], [0], marker="o", color="none", markerfacecolor=BLUE, label="80% SOC", ms=6),
     ]
-    ax2.legend(handles=handles, frameon=False, loc="lower right", fontsize=8)
+    key_ax.legend(handles=handles, frameon=False, loc="center right", bbox_to_anchor=(1.0, 0.28), ncol=2, fontsize=8)
     n50_i0 = pair_rows[0]["served_50"]
     n50_i3 = pair_rows[3]["served_50"]
     n80_i0 = pair_rows[0]["served_80"]
@@ -170,7 +205,7 @@ def build_a02() -> dict:
     meta = save_asset(fig, stem, width_mm=180)
     plt.close(fig)
     pd.DataFrame(counts).to_csv(data_dir / "A02_coverage_dispatch.csv", index=False)
-    dep.to_csv(data_dir / "A02_six_case.csv", index=False)
+    pd.DataFrame(pair_rows).to_csv(data_dir / "A02_six_case.csv", index=False)
     sidecar = {
         "figure": "A02_coverage_dispatch",
         "question": "How much primary coverage remains after correction, and which matched low-charge cases respond to depot SOC versus sites?",
@@ -180,10 +215,10 @@ def build_a02() -> dict:
         ),
         "denominator": "34 primary cases; 6 matched low-charge truck–direction cases",
         "counts": counts,
-        "six_case": {"I0_50": n50_i0, "I3_50": n50_i3, "I0_80": n80_i0, "I3_80": n80_i3},
+        "six_case": pair_rows,
         "export": meta,
         "rebuild": "python scripts/astra_review/build_figures.py",
-        "alt_text": "Coverage bars for four infrastructure portfolios and paired 50 and 80 percent departure counts for the same six matched cases.",
+        "alt_text": "Shared site labels, primary coverage bars out of 34, and paired 50 and 80 percent departure dots out of 6.",
     }
     write_sidecar(stem, sidecar)
     return sidecar
@@ -192,12 +227,20 @@ def build_a02() -> dict:
 def build_a03() -> dict:
     apply_style()
     fig_dir, data_dir = _out()
-    panel = pd.read_csv(ART / "phase2" / "panel_results.csv")
-    balanced_path = ART / "phase3" / "departure_balanced" / "balanced_panel.csv"
-    if balanced_path.is_file():
+    panel = pd.read_csv(primary_panel_csv())
+    balanced_path = balanced_panel_csv()
+    unverified_balanced = False
+    if balanced_path is not None:
         balanced = pd.read_csv(balanced_path)
+        keys = ["vehicle_key", "od_id", "soc_frac", "infra_tag"]
+        overlap = panel.merge(balanced, on=keys, suffixes=("_p", "_b"))
+        if len(overlap) and not (overlap.disposition_p == overlap.disposition_b).all():
+            raise SystemExit("A03 primary and balanced dispositions disagree on common keys")
         panel = pd.concat([panel, balanced], ignore_index=True)
-        panel = panel.drop_duplicates(["vehicle_key", "od_id", "soc_frac", "infra_tag"], keep="last")
+        if panel.duplicated(keys).any():
+            panel = panel.drop_duplicates(keys, keep="first")
+    else:
+        unverified_balanced = True
     labels = []
     matrix = []
     nesting_fail = False
@@ -215,8 +258,14 @@ def build_a03() -> dict:
         for veh, soc in cols:
             sub = panel[(panel.vehicle_key == veh) & (panel.od_id == od) & (panel.soc_frac == soc)]
             if sub.empty:
-                code = "N/A"
-                nested = True
+                if unverified_balanced:
+                    code, nested = "N/A", True
+                    row_codes.append(code)
+                    cell_rows.append({"od_id": od, "vehicle_key": veh, "soc_frac": soc, "code": code, "nested": nested})
+                    continue
+                raise SystemExit(f"A03 missing expected row {veh}|{od}|{soc}")
+            if len(sub) != 4:
+                raise SystemExit(f"A03 expected four infrastructure rows for {veh}|{od}|{soc}, found {len(sub)}")
             else:
                 code, nested = first_served(sub)
                 if not nested:
@@ -226,8 +275,8 @@ def build_a03() -> dict:
             cell_rows.append({"od_id": od, "vehicle_key": veh, "soc_frac": soc, "code": code, "nested": nested})
         matrix.append(row_codes)
 
-    fig = plt.figure(figsize=mm_figsize(180, 142), layout="constrained")
-    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 0.12])
+    fig = plt.figure(figsize=mm_figsize(180, 148), layout="constrained")
+    gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 0.16])
     ax = fig.add_subplot(gs[0, 0])
     ax_key = fig.add_subplot(gs[1, 0])
     ax_key.axis("off")
@@ -250,11 +299,16 @@ def build_a03() -> dict:
         spine.set_visible(False)
     n_na = sum(1 for row in cell_rows if row["code"] == "N/A")
     key = (
-        "I0: no additions.  I1: + Benguerir toward Agadir.  I2: + Larache toward Tangier.\n"
-        "I3: + Benguerir toward Casablanca."
+        "I0: no additions.   I1: + Benguerir toward Agadir.   I2: + Larache toward Tangier.\n"
+        "I3: + Benguerir toward Casablanca.   ×: never served.   ?: unresolved first service.\n"
+        + (
+            "N/A: 50% cell not in the verified primary panel."
+            if unverified_balanced
+            else "All 14 directions are shown at 50% and 80% from the balanced 224-key design."
+        )
     )
-    if n_na:
-        key += "  N/A: 50% not evaluated."
+    if n_na and not unverified_balanced:
+        raise SystemExit("A03 has N/A cells after the balanced extension")
     ax_key.text(
         0.0,
         0.5,
@@ -272,9 +326,18 @@ def build_a03() -> dict:
         "question": "At which infrastructure step does each primary mission first become feasible?",
         "answer": (
             "Cells show the first serving portfolio, × if never served, and ? if unresolved."
-            + (" N/A marks unevaluated 50% cells." if n_na else " All 50% cells use the balanced extension.")
+            + (
+                " N/A marks 50% cells whose balanced-extension rows have not been recomputed under corrected geometry."
+                if n_na
+                else " All 50% cells use the verified balanced extension."
+            )
         ),
-        "denominator": "14 directions × 2 trucks × 80% and 50% when the balanced extension is present; otherwise 50% only on the three mixed-policy directions",
+        "denominator": "14 directions × 2 trucks × 80% and 50%; N/A cells are unverified under the current geometry",
+        "limitation": (
+            "Previous-geometry balanced rows are not plotted. Common keys must agree with the verified primary panel."
+            if unverified_balanced
+            else "Balanced extension rows come from the versioned corrected-geometry run."
+        ),
         "nesting_fail": nesting_fail,
         "export": meta,
         "rebuild": "python scripts/astra_review/build_figures.py",

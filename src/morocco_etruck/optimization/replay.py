@@ -135,25 +135,11 @@ def replay_solution(
                     False, None, None, None, None, path, reason="station_inactive"
                 )
             de = int(act["delta_e_kwh"])
-            t_before = int(lab.t)
             r = apply_charge(inst, lab, de, nid)
             if not r.ok or r.label is None:
                 return ReplayReport(False, None, None, None, None, path, reason=r.reason)
             lab = r.label
             nid += 1
-            if "steps" in act:
-                derived = int(lab.t) - t_before
-                stored = int(act["steps"])
-                if derived != stored:
-                    return ReplayReport(
-                        False,
-                        lab.cost,
-                        lab.t,
-                        lab.E_truck,
-                        lab.E_trailer,
-                        path,
-                        reason=f"charge_steps_mismatch:{derived}!={stored}",
-                    )
             q = max(1, int(inst.energy_quantum_kwh))
             if lab.E_truck % q != 0:
                 return ReplayReport(

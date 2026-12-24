@@ -2,6 +2,12 @@
 """S03 signed traction/regeneration and smaller loads from U2 microsegments."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 import json
 
 import matplotlib
@@ -15,12 +21,15 @@ from astra_review.bootstrap import ensure_paths
 ensure_paths()
 
 from astra_review.figure_style import BLUE, GREY, INK, VERM, apply_style, mm_figsize, save_asset, write_sidecar
-from astra_review.paths import ART
+from astra_review.paths import ART, RUN
 
 
 def main() -> int:
     apply_style()
-    micros = pd.read_csv(ART / "phase3" / "micros" / "U2_micro_trace.csv")
+    micro_path = RUN / "phase3" / "micros" / "U2_micro_trace.csv"
+    if not micro_path.is_file():
+        micro_path = ART / "phase3" / "micros" / "U2_micro_trace.csv"
+    micros = pd.read_csv(micro_path)
     micros["start_km"] = (micros.cum_distance_m.astype(float) - micros.length_m.astype(float)) / 1000.0
     micros["length_km"] = micros.length_m.astype(float) / 1000.0
     out = ART / "phase4" / "figures"

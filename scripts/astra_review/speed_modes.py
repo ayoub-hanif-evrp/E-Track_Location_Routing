@@ -1,6 +1,12 @@
 """Explicit speed-mode preparation. Defaults keep the primary peak-adaptive protocol."""
 from __future__ import annotations
 
+import sys
+from pathlib import Path as _AstraPath
+_SCRIPTS = str(_AstraPath(__file__).resolve().parents[1])
+if _SCRIPTS not in sys.path:
+    sys.path.insert(0, _SCRIPTS)
+
 from contextlib import contextmanager
 from typing import Any, Iterator
 
