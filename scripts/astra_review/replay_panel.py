@@ -200,7 +200,7 @@ def main() -> int:
                         n_replay += 1
                         tru = tru_totals(extras, refrigeration_on=True)
                         hos = hos_audit(inst, extras, refrigeration_on=True)
-                        charges = audit_witness_charges(inst, solver, physical)
+                        charges = audit_witness_charges(inst, solver, physical, ctx=ctx)
                         row["discrete_ok"] = drep.ok is True
                         row["continuous_ok"] = crep.ok is True
                         row["trace_complete"] = tru["trace_complete"]

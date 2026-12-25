@@ -132,10 +132,13 @@ def main() -> int:
                 }
                 if row["disposition"] == "F":
                     inst, _ = operational_instance(pack, installed=installed, name=f"r15solve|{key}")
+                    from astra_review.session import prepared_parts
+
+                    ctx, _, _, _ = prepared_parts(pack)
                     solver = parse_action_blob(solved.get("solver_action_trace_json"))
                     physical = parse_action_blob(solved.get("action_trace_json"))
                     charges = (
-                        audit_witness_charges(inst, solver, physical)
+                        audit_witness_charges(inst, solver, physical, ctx=ctx)
                         if solver and physical
                         else {"ok": False, "reason": "missing_action_trace"}
                     )

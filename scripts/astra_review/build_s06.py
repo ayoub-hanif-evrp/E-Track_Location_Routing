@@ -71,6 +71,7 @@ def main() -> int:
     for i, r in zip(y, flex.itertuples()):
         if str(r.disposition) != "F":
             ax.text(1.0, i, str(r.disposition), va="center", fontsize=7.5, color=INK)
+    fig.suptitle("Previous geometry — not current corrected-geometry physics", fontsize=9, color=INK)
     key_ax.legend(
         handles=[
             plt.Rectangle((0, 0), 1, 1, color=GREY, label="Nominal charge"),
@@ -95,7 +96,8 @@ def main() -> int:
         "denominator": f"{len(flex)} unlock transitions",
         "export": meta,
         "rebuild": "python scripts/astra_review/build_s06.py",
-        "limitation": "The 85% charger-power table is from the previous-geometry campaign and is not yet recomputed under astra_atan2_horizontal.",
+        "geometry_scope": "previous_geometry_not_current_physics",
+        "limitation": "The 85% charger-power table is from the previous-geometry campaign. It is excluded from corrected-physics claims and has not been recomputed under astra_atan2_horizontal.",
         "alt_text": "Nominal and 85% charge duration and wait minutes for seven transition itineraries.",
     }
     write_sidecar(stem, sidecar)

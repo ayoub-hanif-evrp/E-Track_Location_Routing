@@ -11,6 +11,8 @@ OUT = ROOT / "artifacts/astra_review/final_v1/current_source_manifest.json"
 
 TRACKED = [
     "pyproject.toml",
+    "pytest.ini",
+    "src/astra_review",
     "scripts/astra_review",
     "tests/unit/test_astra_phase1.py",
     "tests/unit/test_astra_ablation_and_hos.py",
@@ -64,13 +66,13 @@ def main() -> int:
             "artifacts": rows,
             "permitted_release_differences": [
                 {
-                    "path": "pyproject.toml",
-                    "reason": "pytest pythonpath and editable install of scripts/astra_review so import astra_review works after documented pip install",
-                    "old_sha256": hashlib.sha256(
-                        __import__("subprocess").check_output(["git", "show", "HEAD:pyproject.toml"], cwd=ROOT)
-                    ).hexdigest(),
-                    "new_sha256": sha256(ROOT / "pyproject.toml"),
-                }
+                    "path": "pytest.ini",
+                    "reason": "unhashed pytest pythonpath so astra_review imports without changing historical pyproject.toml",
+                },
+                {
+                    "path": "src/astra_review/__init__.py",
+                    "reason": "editable-install shim so pip install -e . exposes scripts/astra_review",
+                },
             ],
         }
         OUT.write_text(json.dumps(payload, indent=2), encoding="utf-8")

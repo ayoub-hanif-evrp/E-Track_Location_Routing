@@ -174,3 +174,58 @@ def test_operational_instance_defaults_to_mission_mask():
 
     src = inspect.getsource(operational_instance)
     assert "masks" in src
+
+
+def test_historical_pyproject_hash_preserved():
+    import hashlib
+
+    digest = hashlib.sha256((ROOT / "pyproject.toml").read_bytes()).hexdigest()
+    assert digest == "da3c4f0c8c46bf943fceea14d5c9886ca6f6b10aa06c7dbffe365bc184e9e63b"
+
+
+def test_checkpoint_identity_includes_graph_inputs_and_physics():
+    from astra_review.eval_ops import case_identity
+
+    ident = case_identity(case_key="eactros_600|casa_agadir|0.8|I1")
+    assert ident["graph"] and ident["graph"] != "missing"
+    assert ident["inputs"]["data/metadata/multiroute_graph_archive_pin.json"] != "missing"
+    assert ident["inputs"]["configs/vehicles/eactros_600.yaml"] != "missing"
+    assert ident["code_hashes"]["scripts/astra_review/geometry.py"] != "missing"
+    assert ident["code_hashes"]["src/morocco_etruck/energy/vehicle.py"] != "missing"
+    assert ident["settings"]["geometry"] == "astra_atan2_horizontal"
+    other = case_identity(
+        case_key="eactros_600|casa_agadir|0.8|I1",
+        settings={"geometry": "legacy_asin_horizontal"},
+    )
+    assert other["identity_sha256"] != ident["identity_sha256"]
+
+
+def test_charge_audit_uses_physical_usable_not_discrete_cap():
+    from astra_review.charge_check import check_charge_action
+
+    rec = check_charge_action(
+        nameplate_kw=350.0,
+        eta=0.95,
+        soc_start=0.50,
+        delta_e_batt_kwh=80.0,
+        usable_kwh=475.0,
+        stored_steps=20,
+        time_step_min=2.0,
+        p_aux_w=2500.0,
+        p_tru_w=130.0,
+        soc_max=1.0,
+    )
+    wrong = check_charge_action(
+        nameplate_kw=350.0,
+        eta=0.95,
+        soc_start=0.50,
+        delta_e_batt_kwh=80.0,
+        usable_kwh=474.0,
+        stored_steps=20,
+        time_step_min=2.0,
+        p_aux_w=2500.0,
+        p_tru_w=130.0,
+        soc_max=1.0,
+    )
+    assert rec["usable_kwh"] == 475.0
+    assert rec["physical_min_min"] != wrong["physical_min_min"]

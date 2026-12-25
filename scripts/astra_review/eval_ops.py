@@ -63,6 +63,60 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+PHYSICS_DEPENDENCIES = (
+    "scripts/astra_review/eval_ops.py",
+    "scripts/astra_review/replay_guard.py",
+    "scripts/astra_review/ops_instance.py",
+    "scripts/astra_review/geometry.py",
+    "scripts/astra_review/geometry_patch.py",
+    "scripts/astra_review/charge_check.py",
+    "scripts/astra_review/clone_instance.py",
+    "scripts/final_evidence/protocol_prepare.py",
+    "src/morocco_etruck/energy/traction.py",
+    "src/morocco_etruck/energy/vehicle.py",
+    "src/morocco_etruck/energy/battery_bounds.py",
+    "src/morocco_etruck/energy/refrigeration.py",
+    "src/morocco_etruck/optimization/replay.py",
+    "src/morocco_etruck/optimization/multiroute_adapter.py",
+    "src/morocco_etruck/optimization/multiroute_replay.py",
+)
+
+INPUT_DEPENDENCIES = (
+    "data/metadata/multiroute_graph_archive_pin.json",
+    "configs/vehicles/eactros_600.yaml",
+    "configs/vehicles/volvo_fh_electric_4x2_540kwh.yaml",
+    "configs/energy/refrigeration_approx.yaml",
+)
+
+
+def _file_sha(rel: str) -> str:
+    from astra_review.paths import ROOT
+
+    path = ROOT / rel
+    return __import__("hashlib").sha256(path.read_bytes()).hexdigest() if path.is_file() else "missing"
+
+
+def graph_fingerprint() -> str:
+    return _file_sha("data/metadata/multiroute_graph_archive_pin.json")
+
+
+def default_settings() -> dict[str, Any]:
+    from astra_review.paths import PRIMARY_GEOMETRY
+
+    return {
+        "payload": 5300.0,
+        "q": 2,
+        "time_step_min": 2,
+        "soc_min": 0.10,
+        "weather_id": "cool",
+        "refrigeration_on": True,
+        "geometry": PRIMARY_GEOMETRY,
+        "speed_patch": True,
+        "terrain_profile_version": "stored",
+        "init_energy_policy": "legacy_round",
+    }
+
+
 def case_identity(
     *,
     case_key: str,
@@ -70,33 +124,23 @@ def case_identity(
     solver_budget: dict[str, Any] | None = None,
     graph: str | None = None,
 ) -> dict[str, Any]:
-    from astra_review.paths import ROOT
-
-    code = {}
-    for rel in (
-        "scripts/astra_review/eval_ops.py",
-        "scripts/astra_review/replay_guard.py",
-        "scripts/astra_review/ops_instance.py",
-        "scripts/final_evidence/protocol_prepare.py",
-        "src/morocco_etruck/energy/traction.py",
-        "src/morocco_etruck/optimization/replay.py",
-    ):
-        p = ROOT / rel
-        code[rel] = __import__("hashlib").sha256(p.read_bytes()).hexdigest() if p.is_file() else "missing"
+    merged = default_settings()
+    if settings:
+        merged.update(settings)
+    parts = str(case_key).split("|")
+    if "vehicle_key" not in merged and parts:
+        merged["vehicle_key"] = parts[0]
+    if "od_id" not in merged and len(parts) > 1:
+        merged["od_id"] = parts[1]
+    code = {rel: _file_sha(rel) for rel in PHYSICS_DEPENDENCIES}
+    inputs = {rel: _file_sha(rel) for rel in INPUT_DEPENDENCIES}
+    inputs["protocol"] = "astra-primary"
+    inputs["case_key"] = case_key
     return make_identity(
         case_key=case_key,
-        graph=graph,
-        inputs={"protocol": "astra-primary"},
-        settings=settings
-        or {
-            "payload": 5300.0,
-            "q": 2,
-            "time_step_min": 2,
-            "soc_min": 0.10,
-            "weather_id": "cool",
-            "refrigeration_on": True,
-            "geometry": "astra_atan2_horizontal",
-        },
+        graph=graph or graph_fingerprint(),
+        inputs=inputs,
+        settings=merged,
         code_hashes=code,
         solver_budget=solver_budget or {"max_seconds": MAX_SECONDS, "max_expansions": MAX_EXPANSIONS},
     )
@@ -228,7 +272,7 @@ def replay_actions(
     crep, extras = continuous_replay_multiroute(ctx, inst, actions, emit_trace=True)
     tru = tru_totals(extras, refrigeration_on=refrigeration_on)
     hos = hos_audit(inst, extras, refrigeration_on=refrigeration_on)
-    charges = audit_witness_charges(inst, actions, list(getattr(extras, "action_trace", []) or []))
+    charges = audit_witness_charges(inst, actions, list(getattr(extras, "action_trace", []) or []), ctx=ctx)
     ok = bool(drep.ok and crep.ok and hos["hos_ok"] and (tru["trace_complete"] or not refrigeration_on))
     if refrigeration_on:
         ok = bool(ok and tru["E_refrig_total_kwh"] is not None)
@@ -399,13 +443,14 @@ def solve_installed(
         from astra_review.session import parse_action_blob
 
         inst, _ = operational_instance(pack, installed=set(installed), name="solve_charge_audit")
+        ctx, _, _, _ = prepared_parts(pack)
         try:
             solver = parse_action_blob(classified.get("solver_action_trace_json"))
             physical = parse_action_blob(classified.get("action_trace_json"))
         except Exception:  # noqa: BLE001
             solver, physical = [], []
         charges = (
-            audit_witness_charges(inst, solver, physical)
+            audit_witness_charges(inst, solver, physical, ctx=ctx)
             if solver and physical
             else {"ok": False, "reason": "missing_action_trace"}
         )

@@ -47,7 +47,8 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     data.mkdir(parents=True, exist_ok=True)
     contrasts = [c for c in LABELS if c in set(pairs.contrast)]
-    fig = plt.figure(figsize=mm_figsize(180, 112), layout="constrained")
+    fig = plt.figure(figsize=mm_figsize(180, 118), layout="constrained")
+    fig.suptitle("Previous geometry — not current corrected-geometry physics", fontsize=9, color=INK)
     gs = fig.add_gridspec(1, 2, width_ratios=[0.95, 1.15])
     ax = fig.add_subplot(gs[0, 0])
     ax2 = fig.add_subplot(gs[0, 1])
@@ -128,7 +129,8 @@ def main() -> int:
         "export": meta,
         "rebuild": "python scripts/astra_review/build_s07.py",
         "alt_text": "Paired ablation categories and alternative dispositions for seven transition missions.",
-        "limitations": "Unresolved searches are not counted as coverage losses. Direction-blind topology is non-executable. Ablation tables are from the previous-geometry campaign and are not yet recomputed under astra_atan2_horizontal.",
+        "geometry_scope": "previous_geometry_not_current_physics",
+        "limitations": "Unresolved searches are not counted as coverage losses. Direction-blind topology is non-executable. Ablation tables are from the previous-geometry campaign, excluded from corrected-physics claims, and have not been recomputed under astra_atan2_horizontal.",
     }
     write_sidecar(stem, sidecar)
     print(json.dumps({"answer": sidecar["answer"], "export": meta}, indent=2))

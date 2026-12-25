@@ -73,7 +73,7 @@ def main() -> int:
         reserve = reserve.sort_values("original_margin_pp")
 
     fig = plt.figure(figsize=mm_figsize(180, 111))
-    gs = fig.add_gridspec(2, 2, height_ratios=[0.12, 1.0], width_ratios=[0.86, 1.05], left=0.08, right=0.56, top=0.90, bottom=0.16, hspace=0.18, wspace=1.55)
+    gs = fig.add_gridspec(2, 2, height_ratios=[0.12, 1.0], width_ratios=[0.78, 1.22], left=0.08, right=0.58, top=0.90, bottom=0.16, hspace=0.18, wspace=1.85)
     key_ax = fig.add_subplot(gs[0, :])
     key_ax.axis("off")
     ax = fig.add_subplot(gs[1, 0])
@@ -132,6 +132,7 @@ def main() -> int:
         ax2.axvline(5, color=GREY, ls=":", lw=0.9)
         ax2.set_yticks(range(len(reserve)))
         ax2.set_yticklabels(labels, fontsize=7.5)
+        ax2.tick_params(axis="y", pad=8)
         ax2.set_xlabel("Margin above 10% reserve (pp)")
         ax2.set_xlim(0, xmax + 0.8)
         ax2.text(5.2, -0.38, "15% SOC", fontsize=7.5, color=INK, ha="left", va="bottom")

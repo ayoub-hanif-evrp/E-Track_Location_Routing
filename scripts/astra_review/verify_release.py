@@ -103,6 +103,14 @@ def main() -> int:
         text=True,
     )
     check(report, "frozen_unmodified", diff.strip() == "", detail=diff.strip())
+    pyproject = ROOT / "pyproject.toml"
+    py_hash = sha256(pyproject) if pyproject.is_file() else ""
+    check(
+        report,
+        "historical_pyproject_hash",
+        py_hash == "da3c4f0c8c46bf943fceea14d5c9886ca6f6b10aa06c7dbffe365bc184e9e63b",
+        sha256=py_hash,
+    )
 
     fig_dir = ART / "phase4" / "figures"
     for stem in REQUIRED_FIGURES:
@@ -188,6 +196,13 @@ def main() -> int:
         )
         obsolete = [r["claim_id"] for r in keys if r.get("quote_status") == "obsolete"]
         check(report, "obsolete_claims_flagged", "obsolete_reserve15_F87" in obsolete)
+        previous = [r["claim_id"] for r in keys if r.get("quote_status") == "not_current_physics"]
+        check(
+            report,
+            "previous_geometry_excluded",
+            {"payload_s05_historical", "charger85_s06_previous", "ablation_s07_previous"}.issubset(set(previous)),
+            flagged=previous,
+        )
 
     checksums_path = RELEASE / "checksums.json"
     if checksums_path.is_file():

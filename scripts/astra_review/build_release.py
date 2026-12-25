@@ -196,6 +196,9 @@ def main() -> int:
         "ablation_pairs.csv": ART / "phase3" / "ablation" / "ablation_pairs.csv",
         "manufacturer_charge_benchmark.csv": ART / "phase1" / "manufacturer_charge_benchmark.csv",
         "figure_qa.csv": first_existing(RUN / "figure_qa.csv", ART / "phase4" / "figure_qa.csv"),
+        "charge_revalidate.csv": RUN / "charge_revalidate" / "charge_revalidate.csv",
+        "charge_revalidate_summary.json": RUN / "charge_revalidate" / "charge_revalidate_summary.json",
+        "local_settings.csv": first_existing(RUN / "phase3" / "portfolio" / "local_settings.csv"),
     }
     copied = {}
     for name, src in tables.items():
@@ -291,7 +294,10 @@ def main() -> int:
             matched_sample="84 triples expanded from corrected-geometry local cases",
             supporting_file="tables/portfolio_bounds.json",
             verification_status="corrected_geometry_bounds",
-            limitation="49 triples remain unresolved because six local settings are U. Do not quote a unique optimum.",
+            limitation=(
+                f"{bounds.get('unresolved_triples')} triples remain unresolved because "
+                f"{bounds.get('unresolved_local_n')} local settings are U. Do not quote a unique optimum."
+            ),
             quote_status="bounded",
         ),
         claim(
@@ -461,11 +467,11 @@ def main() -> int:
         {"task": "balanced 224-key design", "status": "complete", "evidence": "artifacts/astra_review/final_v1/phase3/departure_balanced/balanced_panel.csv", "evidence_class": "corrected geometry; 136 common keys agree with the primary panel"},
         {"task": "terrain and speed", "status": "complete", "evidence": "artifacts/astra_review/final_v1/phase3/terrain/terrain_speed_panel.csv", "evidence_class": "corrected geometry; 316 F witnesses charge and HOS audited"},
         {"task": "thermal", "status": "complete_with_unresolved", "evidence": "artifacts/astra_review/final_v1/phase3/thermal/thermal_pairs.csv", "evidence_class": "corrected geometry; one respiration cell remains U after charge-duration audit"},
-        {"task": "portfolio ranking", "status": "complete_with_unresolved", "evidence": "artifacts/astra_review/final_v1/portfolio_bounds.json", "evidence_class": "corrected-geometry bounds; 49 unresolved triples"},
+        {"task": "portfolio ranking", "status": "complete_with_unresolved", "evidence": "artifacts/astra_review/final_v1/portfolio_bounds.json", "evidence_class": f"corrected-geometry bounds; {bounds.get('unresolved_triples')} unresolved triples"},
         {"task": "numerical (1,1)", "status": "complete_with_unresolved", "evidence": "artifacts/astra_review/final_v1/phase3/numerical_panel/numerical_panel.csv", "evidence_class": "corrected geometry; three charge-audit U keys"},
         {"task": "figures", "status": "inspected_after_rebuild", "evidence": "artifacts/astra_review/final_v1/figure_qa.csv", "evidence_class": "visual inspection"},
         {"task": "release packaging", "status": "complete", "evidence": "artifacts/astra_review/release/index.html", "evidence_class": "derived"},
-        {"task": "GitHub CI on new SHA", "status": "pending", "evidence": "no push authorized in this query", "evidence_class": "remote"},
+        {"task": "GitHub CI on new SHA", "status": "pending_until_push", "evidence": "push astra_review after local verification", "evidence_class": "remote"},
     ]
     write_csv(RELEASE / "review_resolution.csv", review_rows)
 
@@ -544,6 +550,31 @@ Primary corrected coverage: F={n_f}, I={n_i}, U={n_u}.
 15% reserve after charge audit: F={r15['F']}, I={r15['I']}, U={r15['U']}.
 """
     (RELEASE / "REPRODUCE.md").write_text(repro, encoding="utf-8")
+    limitations = f"""# Outstanding limitations
+
+This package is a bounded review, not an unrestricted readiness claim.
+
+## Unresolved research cases
+
+- 15% reserve: `volvo_475|casa_agadir|0.8|I1/I2/I3` remain U after the corrected physical charge auditor. I1-I3 coverage stays a range.
+- Numerical (1,1): the same three Volvo Casablanca-Agadir 80% keys remain U after witness retry and a fresh solve.
+- Thermal: `cohort|volvo_475|casa_agadir|0.8|I1|hot|transmission_respiration` remains U after the corrected charge auditor.
+- Portfolio local U: `eactros_600|casa_agadir|0.8|settat_ca`, `eactros_600|casa_agadir|0.8|amskroud_ca,settat_ca`, `volvo_475|casa_agadir|0.5|benguerir_ca,settat_ca`, `volvo_475|casa_agadir|0.5|amskroud_ca,benguerir_ca,settat_ca`.
+- Portfolio-terrain: eight `max_seconds` locals on `benguerir_ca,settat_ca` were not repeated.
+- HOS-off search optimality remains unresolved by relaxation.
+- Pavement grade is not surveyed alignment. No field telemetry.
+
+## Not current physics
+
+S05 historical payload envelope, S06 85% charger table and S07 ablation table are previous-geometry records. They are excluded from corrected-physics claims.
+
+## Charge revalidation
+
+`tables/charge_revalidate.csv` records the corrected-auditor replay. One portfolio local changed U to F: `volvo_475|casa_tangier|0.8|bouznika_cr`. The timeout local `volvo_475|casa_tangier|0.8|bouznika_cr,larache_rt` was then certified by nested replay of that witness. Verified best triple remains {bounds.get('verified_best_triple')}/34 with {bounds.get('n_tied_at_verified_best')} ties; {bounds.get('unresolved_triples')} triples remain unresolved.
+
+Identical timeouts were not repeated.
+"""
+    (RELEASE / "OUTSTANDING_LIMITATIONS.md").write_text(limitations, encoding="utf-8")
     print_proof(proof_pngs, RELEASE / "print_proof.pdf")
 
     zip_path = ART / "astra_review_release.zip"
