@@ -1,11 +1,11 @@
 # ASTRA review progress
 
 **Branch:** `astra_review`  
-**HEAD before this pass:** `005ba55b0e47fd4bd8adec3a23d0adb6c717b350`  
+**Verified SHA:** `bea56f36153301efc25d6eb2fbad48ccc8a4701e`  
 **Base tip:** `b217ec370e509928e494a627c1a9ada25efeacc5`  
 **Run:** `artifacts/astra_review/final_v1`  
 **Spec:** `prompts/ASTRA_FINAL_PROMPT.md` with `prompts/ASTRA_REVIEW_REPO.md`  
-**Status:** targeted final pass packaged locally. GitHub CI on the new SHA is pending until push. The review is not declared ready.
+**Status:** targeted final pass packaged. GitHub workflows on `bea56f3` are green. The review is not declared ready.
 
 ## Delivery
 
@@ -16,8 +16,8 @@
 - Key results: `artifacts/astra_review/release/key_results.csv`
 - Outstanding limitations: `artifacts/astra_review/release/OUTSTANDING_LIMITATIONS.md`
 
-- Release ZIP: 18227527 bytes, SHA-256 `77018d6dde462209a6b92b36257abb61dc9811b9e7fdb44e9b9941105790f0e2`
-- Review pack: 9980753 bytes, SHA-256 `4a32a9fb445daf5488b8213a0abf414ed2cc629a033f2dd83c81b5ca975de255`
+- Release ZIP: 18275537 bytes, SHA-256 `37c38ea5cc694ea593bf02d8ef7c6a7d0bb45ea7ad3f1bd5e27ca10178246c48`
+- Review pack: 10020974 bytes, SHA-256 `b489e239985d2236271d7c98aef721ed59dc188a0a576b06a3dd7112c93c19b6`
 
 ## Verified current-physics results
 
@@ -56,7 +56,6 @@ Do not quote these as corrected-geometry results:
 - Portfolio stored-peak local U: `eactros_600|casa_agadir|0.8|settat_ca`, `|amskroud_ca,settat_ca`; `volvo_475|casa_agadir|0.5|benguerir_ca,settat_ca`, `|amskroud_ca,benguerir_ca,settat_ca`. These can change ranking if a U local is actually F.
 - Portfolio-terrain: 8 `max_seconds` locals on `benguerir_ca,settat_ca`. These can change stored-prescribed and MA90 scores for `y_benguerir_ca+y_larache_rt+y_settat_ca`.
 - HOS-off search optimality remains unresolved by relaxation. Pavement grade without surveyed alignment; no field telemetry.
-- GitHub CI on a new SHA is pending until this pass is pushed.
 
 Identical timeouts and charge-audit failures were not repeated. The experimental campaign was not restarted.
 
@@ -73,12 +72,15 @@ Identical timeouts and charge-audit failures were not repeated. The experimental
 - Final-build regressions: 10 passed, including historical pyproject hash, checkpoint graph/input/physics identity, and physical usable capacity.
 - Release verifier: 156 checks passed.
 - Native PNG, grayscale and print-proof pages inspected for A01–A07 and S01–S08.
-- Working-tree historical manifest: 80 failures = 40 files × size and hash. All 40 restore after CRLF→LF. `--git` on the current HEAD additionally reports committed `pyproject.toml` differs from the historical manifest; the restored working-tree file matches `b217ec3`.
-- HEAD `005ba55` GitHub workflows failed only the historical manifest step. Lightweight pytest and the rest of full reproducibility succeeded.
+- Working-tree historical manifest: 80 failures = 40 files × size and hash. All 40 restore after CRLF→LF. After commit, `--git` no longer reports a `pyproject.toml` blob mismatch.
+
+## GitHub CI on `bea56f3`
+
+- Lightweight: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/51710909106 — success, including historical manifest.
+- Full reproducibility: https://github.com/ayoub-hanif-evrp/E-Track_Location_Routing/actions/runs/51710909115 — success, including unit, integration, skip policy, adversarial tests, validators, smoke and historical manifest.
 
 ## Still open for acceptance
 
-- GitHub CI on the new SHA after restoring historical `pyproject.toml`.
 - Windows working-tree historical manifest, classified as CRLF.
 - Remaining research U cases listed above.
 - Previous-geometry supplements S05/S06/S07.
